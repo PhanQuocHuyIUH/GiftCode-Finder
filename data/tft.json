@@ -1,6 +1,1792 @@
 {
- "updated_at": "2026-11-18T14:12:32Z",
+ "updated_at": "2026-12-01T21:27:13Z",
  "patches": [
+  {
+   "version": "19.1",
+   "set": 19,
+   "set_name": null,
+   "title": "Teamfight Tactics patch 19.1",
+   "url": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1",
+   "locale": "en-us",
+   "published_at": "2026-12-01T19:00:00Z",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/2d4421dccbeccae802de94be809a4d8a19ce1859-1920x1080.jpg?accountingTag=TFT",
+   "highlights": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/324f7ff1edf0e0864b56f4068281aafdbb9af5f8-300x300.png",
+   "description": "It’s time to start the tour, the Prismatic Tour.",
+   "counts": {
+    "buff": 18,
+    "nerf": 14,
+    "adjust": 122,
+    "new": 0,
+    "removed": 39,
+    "fix": 0
+   },
+   "hotfixes": [],
+   "icons": {
+    "Scuttle Party": "https://raw.communitydragon.org/latest/game/assets/characters/tft9_slime_crab/hud/tft9_slime_crab_square.png",
+    "Forbidden Idol": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_forbiddenidol.png",
+    "The Indomitable": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_theindomitable.png",
+    "Quicksilver": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_quicksilver.png",
+    "Radiant Bramble Vest": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_bramblevestradiant.png",
+    "Hextech Gunblade": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_hextechgunblade.png",
+    "Investment Strategy I": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/investmentstrategy_ii.png",
+    "Money Hungry": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/moneyhungry1_ii.png",
+    "Gilded Steel": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/gildedsteel_ii.png",
+    "Comeback Story": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/comebackstory_iii.png",
+    "Worth the Wait": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/worththewait_ii.png",
+    "Deadlier Blades": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/deadlierblades_ii.png",
+    "Lightshield Crest": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_lightshieldcrest.png",
+    "Bonus Gifts": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png",
+    "Item Remover": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_consumable_itemremover.png",
+    "Find Your Center": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/findyourcenter_i.png",
+    "Slightly Magic Roll": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/slightlymagicroll_i.png",
+    "Soul Awakening": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/awakenedsoul_iii.png",
+    "Construct a Companion": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/constructacompanion_iii.png",
+    "Duo Queue": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/duoqueue_ii.png"
+   },
+   "sections": [
+    {
+     "title": "Teamfight Tactics patch 19.1",
+     "kind": "other",
+     "mid": false,
+     "notes": [
+      "Welcome! Let’s get this Prismatic Tour on the road! 19.1 is the launch of our next set, which features 94 Champions across over 20 genres of music with the return of the Unlockable mechanic. Beyond the new set, we’re releasing a set of Player Appreciation Missions to earn Treasure Tokens and Mythic Chibis, the return of Pings, an upgrade to our end-of-game screens, and the Tour Collection to track your progress through the set! For these patch notes, we’re just covering return systems and system changes. If you’re looking for more general information about the set, be sure to check out the Prismatic Tour Dev Drop ! In Prismatic Tour, remember to turn music and sound effects on, because every change to your comp changes the music as well!",
+      "We know the transition to Unreal has had its bumps, and we appreciate your patience and support. To say thanks and kick off Prismatic Tour, we’re introducing a series of simple missions in Patch 19.1 with some more premium rewards than usual:",
+      "Additionally, we know that there are players who didn’t have a chance to use their favorite premium cosmetics in Enchanted Wilds while we were still going through our conversion process. For players who want more insight into the complexities involved in our engine migration, we’d recommend you check out our Enchanted Wilds Reviewed article here .",
+      "This patch brings us to 99% of our total catalog of cosmetics converted to Unreal. We still have some more work to do to finish converting our last few Mythic Arenas, as well as making sure everything looks & feels great across our cosmetics catalog. As a result, while we’re turning off the temporary ‘borrowed’ cosmetics granted during Enchanted Wilds across most categories, we’re keeping it on for Arenas. On top of that, we’re adding an additional mission for Mythic+ cosmetic owners coming a few patches into Prismatic Tour, right after we finish converting the last few remaining Mythic Arenas.",
+      "When Prismatic Tour releases, all TFT players on mobile will experience a one-time file repair to prepare for the new set. Depending on your device, this will take anywhere from 30 seconds to a few minutes to complete before downloading and applying the new patch.",
+      "We just came out with our traditional set reviewed article where we go over the hits and misses with the design of the last set. While we try to keep things focused on design in these articles, this one also has a fair bit about the challenges faced and overcome in our bumpy migration to Unreal. You can read it all here .",
+      "Pings are back! You can now see who is pinging on the scoreboard.",
+      "Introducing Tour Collection: a room of your own to decorate throughout the duration of Prismatic Tour. Show off your progress through the set, featuring memorabilia from your favorite bands. Unlock over 70 customization options to build the perfect room dedicated to your Bias and Oshi.",
+      "Set Mechanic: Unlockable Champions Core Rules",
+      "The Unlockable core rules haven’t changed since Lore & Legends. For an intro to the mechanic or a quick refresher, please read on!",
+      "Five of our major Origins (the big bands/groups) now have Prismatic Trait Quests as Augments to pursue their Prismatic breakpoints. Heartsteel, K/DA, Pentakill, True Damage, and Ionic Spark all have Prismatic trait breakpoints only pursuable through these quests. The Augments are Prismatic.",
+      "With Wisps being a set mechanic that asked for more of your gold, we made it cheaper to reach level 8. Now that Wisps are a thing of the past, we’re returning XP cost from level 7 to 8 to pre-Enchanted Wilds levels.",
+      "You want to start your game on a strong foot, and as a result, these 1-component openers just felt bad to encounter.",
+      "2 / 3-cost carousels weren’t super exciting, so we’ve removed them!",
+      "We nerfed dummies a while ago when augments that put them on your field were a little overpowered. They’re more in-line now, so we’re bringing dummy health back up.",
+      "We’ve got some new Encounters to amp up each game. We’re keeping a lot from Enchanted Wilds, which were more standard fare for TFT, so with our new ones we’re indexing well into the excitement end of the spectrum. I heard the Superstar Encounter is named after you…",
+      "With Traits dropping loot orbs like Collab, we’re making non-PvE orbs less likely to be extra compatible with Bonus Gifts.",
+      "For Augments like Boxing Lesson, Hold the Line, and Group Hug, your summons, like the Infernal, can now gain bonus stats. This is an adjustment we can make now that we do not have a trait with multiple summons (Elderwood).",
+      "Boxing Lessons, Hold the Line, and Group Hug now work on all allies, not just champion units.",
+      "For multi-tier augments, the lowest tier augment in the group no longer has an I in its name.",
+      "The following augments now list the name of the champion granted by its effect:",
+      "We’ve got several reworks for our Core Items that have them leaning deeper into their gameplay fantasies. Bloodthirster now grants even MORE Omnivamp, Blue Buff is now almost entirely Mana focused, Crownguard now has more guard (and crown), Rabadon’s Deathcap and Deathblade now increase your AP/AD respectively from all sources (for more death), and Titan’s Resolve now makes you a Titan (through bonus HP). A note on Titan’s Resolve; it’s now a more tank-friendly item and is the best bet for building a defensive item out of a Recurve Bow.",
+      "There’s always so much to cover with a new set! Good thing we have plenty of friends who’re more than willing to lend a helping hand with things like comp guides, pretty cheat sheets, and more!",
+      "While we’ll still be listing our bug fixes for the patch here, be sure to check out the Follow the Fix (FTF) website for a broader look at fixes, quality-of-life improvements, cosmetics conversion process, and more scheduled for this patch, next patch, and beyond.",
+      "202 Cosmetics will be re-added this patch."
+     ],
+     "changes": [
+      {
+       "subject": "All Players",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "other",
+       "text": "Play 1 game in Set 19 to earn 500 Treasure Tokens"
+      },
+      {
+       "subject": "Play 20 games in Set 19 to earn one random Mythic Chibi",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "other",
+       "text": "To get specific: you’ll earn a token that can be used on a new banner that contains only Mythic Chibis - no Unbound Tacticians or Mythic Little Legends.",
+       "group": "All Players"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "other",
+       "text": "Players who own a Mythic Tactician or Arena before Patch 18.7 will receive 2 Mythic Medallions"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "other",
+       "text": "Players who own a Prestige Tactician before Patch 18.7 will receive Chibi Ionic Spark Briar"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "other",
+       "text": "All players who own a Mythic+ Tactician or Arena before patch 18.7 will receive an additional mission to earn 500 Treasure Tokens."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "other",
+       "text": "We’ll also be releasing a special “Best Hits” Treasure Realm bounty at the same time with some of TFT’s most popular cosmetics. More info to come in a future patch!"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "other",
+       "text": "In Prismatic Tour, certain units need to be unlocked to appear in your shop."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "other",
+       "text": "Unlock requirements change per unit: some require you to equip a certain unit with a couple of items, increase the number of stars of units fielded on your team within a certain trait, while others require more complex, specific conditions to be fulfilled to unlock them."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "other",
+       "text": "Once a unit is unlocked, that unit will appear in the furthest right slot of your shop on your next roll."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "other",
+       "text": "Unlocked units have the same amount of copies as other units of their tier. Note that units above 5 gold still count as Legendary (gold shop border) units and have the same unit pool sizes (9 for Legendary units)."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "other",
+       "text": "If multiple players unlock the same unit, they’ll purchase units from the same shared pool."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "other",
+       "text": "If you unlock a unit and do not have a copy of it on your board/bench, you will see it less often. If you continue to not purchase this unit and not have it on your board or bench, it will appear even less frequently, down to a minimum of 20% of the normal appearance rate for that unit. This is to keep your shop focused on the units you want to field. If you purchase this previously ignored unit from the shop later in the game, its appearance rate returns to normal odds."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "other",
+       "text": "If you sell an unlockable unit, it returns to that unit’s shared pool."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "other",
+       "text": "For 4- and 5-cost unlockable units, if a small number of players have them unlocked, the odds of them appearing after you have 3 copies are reduced. This is to ensure three-starring them is roughly equivalent to three-starring a regular unit that can be contested. Note, once four players have that unit unlocked, their weight (frequency) returns to normal as they can be adequately contested."
+      },
+      {
+       "subject": null,
+       "stat": "XP cost from level 7 to 8",
+       "before": "56",
+       "after": "60",
+       "dir": "nerf",
+       "kind": "other"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "other",
+       "text": "Removed 1-component openers from stage 1 minions"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "other",
+       "text": "Stage 2 - All 2-cost Carousel removed"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "other",
+       "text": "Stage 3 - All 3-cost Carousel removed"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "other",
+       "text": "Stage 4+ - Less likely to see “More 5-costs” carousel"
+      },
+      {
+       "subject": null,
+       "stat": "HP",
+       "before": "550",
+       "after": "650",
+       "dir": "buff",
+       "kind": "other"
+      },
+      {
+       "subject": "Beat Drop",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Get an orb of powerful loot at 40 player health."
+      },
+      {
+       "subject": "Prismatic Tour",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "All Augments offered this game will be prismatic tier. Gain 3 1-cost Prismatic Tour members."
+      },
+      {
+       "subject": "Lucky Treasure",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "On 3-5, all players gain a Radiant Lucky Item Chest."
+      },
+      {
+       "subject": "Star Attraction",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Gain a 5-cost champion holding a recommended item that cannot be fielded until Stage 4-6."
+      },
+      {
+       "subject": "Superstar",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Gain another copy of your starting champion every 2 combats."
+      },
+      {
+       "subject": "Augment Crescendo",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Augments this game are Silver, Gold and Prismatic."
+      },
+      {
+       "subject": "Gwen’s Gift",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "After the first 2 carousels, Gwen gifts players a component and a special pair of scissors."
+      },
+      {
+       "subject": "Scuttle Party",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "items",
+       "text": "Non-player combat rounds are replaced with Scuttlecrabs that drop bonus loot."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "No encounter"
+      },
+      {
+       "subject": "Item Forge",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Now gives two random completed items and 2 reforgers on stage 3-3."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": "Gold 22",
+       "after": "24",
+       "dir": "buff",
+       "kind": "mechanics"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": "Proc chance 25%",
+       "after": "35%",
+       "dir": "buff",
+       "kind": "mechanics"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Non-PVE orbs are now less likely to drop bonus orbs."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "This will be tooltipped in 19.2"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": "All stats 25",
+       "after": "30",
+       "dir": "buff",
+       "kind": "mechanics"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": "Health per emblem 30",
+       "after": "18",
+       "dir": "nerf",
+       "kind": "mechanics"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": "Drop chance 40%",
+       "after": "45%",
+       "dir": "buff",
+       "kind": "mechanics"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Units now recombobulate earlier"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Now grants the second item after a 1 turn delay."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Now grants the second item after a 1 turn delay."
+      },
+      {
+       "subject": null,
+       "stat": "Max Stack True Damage",
+       "before": "12%",
+       "after": "10%",
+       "dir": "nerf",
+       "kind": "mechanics"
+      },
+      {
+       "subject": null,
+       "stat": "Healing",
+       "before": "9%",
+       "after": "8%",
+       "dir": "nerf",
+       "kind": "mechanics"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Now correctly plays VFX on heal"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "mechanics",
+       "text": "Removed breakpoints 10, 11, and 12"
+      },
+      {
+       "subject": "9 piece reward",
+       "stat": null,
+       "before": "2x 5 cost, 2g",
+       "after": "3x 5 cost, 20g, Lucky Item Chest",
+       "dir": "buff",
+       "kind": "mechanics"
+      },
+      {
+       "subject": "13 piece reward",
+       "stat": null,
+       "before": "8 gold, remover, 4 components",
+       "after": "Radiant TG, champion duplicator, 30g, remover",
+       "dir": "buff",
+       "kind": "mechanics"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Tooltip updated to clarify that it isn’t limited to once per champion"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": "AD/AP 1.5/2.5/4",
+       "after": "1/2/3.5",
+       "dir": "nerf",
+       "kind": "mechanics"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": "Resists 1.5/2/3.5",
+       "after": "1.5/2/3",
+       "dir": "nerf",
+       "kind": "mechanics"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Caretaker’s Ally, FOURcing"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "mechanics",
+       "text": "Removed “Combat Start:” from tooltip to make it clearer that it will stack AP even if equipped after combat starts."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Now grants the holder an additional 15% Omnivamp after the shield triggers."
+      },
+      {
+       "subject": null,
+       "stat": "AD/AP",
+       "before": "18%",
+       "after": "15%",
+       "dir": "nerf",
+       "kind": "mechanics"
+      },
+      {
+       "subject": null,
+       "stat": "Shield HP Ratio",
+       "before": "30%",
+       "after": "25%",
+       "dir": "nerf",
+       "kind": "mechanics"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "mechanics",
+       "text": "Effect no longer grants bonus AD and AP from all sources."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Now grants 10 mana at combat start."
+      },
+      {
+       "subject": null,
+       "stat": "Mana Regen",
+       "before": "5",
+       "after": "6",
+       "dir": "buff",
+       "kind": "mechanics"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "mechanics",
+       "text": "No longer grants bonus AP upon shield expiration."
+      },
+      {
+       "subject": null,
+       "stat": "Health",
+       "before": "100",
+       "after": "150",
+       "dir": "buff",
+       "kind": "mechanics"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Now grants 20% additional healing and shielding from all sources."
+      },
+      {
+       "subject": null,
+       "stat": "AP",
+       "before": "20",
+       "after": "10",
+       "dir": "nerf",
+       "kind": "mechanics"
+      },
+      {
+       "subject": null,
+       "stat": "AD",
+       "before": "55%",
+       "after": "60%",
+       "dir": "buff",
+       "kind": "mechanics"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "mechanics",
+       "text": "No longer grants Damage Amp."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Now grants an additional 15% AD from all sources."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Bonus resist duration now counts from the time combat starts whether or not the item is equipped."
+      },
+      {
+       "subject": null,
+       "stat": "HP",
+       "before": "250",
+       "after": "350",
+       "dir": "buff",
+       "kind": "mechanics"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Now only grants combat start mana actually on combat start, not when equipped during combat."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Quicksilver"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Unstoppable duration now counts from the time combat starts whether or not the item is equipped."
+      },
+      {
+       "subject": null,
+       "stat": "AP",
+       "before": "55%",
+       "after": "60%",
+       "dir": "buff",
+       "kind": "mechanics"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "mechanics",
+       "text": "No longer grants Damage Amp."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Now grants an additional 15% AP from all sources."
+      },
+      {
+       "subject": null,
+       "stat": "AD/AP",
+       "before": "15%",
+       "after": "18%",
+       "dir": "buff",
+       "kind": "mechanics"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "mechanics",
+       "text": "No longer grants 10% Damage Amp at full stacks."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Now grants 15% bonus HP"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "mechanics",
+       "text": "Removed “Combat Start:” from tooltip to make it clearer that it will stack AP even if equipped after combat starts."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Now grants the holder an additional 30% Omnivamp after the shield triggers."
+      },
+      {
+       "subject": null,
+       "stat": "AD/AP",
+       "before": "40%",
+       "after": "30%",
+       "dir": "nerf",
+       "kind": "mechanics"
+      },
+      {
+       "subject": null,
+       "stat": "Shield HP Ratio",
+       "before": "60%",
+       "after": "50%",
+       "dir": "nerf",
+       "kind": "mechanics"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "mechanics",
+       "text": "Effect no longer grants bonus AD and AP from all sources."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Now grants 20 mana at combat start."
+      },
+      {
+       "subject": null,
+       "stat": "AD/AP",
+       "before": "25%",
+       "after": "40%",
+       "dir": "buff",
+       "kind": "mechanics"
+      },
+      {
+       "subject": null,
+       "stat": "Mana Regen",
+       "before": "10",
+       "after": "12",
+       "dir": "buff",
+       "kind": "mechanics"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "mechanics",
+       "text": "No longer grants bonus AP upon shield expiration."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Now grants 50% additional healing and shielding from all sources."
+      },
+      {
+       "subject": null,
+       "stat": "AP",
+       "before": "40",
+       "after": "10",
+       "dir": "nerf",
+       "kind": "mechanics"
+      },
+      {
+       "subject": null,
+       "stat": "Armor",
+       "before": "40",
+       "after": "20",
+       "dir": "nerf",
+       "kind": "mechanics"
+      },
+      {
+       "subject": null,
+       "stat": "Shield HP Ratio",
+       "before": "50%",
+       "after": "30%",
+       "dir": "nerf",
+       "kind": "mechanics"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "mechanics",
+       "text": "No longer grants Damage Amp."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Now grants an additional 30% AD from all sources."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Bonus resist duration now counts from the time combat starts whether or not the item is equipped."
+      },
+      {
+       "subject": null,
+       "stat": "HP",
+       "before": "500",
+       "after": "700",
+       "dir": "buff",
+       "kind": "mechanics"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Now only grants combat start mana actually on combat start, not when equipped during combat."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Unstoppable duration now counts from the time combat starts whether or not the item is equipped."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "mechanics",
+       "text": "No longer grants Damage Amp."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Now grants an additional 30% AP from all sources."
+      },
+      {
+       "subject": null,
+       "stat": "AP",
+       "before": "100",
+       "after": "115",
+       "dir": "buff",
+       "kind": "mechanics"
+      },
+      {
+       "subject": null,
+       "stat": "AD/AP",
+       "before": "18%",
+       "after": "35%",
+       "dir": "buff",
+       "kind": "mechanics"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "mechanics",
+       "text": "No longer grants 20% Damage Amp at full stacks."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Now grants 30% bonus HP"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Cappa Juice"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Death’s Defiance"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Now only has an internal cooldown for Damage over time effects"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "“Dealing magic damage reduces the target’s Magic Resist by 3. If their Magic Resist is 0, grant the holder Mana instead. Damage over time effects can only trigger on each enemy once every .5 seconds”"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Reworded tooltip to make it clearer that it will still form a pact if it is equipped mid-combat."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Timer now only ticks while the item is equipped, will not tick towards ascension on the bench."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Reworded tooltip to make it clearer that it will still store the initial health amount if it is equipped mid-combat."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Now also makes the holder unstoppable in addition to invulnerable."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Various performance improvements for Android devices to address hitching during combat rounds."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Third-party Overlays: We’re currently investigating a very small percentage of crashes that may be related to conflicts with certain third-party overlays that are open during gameplay."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Cosmetics Previews: Previews for Arena Intros are not available in Patch 19.1, they’ll be restored in patch 19.2."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "TFTAcademy"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "TFTips.app"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "LoL Chess"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Mobalytics"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Blitz.gg"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "MetaTFT"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "OPGG"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Tacter"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Tactics.tools"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "TFTactics"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "TRACKER.GG"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Fixed champions appearing frozen after stuns, blocked paths, or returning from collecting Thief’s Gloves items."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "mechanics",
+       "text": "Champions no longer turn toward the bench when the only surviving enemy is untargetable."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Radiant Gunblade now gives intended mana regen"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Item-equip VFX only play on units belonging to an army."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Multiple Striker’s Flails grant the correct damage amplification"
+      },
+      {
+       "subject": "Forbidden Idol",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "items",
+       "text": "Forbidden Idol now works as intended with multiple copies"
+      },
+      {
+       "subject": "The Indomitable",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "items",
+       "text": "The Indomitable’s pull has “fizzle protection” and no longer fails in some situations"
+      },
+      {
+       "subject": "Quicksilver",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "items",
+       "text": "Quicksilver and Radiant quicksilver no longer paply on bench"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "mechanics",
+       "text": "Seeker’s Armguard no longer stacks on non-gameplay champions."
+      },
+      {
+       "subject": "Radiant Bramble Vest",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "items",
+       "text": "Radiant Bramble Vest’s percentage-health bonus stacks additively."
+      },
+      {
+       "subject": "Hextech Gunblade",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "items",
+       "text": "Hextech Gunblade missile/heal visuals improved."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Golden Egg: PvE wins now grant 2 progress regardless of previous player combat"
+      },
+      {
+       "subject": "Investment Strategy I",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "augments",
+       "text": "Investment Strategy I/II: Bonus health correctly interacts with percentage max-health modifiers."
+      },
+      {
+       "subject": "Money Hungry",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "augments",
+       "text": "Money Hungry: Fixed scouting-related coin collection and Tactician size persistence."
+      },
+      {
+       "subject": "Gilded Steel",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "augments",
+       "text": "Gilded Steel: Durability applies multiplicatively as intended"
+      },
+      {
+       "subject": "Comeback Story",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "augments",
+       "text": "Comeback Story: Attack speed stacks additively and the tooltip shows current values."
+      },
+      {
+       "subject": "Worth the Wait",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "augments",
+       "text": "Worth the Wait: Shows the champion awarded."
+      },
+      {
+       "subject": "Deadlier Blades",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "augments",
+       "text": "Deadlier Blades/Caps: Functionality and item counters fixed."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Augment armory has been extended to the full length of the round, preventing misclicks"
+      },
+      {
+       "subject": "Lightshield Crest",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "items",
+       "text": "Lightshield Crest no longer works on bench"
+      },
+      {
+       "subject": "Lightshield Crest",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "items",
+       "text": "Lightshield crest now has the correct icon"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Encounter text and Tocker’s text now correctly fades out"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "mechanics",
+       "text": "Tocker’s Trials no longer says Legendary, despite less than Legendary performance"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "mechanics",
+       "text": "XP bar no longer can “overflow” to show incorrect pixels"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Streak tooltip typo fixes"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "mechanics",
+       "text": "Missiles for returning to the board no longer play on dead units"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Tocker’s planning departure duration dramatically lowered"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Encounter text now fades out"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Fixed Z fighting with the champ inspect, carousel inspect, and trait inspect VFX (less flickering on carousel)"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Typo fix on Latent Forge"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Fixed an issue with Nesting Anvils where if you walked over the orb with a full bench, when you eventually made bench space, you wouldn’t receive your component anvil."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "mechanics",
+       "text": "When an odd number of players are in a double up lobby, we no longer see the Unknown Error Has Occurred message. Instead, we see the a player count queue restriction message"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Tocker’s text now fades out"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Ghost-army fixes for Comeback Story, Early Learnings, Gilded Steel, Lineup, Soul Awakening, Baron’s Lair, Deadlier Blades, Deadlier Caps, Heart of Steel, Magic Roll (health), and Solo Leveling"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "mechanics",
+       "text": "Removed missing spaces for Bronze For Life I, Bronze For Life II, Component Buffet, Expedition, Feeling Lucky, Gold Destiny, Good For Something I, One, Two, Five!, Pandora's Items I, Pandora's Items II, Pandora's Items II+, Pandora's Items II++, Pandora's Items III, Pilfer, Promised Protection, Silver Destiny+, Silver Destiny++, Stand United, Sweet Treats, Tons of Stats!, TONS of Stats!"
+      },
+      {
+       "subject": "Bonus Gifts",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "augments",
+       "text": "Bonus Gifts orbs dropped in stage 2 but picked up in stage 3 (or chain dropped from a stage 2 orb) now drop stage 2 loot instead of stage 3 loot."
+      },
+      {
+       "subject": "Item Remover",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "items",
+       "text": "Item remover now throws a specific error toast when you try to use it on a champion with no removable items."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "If a champion is ever fully destroyed while you have a Masterwork Upgrade open (such as Pandora’s Bench), you now get your masterwork upgrade back."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Pandora’s Bench Board VFX is now visible on home boards"
+      },
+      {
+       "subject": "The Indomitable",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "items",
+       "text": "The Indomitable now only pulls champions if they are the holder’s auto attack target for at least .25 seconds."
+      },
+      {
+       "subject": "The Indomitable",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "items",
+       "text": "The Indomitable now tries to pull champions again after a short duration if the pull was interrupted or they moved out of the holder’s attack range."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Fixed an issue preventing removers and reforgers from being used on benched units during carousel round"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Death’s Defiance now applies the correct amount of damage to its holder."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "mechanics",
+       "text": "A breadcrumb no longer plays at the end of the game telling you items can't be equipped."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Items are not hit testable (can’t be clicked on) for the 1st 2/3rd of their flight through the air when they’re moving from somewhere to the bench so that you don’t accidentally re-click on them when you’re moving units around"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "mechanics",
+       "text": "Percentages in champion tooltip footers with 4+ digits no longer have commas"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "mechanics",
+       "text": "Rerolling an augment no longer causes incorrect text wrapping."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "mechanics",
+       "text": "Team Planner champion slots no longer flash white for a frame after opening it"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "mechanics",
+       "text": "Active trait number UI no longer shows when traits are inactive"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Elusive and Craftable emblems can be reforged into one another"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "PC team planner scrolling is faster and smoother"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "The mana generation from adaptive helm and the promised protection augment are now correctly multiplicative, not additive"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Armories will now correctly collapse, rather than being instantly closed."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "mechanics",
+       "text": "Shred and Sunder VFX no longer fade away after 6 seconds"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "mechanics",
+       "text": "Radiant Striker’s Flail no longer makes your hands very blue"
+      },
+      {
+       "subject": "Find Your Center",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "augments",
+       "text": "Find your center augment buffs no longer fall off in rare circumstances"
+      },
+      {
+       "subject": "Slightly Magic Roll",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "augments",
+       "text": "Slightly Magic Roll & Magic Roll Hugeify rewards now properly apply to the player’s army each round without needing to re-field units"
+      },
+      {
+       "subject": "Slightly Magic Roll",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "augments",
+       "text": "Slightly Magic Roll & Magic Roll Hugeify rewards now properly affect ghost boards"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "mechanics",
+       "text": "Verticality no longer breaks temporarily if you slam an item mid-combat."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Click and Drag settings adjusted to be closer to Hextech and a bit easier to use."
+      },
+      {
+       "subject": "Soul Awakening",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "augments",
+       "text": "Soul Awakening no longer sometimes starts combat fully stacked"
+      },
+      {
+       "subject": "Construct a Companion",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "augments",
+       "text": "Construct a Companion no longer gives a 2 star copy of a champion in rare situations"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Caretaker’s Ally now lists the name of the given champion"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Fixed tooltip formatting for Champ Delivery"
+      },
+      {
+       "subject": "Duo Queue",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "augments",
+       "text": "Duo Queue now correctly gives 2 copies of the same component"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "mechanics",
+       "text": "Carousel rings for champions no longer disappear and flicker"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "mechanics",
+       "text": "Ghost army champion counts no longer inconsistent during combat round"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Little Legends (167): Afterburner Fenroar, All Seeing Hundun, Arcade Lightcharger, Arcade Scribble, Arcane Rio, Azure Inktales Paddlemar, Battle Dog Knife Pup, Battlecast Knife Pup, Bee Blubble, Bee Silkee, Black Mist Lightcharger, Blazing Star Furyhorn, Blooming Hundun, Blubble, Blue Hair Rio, Bluebeary Bobabear, Bobabear, Brambleback Chip, Bubblegum Racer Lightcharger, Burno the Brilliant, Chemtech Piximander, Chip, Cooking Master Burno, Coven Fenroar, Crimson Circle Scribble, Croissant Poptail, Crystal Lightcharger, Dark Star Chip, Dark Star Lumie, Dark Star Poptail, Darkflight Prancie, Darkspark Inktales Paddlemar, DawnBringer Fenroar, Dawnstar Hun Dun, Divine Spring Hundun, DJ Gloop, Dumpling Sprite, Elderwood Silkee, Ember Inktales Paddlemar, Everfrost Prancie, Festive Fire Melisma, Feudal Future Burno, Fireborn Gloop, Firelight Rio, Firelight Scribble, Flametongue Burno, Forgotten Nimblefoot, Fruity Tooty Piximander, Fruity-Tooty Poptail, Galeborn Inktales Paddlemar, Gentle Hoot Noctero, Glacial Chip, GodKing Fenroar, Golden Custard Gloop, Groovy Lightcharger, Heartbreak Milkshake Moomulus, Heartseeker Hamlet, Heartthrob Cuppy, Hearty Soup Gloop, Heavenly Jade Melisma, Hextech Gloop, Hextech Lightcharger, Hextech Piximander, High Noon Lightcharger, High Noon Scribble, Honeybuzz Gloop, Honeybuzz Piximander, Hot Rod Lightcharger, Immortal Journey Lightcharger, Inkshadow Lightcharger, Jade Prancie, Jade Snek, K/DA ALL OUT Lightcharger, K/DA POP/STARS Lightcharger, Khaat’Sai, Khat'Sai, Kinkou Nimblefoot, Knight Fenroar, Koi Prancie, Kraken Khat’Sai, Lantern Lightcharger, Lantern Prancie, Lantern Snek, Leopard Poptail, Lightcharger, Lion Dancer Poggles, Liu Li Prancie, Lotus Dancer Melisma, Lotus Prancie, Lucky Rabbit Melisma, Lumie, Matcha Bobabear, Matcha Cuppy, Mech Pilot Burno, Mecha Chip, Murder of Raptors, Mushroom Snek, Mythmaker Lightcharger, Nemesis Nimblefoot, Nightbringer Nimblefoot, Pajama Guardian Lumie, Peachy Gloop, Petricite Khat’Sai, Pizza Time Gloop, Pool Party Scribble, Poptail, Porcelain Gloop, Porcelain Lightcharger, Porcelain Melisma, Porcelain Prancie, Porcelain Snek, PROJECT: Burno, PROJECT: Knife Pup, Pulsefire Knife Pup, Pulsefire Lightcharger, Ragewing Prancie, Raptors, Redeemed Rio, Redolent Red Hamlet, Regal Koi Starmaw, Rio, Royal Prancie, Scratch, Shan Hai Scrolls Lightcharger, Shiba Knife Hound, Shimmer Blubble, Shimmering Piximander, Shimmering Rio, Shrimpy Gloop, Silkee, Socialite Nixie, Soda Blubble, Space Groove Blubble, Space Groove Burno, Space Groove Lumie, Spirit Blossom Akana Lightcharger, Spirit Blossom Kanmei Lightcharger, Spotted Piximander, Star Guardian Noctero, Star Guardian Snek, Star Guardian Tocker, Star Nemesis Furyhorn, Star Nemesis Hun Dun, Star Nemesis Noctero, Starchaser Furyhorn, Starcrossed Furyhorn, Starcrossed Hun Dun, Stellacorn Lightcharger, Sugar Rush Chip, Sugar Rush Siege Minion, Sugarcone Burno, Sugarcone Khat’Sai, Sugarcone Lightcharger, Sugarcone Poptail, Summer Festival Blubble, Super Noctero, Sweetheart Lumie, Terra Inktales Paddlemar, Tiger Hamlet, Tiger Milk Bobabear, Toucan Raptors, Twilight Star Hun Dun, Vampire Lumie, Verdant Nimblefoot, Winterblessed Silkee, Woolibell, Zero G Siege Minion."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Standard Boom (22): Ba Dum Tss, Black Hole, Demacian Justice, Disco Drop, God’s Eye, Hydroblast, Light Gun Laser, Noxian Battering Ram, Noxian Handshake, Paintinator V65, Paws Lightning, Praise the Sun Disc, Reality Rift, Rune Surge, Set Sail!, Shattered Heart, Skipping Stone, Soul Power, Soul Siphon, Steamrolled, Tendril Slam, Unidentified Flying Friends."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Legendary Arena (1): Whisker’s Mewtant Lab."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Mythic Arena (12): Choncc's Chill Zone, Down to The Last Drop, Fields of Volrachnun, Golden Dragon Skyscraper, Le Café de Paris, Monsters Attack!, Skyline of Dreams, The Veiled Village, Tournament of Souls Arena, Yuumi Roomie Zoomland, Pengu’s 7th Anniversary Bash, Everything Goes On."
+      }
+     ]
+    }
+   ],
+   "source_hash": "4a5fc46ef5b6310b"
+  },
   {
    "version": "18.7",
    "set": 18,

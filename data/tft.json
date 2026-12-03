@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02T17:33:14Z",
+ "updated_at": "2026-12-03T19:38:42Z",
  "patches": [
   {
    "version": "19.1",
@@ -15,7 +15,7 @@
    "counts": {
     "buff": 18,
     "nerf": 15,
-    "adjust": 123,
+    "adjust": 124,
     "new": 0,
     "removed": 38,
     "fix": 0
@@ -1130,6 +1130,16 @@
        "after": null,
        "dir": "adjust",
        "kind": "other",
+       "text": "Lớp Phủ Giao Diện Của Bên Thứ Ba: Chúng tôi đang điều tra một tỷ lệ rất nhỏ các trường hợp văng game có thể liên quan đến xung đột với một số lớp phủ giao diện của bên thứ ba đang hoạt động trong khi chơi.",
+       "group": "Điều chỉnh vòng kỳ ngộ"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "other",
        "text": "Xem Trước Vật Phẩm Trang Trí: Tính năng xem trước hoạt ảnh mở đầu Sân Đấu chưa khả dụng trong Phiên Bản 19.1 và sẽ trở lại trong Phiên Bản 19.2.",
        "group": "Điều chỉnh vòng kỳ ngộ"
       },
@@ -1966,7 +1976,7 @@
      ]
     }
    ],
-   "source_hash": "a058478edaa7e917"
+   "source_hash": "dbef8808f3d6c2f0"
   },
   {
    "version": "18.7",

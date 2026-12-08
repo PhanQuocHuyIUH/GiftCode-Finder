@@ -262,3 +262,27 @@ def test_daily_refresh_runs_once_per_day(tmp_path):
     assert not _due_today(db_dir, "sheets", morning.replace(hour=23))
     assert _due_today(db_dir, "rewards", morning)
     assert _due_today(db_dir, "sheets", datetime(2026, 11, 11, 15, 21, tzinfo=timezone.utc))
+
+
+def test_a_season_missing_from_live_game_data_is_read_from_pbe():
+    from giftcode_finder.tft import TftResult, _game_data
+
+    live = {"setData": [{"number": 18, "champions": [{"name": "Ahri"}]}]}
+    pbe = {"setData": [{"number": 19, "champions": [{"name": "Zed"}]}]}
+    asked = []
+
+    class Fake:
+        def fetch(self, url):
+            asked.append(url)
+            data = {"https://cd.test/latest/vi_vn.json": live, "https://cd.test/pbe/vi_vn.json": pbe}[url]
+            return type("P", (), {"text": json.dumps(data)})()
+
+    config = TftConfig(listings=[], names_url="https://cd.test/latest/{locale}.json", asset_base="https://cd.test/latest/game/")
+    cache, result = {}, TftResult(history={}, checked_at="x")
+    data, base = _game_data(config, "vi_vn", 18, cache, Fake(), lambda *_: None, result, "x")
+    assert data == live and base == "https://cd.test/latest/game/" and len(asked) == 1
+    data, base = _game_data(config, "vi_vn", 19, cache, Fake(), lambda *_: None, result, "x")
+    assert data == pbe and base == "https://cd.test/pbe/game/" and len(asked) == 2
+    # A season neither has: the live data, as before.
+    data, base = _game_data(config, "vi_vn", 20, cache, Fake(), lambda *_: None, result, "x")
+    assert data == live and len(asked) == 2 and not result.errors

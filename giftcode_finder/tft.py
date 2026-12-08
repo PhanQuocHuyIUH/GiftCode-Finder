@@ -1005,17 +1005,11 @@ def _update_dbs(config, patches, db_dir, parsed_any, now, cache, fetcher, log, r
     daily = _due_today(db_dir, "sheets", now)
     if not (parsed_any or missing or daily) or not config.names_url:
         return
-    url = config.names_url.replace("{locale}", config.db_locale)
-    if url not in cache:
-        try:
-            cache[url] = json.loads(fetcher.fetch(url).text)
-        except Exception as exc:
-            cache[url] = None
-            result.errors.append(f"thông số tướng/trang bị: {exc}")
-    if cache[url] is None:
-        return
     for number in sets:
-        db = build_db(cache[url], number, config.asset_base)
+        data, base = _game_data(config, config.db_locale, number, cache, fetcher, log, result, "thông số tướng/trang bị")
+        if data is None:
+            return
+        db = build_db(data, number, base)
         if db is None:
             log(f"  thông số mùa {number}: Community Dragon chưa có dữ liệu game của mùa này")
             continue
@@ -1088,25 +1082,51 @@ def _names(config: TftConfig, article: Article, cache: dict, fetcher: Fetcher, l
     if not config.names_url:
         return None
     lang = (article.locale or "en-us").replace("-", "_")
-    url = config.names_url.replace("{locale}", lang)
-    if url not in cache:
-        try:
-            cache[url] = json.loads(fetcher.fetch(url).text)
-        except Exception as exc:  # parse without names rather than not at all
-            cache[url] = None
-            result.errors.append(f"tên tướng/trang bị ({lang}): {exc}")
-            log(f"  {url}: lỗi {exc}")
-    if cache[url] is None:
-        return None
     set_number = int(article.version.split(".")[0])
-    key = (url, set_number)
+    # Without data, the article is parsed without names rather than not at all.
+    data, base = _game_data(config, lang, set_number, cache, fetcher, log, result, f"tên tướng/trang bị ({lang})")
+    if data is None:
+        return None
+    key = (id(data), set_number)
     if key not in cache:
-        cache[key] = build_names(cache[url], set_number, config.asset_base)
+        cache[key] = build_names(data, set_number, base)
         counts: dict[str, int] = {}
         for _, kind, _ in cache[key].entries:
             counts[kind] = counts.get(kind, 0) + 1
         log(f"  tên mùa {set_number} ({lang}): {counts}")
     return cache[key]
+
+
+def _game_data(config: TftConfig, locale: str, set_number: int, cache: dict, fetcher: Fetcher, log, result: TftResult, what: str):
+    """(Community Dragon data, asset base) holding ``set_number``. A season is
+    live before Community Dragon's ``latest`` (live) data has it; its PBE data
+    usually already does, so that is read when the live data lacks the season."""
+    from .tft_db import has_set
+
+    url = config.names_url.replace("{locale}", locale)
+    tries = [(url, config.asset_base, True)]
+    if "/latest/" in url:
+        tries.append((url.replace("/latest/", "/pbe/"), config.asset_base.replace("/latest/", "/pbe/"), False))
+    first = None
+    for link, base, required in tries:
+        if link not in cache:
+            try:
+                cache[link] = json.loads(fetcher.fetch(link).text)
+            except Exception as exc:
+                cache[link] = None
+                log(f"  {link}: lỗi {exc}")
+                if required:
+                    result.errors.append(f"{what}: {exc}")
+        data = cache[link]
+        if data is None:
+            continue
+        if has_set(data, set_number):
+            if not required and (link, set_number) not in cache:
+                cache[(link, set_number)] = True
+                log(f"  mùa {set_number}: dữ liệu game chưa có trên bản live của Community Dragon, dùng bản PBE")
+            return data, base
+        first = first or (data, base)
+    return first or (None, config.asset_base)
 
 
 def save_history(path: str | Path, history: dict) -> bool:

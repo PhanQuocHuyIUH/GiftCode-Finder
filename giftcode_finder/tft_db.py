@@ -359,13 +359,22 @@ def _is_augment(raw: dict) -> bool:
     return "augment" in api or "/augments/" in str(raw.get("icon") or "").lower()
 
 
-def build_db(data: dict, set_number: int, base: str) -> dict | None:
-    """The stat sheets of one season, or None when the game data lacks it."""
+def _set_entries(data: dict, set_number: int) -> list[dict]:
     sets = list(data.get("setData") or [])
     if isinstance(data.get("sets"), dict):
-        sets += [dict(v, number=v.get("number", int(k)) if str(k).isdigit() else v.get("number")) for k, v in data["sets"].items()]
+        sets += [dict(v, number=v.get("number", int(k)) if str(k).isdigit() else v.get("number")) for k, v in data["sets"].items() if isinstance(v, dict)]
+    return [s for s in sets if isinstance(s, dict) and s.get("number") == set_number]
+
+
+def has_set(data: dict, set_number: int) -> bool:
+    """Whether the game data has the season, with its champions."""
+    return any(s.get("champions") for s in _set_entries(data, set_number))
+
+
+def build_db(data: dict, set_number: int, base: str) -> dict | None:
+    """The stat sheets of one season, or None when the game data lacks it."""
     # Several entries can share a number (game modes); the one with most champions is the set.
-    candidates = [s for s in sets if isinstance(s, dict) and s.get("number") == set_number]
+    candidates = _set_entries(data, set_number)
     if not candidates:
         return None
     entry = max(candidates, key=lambda s: len(s.get("champions") or []))

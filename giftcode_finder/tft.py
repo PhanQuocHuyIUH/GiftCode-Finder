@@ -912,8 +912,11 @@ def update_history(config: TftConfig, history: dict, fetcher: Fetcher, log=print
     if changed:
         history["updated_at"] = _stamp(now)
     if db_dir:
-        _update_dbs(config, patches, db_dir, parsed_any, now, names_cache, fetcher, log, result)
-        _update_rewards(config, patches, db_dir, now, fetcher, log, result)
+        from .tft_lolchess import guarded
+
+        lolchess = guarded(lambda url: fetcher.fetch(url).text, log)
+        _update_dbs(config, patches, db_dir, parsed_any, now, names_cache, fetcher, log, result, lolchess)
+        _update_rewards(config, patches, db_dir, now, lolchess, log, result)
     return result
 
 
@@ -942,7 +945,7 @@ def _mark_done(db_dir, key: str, now: datetime) -> None:
     path.write_text(json.dumps(done, sort_keys=True) + "\n", encoding="utf-8")
 
 
-def _update_rewards(config, patches, db_dir, now, fetcher, log, result) -> None:
+def _update_rewards(config, patches, db_dir, now, lolchess, log, result) -> None:
     """Loot tables (LoLCHESS.GG) next to the stat sheets: the newest season once
     a day, older ones when they have none yet."""
     from .tft_rewards import REWARDS_VERSION, build_rewards, save_rewards
@@ -964,13 +967,15 @@ def _update_rewards(config, patches, db_dir, now, fetcher, log, result) -> None:
         except (OSError, ValueError):
             db = None
         try:
-            rewards = build_rewards(number, lambda url: fetcher.fetch(url).text, db, log)
+            rewards = build_rewards(number, lolchess, db, log)
         except Exception as exc:  # the site keeps the tables it had
             result.errors.append(f"bảng phần thưởng mùa {number}: {exc}")
             log(f"  bảng phần thưởng mùa {number}: lỗi {exc}")
             continue
         if rewards is None:
-            log(f"  bảng phần thưởng mùa {number}: không có")
+            kept = " (giữ bảng đã lưu)" if path.exists() else ""
+            reason = "không đọc được LoLCHESS.GG" if lolchess.blocked() else "không có"
+            log(f"  bảng phần thưởng mùa {number}: {reason}{kept}")
             continue
         written = save_rewards(out_dir, rewards)
         refreshed = refreshed or number == sets[0]
@@ -980,10 +985,13 @@ def _update_rewards(config, patches, db_dir, now, fetcher, log, result) -> None:
         _mark_done(db_dir, "rewards", now)
 
 
-def _update_dbs(config, patches, db_dir, parsed_any, now, cache, fetcher, log, result) -> None:
+def _update_dbs(config, patches, db_dir, parsed_any, now, cache, fetcher, log, result, lolchess=None) -> None:
     """Stat sheets of every season shown: rebuilt when a patch came in, a
     season has none yet, or once a day (the game data changes with hotfixes)."""
     from .tft_db import DB_VERSION, build_db, save_db
+    from .tft_lolchess import guarded
+
+    lolchess = lolchess or guarded(lambda url: fetcher.fetch(url).text, log)
 
     def outdated(number: int) -> bool:
         path = Path(db_dir) / f"{number}.json"
@@ -1009,9 +1017,9 @@ def _update_dbs(config, patches, db_dir, parsed_any, now, cache, fetcher, log, r
     for number in sets:
         db = build_db(cache[url], number, config.asset_base)
         if db is None:
-            log(f"  thông số mùa {number}: không có trong dữ liệu game")
+            log(f"  thông số mùa {number}: Community Dragon chưa có dữ liệu game của mùa này")
             continue
-        if not _fill_from_lolchess(db, number, Path(db_dir) / f"{number}.json", fetcher, log):
+        if not _fill_from_lolchess(db, number, Path(db_dir) / f"{number}.json", lolchess, log):
             result.db_sets.append(number)
             continue
         written = save_db(db_dir, db)
@@ -1031,7 +1039,7 @@ def _unknowns(db: dict) -> dict:
     return {kind: sum(1 for e in db.get(kind) or [] if "?" in (desc(e) or "")) for kind in ("champions", "augments", "items")}
 
 
-def _fill_from_lolchess(db: dict, number: int, path: Path, fetcher, log) -> bool:
+def _fill_from_lolchess(db: dict, number: int, path: Path, fetch, log) -> bool:
     """Fill the numbers the game data leaves as "?" from LoLCHESS.GG. False when
     the site could not be read and the saved sheet already had them filled, so
     the fuller sheet is kept."""
@@ -1042,7 +1050,7 @@ def _fill_from_lolchess(db: dict, number: int, path: Path, fetcher, log) -> bool
     if db.get("champions"):
         hint = re.sub(r"^tft\d*_", "", str(db["champions"][0].get("id") or "").lower()) or None
     try:
-        lists = fetch_lists(number, lambda url: fetcher.fetch(url).text, hint, log)
+        lists = fetch_lists(number, fetch, hint, log)
     except Exception as exc:
         log(f"  thông số mùa {number}: không đọc được LoLCHESS.GG ({exc})")
         lists = {}

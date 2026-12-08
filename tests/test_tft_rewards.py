@@ -64,3 +64,16 @@ def test_older_layout_without_container_class():
     table = parse_table(old, "crystal-gambit", "https://lolchess.gg/rewards/set15/crystal-gambit")
     assert (table["title"], table["updated"], table["desc"]) == ("Crystal Gambit", "November 5, 2025", "Gain crystals on losses.")
     assert table["groups"][0]["title"] == "3 Crystal Gambit" and table["groups"][0]["rows"][0]["items"][0]["qty"] == 4
+
+
+def test_a_refusing_site_keeps_the_saved_tables():
+    from giftcode_finder.fetch import FetchError
+    from giftcode_finder.tft_lolchess import guarded
+
+    def fetch(url):
+        if url.endswith("set18?hl=vi"):
+            return HTML
+        raise FetchError(f"{url} trả về HTTP 403")
+
+    # A table refused half way would save a partial season: nothing is saved.
+    assert build_rewards(18, guarded(fetch, log=lambda *_: None), None, log=lambda *_: None) is None

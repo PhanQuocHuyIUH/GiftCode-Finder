@@ -18,6 +18,32 @@ from .tft_db import ICON_TEXT, STAGES, clean
 
 BASE = "https://lolchess.gg"
 STAGE = re.compile(r"^[2-5]-[1-7]$")
+BLOCKED_STATUS = re.compile(r"HTTP (403|429)\b")
+
+
+class Blocked(Exception):
+    """The site refused the runner (Cloudflare answers 403 to some cloud IPs)."""
+
+
+def guarded(fetch, log=print):
+    """Wrap ``fetch(url) -> html`` so that once the site refuses a request, the
+    rest of the run asks it nothing more: one log line instead of one per page."""
+    state = {"blocked": None}
+
+    def call(url: str) -> str:
+        if state["blocked"]:
+            raise Blocked(state["blocked"])
+        try:
+            return fetch(url)
+        except Exception as exc:
+            if BLOCKED_STATUS.search(str(exc)):
+                state["blocked"] = str(exc)
+                log(f"  LoLCHESS.GG từ chối truy cập ({exc}): giữ số liệu đã lưu, lần chạy sau thử lại")
+                raise Blocked(str(exc)) from exc
+            raise
+
+    call.blocked = lambda: state["blocked"] is not None
+    return call
 
 
 def _next_data(html: str):
@@ -61,6 +87,8 @@ def fetch_lists(set_number: int, fetch, champion_hint: str | None = None, log=pr
         for url in urls:
             try:
                 data = _next_data(fetch(url))
+            except Blocked:  # already logged once by ``guarded``
+                return out
             except Exception as exc:
                 log(f"    lolchess {kind}: {exc}")
                 continue

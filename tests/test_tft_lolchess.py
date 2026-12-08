@@ -1,6 +1,7 @@
 import json
 
-from giftcode_finder.tft_lolchess import _stats_rows, enrich, fetch_lists
+from giftcode_finder.fetch import FetchError
+from giftcode_finder.tft_lolchess import _stats_rows, enrich, fetch_lists, guarded
 
 
 def page(kind, entries):
@@ -73,3 +74,28 @@ def test_round_flags_and_name_fallback():
     # Numbers from the namesake, stages only from the entry with the same id.
     assert augment["desc"] == "Nhận 8 Máu." and augment["stages"] == ["3-2", "4-2"]
     assert db["items"][0]["desc"] == "Gây thêm 15 sát thương phép."
+
+
+def test_a_refusing_site_is_asked_once_per_run():
+    calls, logs = [], []
+
+    def fetch(url):
+        calls.append(url)
+        raise FetchError(f"{url} trả về HTTP 403")
+
+    guard = guarded(fetch, log=logs.append)
+    for season in (18, 17, 16, 15):
+        assert fetch_lists(season, guard, "ahri", log=logs.append) == {}
+    assert len(calls) == 1 and guard.blocked()
+    assert len(logs) == 1 and "LoLCHESS.GG" in logs[0]
+
+
+def test_other_errors_do_not_stop_the_run():
+    def fetch(url):
+        if "champions" in url:
+            raise FetchError(f"{url} trả về HTTP 404")
+        return page("items" if "items" in url else "augments", [{"ingameKey": "X", "desc": "a"}])
+
+    guard = guarded(fetch, log=lambda *_: None)
+    assert set(fetch_lists(18, guard, log=lambda *_: None)) == {"augments", "items"}
+    assert not guard.blocked()

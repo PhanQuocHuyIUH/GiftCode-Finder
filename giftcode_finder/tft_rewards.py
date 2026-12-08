@@ -24,6 +24,8 @@ from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup, Tag
 
+from .tft_lolchess import Blocked
+
 BASE = "https://lolchess.gg"
 REWARDS_VERSION = 4
 SKIP = {"augment-exclusive", "augment-chance", "blackthorn"}  # lists and calculators, not loot
@@ -204,6 +206,8 @@ def build_rewards(set_number: int, fetch, db: dict | None, log=print) -> dict | 
         url = table_url(set_number, slug)
         try:
             table = parse_table(fetch(url), slug, url)
+        except Blocked:  # the site refuses this runner: no table will load
+            return None
         except Exception as exc:  # one broken table must not lose the others
             log(f"    {slug}: lỗi {exc}")
             continue

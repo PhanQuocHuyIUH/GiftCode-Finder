@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09T06:46:34Z",
+ "updated_at": "2026-12-09T22:28:26Z",
  "patches": [
   {
    "version": "19.1",
@@ -1976,7 +1976,7 @@
      ]
     }
    ],
-   "source_hash": "5e568c248e8c06b4"
+   "source_hash": "dbef8808f3d6c2f0"
   },
   {
    "version": "18.7",

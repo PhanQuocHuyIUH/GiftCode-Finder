@@ -125,3 +125,10 @@ def test_game_colors_reach_the_page():
     themed = Game(id="g", name="Game", sources=GAME.sources, colors=["#14c8b4", "#3a5bff"])
     assert site_data([themed], STATE, RESULTS, "2026-10-23T06:00:00Z")["games"][0]["colors"] == ["#14c8b4", "#3a5bff"]
     assert site_data([GAME], STATE, RESULTS, "2026-10-23T06:00:00Z")["games"][0]["colors"] is None
+
+
+def test_hidden_games_are_left_off_the_page():
+    hidden = Game(id="secret", name="Secret", sources=GAME.sources, hidden=True)
+    state = {"games": {"secret": [], GAME.id: []}}
+    data = site_data([hidden, GAME], state, [], "2026-01-01T00:00:00Z")
+    assert [g["id"] for g in data["games"]] == [GAME.id]

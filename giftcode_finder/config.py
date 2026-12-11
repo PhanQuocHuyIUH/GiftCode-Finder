@@ -36,6 +36,7 @@ class Game:
     redeem_url: str | None = None
     redeem_note: str | None = None
     colors: list[str] | None = None  # theme of the game's card on the web page
+    hidden: bool = False  # still scraped and kept, but left off the web page and README
 
 
 def load_config(path: str | Path) -> list[Game]:
@@ -68,6 +69,7 @@ def _game(entry: dict, index: int) -> Game:
         redeem_url=entry.get("redeem_url"),
         redeem_note=entry.get("redeem_note"),
         colors=_colors(entry.get("colors"), where),
+        hidden=entry.get("hidden") is True,
     )
 
 

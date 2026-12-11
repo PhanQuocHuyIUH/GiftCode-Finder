@@ -26,6 +26,8 @@ def site_data(games: list[Game], state: dict, results: list[SourceResult], gener
     workflow = os.environ.get("GCF_WORKFLOW_FILE", "scrape.yml")
     out_games = []
     for game in games:
+        if game.hidden:
+            continue
         sources = []
         for source in game.sources:
             result = status.get((game.id, source.id))

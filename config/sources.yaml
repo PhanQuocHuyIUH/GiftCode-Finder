@@ -15,7 +15,8 @@
 #   json      Lấy code từ API JSON (hoặc JSON trong thẻ <script>):  items, code, reward, expires, script
 #
 # Tuỳ chọn của game: redeem_url, redeem_note (cách nhập code), colors (2-3 màu
-# "#rrggbb" cho thẻ game trên trang web; bỏ trống thì tự chọn màu).
+# "#rrggbb" cho thẻ game trên trang web; bỏ trống thì tự chọn màu), hidden: true
+# (ẩn game khỏi trang web và README; code vẫn được lấy và lưu, xoá dòng này để hiện lại).
 #
 # Tuỳ chọn chung cho mọi nguồn:
 #   render: true        tải trang bằng trình duyệt headless (trang dựng bằng JavaScript)
@@ -31,6 +32,7 @@
 games:
   - id: strinova
     name: Strinova
+    hidden: true
     colors: ["#ff4f9a", "#7c4dff", "#ffd166"]
     redeem_url: https://strinova.zoneplay.vn/huong-dan/huong-dan-nhap-giftcode-strinova-vn
     redeem_note: "Trong game: Cài Đặt (góc trên bên phải) → Mã Đổi Thưởng → nhập code → xác nhận."

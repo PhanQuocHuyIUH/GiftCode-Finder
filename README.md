@@ -10,8 +10,7 @@ Trang web được chia vùng rõ ràng: phần đầu trang (số code đang d�
 hiện khi có), **Chọn game**, và **Code mới nhất** để bấm chép ngay. Giao diện dùng nền trung tính và
 một màu nhấn; màu khác chỉ xuất hiện khi mang nghĩa (xanh = tăng sức mạnh, đỏ = giảm, vàng = sắp hết
 hạn). Mỗi game có link riêng để lưu ra màn hình chính điện thoại:
-[Wuthering Waves](https://phanquochuyiuh.github.io/GiftCode-Finder/#/wuthering-waves) ·
-[Strinova](https://phanquochuyiuh.github.io/GiftCode-Finder/#/strinova) (dạng `…/#/<id game>`).
+[Wuthering Waves](https://phanquochuyiuh.github.io/GiftCode-Finder/#/wuthering-waves) (dạng `…/#/<id game>`).
 
 ### ⚔️ Cập nhật TFT (Đấu Trường Chân Lý)
 
@@ -72,31 +71,6 @@ WUTHERINGGIFT
 Nguồn: [Threads chính thức (@wutheringwaves)](https://www.threads.com/@wutheringwaves), [PCGamesN](https://www.pcgamesn.com/wuthering-waves/codes), [Pocket Tactics](https://www.pockettactics.com/wuthering-waves/codes)
 Cách nhập: Trong game (cần Union Level 2): Terminal (Esc) → Cài đặt → Other Settings → Redemption/Redeem → nhập code → Confirm. Quà gửi vào hộp thư.
 
-### Strinova — 6 code
-
-| Code | Sự kiện | Hết hạn | Thấy lần đầu |
-|---|---|---|---|
-| `SUPERSTRING` | [Mừng Game Ra Mắt Thành Công](https://zoneplay.vn/care/event/944/367) | 23/04/2027 11:45 | 23/10/2026 |
-| `STRINGIFY` | [Mừng Game Ra Mắt Thành Công](https://zoneplay.vn/care/event/945/367) | 23/04/2027 11:45 | 23/10/2026 |
-| `THESCISSORS` | [Mừng Game Ra Mắt Thành Công](https://zoneplay.vn/care/event/942/367) | 23/04/2027 11:34 | 23/10/2026 |
-| `P.U.S` | [Strinova PUS — Mừng Game Ra Mắt Thành Công](https://zoneplay.vn/care/event/941/367) | 23/04/2027 11:33 | 23/10/2026 |
-| `URBINO` | [STRINOVA URBINO — Mừng Game Ra Mắt Thành Công](https://zoneplay.vn/care/event/943/367) | 23/04/2027 11:44 | 23/10/2026 |
-| `STRINOVA` | [Strinova VN — Mừng Game Ra Mứt Thành Công](https://zoneplay.vn/care/event/940/367) | 23/04/2027 11:32 | 23/10/2026 |
-
-Sao chép tất cả:
-
-```text
-SUPERSTRING
-STRINGIFY
-THESCISSORS
-P.U.S
-URBINO
-STRINOVA
-```
-
-Nguồn: [Strinova VN – Hướng dẫn nhập giftcode](https://strinova.zoneplay.vn/huong-dan/huong-dan-nhap-giftcode-strinova-vn), [Gzone Care (zoneplay.vn)](https://zoneplay.vn/care/game/367)
-Cách nhập: Trong game: Cài Đặt (góc trên bên phải) → Mã Đổi Thưởng → nhập code → xác nhận. — https://strinova.zoneplay.vn/huong-dan/huong-dan-nhap-giftcode-strinova-vn
-
 _Code thay đổi lần cuối: 14/11/2026 00:50 (giờ Việt Nam)._
 <!-- GIFTCODES:END -->
 
@@ -131,7 +105,8 @@ hiện cảnh báo, chứ không xoá sạch danh sách.
 Bài của thegioididong.com không dùng được vì trang này chặn máy chủ GitHub; X (Twitter) bắt đăng
 nhập nên cũng không đọc được.
 
-**Strinova:**
+**Strinova** (đang ẩn khỏi trang web và README bằng `hidden: true` trong
+[`config/sources.yaml`](config/sources.yaml); code vẫn được lấy và lưu, xoá dòng đó để hiện lại):
 
 | Nguồn | Lấy được gì |
 |---|---|
@@ -210,6 +185,7 @@ Mọi thứ nằm trong [`config/sources.yaml`](config/sources.yaml).
   - id: ten-game
     name: Tên Game
     colors: ["#ff4f9a", "#7c4dff", "#ffd166"]  # màu thẻ game trên web (tuỳ chọn)
+    # hidden: true    # ẩn game khỏi trang web và README, vẫn lấy và lưu code (tuỳ chọn)
     sources:
       - id: gzone
         name: Gzone Care (zoneplay.vn)

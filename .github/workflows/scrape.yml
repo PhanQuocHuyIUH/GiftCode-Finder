@@ -64,6 +64,14 @@ jobs:
       - name: Kiểm thử
         run: python -m pytest -q
 
+      # Icons already downloaded and shrunk (giftcode_finder/icons.py): kept between runs.
+      - name: Bộ nhớ ảnh
+        uses: actions/cache@v4
+        with:
+          path: .cache/icons
+          key: icons-${{ github.run_id }}
+          restore-keys: icons-
+
       # xargs splits the quoted arguments without handing them to a shell.
       - name: Chẩn đoán trang nguồn (HTTP)
         if: inputs.debug

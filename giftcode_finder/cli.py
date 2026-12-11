@@ -10,6 +10,7 @@ import traceback
 from .config import ConfigError, Game, load_config
 from .extractors import FEEDS, extract
 from .fetch import Fetcher
+from .icons import localize as localize_icons
 from .inspect import inspect_url
 from .neo import USER_AGENT as NEO_USER_AGENT
 from .neo import NeoResult, load_neo_config
@@ -59,6 +60,8 @@ def _parser() -> argparse.ArgumentParser:
     run.add_argument("--neo-config", default="config/neo.yaml")
     run.add_argument("--neo-data", default="data/neo.json")
     run.add_argument("--no-neo", action="store_true", help="bỏ qua phần thông tin Neo Monsters")
+    run.add_argument("--icon-cache", default=".cache/icons", help="thư mục giữ ảnh đã tải giữa các lần chạy")
+    run.add_argument("--remote-icons", action="store_true", help="không tải ảnh về trang, giữ địa chỉ ảnh gốc")
     run.set_defaults(func=cmd_run)
 
     tft = sub.add_parser("tft", help="đọc patch notes Teamfight Tactics (không ghi file)")
@@ -159,6 +162,9 @@ def cmd_run(args: argparse.Namespace) -> int:
             neo=neo_site,
             neo_data=args.neo_data if neo_site else None,
         )
+        if not args.remote_icons:
+            print("Ảnh: tải về để trang tự phục vụ")
+            localize_icons(args.site_dir, args.icon_cache)
         update_readme(args.readme, codes_markdown(data))
         write_step_summary(data, new_by_game)
         new = [e for entries in new_by_game.values() for e in entries]

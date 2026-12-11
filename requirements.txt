@@ -1,5 +1,7 @@
 requests>=2.31
 beautifulsoup4>=4.12
 PyYAML>=6.0
+# Shrinks the icons the site serves itself (giftcode_finder/icons.py).
+Pillow>=10
 # Time zones such as "PT" on Windows, which has no system tz database.
 tzdata>=2024.1; sys_platform == "win32"

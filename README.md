@@ -6,7 +6,9 @@ sức mạnh của từng bản cập nhật Đấu Trường Chân Lý, theo t�
 
 **👉 Xem code: https://phanquochuyiuh.github.io/GiftCode-Finder/**
 
-Giao diện tông xanh dương, có nút ☀/☾ để chuyển sáng/tối (mặc định theo máy, lựa chọn được nhớ trên
+Mọi icon (tướng, trang bị, monster…) được tải về và đăng kèm trang (thư mục `icons/`, thu nhỏ
+dạng WebP, giữ trong bộ nhớ đệm giữa các lần chạy), nên vẫn hiện khi máy người xem không vào được máy chủ
+ảnh gốc. Giao diện tông xanh dương, có nút ☀/☾ để chuyển sáng/tối (mặc định theo máy, lựa chọn được nhớ trên
 máy đó). Trang web được chia vùng rõ ràng: phần đầu trang (số code đang dùng được), **Sắp hết hạn** (chỉ
 hiện khi có), **Chọn game**, và **Code mới nhất** để bấm chép ngay. Giao diện dùng nền trung tính và
 một màu nhấn; màu khác chỉ xuất hiện khi mang nghĩa (xanh = tăng sức mạnh, đỏ = giảm, vàng = sắp hết

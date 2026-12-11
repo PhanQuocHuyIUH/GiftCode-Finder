@@ -499,7 +499,7 @@ const NEO = (() => {
       return;
     }
     if (!data) {
-      view.replaceChildren(el("div", { class: "skeleton", "aria-label": "Đang tải" }, el("i"), el("i"), el("i")));
+      view.replaceChildren(FX.skeleton("page", 3), FX.skeleton("grid", 14));
       load(summary)
         .then(() => {
           if (location.hash.replace(/^#\/?/, "").startsWith("neo")) render(view, appData, sub, options);

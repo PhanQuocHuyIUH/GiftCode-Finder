@@ -570,7 +570,9 @@ function setupTheme() {
   if (button) {
     button.addEventListener("click", () => {
       const next = currentTheme() === "light" ? "dark" : "light";
-      document.documentElement.dataset.theme = next;
+      FX.themeChange(() => {
+        document.documentElement.dataset.theme = next;
+      });
       try {
         localStorage.setItem(THEME_KEY, next);
       } catch {

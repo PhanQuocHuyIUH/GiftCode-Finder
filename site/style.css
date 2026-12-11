@@ -9,7 +9,10 @@
       green = stronger (buff), red = weaker (nerf), amber = running out of time.
       A game's own color appears only on its monogram; TFT's cost and tier
       colors only as a thin ring or a dot.
-   4. Emphasis comes from size and weight first, color last. */
+   4. Emphasis comes from size and weight first, color last.
+   5. Motion is quiet and quick, and only decoration: blue light drifting
+      behind the page, skeletons while data loads, a ripple where you touch,
+      cards rising into view. "Reduce motion" turns all of it off. */
 
 :root {
   --bg: #0b1220;
@@ -24,6 +27,11 @@
   --accent-strong: #2f7fe6;
   --accent-soft: rgba(90, 169, 255, .14);
   --glow: rgba(47, 127, 230, .16);
+  --dot: rgba(150, 175, 220, .10);
+  --blob: .42;
+  --sk: #16213a;
+  --sk-hi: #233657;
+  --veil: rgba(3, 8, 18, .6);
   --buff: #48ba8b;
   --buff-soft: rgba(72, 186, 139, .13);
   --nerf: #ef6e7e;
@@ -49,6 +57,11 @@
   --accent-strong: #1a64cc;
   --accent-soft: rgba(29, 111, 224, .1);
   --glow: rgba(29, 111, 224, .1);
+  --dot: rgba(29, 111, 224, .09);
+  --blob: .26;
+  --sk: #e4ecf7;
+  --sk-hi: #f5f8fd;
+  --veil: rgba(15, 27, 45, .35);
   --buff: #11855c;
   --buff-soft: rgba(17, 133, 92, .1);
   --nerf: #cd3a4d;
@@ -71,6 +84,11 @@
     --accent-strong: #1a64cc;
     --accent-soft: rgba(29, 111, 224, .1);
     --glow: rgba(29, 111, 224, .1);
+    --dot: rgba(29, 111, 224, .09);
+    --blob: .26;
+    --sk: #e4ecf7;
+    --sk-hi: #f5f8fd;
+    --veil: rgba(15, 27, 45, .35);
     --buff: #11855c;
     --buff-soft: rgba(17, 133, 92, .1);
     --nerf: #cd3a4d;
@@ -170,9 +188,33 @@ h1 .badge { margin-left: 10px; }
 .empty, .none { color: var(--muted); font-size: .9rem; }
 .empty { padding: 28px; text-align: center; border: 1px dashed var(--line-2); border-radius: var(--radius); }
 
+/* Skeletons: the shape of what is loading, with light passing over it. */
 .skeleton { display: grid; gap: 12px; }
-.skeleton i { display: block; height: 72px; border-radius: var(--radius); background: var(--surface); animation: pulse 1.2s ease-in-out infinite alternate; }
-@keyframes pulse { to { opacity: .5; } }
+.skeleton i { display: block; border-radius: 7px; background: linear-gradient(100deg, var(--sk) 20%, var(--sk-hi) 40%, var(--sk) 60%) 0 0 / 250% 100%; animation: shimmer 1.4s linear infinite; }
+.sk-line { height: 10px; width: 100%; }
+.sk-line.short { width: 58%; }
+.sk-avatar { flex: none; width: 46px; height: 46px; border-radius: 12px !important; }
+.sk-avatar.big { width: 58px; height: 58px; }
+.sk-card, .sk-row { display: flex; gap: 10px; padding: 16px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.sk-card { flex-direction: column; align-items: center; }
+.sk-card .sk-line { width: 78%; }
+.sk-card .sk-line.short { width: 48%; }
+.sk-card.wide { align-items: stretch; }
+.sk-card.wide .sk-line { width: 100%; }
+.sk-card.wide .sk-line.short { width: 62%; }
+.sk-row { align-items: center; }
+.sk-col { display: flex; flex: 1; flex-direction: column; gap: 9px; }
+.sk-head { display: flex; align-items: center; gap: 12px; }
+.sk-grid { grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); }
+.sk-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.sk-page { gap: 26px; }
+.sk-hero { gap: 12px; max-width: 560px; }
+.sk-hero .kicker { width: 30%; height: 9px; }
+.sk-hero .title { width: 70%; height: 26px; }
+.sk-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.sk-tile { height: 58px; }
+.sk-sheet { gap: 16px; }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -150% 0; } }
 
 .toast { position: fixed; left: 50%; bottom: 24px; z-index: 50; padding: 9px 16px; border-radius: 8px; background: var(--text); color: var(--bg); font-size: .88rem; font-weight: 500; opacity: 0; transform: translate(-50%, 8px); transition: opacity .15s, transform .15s; pointer-events: none; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -581,11 +623,66 @@ img.av-traits { padding: 3px; background: #1c2840; border-color: #2b3b58; }
 .neo-tmon .av { width: 44px; height: 44px; border-radius: 9px; }
 .neo-tmon sup { margin-left: 2px; color: var(--accent); font-size: .6rem; font-weight: 700; }
 
-/* --- Page changes fade, nothing else moves -------------------------------------- */
+/* --- Motion ------------------------------------------------------------------------- */
 
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .15s; }
+/* The background: slow blue light drifting behind a faint grid of dots. */
+.bg-fx { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; view-transition-name: bg-fx; }
+.bg-fx::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(var(--dot) 1.1px, transparent 1.3px); background-size: 26px 26px; -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 25%, transparent 78%); mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 25%, transparent 78%); }
+.bg-fx i { position: absolute; width: 48vmax; height: 48vmax; border-radius: 50%; opacity: var(--blob); filter: blur(70px); will-change: transform; }
+.bg-fx i:nth-child(1) { top: -22vmax; left: -14vmax; background: radial-gradient(circle, #2f7fe6, transparent 62%); animation: drift-a 28s ease-in-out infinite alternate; }
+.bg-fx i:nth-child(2) { top: 8vmax; right: -20vmax; background: radial-gradient(circle, #1fb8d6, transparent 62%); animation: drift-b 34s ease-in-out infinite alternate; }
+.bg-fx i:nth-child(3) { bottom: -26vmax; left: 22vw; background: radial-gradient(circle, #6366f1, transparent 62%); opacity: calc(var(--blob) * .8); animation: drift-c 40s ease-in-out infinite alternate; }
+@keyframes drift-a { to { transform: translate(14vmax, 10vmax) scale(1.18); } }
+@keyframes drift-b { to { transform: translate(-16vmax, 12vmax) scale(.86); } }
+@keyframes drift-c { to { transform: translate(-10vmax, -14vmax) scale(1.12); } }
+.topbar { view-transition-name: topbar; }
+
+/* Surfaces let a little of that light through. */
+.panel, .sc, .tft-tools, .champ-grid .champ, .gcard, .code, .hf-wrap, .sk-card, .sk-row { background: color-mix(in srgb, var(--surface) 86%, transparent); }
+
+/* Touch: things you can press give a little, and a ripple spreads from the finger. */
+.btn, .chipbtn, .tab, .champ, .mini, .mover, .neo-tmon, .gcard, .code, .season, .pchip, .hf, .theme-btn, .nav-link, .db-card, .linkbtn, .pstrip-nav, .promo, .sc-head.has-sheet {
+  transition: transform .18s cubic-bezier(.2, .8, .2, 1), border-color .18s, background-color .18s, box-shadow .25s, color .18s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active, .chipbtn:active, .tab:active, .champ:active, .mini:active, .mover:active, .neo-tmon:active, .gcard:active, .code:active, .season:active, .pchip:active, .hf:active, .theme-btn:active, .db-card:active, .promo:active, .pstrip-nav:active { transform: scale(.965); }
+.fx-host { overflow: hidden; isolation: isolate; }
+.fx-ripple { position: absolute; z-index: -1; border-radius: 50%; background: var(--accent); opacity: .22; transform: scale(0); pointer-events: none; animation: ripple .6s cubic-bezier(.2, .8, .2, 1) forwards; }
+@keyframes ripple { to { transform: scale(1); opacity: 0; } }
+
+/* With a mouse: cards lift toward it and light their edge. */
+@media (hover: hover) and (pointer: fine) {
+  .champ-grid .champ:hover, .gcard:hover, .db-card:hover, .panel.promo:hover, .neo-tmon:hover, .code:hover { transform: translateY(-3px); box-shadow: 0 12px 28px -14px var(--glow), 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .chipbtn:hover, .tab:hover { transform: translateY(-1px); }
+  .theme-btn:hover { transform: rotate(-18deg); }
+}
+
+/* Cards rise into view one after another (fx.js adds these classes). */
+.fx-rise { opacity: 0; transform: translateY(12px); }
+.fx-rise.fx-in { opacity: 1; transform: none; transition: opacity .45s ease var(--fx-delay, 0ms), transform .6s cubic-bezier(.2, .8, .2, 1) var(--fx-delay, 0ms); }
+
+/* Detail sheets rise and the page behind blurs. */
+dialog.sheet[open] { animation: sheet-in .34s cubic-bezier(.2, .8, .2, 1); }
+dialog.sheet::backdrop { background: var(--veil); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); animation: veil-in .25s ease; }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(18px) scale(.975); } }
+@keyframes veil-in { from { opacity: 0; } }
+@keyframes sheet-up { from { opacity: .6; transform: translateY(60px); } }
+
+/* The toast springs up. */
+.toast { transition: opacity .2s, transform .35s cubic-bezier(.2, 1.4, .4, 1); }
+
+/* Views slide in a little; the bar and the background stay put. */
+::view-transition-old(root) { animation: view-out .16s ease both; }
+::view-transition-new(root) { animation: view-in .32s cubic-bezier(.2, .8, .2, 1) both; }
+::view-transition-group(topbar), ::view-transition-group(bg-fx) { animation: none; }
+@keyframes view-out { to { opacity: 0; } }
+@keyframes view-in { from { opacity: 0; transform: translateY(10px); } }
+
+/* Light and dark trade colors smoothly (fx.js sets the class for a moment). */
+.fx-theme *, .fx-theme *::before, .fx-theme *::after { transition: background-color .4s ease, color .4s ease, border-color .4s ease, fill .4s ease !important; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .fx-rise { opacity: 1; transform: none; }
 }
 
 /* --- Smaller screens ------------------------------------------------------------ */
@@ -619,6 +716,10 @@ img.av-traits { padding: 3px; background: #1c2840; border-color: #2b3b58; }
   .sheet { width: 100vw; max-width: 100vw; max-height: 92vh; margin-bottom: 0; border-radius: 14px 14px 0 0; }
   .sheet-in { padding: 20px 16px 24px; }
   .loot-row { grid-template-columns: 56px minmax(0, 1fr); gap: 10px; }
+  dialog.sheet[open] { animation-name: sheet-up; }
+  .sk-cards { grid-template-columns: minmax(0, 1fr); }
+  .sk-grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+  .bg-fx i { filter: blur(50px); }
   .neo-tier-row { grid-template-columns: 40px minmax(0, 1fr); gap: 8px; }
   .neo-stiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nav { gap: 0; min-width: 0; overflow-x: auto; }

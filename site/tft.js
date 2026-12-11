@@ -928,7 +928,7 @@ const TFT = (() => {
       if (!dialog.open) dialog.showModal();
       dialog.scrollTop = 0;
     };
-    show(el("div", { class: "skeleton" }, el("i"), el("i")));
+    show(FX.skeleton("sheet"));
     Promise.all([loadDb(set), data ? Promise.resolve(data) : load(summaryRef), loadRewards(set)])
       .then(([db]) => {
         const hit = db.index.get(fold(name)) || db.index.get(bare(name));
@@ -960,7 +960,7 @@ const TFT = (() => {
     const patch = ((data && data.patches) || []).find((p) => p.set === current);
     const setName = patch && patch.set_name;
     document.title = `Tra cứu thông số ĐTCL mùa ${current} – GiftCode Finder`;
-    const body = el("div", { class: "db-body" }, el("div", { class: "skeleton" }, el("i"), el("i")));
+    const body = el("div", { class: "db-body" }, FX.skeleton("grid", 14));
     const search = el("input", { class: "search", type: "search", placeholder: "Tìm tướng, tộc hệ, trang bị, nâng cấp…", value: dbState.query, "aria-label": "Tìm trong bảng thông số" });
     const tabs = el(
       "nav",
@@ -1596,7 +1596,7 @@ const TFT = (() => {
     }
     summaryRef = appData.tft;
     if (!data) {
-      view.replaceChildren(el("div", { class: "skeleton", "aria-label": "Đang tải" }, el("i"), el("i"), el("i")));
+      view.replaceChildren(FX.skeleton("page", 6));
       load(appData.tft)
         .then(() => {
           if (location.hash.replace(/^#\/?/, "").startsWith("tft")) render(view, appData, version, options);

@@ -32,7 +32,7 @@ from .config import ConfigError
 from .fetch import Fetcher
 
 # Bump when parsing changes: every patch still listed by Riot is then read again.
-PARSER_VERSION = 6
+PARSER_VERSION = 7
 KINDS = ("champions", "traits", "items", "augments", "mechanics", "modes", "fixes", "other")
 DIRS = ("buff", "nerf", "adjust", "new", "removed", "fix")
 
@@ -460,6 +460,130 @@ def hotfixes(changes: list[dict], version: str, published: str | None) -> list[d
             "counts": {d: sum(1 for c in mine if c["dir"] == d) for d in DIRS},
         })
     return sorted(out, key=lambda h: h["id"])
+
+
+HEADINGS = {
+    "mid-patch updates": "Cập nhật giữa phiên bản",
+    "traits": "Tộc/Hệ",
+    "augments": "Nâng cấp",
+    "items": "Trang bị",
+    "bug fixes": "Sửa lỗi",
+    "balance changes": "Thay đổi cân bằng",
+    "known issues": "Sự cố đã biết",
+    "systems": "Hệ thống",
+    "system changes": "Thay đổi về hệ thống",
+    "large changes": "Thay đổi lớn",
+    "small changes": "Thay đổi nhỏ",
+    "units": "Tướng",
+    "champions": "Tướng",
+}
+
+
+def _heading_vi(text: str | None) -> str | None:
+    """"2-COST UNITS" -> "Tướng 2 vàng", "BUG FIXES" -> "Sửa lỗi"; others as they are."""
+    if not text:
+        return text
+    low = " ".join(text.lower().split())
+    m = re.fullmatch(r"(\d)\s*-?\s*cost\s*(\+)?\s*(?:units|champions)", low)
+    if m:
+        return f"Tướng {m[1]} vàng" + (" trở lên" if m[2] else "")
+    if low in HEADINGS:
+        return HEADINGS[low]
+    date = _day_month(text) if DATE_HEAD.search(text.strip()) else None
+    return date or text
+
+
+def _name_map(config, set_number: int, src: str | None, dst: str | None, cache: dict, fetcher, result) -> dict[str, str]:
+    """{name in ``src``: name in ``dst``} of the season's champions, traits,
+    items and augments, matched by their game id (Data Dragon or Community Dragon)."""
+    if not src or not dst:
+        return {}
+    out = {}
+    try:
+        quiet = lambda *_: None
+        a, _ = _game_data(config, src.replace("-", "_"), set_number, cache, fetcher, quiet, result, "")
+        b, _ = _game_data(config, dst.replace("-", "_"), set_number, cache, fetcher, quiet, result, "")
+    except Exception:
+        return {}
+    if not a or not b:
+        return {}
+
+    def ids(data):
+        found = {}
+        for entry in data.get("setData") or []:
+            if entry.get("number") == set_number:
+                for e in [*(entry.get("champions") or []), *(entry.get("traits") or [])]:
+                    if isinstance(e, dict) and e.get("apiName") and e.get("name"):
+                        found[e["apiName"]] = e["name"]
+        for e in data.get("items") or []:
+            if isinstance(e, dict) and e.get("apiName") and e.get("name"):
+                found.setdefault(e["apiName"], e["name"])
+        return found
+
+    there = ids(b)
+    for api, name in ids(a).items():
+        if api in there and name != there[api]:
+            out.setdefault(name, there[api])
+    return out
+
+
+def _term(stat: str, terms: dict[str, str], keep: str = "") -> str | None:
+    """A stat name in Riot's Vietnamese: exact, or "Synthwave Shield Amount" as
+    the Vietnamese of "Shield Amount" after "Synthwave", a name Riot's
+    Vietnamese notes (``keep``, their text) leave in English."""
+    low = " ".join(stat.lower().split())
+    if low in terms:
+        return terms[low]
+    words = stat.split()
+    for k in range(1, len(words)):
+        head, tail = words[:k], " ".join(words[k:]).lower()
+        name = " ".join(head)
+        if tail in terms and keep and re.search(rf"(?<!\w){re.escape(name.lower())}(?!\w)", keep):
+            return f"{terms[tail]} {' '.join(head)}"
+    return None
+
+
+def localize_changes(other: dict, patch: dict, names: dict[str, str], terms: dict[str, str] | None = None) -> dict[str, str]:
+    """Put into ``patch``'s language what of ``other`` (the same patch in
+    another language) Riot has in it: names of champions, traits, items and
+    augments; stat names, matched line by line where both articles have the
+    same change; headings and dates. Sentences stay as they are."""
+    def key(c):
+        return (c.get("before"), c.get("after"))
+
+    mine = {}
+    for s in patch.get("sections", []):
+        for c in s["changes"]:
+            if c.get("stat") and c.get("subject"):
+                mine.setdefault((c["subject"], key(c)), c["stat"])
+    stats: dict[str, str] = {}
+    for s in other.get("sections", []):
+        for c in s["changes"]:
+            if c.get("stat") and c.get("subject") and not c.get("hotfix"):
+                found = mine.get((names.get(c["subject"], c["subject"]), key(c)))
+                if found and found.strip().lower() != c["stat"].strip().lower():
+                    stats.setdefault(" ".join(c["stat"].lower().split()), found)
+    terms = {**(terms or {}), **stats}
+    keep = " ".join(
+        " ".join(str(c.get(k) or "") for k in ("subject", "stat", "text", "group"))
+        for s in patch.get("sections", []) if not s.get("locale") for c in s["changes"]
+    ).lower()
+    icons = other.get("icons") or {}
+    for s in other.get("sections", []):
+        s["title"] = _heading_vi(s.get("title"))
+        for c in s["changes"]:
+            if c.get("subject") in names:
+                old = c["subject"]
+                c["subject"] = names[old]
+                if old in icons:
+                    icons.setdefault(c["subject"], icons[old])
+            if c.get("stat"):
+                c["stat"] = _term(c["stat"], terms, keep) or c["stat"]
+            if c.get("group"):
+                c["group"] = _heading_vi(c["group"])
+            if c.get("date"):
+                c["date"] = _day_month(c["date"]) or c["date"]
+    return stats
 
 
 def merge_hotfixes(patch: dict, other: dict) -> list[str]:
@@ -954,6 +1078,13 @@ def update_history(config: TftConfig, history: dict, fetcher: Fetcher, log=print
             todo.append(article)
 
     names_cache: dict = {}
+    # Stat names in Riot's Vietnamese, learned by matching English and Vietnamese notes.
+    terms_path = Path(db_dir).parent / "tft_terms.json" if db_dir else None
+    try:
+        terms = json.loads(terms_path.read_text(encoding="utf-8")) if terms_path else {}
+    except (OSError, ValueError):
+        terms = {}
+    terms_new: dict[str, str] = {}
     changed = False
     parsed_any = False
     for article in todo:
@@ -982,6 +1113,9 @@ def update_history(config: TftConfig, history: dict, fetcher: Fetcher, log=print
                 except Exception as exc:
                     log(f"  {article.version} ({other.locale}): lỗi {exc}")
                     continue
+                set_number = int(article.version.split(".")[0])
+                learned = localize_changes(extra, patch, _name_map(config, set_number, other.locale, article.locale, names_cache, fetcher, result), terms)
+                terms_new.update({k: v for k, v in learned.items() if terms.get(k) != v})
                 added = merge_hotfixes(patch, extra)
                 if added:
                     log(f"  {article.version}: thêm {', '.join(added)} từ bài {other.locale} (bài {article.locale} chưa có)")
@@ -1005,6 +1139,9 @@ def update_history(config: TftConfig, history: dict, fetcher: Fetcher, log=print
         for section in patch["sections"]:
             log(f"      [{section['kind']}] {section['title']}: {len(section['changes'])}")
 
+    if terms_path and terms_new:
+        terms.update(terms_new)
+        terms_path.write_text(json.dumps(dict(sorted(terms.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     patches = sorted(known.values(), key=lambda p: version_key(p["version"]), reverse=True)
     if config.min_version:
         patches = [p for p in patches if version_key(p["version"]) >= version_key(config.min_version)]

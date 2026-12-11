@@ -236,14 +236,6 @@ const NEO = (() => {
         ),
       ),
     );
-    const st = m.stats || {};
-    if (Object.keys(st).length) {
-      const tile = (label, key) => {
-        const [a, b] = st[key] || [];
-        return el("div", { class: "stile" }, el("small", {}, label), el("b", {}, fmt(b ?? a)), a != null && b != null && el("small", {}, `cấp 1: ${fmt(a)}`));
-      };
-      parts.push(el("section", { class: "sheet-sec" }, el("h3", {}, m.stats_from === "WarRoom" ? "Chỉ số (theo Neo Monsters WarRoom)" : "Chỉ số (cấp tối đa)"), el("div", { class: "stiles neo-stiles" }, tile("Máu (HP)", "hp"), tile("Tấn công (ATK)", "atk"), tile("Phòng thủ (DEF)", "def"), tile("Tốc độ (SPD)", "spd"))));
-    }
     const own = (data.archetypes || {})[m.arch];
     if (own && own.length) {
       const group = (kind, title) => {
@@ -263,6 +255,14 @@ const NEO = (() => {
           sk.secret && [el("h3", {}, "Kỹ năng bí mật"), el("ul", { class: "neo-skills" }, skillBlock(sk.secret, "secret"))],
         ),
       );
+    }
+    const st = m.stats || {};
+    if (Object.keys(st).length) {
+      const tile = (label, key) => {
+        const [a, b] = st[key] || [];
+        return el("div", { class: "stile" }, el("small", {}, label), el("b", {}, fmt(b ?? a)), a != null && b != null && el("small", {}, `cấp 1: ${fmt(a)}`));
+      };
+      parts.push(el("section", { class: "sheet-sec" }, el("h3", {}, m.stats_from === "WarRoom" ? "Chỉ số (theo Neo Monsters WarRoom)" : "Chỉ số (cấp tối đa)"), el("div", { class: "stiles neo-stiles" }, tile("Máu (HP)", "hp"), tile("Tấn công (ATK)", "atk"), tile("Phòng thủ (DEF)", "def"), tile("Tốc độ (SPD)", "spd"))));
     }
     if ((m.evo || []).length > 1) {
       parts.push(
@@ -332,6 +332,13 @@ const NEO = (() => {
     return list;
   }
 
+  // The monster's active skills, in a line under its stats on the lookup card.
+  function skillLine(m) {
+    const own = (data.archetypes || {})[m.arch];
+    const names = own ? own.filter((x) => x.kind !== "passive").map((x) => x.name) : [...((m.skills || {}).active || []), (m.skills || {}).secret].filter(Boolean);
+    return names.length ? el("span", { class: "neo-card-skills", title: names.join(" · ") }, names.join(" · ")) : null;
+  }
+
   function card(m) {
     const color = (ELEMENTS[m.element] || [, "var(--line)"])[1];
     const st = m.stats || {};
@@ -343,6 +350,7 @@ const NEO = (() => {
       el("b", {}, m.name),
       el("small", {}, [m.rarity || "Chưa rõ độ hiếm", starText(m.stars)].filter(Boolean).join(" · ")),
       stat && el("span", { class: "champ-stats" }, stat),
+      skillLine(m),
       tierBadges(m.tier),
     );
   }

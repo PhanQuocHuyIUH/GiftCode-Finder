@@ -552,6 +552,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .6); }
 /* Trait icons are white glyphs: they need a dark tile in the light theme too. */
 img.av-traits { padding: 3px; background: #1c2840; border-color: #2b3b58; }
 .av-none { background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, var(--surface-2)), var(--surface-2)); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 30%, var(--line)); }
+.neo-card-skills { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 2px; color: var(--muted); font-size: .7rem; line-height: 1.35; }
 .neo-el { display: inline-flex; align-items: center; gap: 5px; }
 .neo-tiers { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 4px; }
 .sheet-title .neo-tiers { justify-content: flex-start; margin-top: 8px; }

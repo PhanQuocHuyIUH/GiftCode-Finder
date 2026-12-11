@@ -388,3 +388,33 @@ def test_a_season_only_riot_data_dragon_has():
     names = build_names(data, 19, base)
     assert names.find("K/DA")[1] == "traits" and names.find("Ép Bốn")[1] == "augments"
     assert names.find("Ahri")[2].endswith("/DA_19_Ahri.png")  # case kept: Data Dragon's names are case-sensitive
+
+
+def test_english_lines_in_riots_vietnamese_where_it_has_it():
+    from giftcode_finder.tft import _heading_vi, _term, localize_changes
+
+    assert _heading_vi("2-COST UNITS") == "Tướng 2 vàng" and _heading_vi("5-COST + UNITS") == "Tướng 5 vàng trở lên"
+    assert _heading_vi("BUG FIXES") == "Sửa lỗi" and _heading_vi("December 8th") == "08/12"
+    terms = {"ability damage": "Sát Thương Kỹ Năng", "shield amount": "Giá Trị Lá Chắn"}
+    assert _term("Ability Damage", terms) == "Sát Thương Kỹ Năng"
+    # A name kept in English only when Riot's Vietnamese notes keep it.
+    assert _term("Synthwave Shield Amount", terms, "lá chắn synthwave") == "Giá Trị Lá Chắn Synthwave"
+    assert _term("Single Shield Amount", terms, "lá chắn synthwave") is None
+    vi = {"sections": [{"title": "THAY ĐỔI LỚN", "changes": [{"subject": "Nỏ Sét", "stat": "Máu Cộng Thêm", "before": "10", "after": "12"}]}]}
+    en = {
+        "icons": {"Ionic Spark": "icon.png"},
+        "sections": [
+            {"title": "LARGE CHANGES", "changes": [{"subject": "Ionic Spark", "stat": "Bonus Health", "before": "10", "after": "12"}]},
+            {"title": "MID-PATCH UPDATES", "changes": [
+                {"subject": "Ionic Spark", "stat": "Bonus Health", "before": "12", "after": "15", "hotfix": "b", "group": "TRAITS", "date": "December 8th"},
+                {"subject": "Garen", "stat": "Ability Damage", "before": "1", "after": "2", "hotfix": "b"},
+                {"text": "Fixed a thing", "hotfix": "b"},
+            ]},
+        ],
+    }
+    learned = localize_changes(en, vi, {"Ionic Spark": "Nỏ Sét"}, terms)
+    assert learned == {"bonus health": "Máu Cộng Thêm"}
+    first, second, third = en["sections"][1]["changes"]
+    assert (first["subject"], first["stat"], first["group"], first["date"]) == ("Nỏ Sét", "Máu Cộng Thêm", "Tộc/Hệ", "08/12")
+    assert second["stat"] == "Sát Thương Kỹ Năng" and third["text"] == "Fixed a thing"
+    assert en["sections"][1]["title"] == "Cập nhật giữa phiên bản" and en["icons"]["Nỏ Sét"] == "icon.png"

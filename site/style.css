@@ -374,7 +374,11 @@ h1 .badge { margin-left: 10px; }
 /* Cards flow in columns, so short ones leave no gaps. */
 .cards { columns: 330px; column-gap: 12px; }
 .cards.wide-cards { columns: 480px; }
-.sc-wide { column-span: all; }
+/* Before a card that spans the columns, a column drops its last card's bottom
+   margin: the span keeps its own space above and below. */
+.sc-wide { column-span: all; margin: 14px 0; }
+.note + .cards, .more-notes + .cards, .vars + .cards, .vars + .sc, table + .cards { margin-top: 14px; }
+.vars { margin-bottom: 4px; }
 .sc-wide .lines { columns: 300px; column-gap: 28px; }
 .sc-wide .lines > li { break-inside: avoid; }
 .sc { position: relative; break-inside: avoid; margin-bottom: 12px; padding: 12px 14px 12px 17px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
@@ -528,6 +532,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .6); }
 .loot-chance.cond { font-size: .76rem; text-align: left; }
 .loot-chance.none { color: var(--faint); font-size: .76rem; }
 .more-loot summary { padding: 6px 0; border-top: 1px solid var(--line); }
+.more-loot[open] > .loot { margin-top: 6px; }
 .loot-src { color: var(--faint); font-size: .76rem; }
 
 /* --- A little blue light behind page headers ---------------------------------------- */
@@ -617,5 +622,6 @@ img.av-traits { padding: 3px; background: #1c2840; border-color: #2b3b58; }
   .neo-stiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nav { gap: 0; min-width: 0; overflow-x: auto; }
   .nav-link { padding: 6px 8px; font-size: .86rem; white-space: nowrap; }
+  .nav-long { display: none; }
   .neo-tier-mons { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }
 }

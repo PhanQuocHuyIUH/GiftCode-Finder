@@ -1081,7 +1081,7 @@ const TFT = (() => {
             el(
               "article",
               { class: "sc db-card", tabindex: "0", role: "button", onclick: () => open(t.name), onkeydown: (e) => e.key === "Enter" && open(t.name) },
-              el("header", { class: "sc-head" }, avatar(t.name, t.icon, "traits"), el("div", { class: "sc-name" }, el("h3", {}, t.name), el("small", {}, `Mốc: ${t.breakpoints.map((b) => b.min).join(" / ")}`))),
+              el("header", { class: "sc-head" }, avatar(t.name, t.icon, "traits"), el("div", { class: "sc-name" }, el("h3", {}, t.name), t.breakpoints && t.breakpoints.length > 0 ? el("small", {}, `Mốc: ${t.breakpoints.map((b) => b.min).join(" / ")}`) : el("small", {}, "Tộc/hệ độc nhất"))),
               el("p", { class: "sheet-desc small" }, richText(t.desc || "")),
             ),
           ),
@@ -1528,7 +1528,7 @@ const TFT = (() => {
               el(
                 "article",
                 { class: "sc db-card reward-card" },
-                el("header", { class: "sc-head has-sheet", "data-sheet": t.name, onclick: () => open(t.name) }, avatar(t.name, t.icon, "traits"), el("div", { class: "sc-name" }, el("h3", {}, t.name), el("small", {}, `Mốc: ${t.breakpoints.map((b) => b.min).join(" / ")}`))),
+                el("header", { class: "sc-head has-sheet", "data-sheet": t.name, onclick: () => open(t.name) }, avatar(t.name, t.icon, "traits"), el("div", { class: "sc-name" }, el("h3", {}, t.name), t.breakpoints && t.breakpoints.length > 0 ? el("small", {}, `Mốc: ${t.breakpoints.map((b) => b.min).join(" / ")}`) : el("small", {}, "Tộc/hệ độc nhất"))),
                 el("p", { class: "sheet-desc" }, richText(t.desc || "")),
                 el("ol", { class: "bps" }, t.breakpoints.map((b) => el("li", { "data-style": b.style }, el("span", { class: "bp-n" }, b.min), el("span", {}, richText(b.text.replace(/^\(\d+\)\s*/, "") || "—"))))),
                 rewardTable(set, t.name, true),

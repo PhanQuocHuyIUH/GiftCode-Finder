@@ -408,7 +408,7 @@ def _attach_tiers(monsters: list[dict], lists: dict, images: dict) -> dict:
 WARROOM_SPEED = 12  # WarRoom's speed is the game's raw number, 12 times the wiki's
 
 
-def _attach_warroom(monsters: list[dict], base: str, fetch, log=print) -> dict[int, str]:
+def _attach_warroom(monsters: list[dict], base: str, fetch, log=print, archetypes: dict | None = None) -> dict[int, str]:
     """Fill what the wiki lacks from Neo Monsters WarRoom (data/game/*.json):
     element, cost, rarity and, for monsters without a wiki page, stats.
     Records are matched by MonsterDex index, the same name preferred.
@@ -417,6 +417,14 @@ def _attach_warroom(monsters: list[dict], base: str, fetch, log=print) -> dict[i
 
     base = base.rstrip("/")
     records = json.loads(fetch(f"{base}/data/game/monsters.json"))
+    # Skills by archetype, from the game itself: newer than the wiki's lists
+    # ("Birdshot" where the wiki still has "Gigablight"), and for every monster.
+    try:
+        texts = json.loads(fetch(f"{base}/data/game/skill_texts.en.json"))
+    except Exception as exc:
+        log(f"  WarRoom: không đọc được kỹ năng ({exc})")
+        texts = {}
+    archetypes = archetypes if archetypes is not None else {}
     elements = json.loads(fetch(f"{base}/data/game/elements.json"))
     rarities = sorted(json.loads(fetch(f"{base}/data/game/rarities.json")), key=lambda r: -(r.get("min") or 0))
     by_index: dict[int, list[dict]] = {}
@@ -433,7 +441,7 @@ def _attach_warroom(monsters: list[dict], base: str, fetch, log=print) -> dict[i
                 return names.get(r.get("level"), r.get("name"))
         return names[0] if isinstance(stars, (int, float)) else None
 
-    icons, filled, stats = {}, 0, 0
+    icons, filled, stats, with_skills = {}, 0, 0, 0
     for m in monsters:
         found = by_index.get(m.get("no")) or []
         same = [r for r in found if squash(r.get("name", "")) == squash(_base_name(m["name"])) or squash(r.get("name", "")) == squash(m["name"])]
@@ -453,6 +461,21 @@ def _attach_warroom(monsters: list[dict], base: str, fetch, log=print) -> dict[i
         if not m.get("rarity"):
             m["rarity"] = rarity_of(r.get("stars"))
         st = r.get("stats") or {}
+        arch = r.get("archetype")
+        skills = texts.get(arch) if isinstance(texts, dict) else None
+        if isinstance(skills, list) and skills:
+            if arch not in archetypes:
+                archetypes[arch] = [
+                    {k: v for k, v in (("kind", x.get("kind")), ("name", x.get("name")), ("text", x.get("text")), ("time", x.get("tu")), ("uses", x.get("uses"))) if v is not None}
+                    for x in skills
+                    if isinstance(x, dict) and x.get("name")
+                ]
+            m["arch"] = arch
+            def of_kind(kind, arch=arch):
+                return [x["name"] for x in archetypes[arch] if x.get("kind") == kind]
+
+            m["skills"] = {"active": of_kind("active"), "passive": of_kind("passive"), "secret": (of_kind("secret") or [None])[0]}
+            with_skills += 1
         if not m.get("stats") and st:
             speed = st.get("Speed")
             m["stats"] = {
@@ -463,7 +486,7 @@ def _attach_warroom(monsters: list[dict], base: str, fetch, log=print) -> dict[i
             }
             m["stats_from"] = "WarRoom"
             stats += 1
-    log(f"  WarRoom: {len(icons)} monster khớp, thêm hệ cho {filled}, chỉ số cho {stats}")
+    log(f"  WarRoom: {len(icons)} monster khớp, thêm hệ cho {filled}, chỉ số cho {stats}, kỹ năng cho {with_skills}")
     return icons
 
 
@@ -531,9 +554,10 @@ def build(config: NeoConfig, fetch, log=print) -> dict:
         tiers["images"] = _attach_tiers(monsters, tiers["lists"], tier_images)
 
     warroom_icons: dict[int, str] = {}
+    archetypes: dict[str, list] = {}
     if config.warroom:
         try:
-            warroom_icons = _attach_warroom(monsters, config.warroom, fetch, log)
+            warroom_icons = _attach_warroom(monsters, config.warroom, fetch, log, archetypes)
         except Exception as exc:  # the wiki's data is still worth publishing
             log(f"  WarRoom: lỗi {exc}")
 
@@ -588,6 +612,7 @@ def build(config: NeoConfig, fetch, log=print) -> dict:
         "version": NEO_VERSION,
         "wiki": config.wiki,
         "tier_topic": config.tier_topic,
+        "archetypes": archetypes,  # skills by WarRoom archetype; a monster's "arch" names its own
         "monsters": monsters,
         "skills": skills,
         "tiers": tiers,

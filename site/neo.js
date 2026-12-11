@@ -49,6 +49,7 @@ const NEO = (() => {
   let loading = null;
   let byName = new Map();
   let byKey = new Map();
+  let byBase = new Map(); // "bastia" -> Bastia (7 Star): the tier list names a mythic without its star form
   const state = { q: "", element: "all", rarity: "all", sort: "new", skins: false, limit: PAGE, mode: "pve", group: "Mythic" };
 
   const fold = (text) =>
@@ -74,6 +75,14 @@ const NEO = (() => {
           byName = new Map(json.monsters.map((m) => [m.name.toLowerCase(), m]));
           byKey = new Map();
           for (const m of json.monsters) if (!byKey.has(squash(m.name))) byKey.set(squash(m.name), m);
+          byBase = new Map();
+          for (const m of json.monsters) {
+            if (m.skin) continue;
+            const key = squash(String(m.name).replace(/\s*\((?:\d Star|Shiny)\)/gi, ""));
+            const star = Number((String(m.name).match(/\((\d) Star\)/i) || [])[1] || 0);
+            const have = byBase.get(key);
+            if (!have || star > have.star) byBase.set(key, { m, star });
+          }
           return json;
         })
         .catch((error) => {
@@ -87,7 +96,9 @@ const NEO = (() => {
   // "Kamiwyrm (s)" in the tier list is Kamiwyrm with its secret skill.
   function findMonster(name) {
     const base = String(name).replace(/\s*\(s\)\s*$/i, "").replace(/[,.]+$/, "");
-    return byName.get(base.toLowerCase()) || byKey.get(squash(base)) || byKey.get(squash(base.split("/").pop())) || null;
+    const last = base.split("/").pop();
+    const viaBase = byBase.get(squash(base)) || byBase.get(squash(last));
+    return byName.get(base.toLowerCase()) || byKey.get(squash(base)) || byKey.get(squash(last)) || (viaBase && viaBase.m) || null;
   }
 
   // --- Small pieces -------------------------------------------------------------
@@ -184,14 +195,22 @@ const NEO = (() => {
     sheet.scrollTop = 0;
   }
 
-  function skillBlock(name, kind) {
-    const s = data.skills[skillKey(name)];
-    const time = s && s.time ? (s.passive ? "Bị động" : /^\d+(\/\d+)*$/.test(s.time) ? `${s.time} giây` : s.time) : kind === "passive" ? "Bị động" : "";
+  // own: the monster's own skill from the game data (WarRoom), when there is one;
+  // the wiki's page of the skill adds what it is strong and weak against.
+  function skillBlock(name, kind, own) {
+    const wiki = data.skills[skillKey(name)];
+    const s = own ? { ...(wiki || {}), desc: own.text || (wiki && wiki.desc), time: own.time != null ? String(own.time) : null, passive: kind === "passive", uses: own.uses } : wiki;
+    const time = [
+      s && s.time ? (s.passive ? "Bị động" : /^\d+(\/\d+)*$/.test(s.time) ? `${s.time} giây` : s.time === "Sacrifice Self" ? "Hy sinh bản thân" : s.time) : kind === "passive" ? "Bị động" : "",
+      s && s.uses ? `dùng ${s.uses} lần/trận` : "",
+    ]
+      .filter(Boolean)
+      .join(" · ");
     return el(
       "li",
       { class: "neo-skill" },
       el("div", { class: "neo-skill-head" }, el("b", {}, name), time && el("small", {}, time)),
-      s && s.desc ? el("p", {}, s.desc) : el("p", { class: "none" }, "Wiki chưa có mô tả kỹ năng này."),
+      s && s.desc ? el("p", {}, s.desc) : el("p", { class: "none" }, "Chưa có mô tả kỹ năng này."),
       s && (s.strong || s.weak)
         ? el("p", { class: "neo-skill-vs" }, s.strong && [el("span", {}, "Mạnh với: "), s.strong], s.strong && s.weak && " · ", s.weak && [el("span", {}, "Bị khắc chế bởi: "), s.weak])
         : null,
@@ -225,8 +244,16 @@ const NEO = (() => {
       };
       parts.push(el("section", { class: "sheet-sec" }, el("h3", {}, m.stats_from === "WarRoom" ? "Chỉ số (theo Neo Monsters WarRoom)" : "Chỉ số (cấp tối đa)"), el("div", { class: "stiles neo-stiles" }, tile("Máu (HP)", "hp"), tile("Tấn công (ATK)", "atk"), tile("Phòng thủ (DEF)", "def"), tile("Tốc độ (SPD)", "spd"))));
     }
+    const own = (data.archetypes || {})[m.arch];
+    if (own && own.length) {
+      const group = (kind, title) => {
+        const list = own.filter((x) => x.kind === kind);
+        return list.length > 0 && [el("h3", {}, title), el("ul", { class: "neo-skills" }, list.map((x) => skillBlock(x.name, kind, x)))];
+      };
+      parts.push(el("section", { class: "sheet-sec" }, group("active", "Kỹ năng"), group("passive", "Kỹ năng bị động"), group("secret", "Kỹ năng bí mật")));
+    }
     const sk = m.skills || {};
-    if ((sk.active || []).length || (sk.passive || []).length || sk.secret) {
+    if (!(own && own.length) && ((sk.active || []).length || (sk.passive || []).length || sk.secret)) {
       parts.push(
         el(
           "section",
@@ -273,7 +300,7 @@ const NEO = (() => {
           "p",
           { class: "note" },
           m.stats_from === "WarRoom"
-            ? "Wiki chưa có trang riêng cho monster này: hệ, cost và chỉ số lấy từ Neo Monsters WarRoom (dựng từ dữ liệu game), chưa có kỹ năng và cách lấy."
+            ? "Wiki chưa có trang riêng cho monster này: hệ, cost, chỉ số và kỹ năng lấy từ Neo Monsters WarRoom (dựng từ dữ liệu game), chưa có cách lấy."
             : "Wiki chưa có trang riêng cho monster này nên chưa có chỉ số và kỹ năng.",
         ),
       );
@@ -446,7 +473,7 @@ const NEO = (() => {
       { class: "fineprint" },
       "Dữ liệu monster từ ",
       el("a", { href: data.wiki, target: "_blank", rel: "noopener" }, "wiki Neo Monsters (Fandom)"),
-      " do cộng đồng viết (mô tả kỹ năng bằng tiếng Anh); ảnh, hệ và chỉ số các monster wiki còn thiếu từ ",
+      " do cộng đồng viết (mô tả kỹ năng bằng tiếng Anh); kỹ năng theo dữ liệu game của mọi monster, cùng ảnh, hệ và chỉ số các monster wiki còn thiếu, từ ",
       el("a", { href: "https://neo-monsters-warroom.pages.dev/", target: "_blank", rel: "noopener" }, "Neo Monsters WarRoom"),
       ". Neo Monsters không có hệ thống giftcode nên trang không có code cho game này.",
       summary && summary.updated_at ? ` Dữ liệu đổi lần cuối ${dateFmt.format(new Date(summary.updated_at))}.` : "",

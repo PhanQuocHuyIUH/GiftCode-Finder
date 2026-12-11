@@ -255,6 +255,12 @@ def enrich(db: dict, units: dict, traits: dict, trait_names: dict[str, str] | No
             elif not breakpoints:
                 intro.append(line)
         intro = "\n".join(intro).strip()
+        # Newer entries keep the breakpoints apart: "levels": {"2": "...", "4": "..."}.
+        levels = source.get("levels")
+        if isinstance(levels, dict) and not breakpoints:
+            for count in sorted(levels, key=lambda k: int(k) if str(k).isdigit() else 0):
+                if str(count).isdigit():
+                    breakpoints.append({"min": int(count), "max": None, "text": clean(levels[count])})
         if intro and not trait.get("desc"):
             trait["desc"] = intro
             trait["lang"] = "en"
@@ -279,6 +285,10 @@ ITEM_STATS = {
     "omnivamp": ("Hút máu toàn phần", "%"),
     "durability": ("Độ bền", "%"),
     "damageamp": ("Khuếch đại sát thương", "%"),
+    "dmg_amp": ("Khuếch đại sát thương", "%"),
+    "dmg_red": ("Giảm sát thương", "%"),
+    "manaregen": ("Hồi năng lượng", ""),
+    "critchance": ("Chí mạng", "%"),
 }
 
 
@@ -294,7 +304,8 @@ def enrich_items(db: dict, items: dict, key: str, item_names: dict[str, str] | N
         entry = versions.get(key) if isinstance(versions, dict) else None
         if not isinstance(entry, dict):
             continue
-        text = clean(entry.get("pass") or entry.get("act") or entry.get("description"))
+        raw = entry.get("pass") or entry.get("act") or entry.get("description")
+        text = "\n".join(clean(x) for x in raw if isinstance(x, str)) if isinstance(raw, list) else clean(raw)
         if text and not item.get("desc"):
             item["desc"] = text
             item["lang"] = "en"

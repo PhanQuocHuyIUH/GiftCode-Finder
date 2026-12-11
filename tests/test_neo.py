@@ -175,18 +175,28 @@ def test_warroom_fills_what_the_wiki_lacks():
     from giftcode_finder.neo import _attach_warroom
 
     records = {
-        "Airangel02": {"id": "Airangel02", "index": 3093, "name": "Voltariel", "element": "Air", "cost": 8, "stars": 7.08, "stats": {"HP": 2463, "Attack": 3990, "Defense": 2315, "Speed": 1161}, "shiny": False, "skinOf": None, "revivedOf": None},
+        "Airangel02": {"id": "Airangel02", "archetype": "FastAngelDude.2", "index": 3093, "name": "Voltariel", "element": "Air", "cost": 8, "stars": 7.08, "stats": {"HP": 2463, "Attack": 3990, "Defense": 2315, "Speed": 1161}, "shiny": False, "skinOf": None, "revivedOf": None},
         "Airangel02s": {"id": "Airangel02s", "index": 3093, "name": "Voltariel", "element": "Air", "cost": 8, "stars": 7.08, "stats": {}, "shiny": True, "skinOf": None, "revivedOf": None},
         "Darkpegasus04": {"id": "Darkpegasus04", "index": 833, "name": "Nightlord", "element": "Death", "cost": 15, "stars": 8.47, "stats": {"HP": 3867, "Attack": 5720, "Defense": 3360, "Speed": 816}, "shiny": False, "skinOf": None, "revivedOf": None},
     }
     files = {
         "https://wr.test/data/game/monsters.json": records,
         "https://wr.test/data/game/elements.json": {"Air": "Storm", "Death": "Shadow"},
+        "https://wr.test/data/game/skill_texts.en.json": {
+            "FastAngelDude.2": [
+                {"kind": "active", "name": "Vigor Countershock", "text": "Deals medium damage to 2 enemies.", "tu": 100},
+                {"kind": "passive", "name": "Stun Converter", "text": "Seconds reset to 0."},
+                {"kind": "secret", "name": "Big One", "text": "Once.", "tu": 50, "uses": 1},
+            ]
+        },
         "https://wr.test/data/game/rarities.json": [{"level": 7, "min": 9, "name": "Mythic"}, {"level": 6, "min": 8, "name": "Legendary"}, {"level": 5, "min": 7.3, "name": "Super Epic"}, {"level": 4, "min": 6.7, "name": "Epic"}],
     }
     voltariel = {"name": "Voltariel", "no": 3093, "skills": {}, "stats": {}, "evo": [], "from": []}
     nightlord = {"name": "Nightlord", "no": 833, "element": "Shadow", "rarity": "Legendary", "cost": 13, "stats": {"hp": [1155, 3868]}}
-    icons = _attach_warroom([voltariel, nightlord], "https://wr.test/", lambda url: json.dumps(files[url]), log=lambda *_: None)
+    archetypes = {}
+    icons = _attach_warroom([voltariel, nightlord], "https://wr.test/", lambda url: json.dumps(files[url]), log=lambda *_: None, archetypes=archetypes)
+    assert voltariel["arch"] == "FastAngelDude.2" and voltariel["skills"] == {"active": ["Vigor Countershock"], "passive": ["Stun Converter"], "secret": "Big One"}
+    assert archetypes["FastAngelDude.2"][2] == {"kind": "secret", "name": "Big One", "text": "Once.", "time": 50, "uses": 1}
     assert icons[id(voltariel)] == "https://wr.test/assets/icons/game/Airangel02.png"
     assert (voltariel["element"], voltariel["cost"], voltariel["rarity"]) == ("Storm", 8, "Epic")
     assert voltariel["stats"] == {"hp": [None, 2463], "atk": [None, 3990], "def": [None, 2315], "spd": [None, 97]} and voltariel["stats_from"] == "WarRoom"

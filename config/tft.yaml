@@ -15,6 +15,11 @@ tft:
   # {locale} được thay bằng ngôn ngữ của bài (vi_vn, en_us…).
   names_url: https://raw.communitydragon.org/latest/cdragon/tft/{locale}.json
 
+  # Từ mùa 19 TFT chạy trên client riêng (Unreal) mà Community Dragon không đọc:
+  # mùa nào Community Dragon chưa có thì lấy tên, biểu tượng, giá tiền từ Data
+  # Dragon chính thức của Riot (không có chỉ số tướng). Bỏ trống để tắt.
+  ddragon: https://ddragon.leagueoflegends.com
+
   # Từ bản 15.1 (mùa K.O. Đại Chiến Anh Hùng, 2025) số đầu của phiên bản là số mùa.
   # Các bản cũ hơn đánh số theo năm nên không xếp được vào mùa: bỏ qua.
   min_version: "15.1"
@@ -32,3 +37,4 @@ tft:
     "16": "Truyền Thuyết & Huyền Thoại"
     "17": "Thần Không Gian"
     "18": "Đại Ngàn Kỳ Bí"
+    "19": "Nhạc Hội Muôn Màu"

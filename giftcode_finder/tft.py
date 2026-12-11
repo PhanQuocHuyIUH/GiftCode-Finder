@@ -113,6 +113,8 @@ class TftConfig:
     max_patches: int = 40
     names_url: str | None = None
     asset_base: str = "https://raw.communitydragon.org/latest/game/"
+    # Riot's Data Dragon: names and icons of a season Community Dragon lacks (set 19 on).
+    ddragon: str | None = "https://ddragon.leagueoflegends.com"
     sets: dict = field(default_factory=dict)
     min_version: str | None = None
     db_locale: str = "vi_vn"
@@ -134,6 +136,7 @@ def load_tft_config(path: str | Path) -> TftConfig | None:
         max_patches=int(raw.get("max_patches", 40)),
         names_url=raw.get("names_url"),
         asset_base=raw.get("asset_base") or TftConfig.asset_base,
+        ddragon=raw["ddragon"] if "ddragon" in raw else TftConfig.ddragon,
         sets={str(k): str(v) for k, v in (raw.get("sets") or {}).items()},
         min_version=str(raw["min_version"]) if raw.get("min_version") else None,
         db_locale=str(raw.get("db_locale") or "vi_vn"),
@@ -298,9 +301,9 @@ class Names:
 def _asset(path: str | None, base: str) -> str | None:
     if not path or not isinstance(path, str):
         return None
+    if path.strip().startswith("http"):  # Data Dragon's file names are case-sensitive
+        return path.strip()
     path = path.strip().lower()
-    if path.startswith("http"):
-        return path
     path = re.sub(r"\.(tex|dds)$", ".png", path)
     return base + path.lstrip("/")
 
@@ -328,7 +331,7 @@ def build_names(data: dict, set_number: int | None, base: str) -> Names:
         if not isinstance(entry, dict) or entry.get("number") != wanted:
             continue
         for champ in entry.get("champions") or []:
-            if isinstance(champ, dict) and champ.get("traits"):
+            if isinstance(champ, dict) and (champ.get("traits") or champ.get("ddragon")):
                 add(champ.get("name"), "champions", champ.get("squareIcon") or champ.get("tileIcon") or champ.get("icon"))
         for trait in entry.get("traits") or []:
             if isinstance(trait, dict):
@@ -337,7 +340,8 @@ def build_names(data: dict, set_number: int | None, base: str) -> Names:
         if not isinstance(item, dict):
             continue
         api = str(item.get("apiName") or "")
-        kind = "augments" if "augment" in api.lower() or "/augments/" in str(item.get("icon", "")).lower() else "items"
+        icon = str(item.get("icon", "")).lower()
+        kind = "augments" if "augment" in api.lower() or "/augments/" in icon or "/tft-augment/" in icon else "items"
         add(item.get("name"), kind, item.get("icon"))
     names.entries = sorted(((low, kind, icon) for low, (kind, icon) in seen.items()), key=lambda e: -len(e[0]))
     return names
@@ -1199,35 +1203,57 @@ def _names(config: TftConfig, article: Article, cache: dict, fetcher: Fetcher, l
 
 
 def _game_data(config: TftConfig, locale: str, set_number: int, cache: dict, fetcher: Fetcher, log, result: TftResult, what: str):
-    """(Community Dragon data, asset base) holding ``set_number``. A season is
-    live before Community Dragon's ``latest`` (live) data has it; its PBE data
-    usually already does, so that is read when the live data lacks the season."""
+    """(game data, asset base) holding ``set_number``, in Community Dragon's shape.
+
+    Community Dragon's live data first. Since set 19 TFT runs on its own
+    (Unreal) client that Community Dragon does not read, so a season it lacks
+    comes from Riot's Data Dragon (names, icons, costs: no stats), else from
+    Community Dragon's PBE data (a season on the test server before release)."""
     from .tft_db import has_set
 
     url = config.names_url.replace("{locale}", locale)
-    tries = [(url, config.asset_base, True)]
+    tries = [("cdragon", url, config.asset_base, True)]
+    if config.ddragon:
+        tries.append(("ddragon", config.ddragon, None, False))
     if "/latest/" in url:
-        tries.append((url.replace("/latest/", "/pbe/"), config.asset_base.replace("/latest/", "/pbe/"), False))
+        tries.append(("cdragon", url.replace("/latest/", "/pbe/"), config.asset_base.replace("/latest/", "/pbe/"), False))
     first = None
-    for link, base, required in tries:
-        if link not in cache:
+    for source, link, base, required in tries:
+        key = (link, locale, set_number) if source == "ddragon" else link
+        if key not in cache:
             try:
-                cache[link] = json.loads(fetcher.fetch(link).text)
+                cache[key] = _ddragon(link, locale, set_number, fetcher) if source == "ddragon" else json.loads(fetcher.fetch(link).text)
             except Exception as exc:
-                cache[link] = None
+                cache[key] = None
                 log(f"  {link}: lỗi {exc}")
                 if required:
                     result.errors.append(f"{what}: {exc}")
-        data = cache[link]
+        data = cache[key]
         if data is None:
             continue
         if has_set(data, set_number):
-            if not required and (link, set_number) not in cache:
-                cache[(link, set_number)] = True
-                log(f"  mùa {set_number}: dữ liệu game chưa có trên bản live của Community Dragon, dùng bản PBE")
-            return data, base
-        first = first or (data, base)
+            if not required and (key, "said") not in cache:
+                cache[(key, "said")] = True
+                where = "Data Dragon của Riot" if source == "ddragon" else "bản PBE của Community Dragon"
+                log(f"  mùa {set_number} ({locale}): Community Dragon chưa có, dùng {where}")
+            return data, base or config.asset_base
+        if source == "cdragon":
+            first = first or (data, base)
     return first or (None, config.asset_base)
+
+
+def _ddragon(base: str, locale: str, set_number: int, fetcher: Fetcher) -> dict | None:
+    """Riot's Data Dragon (latest version) for one season, or None when it has not the season."""
+    from .tft_db import from_ddragon
+
+    base = base.rstrip("/")
+    version = json.loads(fetcher.fetch(f"{base}/api/versions.json").text)[0]
+    lang, _, region = locale.partition("_")
+    loc = f"{lang.lower()}_{region.upper()}" if region else locale
+    files = {}
+    for kind in ("champion", "trait", "item", "augments"):
+        files[kind] = json.loads(fetcher.fetch(f"{base}/cdn/{version}/data/{loc}/tft-{kind}.json").text)
+    return from_ddragon(files, set_number, f"{base}/cdn/{version}/img/")
 
 
 def save_history(path: str | Path, history: dict) -> bool:

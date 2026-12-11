@@ -190,9 +190,9 @@ def _flat_lookup(effects: dict, extra: dict | None = None):
 def _asset(path, base: str) -> str | None:
     if not path or not isinstance(path, str):
         return None
+    if path.strip().startswith("http"):  # Data Dragon's file names are case-sensitive
+        return path.strip()
     path = path.strip().lower()
-    if path.startswith("http"):
-        return path
     return base + re.sub(r"\.(tex|dds)$", ".png", path).lstrip("/")
 
 
@@ -356,7 +356,67 @@ def _augment(raw: dict, base: str) -> dict:
 
 def _is_augment(raw: dict) -> bool:
     api = str(raw.get("apiName") or "").lower()
-    return "augment" in api or "/augments/" in str(raw.get("icon") or "").lower()
+    icon = str(raw.get("icon") or "").lower()
+    return "augment" in api or "/augments/" in icon or "/tft-augment/" in icon
+
+
+def from_ddragon(files: dict, set_number: int, img_base: str) -> dict | None:
+    """Riot's Data Dragon in Community Dragon's shape, for a season Community
+    Dragon does not have: since set 19 TFT runs on its own (Unreal) client,
+    whose files Community Dragon does not read. Data Dragon has names, icons,
+    costs and augment texts, not champion stats, abilities or traits.
+
+    ``files``: {"champion": tft-champion.json, "trait": ..., "item": ..., "augments": ...}."""
+    mark = re.compile(rf"(?<!\d){set_number}(?!\d)")
+
+    def entries(kind):
+        return [e for e in ((files.get(kind) or {}).get("data") or {}).values() if isinstance(e, dict) and e.get("id") and e.get("name")]
+
+    def url(group, image, key="full"):
+        name = (image or {}).get(key) or (image or {}).get("full")
+        return f"{img_base}{group}/{name}" if name else None
+
+    champions = [
+        {
+            "apiName": c["id"],
+            "name": c["name"],
+            "cost": c.get("cost") or c.get("tier"),
+            "traits": [],
+            "squareIcon": url("tft-champion", c.get("image"), "icon"),
+            "tileIcon": url("tft-champion", c.get("image")),
+            "ddragon": True,
+        }
+        for c in entries("champion")
+        if mark.search(c["id"])
+    ]
+    if not champions:
+        return None
+    traits = [
+        {"apiName": t["id"], "name": t["name"], "icon": url("tft-trait", t.get("image")), "desc": t.get("description") or "", "effects": []}
+        for t in entries("trait")
+        if mark.search(t["id"])
+    ]
+    items = [
+        {"apiName": i["id"], "name": i["name"], "icon": url("tft-item", i.get("image")), "desc": i.get("description") or "", "composition": i.get("composition") or [], "effects": {}}
+        for i in entries("item")
+    ]
+    augments = [
+        {"apiName": a["id"], "name": a["name"], "icon": url("tft-augment", a.get("image")), "desc": a.get("description") or "", "effects": {}}
+        for a in entries("augments")
+    ]
+    return {
+        "setData": [
+            {
+                "number": set_number,
+                "champions": champions,
+                "traits": traits,
+                "items": [i["apiName"] for i in items],
+                "augments": [a["apiName"] for a in augments],
+                "source": "Data Dragon",
+            }
+        ],
+        "items": items + augments,
+    }
 
 
 def _set_entries(data: dict, set_number: int) -> list[dict]:
@@ -381,7 +441,7 @@ def build_db(data: dict, set_number: int, base: str) -> dict | None:
     champions = [
         _champion(c, base)
         for c in entry.get("champions") or []
-        if isinstance(c, dict) and c.get("traits") and isinstance(c.get("cost"), int) and c.get("cost", 0) <= 7
+        if isinstance(c, dict) and (c.get("traits") or c.get("ddragon")) and isinstance(c.get("cost"), int) and c.get("cost", 0) <= 7
     ]
     traits = [_trait(t, base) for t in entry.get("traits") or [] if isinstance(t, dict) and t.get("name")]
 
@@ -437,6 +497,7 @@ def build_db(data: dict, set_number: int, base: str) -> dict | None:
         "version": DB_VERSION,
         "set": set_number,
         "name": entry.get("name"),
+        "source": entry.get("source") or "Community Dragon",
         "champions": sorted(champions, key=lambda c: (c["cost"] or 0, c["name"] or "")),
         "traits": sorted(traits, key=lambda t: t["name"] or ""),
         "items": unique_items,

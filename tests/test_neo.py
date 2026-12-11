@@ -109,7 +109,7 @@ class FakeSite:
     """The wiki API and the forum, answering from small fixtures."""
 
     def __init__(self):
-        self.pages = {"Nightlord": NIGHTLORD, "Gardenfairy Lily": NIGHTLORD.replace("833", "900").replace("Shadow", "Holy"), "Poison Revenge": SKILL}
+        self.pages = {"Nightlord": NIGHTLORD, "Gardenfairy Lily": NIGHTLORD.replace("833", "900").replace("Shadow", "Holy").replace("image = Nightlord.png", "image = Lily.png"), "Poison Revenge": SKILL}
 
     def __call__(self, url):
         from urllib.parse import parse_qs, urlparse
@@ -122,10 +122,12 @@ class FakeSite:
         q = {k: v[0] for k, v in parse_qs(u.query).items()}
         if q.get("list") == "embeddedin":
             return json.dumps({"query": {"embeddedin": [{"title": "Nightlord"}, {"title": "Gardenfairy Lily"}]}})
+        if q.get("list") == "allimages":
+            return json.dumps({"query": {"allimages": [{"name": "Nightlord_Thumb.png"}, {"name": "Garden_Fairy_Lily.png"}]}})
         if q.get("list") == "allpages":
             return json.dumps({"query": {"allpages": [{"title": "MonsterDex/801-900"}]}})
         if q.get("prop") == "imageinfo":
-            pages = [{"title": t, "imageinfo": [{"thumburl": f"https://img.test/{t}"}]} for t in q["titles"].split("|") if "Nightlord" in t]
+            pages = [{"title": t, "imageinfo": [{"thumburl": f"https://img.test/{t}"}]} for t in q["titles"].split("|") if "Nightlord" in t or "Garden_Fairy" in t]
             return json.dumps({"query": {"pages": pages}})
         if q.get("prop") == "revisions":
             text = dict(self.pages, **{"MonsterDex/801-900": "{{MonsterDex\n|33=Nightlord\n|50=Jingwei (5 Star)\n}}"})
@@ -145,6 +147,8 @@ def test_build_and_update(tmp_path):
     # No wiki page: rarity and picture come from the tier list, ranks to every star form.
     assert jing["rarity"] == "Mythic" and jing["tier"] == {"pve": "S+"} and jing["img"] == "https://cdn.test/x.png" and not jing["page"]
     assert data["monsters"][0]["tier"] == {"pvp": "S"}  # "Garden Fairy Lily" in the tier list
+    # No "Gardenfairy Lily Thumb.png": the wiki's "Garden_Fairy_Lily.png" is the same name spelled otherwise.
+    assert data["monsters"][0]["img"] == "https://img.test/File:Garden_Fairy_Lily.png"
     assert data["skills"]["poison revenge"]["passive"]
     assert data["tiers"]["images"] == {"kamiwyrm (s)": "https://cdn.test/x.png"}
 

@@ -476,9 +476,22 @@ def build(config: NeoConfig, fetch, log=print) -> dict:
     first = wiki.thumbs([f"{m['name']} Thumb.png" for m in monsters])
     rest = sorted({f for m in monsters if f"{m['name']} Thumb.png" not in first for f in files(m)[1:]})
     thumbs = {**first, **wiki.thumbs(rest)}
+    # Last, any file of the wiki whose name is the monster's spelled another way
+    # ("Shadowkit_(Shiny).png" for "Shadowkit/Shiny").
+    left = [m for m in monsters if not any(f in thumbs for f in files(m))]
+    if left:
+        index: dict[str, list[str]] = {}
+        for page in wiki.query_all("allimages", "ai", ailimit="500"):
+            stem = re.sub(r"\.(png|jpe?g|gif|webp)$", "", page["name"], flags=re.I)
+            stem = re.sub(r"[ _-]*(thumb|icon)$", "", stem, flags=re.I)
+            index.setdefault(squash(stem), []).append(page["name"])
+        for m in left:
+            # Thumbnails first: "X_Thumb.png" sorts after "X.png".
+            m["_files"] = sorted(index.get(squash(m["name"]), []), key=lambda n: "thumb" not in n.lower())
+        thumbs.update(wiki.thumbs(sorted({f for m in left for f in m["_files"]})))
     missing = 0
     for m in monsters:
-        found = next((thumbs[f] for f in files(m) if f in thumbs), None)
+        found = next((thumbs[f] for f in [*files(m), *m.pop("_files", [])] if f in thumbs), None)
         m["img"] = found or tier_images.get(m["name"].lower()) or tier_images.get(_base_name(m["name"]))
         missing += not m["img"]
         m.pop("image", None)

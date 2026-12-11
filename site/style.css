@@ -544,6 +544,8 @@ dialog::backdrop { background: rgba(0, 0, 0, .6); }
 .neo-grid .champ { gap: 4px; }
 .neo-grid .av { border-radius: 10px; }
 .neo-more { align-self: center; }
+/* Trait icons are white glyphs: they need a dark tile in the light theme too. */
+img.av-traits { padding: 3px; background: #1c2840; border-color: #2b3b58; }
 .av-none { background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, var(--surface-2)), var(--surface-2)); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 30%, var(--line)); }
 .neo-el { display: inline-flex; align-items: center; gap: 5px; }
 .neo-tiers { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 4px; }

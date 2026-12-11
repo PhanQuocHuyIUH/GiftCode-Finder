@@ -277,7 +277,7 @@ def test_a_season_missing_from_live_game_data_is_read_from_pbe():
             data = {"https://cd.test/latest/vi_vn.json": live, "https://cd.test/pbe/vi_vn.json": pbe}[url]
             return type("P", (), {"text": json.dumps(data)})()
 
-    config = TftConfig(listings=[], names_url="https://cd.test/latest/{locale}.json", asset_base="https://cd.test/latest/game/")
+    config = TftConfig(listings=[], names_url="https://cd.test/latest/{locale}.json", asset_base="https://cd.test/latest/game/", ddragon=None)
     cache, result = {}, TftResult(history={}, checked_at="x")
     data, base = _game_data(config, "vi_vn", 18, cache, Fake(), lambda *_: None, result, "x")
     assert data == live and base == "https://cd.test/latest/game/" and len(asked) == 1
@@ -350,3 +350,41 @@ def test_english_mid_patch_updates_fill_in():
     assert [h["locale"] for h in vi["hotfixes"]] == ["en-us", "en-us"]
     assert vi["sections"][0]["locale"] == "en-us" and vi["sections"][0]["title"] == "MID-PATCH UPDATES"
     assert merge_hotfixes(vi, en) == []  # already there
+
+
+def test_a_season_only_riot_data_dragon_has():
+    from giftcode_finder.tft import TftResult, _game_data
+    from giftcode_finder.tft_db import build_db
+
+    live = {"setData": [{"number": 18, "champions": [{"name": "Ahri", "traits": ["X"], "cost": 1}]}]}
+    dd = {
+        "champion": {"data": {"DA_19_Ahri": {"id": "DA_19_Ahri", "name": "Ahri", "cost": 4, "image": {"full": "DA_19_Ahri_Splash.png", "icon": "DA_19_Ahri.png"}}}},
+        "trait": {"data": {"DA_KDA19": {"id": "DA_KDA19", "name": "K/DA", "image": {"full": "DA_KDA19.png"}}, "DA_Old18": {"id": "DA_Old18", "name": "Cũ", "image": {"full": "x.png"}}}},
+        "item": {"data": {"DA_BT": {"id": "DA_BT", "name": "Huyết Kiếm", "image": {"full": "DA_BT.png"}}}},
+        "augments": {"data": {"DA_18_Four": {"id": "DA_18_Four", "name": "Ép Bốn", "description": "Nhận 1 tướng.", "image": {"full": "DA_18_Four.png"}}}},
+    }
+    asked = []
+
+    class Fake:
+        def fetch(self, url):
+            asked.append(url)
+            if url == "https://cd.test/latest/vi_vn.json":
+                text = json.dumps(live)
+            elif url == "https://dd.test/api/versions.json":
+                text = json.dumps(["16.24.1", "16.23.1"])
+            else:
+                kind = url.rsplit("/tft-", 1)[1][:-5]
+                assert "/cdn/16.24.1/data/vi_VN/" in url
+                text = json.dumps(dd[kind])
+            return type("P", (), {"text": text})()
+
+    config = TftConfig(listings=[], names_url="https://cd.test/latest/{locale}.json", asset_base="https://cd.test/latest/game/", ddragon="https://dd.test")
+    data, base = _game_data(config, "vi_vn", 19, {}, Fake(), lambda *_: None, TftResult(history={}, checked_at="x"), "x")
+    db = build_db(data, 19, base)
+    ahri = db["champions"][0]
+    assert (ahri["name"], ahri["cost"], ahri["icon"]) == ("Ahri", 4, "https://dd.test/cdn/16.24.1/img/tft-champion/DA_19_Ahri.png")
+    assert [t["name"] for t in db["traits"]] == ["K/DA"]  # only the season's own
+    assert db["items"][0]["name"] == "Huyết Kiếm" and db["augments"][0]["desc"] == "Nhận 1 tướng."
+    names = build_names(data, 19, base)
+    assert names.find("K/DA")[1] == "traits" and names.find("Ép Bốn")[1] == "augments"
+    assert names.find("Ahri")[2].endswith("/DA_19_Ahri.png")  # case kept: Data Dragon's names are case-sensitive

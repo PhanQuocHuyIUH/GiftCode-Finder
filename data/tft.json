@@ -1,10 +1,10 @@
 {
- "updated_at": "2026-12-11T04:02:54Z",
+ "updated_at": "2026-12-11T05:53:06Z",
  "patches": [
   {
    "version": "19.1",
    "set": 19,
-   "set_name": null,
+   "set_name": "Nhạc Hội Muôn Màu",
    "title": "Đấu Trường Chân Lý - Bản Cập Nhật 19.1",
    "url": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-1",
    "locale": "vi-vn",
@@ -68,98 +68,110 @@
     }
    ],
    "icons": {
-    "Hình Nhân": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_consumable_trainingdummy.png",
-    "Tiệc Cua": "https://raw.communitydragon.org/latest/game/assets/characters/tft9_slime_crab/hud/tft9_slime_crab_square.png",
-    "Đồng Minh Của Bụt": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/caretaker_s-chosen-i.png",
-    "Quyền Trượng Thiên Thần": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_archangelsstaff.png",
-    "Huyết Kiếm": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_bloodthirster.png",
-    "Bùa Xanh": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/standard/blue_buff.png",
-    "Vương Miện Hoàng Gia": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_crownguard.png",
-    "Kiếm Tử Thần": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/tft_item_deathblade.png",
-    "Giáp Vai Nguyệt Thần": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_spectralgauntlet.png",
-    "Nỏ Sét": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_ionicspark.png",
-    "Lời Thề Hộ Vệ": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_frozenheart.png",
-    "Mũ Phù Thủy Rabadon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_rabadonsdeathcap.png",
-    "Ngọn Giáo Shojin": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_spearofshojin.png",
-    "Quyền Năng Khổng Lồ": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_titansresolve.png",
-    "Quyền Trượng Thiên Thần Ánh Sáng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_archangelsstaffradiant.png",
-    "Huyết Kiếm Ánh Sáng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_bloodthirsterradiant.png",
-    "Bùa Xanh Ánh Sáng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_bluebuffradiant.png",
-    "Vương Miện Hoàng Gia Ánh Sáng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_crownguardradiant.png",
-    "Kiếm Tử Thần Ánh Sáng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_deathbladeradiant.png",
-    "Giáp Vai Nguyệt Thần Ánh Sáng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_spectralgauntletradiant.png",
-    "Nỏ Sét Ánh Sáng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_ionicsparkradiant.png",
-    "Lời Thề Hộ Vệ Ánh Sáng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_frozenheartradiant.png",
-    "Áo Choàng Thủy Ngân Ánh Sáng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_quicksilverradiant.png",
-    "Mũ Phù Thủy Rabadon Ánh Sáng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_rabadonsdeathcapradiant.png",
-    "Ngọn Giáo Shojin Ánh Sáng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_spearofshojinradiant.png",
-    "Quyền Năng Khổng Lồ Ánh Sáng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_titansresolveradiant.png",
-    "Đá Hắc Hóa": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_blightingjewel.png",
-    "Khế Ước Vĩnh Hằng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft16_artifact_eternalpact.png",
-    "Bùa Thăng Hoa": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/tft11_storyweaveritems/tft11_storyweaver_ascension.png",
-    "Găng Hư Không": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft16_artifact_voidgauntlet.png",
-    "Lưỡng Cực Zhonya": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft4_item_ornnzhonyasparadox.png",
-    "Dị Vật Tai Ương": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_forbiddenidol.png",
-    "Áo Choàng Thủy Ngân": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_quicksilver.png",
-    "Giáp Tay Seeker": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_seekersarmguard.png",
-    "Chiến Thuật Đầu Tư I": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/investmentstrategy_ii.png",
-    "Cơn Khát Vàng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/moneyhungry1_ii.png",
-    "Thép Mạ Vàng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/gildedsteel_ii.png",
-    "Cố Gắng Lật Kèo": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/comebackstory_iii.png",
-    "Chờ Đợi Xứng Đáng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/worththewait_ii.png",
-    "Huy Hiệu Lightshield": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_lightshieldcrest.png",
-    "Nam Châm Ma Thuật": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_consumable_itemremover.png",
-    "Bất Khuất": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_theindomitable.png",
-    "Chùy Đoản Côn Ánh Sáng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_trapclawradiant.png",
-    "Chỉ Một Con Đường": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/hardcommit_iii.png",
-    "Thức Tỉnh Linh Hồn": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/awakenedsoul_iii.png",
-    "Người Bạn Vàng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/constructacompanion_iii.png",
-    "Hàng Chờ Đấu Đôi": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/duoqueue_ii.png",
-    "Ionic Spark": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_ionicspark.png",
-    "Pentakill": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/tftevent5yr/5year_traitarmory_pentakill.png",
-    "Illaoi": "https://raw.communitydragon.org/latest/game/assets/ux/tft/championsplashes/tft11_illaoi_square.png",
-    "Garen": "https://raw.communitydragon.org/latest/game/assets/ux/tft/championsplashes/tft11_garen_square.png",
-    "Wukong": "https://raw.communitydragon.org/latest/game/assets/ux/tft/championsplashes/tft11_wukong_square.png",
-    "Yone": "https://raw.communitydragon.org/latest/game/assets/ux/tft/championsplashes/tft11_yone_square.png",
-    "Akali (True Damage)": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_akali/skins/base/images/tft18_akali_splash_tile_2.png",
-    "Aphelios": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_aphelios/skins/base/images/tft18_aphelios_splash_tile_0.png",
-    "Lee Sin": "https://raw.communitydragon.org/latest/game/assets/ux/tft/championsplashes/tft11_leesin_square.png",
-    "Prodigy Emblem": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set15/tft15_emblem_prodigy.png",
-    "Hullcrusher": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/ornn_items/tft9_ornnitem_hullbreaker.png",
-    "Bard": "https://raw.communitydragon.org/latest/game/assets/ux/tft/championsplashes/tft11_bard_square.png",
-    "Ahri": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_ahri/skins/base/images/tft18_ahri_splash_tile_27.png",
-    "Kayle": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_kayle/skins/base/images/tft18_kayle_splash_tile_42.png",
-    "Thresh": "https://raw.communitydragon.org/latest/game/assets/ux/tft/championsplashes/tft11_thresh_square.png",
-    "Training Dummy": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_consumable_trainingdummy.png",
-    "Scuttle Party": "https://raw.communitydragon.org/latest/game/assets/characters/tft9_slime_crab/hud/tft9_slime_crab_square.png",
-    "Bloodthirster": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_bloodthirster.png",
-    "Crownguard": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_crownguard.png",
-    "Deathblade": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/tft_item_deathblade.png",
-    "Evenshroud": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_spectralgauntlet.png",
-    "Spear of Shojin": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_spearofshojin.png",
-    "Blighting Jewel": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_blightingjewel.png",
-    "Eternal Pact": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft16_artifact_eternalpact.png",
-    "Talisman Of Ascension": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_talismanofascension.png",
-    "Void Gauntlet": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft16_artifact_voidgauntlet.png",
-    "Forbidden Idol": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_forbiddenidol.png",
-    "The Indomitable": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_theindomitable.png",
-    "Quicksilver": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_quicksilver.png",
-    "Radiant Bramble Vest": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_bramblevestradiant.png",
-    "Hextech Gunblade": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_hextechgunblade.png",
-    "Investment Strategy I": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/investmentstrategy_ii.png",
-    "Money Hungry": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/moneyhungry1_ii.png",
-    "Gilded Steel": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/gildedsteel_ii.png",
-    "Comeback Story": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/comebackstory_iii.png",
-    "Worth the Wait": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/worththewait_ii.png",
-    "Deadlier Blades": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/deadlierblades_ii.png",
-    "Lightshield Crest": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_lightshieldcrest.png",
-    "Bonus Gifts": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png",
-    "Item Remover": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_consumable_itemremover.png",
-    "Find Your Center": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/findyourcenter_i.png",
-    "Slightly Magic Roll": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/slightlymagicroll_i.png",
-    "Soul Awakening": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/awakenedsoul_iii.png",
-    "Construct a Companion": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/constructacompanion_iii.png",
-    "Duo Queue": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/duoqueue_ii.png"
+    "Siêu Sao": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Seraphine19_SuperstarTrait.png",
+    "Đồng Minh Của Bụt": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_CaretakersAlly.png",
+    "Quyền Trượng Thiên Thần": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_ArchangelsStaff.png",
+    "Huyết Kiếm": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Bloodthirster.png",
+    "Bùa Xanh": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_BlueBuff.png",
+    "Vương Miện Hoàng Gia": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Crownguard.png",
+    "Kiếm Tử Thần": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Deathblade.png",
+    "Giáp Vai Nguyệt Thần": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Evenshroud.png",
+    "Nỏ Sét": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_IonicSpark.png",
+    "Lời Thề Hộ Vệ": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_ProtectorsVow.png",
+    "Mũ Phù Thủy Rabadon": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_RabadonsDeathcap.png",
+    "Ngọn Giáo Shojin": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_SpearOfShojin.png",
+    "Quyền Năng Khổng Lồ": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_TitansResolve.png",
+    "Quyền Trượng Thiên Thần Ánh Sáng": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_ArchangelsStaffRadiant.png",
+    "Huyết Kiếm Ánh Sáng": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_BloodthirsterRadiant.png",
+    "Bùa Xanh Ánh Sáng": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_BlueBuffRadiant.png",
+    "Kiếm Tử Thần Ánh Sáng": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_DeathbladeRadiant.png",
+    "Giáp Vai Nguyệt Thần Ánh Sáng": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_EvenshroudRadiant.png",
+    "Nỏ Sét Ánh Sáng": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_IonicSparkRadiant.png",
+    "Lời Thề Hộ Vệ Ánh Sáng": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_ProtectorsVowRadiant.png",
+    "Áo Choàng Thủy Ngân Ánh Sáng": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_QuicksilverRadiant.png",
+    "Mũ Phù Thủy Rabadon Ánh Sáng": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_RabadonsDeathcap_Radiant.png",
+    "Ngọn Giáo Shojin Ánh Sáng": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_SpearOfShojinRadiant.png",
+    "Quyền Năng Khổng Lồ Ánh Sáng": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_TitansResolve_Radiant.png",
+    "Đá Hắc Hóa": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Artifact_BlightingJewel.png",
+    "Khế Ước Vĩnh Hằng": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Artifact_EternalPact.png",
+    "Bùa Thăng Hoa": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Item_Artifact_TalismanOfAscension.png",
+    "Găng Hư Không": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Artifact_VoidGauntlet.png",
+    "Lưỡng Cực Zhonya": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Artifact_ZhonyasParadox.png",
+    "Dị Vật Tai Ương": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Artifact_ForbiddenIdol.png",
+    "Áo Choàng Thủy Ngân": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Quicksilver.png",
+    "Giáp Tay Seeker": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Artifact_SeekersArmguard.png",
+    "Chiến Thuật Đầu Tư": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_InvestmentStrategyI.png",
+    "Cơn Khát Vàng": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_MoneyHungry_NotBroken.png",
+    "Thép Mạ Vàng": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_GildedSteel.png",
+    "Cố Gắng Lật Kèo": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_ComebackStory.png",
+    "Chờ Đợi Xứng Đáng": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_WorththeWait.png",
+    "Nam Châm Ma Thuật": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Consumable_ItemRemover.png",
+    "Bất Khuất": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Artifact_TheIndomitable.png",
+    "Chùy Đoản Côn Ánh Sáng": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_StrikersFlailRadiant.png",
+    "Chỉ Một Con Đường": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_VerticalityI.png",
+    "Thức Tỉnh Linh Hồn": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_SoulAwakening.png",
+    "Người Bạn Vàng": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_ConstructACompanion.png",
+    "Hàng Chờ Đấu Đôi": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_DuoQueue.png",
+    "Illbeats": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Illbeats19.png",
+    "Ionic Spark": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_IonicSpark19.png",
+    "K/DA": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_KDA19.png",
+    "Pentakill": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Pentakill19.png",
+    "Illaoi": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Illaoi19.png",
+    "Garen": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Garen19.png",
+    "Vayne": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Vayne19.png",
+    "Wukong": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Wukong19.png",
+    "Yone": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Yone19.png",
+    "Akali (True Damage)": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Akali_TrueDamage19.png",
+    "Aphelios": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Aphelios19.png",
+    "Gwen": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Gwen19.png",
+    "Lee Sin": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_LeeSin19.png",
+    "Mordekaiser": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Mordekaiser19.png",
+    "Smeech": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Smeech19.png",
+    "Twisted Fate": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_TwistedFate19.png",
+    "Zeri": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Zeri19.png",
+    "Lifeguard on Duty": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Renekton19_HeroAugment.png",
+    "Heartsteel Prismatic Tour": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_HeartsteelPrismaticTour.png",
+    "Prodigy Emblem": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/TFT_Emblem_CHANGEME.png",
+    "Hullcrusher": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Artifact_Hullcrusher.png",
+    "Olaf": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Olaf19.png",
+    "Bard": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Bard19.png",
+    "Collab": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Collab19.png",
+    "Seraphine": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Seraphine19_Indie.png",
+    "Ahri": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_19_Ahri.png",
+    "Kayle": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kayle19.png",
+    "Sona": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Sona19.png",
+    "Thresh": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Thresh19.png",
+    "Locke": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Locke19.png",
+    "Superstar": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Seraphine19_SuperstarTrait.png",
+    "Bloodthirster": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Bloodthirster.png",
+    "Crownguard": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Crownguard.png",
+    "Deathblade": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Deathblade.png",
+    "Evenshroud": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Evenshroud.png",
+    "Spear of Shojin": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_SpearOfShojin.png",
+    "Blighting Jewel": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Artifact_BlightingJewel.png",
+    "Eternal Pact": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Artifact_EternalPact.png",
+    "Talisman of Ascension": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Item_Artifact_TalismanOfAscension.png",
+    "Void Gauntlet": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Artifact_VoidGauntlet.png",
+    "Forbidden Idol": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Artifact_ForbiddenIdol.png",
+    "The Indomitable": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Artifact_TheIndomitable.png",
+    "Quicksilver": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Quicksilver.png",
+    "Radiant Bramble Vest": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_BrambleVestRadiant.png",
+    "Hextech Gunblade": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_HextechGunblade.png",
+    "Investment Strategy": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_InvestmentStrategyI.png",
+    "Money Hungry": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_MoneyHungry_NotBroken.png",
+    "Gilded Steel": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_GildedSteel.png",
+    "Comeback Story": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_ComebackStory.png",
+    "Worth the Wait": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_WorththeWait.png",
+    "Deadlier Blades": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_DeadlierBlades.png",
+    "Lightshield Crest": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Artifact_LightshieldCrest.png",
+    "Bonus Gifts": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_BonusGift.png",
+    "Item Remover": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Consumable_ItemRemover.png",
+    "Find Your Center": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_FindYourCenter.png",
+    "Slightly Magic Roll": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_SlightlyMagicRoll.png",
+    "Verticality": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_VerticalityI.png",
+    "Soul Awakening": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_SoulAwakening.png",
+    "Construct a Companion": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_ConstructACompanion.png",
+    "Duo Queue": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_DuoQueue.png"
    },
    "sections": [
     {
@@ -243,7 +255,7 @@
        "before": "2",
        "after": "3",
        "dir": "buff",
-       "kind": "items",
+       "kind": "champions",
        "group": "2-COST UNITS",
        "date": "December 8th",
        "hotfix": "d"
@@ -254,7 +266,7 @@
        "before": "185",
        "after": "175",
        "dir": "nerf",
-       "kind": "items",
+       "kind": "champions",
        "group": "2-COST UNITS",
        "date": "December 8th",
        "hotfix": "d"
@@ -276,7 +288,7 @@
        "before": "50% of shielding/healing",
        "after": "40%",
        "dir": "nerf",
-       "kind": "items",
+       "kind": "champions",
        "group": "4-COST UNITS",
        "date": "December 8th",
        "hotfix": "d"
@@ -287,7 +299,7 @@
        "before": "6s",
        "after": "4s",
        "dir": "nerf",
-       "kind": "items",
+       "kind": "champions",
        "group": "4-COST UNITS",
        "date": "December 8th",
        "hotfix": "d"
@@ -298,7 +310,7 @@
        "before": "50%",
        "after": "40%",
        "dir": "nerf",
-       "kind": "other",
+       "kind": "champions",
        "group": "4-COST UNITS",
        "date": "December 8th",
        "hotfix": "d"
@@ -309,7 +321,7 @@
        "before": "375/450 AP",
        "after": "400/500 AP",
        "dir": "buff",
-       "kind": "items",
+       "kind": "champions",
        "group": "4-COST UNITS",
        "date": "December 8th",
        "hotfix": "d"
@@ -320,7 +332,7 @@
        "before": "200/300",
        "after": "235/350",
        "dir": "buff",
-       "kind": "items",
+       "kind": "champions",
        "group": "4-COST UNITS",
        "date": "December 8th",
        "hotfix": "d"
@@ -331,7 +343,7 @@
        "before": "25%",
        "after": "30%",
        "dir": "buff",
-       "kind": "items",
+       "kind": "champions",
        "group": "4-COST UNITS",
        "date": "December 8th",
        "hotfix": "d"
@@ -386,7 +398,7 @@
        "before": "830/1300 AP",
        "after": "870/1375 AP",
        "dir": "buff",
-       "kind": "other",
+       "kind": "champions",
        "group": "5-COST + UNITS",
        "date": "December 8th",
        "hotfix": "d"
@@ -397,7 +409,7 @@
        "before": "1200",
        "after": "1300",
        "dir": "buff",
-       "kind": "items",
+       "kind": "champions",
        "group": "5-COST + UNITS",
        "date": "December 8th",
        "hotfix": "d"
@@ -408,7 +420,7 @@
        "before": "175/280 AD",
        "after": "200/320 AD",
        "dir": "buff",
-       "kind": "items",
+       "kind": "champions",
        "group": "5-COST + UNITS",
        "date": "December 8th",
        "hotfix": "d"
@@ -419,7 +431,7 @@
        "before": "250% of Base",
        "after": "225% of Base",
        "dir": "nerf",
-       "kind": "items",
+       "kind": "champions",
        "group": "5-COST + UNITS",
        "date": "December 8th",
        "hotfix": "d"
@@ -430,7 +442,7 @@
        "before": "1200",
        "after": "1250",
        "dir": "buff",
-       "kind": "other",
+       "kind": "champions",
        "group": "5-COST + UNITS",
        "date": "December 8th",
        "hotfix": "d"
@@ -441,7 +453,7 @@
        "before": "300/480 AP",
        "after": "315/500 AP",
        "dir": "buff",
-       "kind": "other",
+       "kind": "champions",
        "group": "5-COST + UNITS",
        "date": "December 8th",
        "hotfix": "d"
@@ -452,7 +464,7 @@
        "before": "315/475 AD",
        "after": "225/350 AD",
        "dir": "nerf",
-       "kind": "other",
+       "kind": "champions",
        "group": "5-COST + UNITS",
        "date": "December 8th",
        "hotfix": "d"
@@ -463,7 +475,7 @@
        "before": "215/325 AD",
        "after": "200/300 AD",
        "dir": "nerf",
-       "kind": "other",
+       "kind": "champions",
        "group": "5-COST + UNITS",
        "date": "December 8th",
        "hotfix": "d"
@@ -474,7 +486,7 @@
        "before": "2x 4-costs",
        "after": "1x 4-cost + 1x 3-cost",
        "dir": "nerf",
-       "kind": "other",
+       "kind": "champions",
        "group": "5-COST + UNITS",
        "date": "December 8th",
        "hotfix": "d"
@@ -485,7 +497,7 @@
        "before": "8 gold",
        "after": "6 gold",
        "dir": "nerf",
-       "kind": "other",
+       "kind": "champions",
        "group": "5-COST + UNITS",
        "date": "December 8th",
        "hotfix": "d"
@@ -496,7 +508,7 @@
        "before": "40%",
        "after": "35%",
        "dir": "nerf",
-       "kind": "other",
+       "kind": "champions",
        "group": "5-COST + UNITS",
        "date": "December 8th",
        "hotfix": "d"
@@ -542,24 +554,24 @@
        "hotfix": "d"
       },
       {
-       "subject": "Double Up Requirements",
+       "subject": "Heartsteel Prismatic Tour",
        "stat": "Damage Mitigated",
        "before": "300,000",
        "after": "185,000",
        "dir": "nerf",
        "kind": "augments",
-       "group": "Heartsteel Prismatic Tour",
+       "group": "Double Up Requirements",
        "date": "December 8th",
        "hotfix": "d"
       },
       {
-       "subject": "Double Up Requirements",
+       "subject": "Heartsteel Prismatic Tour",
        "stat": "Magic Damage Required",
        "before": "50,000",
        "after": "100,000",
        "dir": "buff",
        "kind": "augments",
-       "group": "Heartsteel Prismatic Tour",
+       "group": "Double Up Requirements",
        "date": "December 8th",
        "hotfix": "d"
       },
@@ -606,7 +618,7 @@
        "hotfix": "d"
       },
       {
-       "subject": null,
+       "subject": "Olaf",
        "stat": null,
        "before": null,
        "after": null,
@@ -727,7 +739,7 @@
        "hotfix": "c"
       },
       {
-       "subject": null,
+       "subject": "Smeech",
        "stat": null,
        "before": null,
        "after": null,
@@ -738,7 +750,7 @@
        "hotfix": "c"
       },
       {
-       "subject": null,
+       "subject": "Gwen",
        "stat": null,
        "before": null,
        "after": null,
@@ -826,36 +838,36 @@
        "hotfix": "c"
       },
       {
-       "subject": null,
+       "subject": "Collab",
        "stat": null,
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "other",
+       "kind": "traits",
        "text": "Collab: Reward value lowered on Stage 3/4/5",
        "group": "BALANCE CHANGES",
        "date": "December 2nd",
        "hotfix": "b"
       },
       {
-       "subject": null,
+       "subject": "Collab",
        "stat": null,
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "other",
+       "kind": "traits",
        "text": "Collab: Lowered the chance of 3-cost rewards on Stage 3/4",
        "group": "BALANCE CHANGES",
        "date": "December 2nd",
        "hotfix": "b"
       },
       {
-       "subject": null,
-       "stat": "Seraphine 3-star Ability Damage",
+       "subject": "Seraphine",
+       "stat": "3-star Ability Damage",
        "before": "1240 AP",
        "after": "1160 AP",
        "dir": "nerf",
-       "kind": "other",
+       "kind": "champions",
        "group": "BALANCE CHANGES",
        "date": "December 2nd",
        "hotfix": "b"
@@ -888,7 +900,7 @@
        "before": "50%",
        "after": "60%",
        "dir": "buff",
-       "kind": "items",
+       "kind": "champions",
        "group": "BALANCE CHANGES",
        "date": "December 2nd",
        "hotfix": "b"
@@ -899,7 +911,7 @@
        "before": "40/60 AD/AP",
        "after": "42/63 AD/AP",
        "dir": "buff",
-       "kind": "items",
+       "kind": "champions",
        "group": "BALANCE CHANGES",
        "date": "December 2nd",
        "hotfix": "b"
@@ -910,29 +922,29 @@
        "before": "185/280 AD/AP",
        "after": "200/300 AD/AP",
        "dir": "buff",
-       "kind": "items",
+       "kind": "champions",
        "group": "BALANCE CHANGES",
        "date": "December 2nd",
        "hotfix": "b"
       },
       {
-       "subject": null,
-       "stat": "Sona KDA Mana Regen Per 3",
+       "subject": "Sona",
+       "stat": "KDA Mana Regen Per 3",
        "before": "30",
        "after": "22",
        "dir": "nerf",
-       "kind": "other",
+       "kind": "champions",
        "group": "BALANCE CHANGES",
        "date": "December 2nd",
        "hotfix": "b"
       },
       {
-       "subject": null,
-       "stat": "Sona Total Mana",
+       "subject": "Sona",
+       "stat": "Total Mana",
        "before": "220",
        "after": "240",
        "dir": "nerf",
-       "kind": "other",
+       "kind": "champions",
        "group": "BALANCE CHANGES",
        "date": "December 2nd",
        "hotfix": "b"
@@ -949,7 +961,7 @@
        "hotfix": "b"
       },
       {
-       "subject": null,
+       "subject": "Vayne",
        "stat": null,
        "before": null,
        "after": null,
@@ -982,7 +994,7 @@
        "hotfix": "b"
       },
       {
-       "subject": null,
+       "subject": "Locke",
        "stat": null,
        "before": null,
        "after": null,
@@ -993,7 +1005,7 @@
        "hotfix": "b"
       },
       {
-       "subject": null,
+       "subject": "Locke",
        "stat": null,
        "before": null,
        "after": null,
@@ -1020,7 +1032,7 @@
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "items",
+       "kind": "traits",
        "text": "Ionic Spark Rewards Tracker: With the Ionic Spark Rewards tracker coming online slightly after the store and distribution of compensation (Chibi Ionic Spark Briar) content, we ran into an issue with the tracker not updating with the already distributed content. Progress is now being tracked correctly, and we’re working on ensuring players get Sparks they should have earned retroactively.",
        "group": "KNOWN ISSUES",
        "date": "December 2nd",
@@ -1320,7 +1332,7 @@
        "before": "550",
        "after": "650",
        "dir": "buff",
-       "kind": "items"
+       "kind": "mechanics"
       }
      ]
     },
@@ -1384,7 +1396,7 @@
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "mechanics",
+       "kind": "traits",
        "text": "Nhận thêm 1 bản sao của tướng khởi đầu sau mỗi 2 vòng giao tranh.",
        "group": "Vòng Kỳ Ngộ Khai Cuộc Mới"
       },
@@ -1414,7 +1426,7 @@
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "items",
+       "kind": "mechanics",
        "text": "Các vòng giao tranh với quái được thay thế bằng những con Cua Kỳ Cục cho thêm phần thưởng khi bị tiêu diệt.",
        "group": "Vòng Kỳ Ngộ Trở Lại"
       },
@@ -1900,46 +1912,51 @@
        "kind": "items"
       },
       {
-       "subject": "Vương Miện Hoàng Gia Ánh Sáng",
+       "subject": null,
        "stat": null,
        "before": null,
        "after": null,
        "dir": "removed",
-       "kind": "items",
-       "text": "Không còn cho SMPT cộng thêm khi lá chắn hết hiệu lực."
+       "kind": "mechanics",
+       "text": "Không còn cho SMPT cộng thêm khi lá chắn hết hiệu lực.",
+       "group": "Vương Miện Hoàng Gia Ánh Sáng"
       },
       {
-       "subject": "Vương Miện Hoàng Gia Ánh Sáng",
+       "subject": null,
        "stat": null,
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "items",
-       "text": "Giờ tăng 50% hiệu quả hồi máu và tạo lá chắn từ mọi nguồn."
+       "kind": "mechanics",
+       "text": "Giờ tăng 50% hiệu quả hồi máu và tạo lá chắn từ mọi nguồn.",
+       "group": "Vương Miện Hoàng Gia Ánh Sáng"
       },
       {
-       "subject": "Vương Miện Hoàng Gia Ánh Sáng",
+       "subject": null,
        "stat": "SMPT",
        "before": "40",
        "after": "10",
        "dir": "nerf",
-       "kind": "items"
+       "kind": "mechanics",
+       "group": "Vương Miện Hoàng Gia Ánh Sáng"
       },
       {
-       "subject": "Vương Miện Hoàng Gia Ánh Sáng",
+       "subject": null,
        "stat": "Giáp",
        "before": "40",
        "after": "20",
        "dir": "nerf",
-       "kind": "items"
+       "kind": "mechanics",
+       "group": "Vương Miện Hoàng Gia Ánh Sáng"
       },
       {
-       "subject": "Vương Miện Hoàng Gia Ánh Sáng",
+       "subject": null,
        "stat": "Tỉ Lệ Máu Của Lá Chắn",
        "before": "50%",
        "after": "30%",
        "dir": "nerf",
-       "kind": "items"
+       "kind": "mechanics",
+       "group": "Vương Miện Hoàng Gia Ánh Sáng"
       },
       {
        "subject": "Kiếm Tử Thần Ánh Sáng",
@@ -2377,7 +2394,7 @@
        "text": "Trứng Vàng: Chiến thắng vòng PvE giờ cho 2 điểm tiến trình, bất kể kết quả của vòng giao tranh với người chơi trước đó."
       },
       {
-       "subject": "Chiến Thuật Đầu Tư I",
+       "subject": "Chiến Thuật Đầu Tư",
        "stat": null,
        "before": null,
        "after": null,
@@ -2440,7 +2457,7 @@
        "text": "Thời gian chọn Nâng Cấp đã được kéo dài đến hết vòng đấu để tránh tình trạng chọn nhầm."
       },
       {
-       "subject": "Huy Hiệu Lightshield",
+       "subject": null,
        "stat": null,
        "before": null,
        "after": null,
@@ -2449,7 +2466,7 @@
        "text": "Huy Hiệu Lightshield không còn hoạt động trên hàng chờ."
       },
       {
-       "subject": "Huy Hiệu Lightshield",
+       "subject": null,
        "stat": null,
        "before": null,
        "after": null,
@@ -14633,7 +14650,7 @@
      ]
     }
    ],
-   "source_hash": "213d48b1fc862226"
+   "source_hash": "d748ac76e6472892"
   },
   {
    "version": "17.5",
@@ -36877,7 +36894,7 @@
      ]
     }
    ],
-   "source_hash": "fe164bdbb3bb162f"
+   "source_hash": "e7f9140d220c9a80"
   },
   {
    "version": "15.8",
@@ -38094,7 +38111,7 @@
      ]
     }
    ],
-   "source_hash": "9ae1c5be610726d1"
+   "source_hash": "0c5aa23dc0ae5909"
   },
   {
    "version": "15.6",
@@ -39483,7 +39500,7 @@
      ]
     }
    ],
-   "source_hash": "e211963f1c160d0c"
+   "source_hash": "e0b35abcf222e725"
   },
   {
    "version": "15.5",
@@ -46553,7 +46570,7 @@
      ]
     }
    ],
-   "source_hash": "a65f620bb77303d3"
+   "source_hash": "25dae1b66ac4bf00"
   },
   {
    "version": "15.3",
@@ -53485,7 +53502,7 @@
      ]
     }
    ],
-   "source_hash": "908165f586c66a5c"
+   "source_hash": "8011822bad508dc3"
   }
  ],
  "parser": 6

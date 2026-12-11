@@ -86,7 +86,7 @@ const TFT = (() => {
   function avatar(name, icon, kind) {
     const fallback = () => el("span", { class: "av", "aria-hidden": "true" }, name ? initialsOf(name) : "•");
     if (!icon) return fallback();
-    const img = el("img", { class: "av", src: icon, alt: "", loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" });
+    const img = el("img", { class: `av${kind ? ` av-${kind}` : ""}`, src: icon, alt: "", loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" });
     img.addEventListener("error", () => img.replaceWith(fallback()), { once: true });
     return img;
   }
@@ -708,6 +708,10 @@ const TFT = (() => {
     );
   }
 
+  // Since set 19 TFT runs on its own (Unreal) client: Community Dragon has no
+  // data for it and Riot's Data Dragon has no stats.
+  const NO_STATS = "Riot chưa công bố chỉ số gốc và kỹ năng của mùa này trong dữ liệu mở (từ mùa 19 TFT chạy trên client riêng), nên ở đây chỉ có số liệu từ các bản cập nhật.";
+
   function statTile(label, value) {
     return el("div", { class: "stile" }, el("small", {}, label), el("b", {}, value ?? "—"));
   }
@@ -740,7 +744,9 @@ const TFT = (() => {
         ),
       ),
     );
-    if (type === "champions") {
+    if (type === "champions" && !Object.values(entry.stats || {}).some((v) => v !== null && v !== undefined)) {
+      parts.push(el("p", { class: "note" }, NO_STATS));
+    } else if (type === "champions") {
       const st = entry.stats || {};
       parts.push(
         el(
@@ -993,7 +999,10 @@ const TFT = (() => {
             b.classList.toggle("is-on", on);
             b.setAttribute("aria-pressed", String(on));
           }
-          body.replaceChildren(...dbGrid(db, current, dbState.type, q));
+          body.replaceChildren(
+            ...(db.source === "Data Dragon" ? [el("p", { class: "note" }, `Mùa ${current}: tên, biểu tượng và giá tiền từ Data Dragon của Riot. ${NO_STATS}`)] : []),
+            ...dbGrid(db, current, dbState.type, q),
+          );
         };
         tabs.addEventListener("click", (event) => {
           const b = event.target.closest("[data-type]");
@@ -1046,7 +1055,7 @@ const TFT = (() => {
                 avatar(c.name, c.icon, "champions"),
                 el("b", {}, c.name),
                 el("small", {}, c.traits.join(" · ")),
-                el("span", { class: "champ-stats" }, `Máu ${fmt(c.stats.hp, 0)} · NL ${fmt(c.stats.initialMana, 0)}/${fmt(c.stats.mana, 0)}`),
+                c.stats && c.stats.hp != null && el("span", { class: "champ-stats" }, `Máu ${fmt(c.stats.hp, 0)} · NL ${fmt(c.stats.initialMana, 0)}/${fmt(c.stats.mana, 0)}`),
               ),
             ),
           ),

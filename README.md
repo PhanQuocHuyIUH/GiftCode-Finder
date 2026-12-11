@@ -1,6 +1,6 @@
 # 🎁 GiftCode Finder
 
-Tự động lấy giftcode game từ các trang web, cập nhật mỗi giờ bằng GitHub Actions.
+Tự động lấy giftcode game từ các trang web, cập nhật 12 giờ một lần (khoảng 7h và 19h giờ Việt Nam) bằng GitHub Actions.
 Mở link là có code, bấm vào code là sao chép. Thêm mục **Cập nhật TFT**: mọi thay đổi tăng/giảm
 sức mạnh của từng bản cập nhật Đấu Trường Chân Lý, theo từng mùa.
 
@@ -76,7 +76,7 @@ _Code thay đổi lần cuối: 14/11/2026 00:50 (giờ Việt Nam)._
 
 ## Cách hoạt động
 
-1. Workflow [`Lấy giftcode`](.github/workflows/scrape.yml) chạy mỗi giờ (và mỗi khi sửa cấu hình).
+1. Workflow [`Lấy giftcode`](.github/workflows/scrape.yml) chạy 12 giờ một lần (và mỗi khi sửa cấu hình).
 2. Nó đọc [`config/sources.yaml`](config/sources.yaml), tải từng trang nguồn và lấy code ra.
    Một game có thể có nhiều nguồn, code trùng giữa các nguồn được gộp lại.
 3. Kết quả gộp với lịch sử trong [`data/codes.json`](data/codes.json): code mới được ghi ngày
@@ -98,7 +98,7 @@ hiện cảnh báo, chứ không xoá sạch danh sách.
 
 | Nguồn | Lấy được gì |
 |---|---|
-| [Threads chính thức @wutheringwaves](https://www.threads.com/@wutheringwaves) | Bài đăng code của Kuro Games (cùng nội dung bài trên X và Discord), gồm **3 code livestream** của buổi *Preview Special Broadcast* cuối mỗi phiên bản, kèm **giờ hết hạn chính xác** để trang web đếm ngược — code livestream thường chỉ dùng được khoảng 2 ngày. Khi chưa đăng nhập, Threads chỉ cho xem vài bài mới nhất, nên hệ thống quét mỗi giờ và giữ code đã thấy đến đúng lúc hết hạn |
+| [Threads chính thức @wutheringwaves](https://www.threads.com/@wutheringwaves) | Bài đăng code của Kuro Games (cùng nội dung bài trên X và Discord), gồm **3 code livestream** của buổi *Preview Special Broadcast* cuối mỗi phiên bản, kèm **giờ hết hạn chính xác** để trang web đếm ngược — code livestream thường chỉ dùng được khoảng 2 ngày. Khi chưa đăng nhập, Threads chỉ cho xem vài bài mới nhất, nên hệ thống quét đều đặn (12 giờ một lần) và giữ code đã thấy đến đúng lúc hết hạn |
 | [PCGamesN](https://www.pcgamesn.com/wuthering-waves/codes), [Pocket Tactics](https://www.pockettactics.com/wuthering-waves/codes) | Bảng code còn hạn (cả code dùng lâu dài như `WUTHERINGGIFT`) kèm phần thưởng; hai nguồn dự phòng cho nhau |
 | Discord chính thức (tuỳ chọn) | Đọc kênh thông báo bằng bot của bạn — xem [mục Discord](#tuỳ-chọn-đọc-kênh-discord-chính-thức) |
 
@@ -117,7 +117,7 @@ nhập nên cũng không đọc được.
 
 1. **Bật trang web:** vào **Settings → Pages**, mục *Build and deployment → Source* chọn
    **GitHub Actions**.
-2. Vào tab **Actions → Lấy giftcode → Run workflow** để chạy lần đầu (sau đó nó tự chạy mỗi giờ).
+2. Vào tab **Actions → Lấy giftcode → Run workflow** để chạy lần đầu (sau đó nó tự chạy 12 giờ một lần).
 3. Mở https://phanquochuyiuh.github.io/GiftCode-Finder/ — nên lưu link này ra màn hình chính
    điện thoại.
 

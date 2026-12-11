@@ -532,7 +532,7 @@ function chrome(data) {
   );
   document.getElementById("foot").replaceChildren(
     el("p", {}, `Kiểm tra lúc ${stamp(data.generated_at)} · code đổi lần cuối ${stamp(data.updated_at)}.`),
-    el("p", {}, "Trang tự cập nhật mỗi giờ bằng GitHub Actions."),
+    el("p", {}, "Trang tự cập nhật 12 giờ một lần bằng GitHub Actions."),
     el(
       "p",
       {},

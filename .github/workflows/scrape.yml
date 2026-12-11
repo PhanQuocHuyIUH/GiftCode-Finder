@@ -2,8 +2,9 @@ name: Lấy giftcode
 
 on:
   schedule:
-    # Mỗi giờ vào phút 17 (giờ UTC); GitHub có thể chạy trễ vài phút.
-    - cron: "17 * * * *"
+    # 12 giờ một lần, phút 17 lúc 0h và 12h UTC (7h17 và 19h17 giờ Việt Nam);
+    # GitHub có thể chạy trễ, có khi cả tiếng.
+    - cron: "17 */12 * * *"
   workflow_dispatch:
     inputs:
       debug:

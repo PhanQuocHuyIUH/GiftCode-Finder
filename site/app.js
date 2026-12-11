@@ -547,6 +547,42 @@ function chrome(data) {
   );
 }
 
+// Light or dark: the reader's choice, kept on this device; until then the system's.
+const THEME_KEY = "gcf:theme";
+function currentTheme() {
+  const chosen = document.documentElement.dataset.theme;
+  if (chosen) return chosen;
+  return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+}
+function showTheme() {
+  const button = document.getElementById("theme");
+  if (!button) return;
+  const light = currentTheme() === "light";
+  button.textContent = light ? "☾" : "☀";
+  const label = light ? "Chuyển sang giao diện tối" : "Chuyển sang giao diện sáng";
+  button.title = label;
+  button.setAttribute("aria-label", label);
+  for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.content = light ? "#f3f7fc" : "#0b1220";
+}
+function setupTheme() {
+  showTheme();
+  const button = document.getElementById("theme");
+  if (button) {
+    button.addEventListener("click", () => {
+      const next = currentTheme() === "light" ? "dark" : "light";
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch {
+        /* private mode: the choice lasts for this visit */
+      }
+      showTheme();
+    });
+  }
+  if (window.matchMedia) window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", showTheme);
+}
+setupTheme();
+
 function start(data) {
   DATA = data;
   chrome(data);

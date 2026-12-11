@@ -93,7 +93,8 @@ const NEO = (() => {
   // --- Small pieces -------------------------------------------------------------
 
   function avatar(name, src) {
-    const fallback = () => el("span", { class: "av", "aria-hidden": "true" }, initials(name));
+    // Newer monsters often have no picture on the wiki yet: their initials instead.
+    const fallback = () => el("span", { class: "av av-none", title: "Wiki chưa có ảnh của monster này" }, initials(name));
     if (!src) return fallback();
     const img = el("img", { class: "av", src, alt: "", loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" });
     img.addEventListener("error", () => img.replaceWith(fallback()), { once: true });

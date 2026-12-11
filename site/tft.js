@@ -189,11 +189,15 @@ const TFT = (() => {
     const first = changes[0];
     const dir = overall(changes);
     const kindName = KINDS[first.kind] && first.kind !== "other" ? KINDS[first.kind][0] : null;
-    // "Tướng 4 vàng" already says it is a champion.
-    const meta = [first.group && kindName && first.group.startsWith(kindName) ? null : kindName, first.group, first.date].filter(Boolean);
+    // "Tướng 4 vàng" already says it is a champion; a group used as the title is not repeated.
+    const group = first.group && first.group !== title ? first.group : null;
+    const meta = [group && kindName && group.startsWith(kindName) ? null : kindName, group, first.date].filter(Boolean);
+    // A long card of general changes spans the page, its lines in columns,
+    // instead of making one column far longer than the others.
+    const wide = !subject && (changes.length > 8 || changes.reduce((n, c) => n + String(c.text || "").length, 0) > 900);
     return el(
       "article",
-      { class: "sc", "data-dir": dir, "data-kind": first.kind },
+      { class: `sc${wide ? " sc-wide" : ""}`, "data-dir": dir, "data-kind": first.kind },
       el(
         "header",
         {
@@ -228,7 +232,10 @@ const TFT = (() => {
       bySubject.get(key).changes.push(change);
     }
     const out = groups.map((g, i) => card(g.subject, g.changes, icons, i));
-    if (loose.length) out.push(card(null, loose, icons, out.length, title));
+    // General changes, one card per heading they were under ("Cơ chế mùa: ...").
+    const byGroup = new Map();
+    for (const change of loose) byGroup.set(change.group || "", [...(byGroup.get(change.group || "") || []), change]);
+    for (const [group, list] of byGroup) out.push(card(null, list, icons, out.length, group || title));
     return el("div", { class: "cards" }, out);
   }
 
@@ -284,7 +291,14 @@ const TFT = (() => {
         "div",
         { class: "phead-main" },
         el("p", { class: "kicker" }, `Đấu Trường Chân Lý · ${setLabel(patch)}`),
-        el("h1", {}, `Bản cập nhật ${patch.version}`, patch.version === latest && el("span", { class: "badge" }, "Mới nhất")),
+        el(
+          "h1",
+          {},
+          `Bản cập nhật ${patch.version}`,
+          patch.version === latest && el("span", { class: "badge" }, "Mới nhất"),
+          // The patch as it is now: "19.1" may already be "19.1d".
+          latestHotfix(patch) && el("span", { class: "badge badge-live", title: "Bản vá giữa phiên bản mới nhất" }, `Hiện tại: ${latestHotfix(patch).label}`),
+        ),
         el(
           "p",
           { class: "phead-meta" },
@@ -498,7 +512,16 @@ const TFT = (() => {
     return el(
       "div",
       { class: "hf-wrap" },
-      el("p", { class: "hf-title" }, `Phiên bản này có ${fixes.length} bản vá giữa phiên bản · mới nhất `, el("b", {}, newest.label), newest.date ? ` (${dayMonth(newest.date)})` : ""),
+      el(
+        "p",
+        { class: "hf-title" },
+        `Phiên bản này có ${fixes.length} bản vá giữa phiên bản · mới nhất `,
+        el("b", {}, newest.label),
+        newest.date ? ` (${dayMonth(newest.date)})` : "",
+        fixes.some((f) => f.locale && f.locale !== patch.locale)
+          ? el("span", { class: "hf-lang" }, ` · ${fixes.filter((f) => f.locale && f.locale !== patch.locale).map((f) => f.label).join(", ")} lấy từ bài tiếng Anh vì bài tiếng Việt của Riot chưa cập nhật`)
+          : null,
+      ),
       el(
         "div",
         { class: "hf-line", role: "group", "aria-label": "Bản vá trong phiên bản" },

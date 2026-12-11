@@ -7,9 +7,13 @@
   <meta name="description" content="Giftcode game mới nhất, tự cập nhật 12 giờ một lần, mọi thay đổi tăng/giảm sức mạnh của từng bản cập nhật Đấu Trường Chân Lý (TFT), và tra cứu monster Neo Monsters.">
   <meta property="og:title" content="GiftCode Finder">
   <meta property="og:description" content="Giftcode game mới nhất và bản cập nhật ĐTCL/TFT theo từng mùa.">
-  <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%235b63e6'/><text x='50' y='70' font-size='58' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'>G</text></svg>">
+  <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f3f7fc" media="(prefers-color-scheme: light)">
+  <script>
+    // The chosen theme before anything is drawn, so the page never flashes the other one.
+    try { const t = localStorage.getItem("gcf:theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232f7fe6'/><text x='50' y='70' font-size='58' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'>G</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@600&display=swap">
@@ -28,6 +32,7 @@
         <a class="nav-link" href="#/neo" data-nav="neo">Neo Monsters</a>
       </nav>
       <p class="topmeta" id="meta">Đang tải…</p>
+      <button type="button" class="theme-btn" id="theme" aria-label="Đổi giao diện sáng/tối" title="Đổi giao diện sáng/tối">☾</button>
     </div>
   </header>
 

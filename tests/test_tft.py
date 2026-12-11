@@ -286,3 +286,67 @@ def test_a_season_missing_from_live_game_data_is_read_from_pbe():
     # A season neither has: the live data, as before.
     data, base = _game_data(config, "vi_vn", 20, cache, Fake(), lambda *_: None, result, "x")
     assert data == live and len(asked) == 2 and not result.errors
+
+
+# Since set 19 Riot lays the notes out in "blades": one per section.
+def _blade(title, changes):
+    parts = "".join(
+        f'<div class="character-change"><p data-testid="character-ability-title">{t}</p>'
+        f'<div data-testid="character-change-body"><div data-testid="rich-text-html">{body}</div></div></div>'
+        for t, body in changes
+    )
+    return f'<section data-testid="CharacterChanges"><div data-testid="bladeheader"><div>{title}</div></div>{parts}</section>'
+
+
+BLADE_VI = (
+    "<html><body><main>"
+    '<section data-testid="RichTextPatchNotesBlade"><div data-testid="rich-text-html"><p>Chào mừng!</p></div></section>'
+    + _blade(
+        "THAY ĐỔI LỚN",
+        [
+            ("", "<h3>Trang Bị</h3><p>Huyết Kiếm</p><ul><li>SMCK/SMPT: 18% → 15%</li></ul>"
+                 "<p>Huyết Kiếm Ánh Sáng</p><ul><li>SMCK/SMPT: 40% → 30%</li></ul>"),
+        ],
+    )
+    + _blade("SỬA LỖI", [("", "<ul><li>Đã sửa lỗi A.</li><li>Đã sửa lỗi B.</li></ul>")])
+    + "</main></body></html>"
+)
+BLADE_EN = (
+    "<html><body><main>"
+    + _blade(
+        "MID-PATCH UPDATES",
+        [
+            ("DECEMBER 2ND", "<h2>TRAITS</h2><ul><li>K/DA</li><li>Mana: 10% → 8%</li></ul>"),
+            ("DECEMBER 8TH", "<h2>4-COST UNITS</h2><p>Garen</p><ul><li>Shield Duration: 6s → 4s</li></ul><h2>BUG FIXES</h2><ul><li>Fixed a thing.</li></ul>"),
+        ],
+    )
+    + _blade("LARGE CHANGES", [("", "<p>Bloodthirster</p><ul><li>AD/AP: 18% → 15%</li></ul><ul><li>Fixed A.</li></ul>")])
+    + "</main></body></html>"
+)
+
+
+def test_blade_layout_and_plain_names():
+    from giftcode_finder.tft import Article
+
+    names = build_names({"items": [{"name": "Huyết Kiếm", "apiName": "TFT_Item_BT"}, {"name": "Huyết Kiếm Ánh Sáng", "apiName": "TFT5_Item_BT"}]}, 19, "https://cd.test/")
+    patch = parse_article(BLADE_VI, Article(version="19.1", url="https://x.test/vi", title="19.1", locale="vi-vn"), names)
+    sections = {s["title"]: s for s in patch["sections"]}
+    assert set(sections) >= {"THAY ĐỔI LỚN", "SỬA LỖI"}
+    subjects = [c.get("subject") for c in sections["THAY ĐỔI LỚN"]["changes"]]
+    # A plain "<p>Huyết Kiếm</p>" names the list under it; "... Ánh Sáng" is an item, not the radiant category.
+    assert subjects == ["Huyết Kiếm", "Huyết Kiếm Ánh Sáng"]
+    assert patch["hotfixes"] == []
+
+
+def test_english_mid_patch_updates_fill_in():
+    from giftcode_finder.tft import Article, merge_hotfixes
+
+    vi = parse_article(BLADE_VI, Article(version="19.1", url="https://x.test/vi", title="19.1", locale="vi-vn", published_at="2026-12-01T19:00:00Z"))
+    en = parse_article(BLADE_EN, Article(version="19.1", url="https://x.test/en", title="19.1", locale="en-us", published_at="2026-12-01T19:00:00Z"))
+    assert [(h["label"], h["date"]) for h in en["hotfixes"]] == [("19.1b", "2026-12-02"), ("19.1c", "2026-12-08")]
+    mid = [c for s in en["sections"] for c in s["changes"] if c.get("hotfix")]
+    assert {c.get("subject") for c in mid if c["hotfix"] == "c"} >= {"Garen"}
+    assert merge_hotfixes(vi, en) == ["19.1b", "19.1c"]
+    assert [h["locale"] for h in vi["hotfixes"]] == ["en-us", "en-us"]
+    assert vi["sections"][0]["locale"] == "en-us" and vi["sections"][0]["title"] == "MID-PATCH UPDATES"
+    assert merge_hotfixes(vi, en) == []  # already there

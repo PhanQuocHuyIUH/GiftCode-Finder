@@ -465,11 +465,21 @@ def build(config: NeoConfig, fetch, log=print) -> dict:
     if tiers.get("lists"):
         tiers["images"] = _attach_tiers(monsters, tiers["lists"], tier_images)
 
-    # Pictures: the wiki's thumbnails, else the tier list's.
-    thumbs = wiki.thumbs([f"{m['name']} Thumb.png" for m in monsters])
+    # Pictures: the wiki's thumbnail; else its other names for the same picture
+    # (the page's own image, "<name>.png", the base form's for star forms and
+    # skins); else the tier list's.
+    def files(m: dict) -> list[str]:
+        base = re.sub(r"\s*\((?:\d Star|Skin)\)", "", m["name"], flags=re.I).strip()
+        names = [f"{m['name']} Thumb.png", m.get("image"), f"{m['name']}.png", f"{base} Thumb.png", f"{base}.png"]
+        return list(dict.fromkeys(n for n in names if n))
+
+    first = wiki.thumbs([f"{m['name']} Thumb.png" for m in monsters])
+    rest = sorted({f for m in monsters if f"{m['name']} Thumb.png" not in first for f in files(m)[1:]})
+    thumbs = {**first, **wiki.thumbs(rest)}
     missing = 0
     for m in monsters:
-        m["img"] = thumbs.get(f"{m['name']} Thumb.png") or tier_images.get(m["name"].lower()) or tier_images.get(_base_name(m["name"]))
+        found = next((thumbs[f] for f in files(m) if f in thumbs), None)
+        m["img"] = found or tier_images.get(m["name"].lower()) or tier_images.get(_base_name(m["name"]))
         missing += not m["img"]
         m.pop("image", None)
     log(f"  ảnh: {len(monsters) - missing}/{len(monsters)}")

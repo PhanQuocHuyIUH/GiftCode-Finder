@@ -32,7 +32,7 @@ from .config import ConfigError
 from .fetch import Fetcher
 
 # Bump when parsing changes: every patch still listed by Riot is then read again.
-PARSER_VERSION = 5
+PARSER_VERSION = 6
 KINDS = ("champions", "traits", "items", "augments", "mechanics", "modes", "fixes", "other")
 DIRS = ("buff", "nerf", "adjust", "new", "removed", "fix")
 
@@ -49,7 +49,12 @@ TIER = re.compile(
 MULTI_SPLIT = re.compile(r"[,;]\s+(?=[^,;⇒>]{2,60}:\s*[^⇒]{1,60}?(?:⇒|=>|→|->))")
 MIDPATCH_HEAD = re.compile(r"giữa phiên bản|mid-?patch|b-?patch|bản vá nhanh|hotfix|cập nhật phiên bản \d+\.\d+[a-z]\b|\b\d+\.\d+[b-z]\b", re.I)
 HOTFIX_LETTER = re.compile(r"\b\d+\.\d+([b-z])\b", re.I)
-DATE_HEAD = re.compile(r"^(?:ngày|day|date)?\s*\d{1,2}\s*/\s*\d{1,2}(?:\s*/\s*\d{2,4})?$|^(?:ngày|day)\s+\d", re.I)
+MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"]
+DATE_HEAD = re.compile(
+    r"^(?:ngày|day|date)?\s*\d{1,2}\s*/\s*\d{1,2}(?:\s*/\s*\d{2,4})?$|^(?:ngày|day)\s+\d"
+    r"|^(?:" + "|".join(MONTHS) + r")\s+\d{1,2}(?:st|nd|rd|th)?$",  # "DECEMBER 8TH" in the English notes
+    re.I,
+)
 HIGHLIGHTS = re.compile(r"highlight|tiêu điểm|điểm nhấn", re.I)
 BUFF_HEAD = re.compile(r"\bbuffs?\b|tăng sức mạnh|được tăng|tăng cường", re.I)
 NERF_HEAD = re.compile(r"\bnerfs?\b|giảm sức mạnh|bị giảm|suy yếu", re.I)
@@ -396,7 +401,10 @@ def direction(stat: str, before: str, after: str) -> str:
 
 def _day_month(text: str | None) -> str | None:
     match = re.search(r"(\d{1,2})\s*/\s*(\d{1,2})", text or "")
-    return f"{int(match[1]):02d}/{int(match[2]):02d}" if match else None
+    if match:
+        return f"{int(match[1]):02d}/{int(match[2]):02d}"
+    match = re.search(r"(" + "|".join(MONTHS) + r")\s+(\d{1,2})", text or "", re.I)
+    return f"{int(match[2]):02d}/{MONTHS.index(match[1].lower()) + 1:02d}" if match else None
 
 
 def hotfixes(changes: list[dict], version: str, published: str | None) -> list[dict]:
@@ -444,6 +452,30 @@ def hotfixes(changes: list[dict], version: str, published: str | None) -> list[d
             "counts": {d: sum(1 for c in mine if c["dir"] == d) for d in DIRS},
         })
     return sorted(out, key=lambda h: h["id"])
+
+
+def merge_hotfixes(patch: dict, other: dict) -> list[str]:
+    """Add to ``patch`` the mid-patch updates only ``other`` (the same patch in
+    another language) has yet; returns their labels. Updates are matched by
+    date, so "19.1c" of the English notes stays "19.1c" here."""
+    have = {h.get("date") for h in patch.get("hotfixes", [])}
+    known_ids = {h["id"] for h in patch.get("hotfixes", [])}
+    extra = [h for h in other.get("hotfixes", []) if h.get("date") not in have and h["id"] not in known_ids]
+    if not extra:
+        return []
+    ids = {h["id"] for h in extra}
+    sections = []
+    for section in other.get("sections", []):
+        changes = [c for c in section["changes"] if c.get("hotfix") in ids]
+        if changes:
+            sections.append({**section, "changes": changes, "notes": section["notes"] if section.get("mid") else [], "locale": other.get("locale")})
+    patch["sections"] = sections + patch["sections"]
+    patch["hotfixes"] = sorted(patch.get("hotfixes", []) + [{**h, "locale": other.get("locale")} for h in extra], key=lambda h: h["id"])
+    changes = [c for s in patch["sections"] for c in s["changes"]]
+    patch["counts"] = {d: sum(1 for c in changes if c["dir"] == d) for d in DIRS}
+    for name, icon in (other.get("icons") or {}).items():
+        patch.setdefault("icons", {}).setdefault(name, icon)
+    return [h["label"] for h in extra]
 
 
 def kind_of(title: str) -> str | None:
@@ -629,6 +661,11 @@ class _Parser:
             self.subkind = None
             return
         kind = kind_of(text) if text and len(text) <= 40 else None
+        # "Huyết Kiếm Ánh Sáng" is an item, not the "Ánh Sáng" (radiant) category:
+        # a category starts with its word ("Trang Bị Ánh Sáng", "TƯỚNG: BẬC 2").
+        words = text.split()
+        if kind and not (kind_of(" ".join(words[:2])) or text.isupper() or ":" in text) and (len(words) > 2 or self.names.find(text)):
+            kind = None
         if kind and not TIER.search(text):
             self.subkind = kind
             # "TƯỚNG: BẬC 2" -> champions, grouped as "Bậc 2".
@@ -686,7 +723,11 @@ class _Parser:
         if not text:
             return
         strong = p.find(["strong", "b"])
+        nxt = p.find_next_sibling()
         if strong and _text(strong) == text and len(text) <= 60 and not ARROW.search(text):
+            self.heading(text)
+        # Since set 19 a champion or item is a plain "<p>Huyết Kiếm</p>" above its list.
+        elif nxt is not None and nxt.name in ("ul", "ol") and len(text) <= 50 and ":" not in text and not ARROW.search(text) and not text.endswith((".", "!", "?", ")")):
             self.heading(text)
         elif ARROW.search(text):
             self.add(text, *self._sub_context())
@@ -715,7 +756,44 @@ class _Parser:
             self.highlights = src
 
 
+def _blades(soup: BeautifulSoup) -> Tag | None:
+    """The article as Riot lays it out since set 19: one "blade" per section
+    (its title in a ``bladeheader``) holding "character changes", each with
+    an optional title and a rich-text body. Rebuilt as plain headings and
+    bodies, the way older articles are written."""
+    blades = soup.select("section[data-testid=CharacterChanges]")
+    if not blades:
+        return None
+    out = BeautifulSoup("<div></div>", "html.parser")
+    root = out.div
+    intro = soup.select_one("section[data-testid=RichTextPatchNotesBlade] [data-testid=rich-text-html]")
+    if intro is not None:
+        root.append(BeautifulSoup(str(intro), "html.parser"))
+    for blade in blades:
+        header = blade.select_one("[data-testid=bladeheader]")
+        h2 = out.new_tag("h2")
+        h2.string = header.get_text(" ", strip=True) if header else ""
+        root.append(h2)
+        for change in blade.select(".character-change"):
+            title = change.select_one("[data-testid=character-ability-title]")
+            if title is not None and title.get_text(strip=True):
+                h4 = out.new_tag("h4")
+                h4.string = title.get_text(" ", strip=True)
+                root.append(h4)
+            body = change.select_one("[data-testid=character-change-body]")
+            if body is not None:
+                body = BeautifulSoup(str(body), "html.parser")
+                # The blade is the section: its own "TRAITS", "BUG FIXES"... are headings inside it.
+                for heading in body.find_all(["h1", "h2"]):
+                    heading.name = "h3"
+                root.append(body)
+    return root if root.find("li") else None
+
+
 def _container(soup: BeautifulSoup) -> Tag | None:
+    blades = _blades(soup)
+    if blades is not None:
+        return blades
     for selector in ("#patch-notes-container", "[data-testid='rich-text-html']", "article", "main"):
         node = soup.select_one(selector)
         if node and node.find("li"):
@@ -835,6 +913,7 @@ def update_history(config: TftConfig, history: dict, fetcher: Fetcher, log=print
     now = _now()
     result = TftResult(history=history, checked_at=_stamp(now))
     articles: dict[str, Article] = {}
+    others: dict[str, list[Article]] = {}  # the same patch in the other listings' languages
     for url in config.listings:
         try:
             page = fetcher.fetch(url)
@@ -847,7 +926,9 @@ def update_history(config: TftConfig, history: dict, fetcher: Fetcher, log=print
         for article in found:
             if config.min_version and version_key(article.version) < version_key(config.min_version):
                 continue
-            articles.setdefault(article.version, article)
+            first = articles.setdefault(article.version, article)
+            if first is not article and first.locale != article.locale:
+                others.setdefault(article.version, []).append(article)
     if not articles:
         result.errors.append("không tìm thấy bài patch notes nào")
         return result
@@ -872,10 +953,30 @@ def update_history(config: TftConfig, history: dict, fetcher: Fetcher, log=print
         try:
             html = fetcher.fetch(article.url).text
             digest = source_hash(html)
+            # Riot adds mid-patch updates to the English notes days before the
+            # translations: the newest patches read those too.
+            alternates = []
+            for other in others.get(article.version, []) if article.version in recent else []:
+                try:
+                    other_html = fetcher.fetch(other.url).text
+                except Exception as exc:  # the main article is enough
+                    log(f"  {article.version} ({other.locale}): lỗi {exc}")
+                    continue
+                alternates.append((other, other_html))
+                digest += "+" + source_hash(other_html)
             if stored and not reparse and stored.get("source_hash") == digest:
                 continue
             names = _names(config, article, names_cache, fetcher, log, result)
             patch = parse_article(html, article, names, config.sets)
+            for other, other_html in alternates:
+                try:
+                    extra = parse_article(other_html, other, _names(config, other, names_cache, fetcher, log, result), config.sets)
+                except Exception as exc:
+                    log(f"  {article.version} ({other.locale}): lỗi {exc}")
+                    continue
+                added = merge_hotfixes(patch, extra)
+                if added:
+                    log(f"  {article.version}: thêm {', '.join(added)} từ bài {other.locale} (bài {article.locale} chưa có)")
         except Exception as exc:
             result.errors.append(f"{article.version}: {exc}")
             log(f"  {article.version}: lỗi {exc}")

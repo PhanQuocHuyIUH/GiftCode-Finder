@@ -6,7 +6,8 @@ sức mạnh của từng bản cập nhật Đấu Trường Chân Lý, theo t�
 
 **👉 Xem code: https://phanquochuyiuh.github.io/GiftCode-Finder/**
 
-Trang web được chia vùng rõ ràng: phần đầu trang (số code đang dùng được), **Sắp hết hạn** (chỉ
+Giao diện tông xanh dương, có nút ☀/☾ để chuyển sáng/tối (mặc định theo máy, lựa chọn được nhớ trên
+máy đó). Trang web được chia vùng rõ ràng: phần đầu trang (số code đang dùng được), **Sắp hết hạn** (chỉ
 hiện khi có), **Chọn game**, và **Code mới nhất** để bấm chép ngay. Giao diện dùng nền trung tính và
 một màu nhấn; màu khác chỉ xuất hiện khi mang nghĩa (xanh = tăng sức mạnh, đỏ = giảm, vàng = sắp hết
 hạn). Mỗi game có link riêng để lưu ra màn hình chính điện thoại:

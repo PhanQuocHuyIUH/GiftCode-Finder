@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09T22:28:26Z",
+ "updated_at": "2026-12-11T04:02:54Z",
  "patches": [
   {
    "version": "19.1",
@@ -13,17 +13,92 @@
    "highlights": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/324f7ff1edf0e0864b56f4068281aafdbb9af5f8-300x300.png",
    "description": "Đã đến lúc khai màn Nhạc Hội Muôn Màu!",
    "counts": {
-    "buff": 18,
-    "nerf": 15,
-    "adjust": 124,
+    "buff": 39,
+    "nerf": 39,
+    "adjust": 80,
     "new": 0,
-    "removed": 38,
-    "fix": 0
+    "removed": 16,
+    "fix": 97
    },
-   "hotfixes": [],
+   "hotfixes": [
+    {
+     "id": "b",
+     "label": "19.1b",
+     "date": "2026-12-02",
+     "count": 21,
+     "counts": {
+      "buff": 4,
+      "nerf": 4,
+      "adjust": 6,
+      "new": 0,
+      "removed": 0,
+      "fix": 7
+     },
+     "locale": "en-us"
+    },
+    {
+     "id": "c",
+     "label": "19.1c",
+     "date": "2026-12-07",
+     "count": 12,
+     "counts": {
+      "buff": 0,
+      "nerf": 0,
+      "adjust": 0,
+      "new": 0,
+      "removed": 0,
+      "fix": 12
+     },
+     "locale": "en-us"
+    },
+    {
+     "id": "d",
+     "label": "19.1d",
+     "date": "2026-12-08",
+     "count": 47,
+     "counts": {
+      "buff": 17,
+      "nerf": 20,
+      "adjust": 0,
+      "new": 0,
+      "removed": 0,
+      "fix": 10
+     },
+     "locale": "en-us"
+    }
+   ],
    "icons": {
+    "Hình Nhân": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_consumable_trainingdummy.png",
     "Tiệc Cua": "https://raw.communitydragon.org/latest/game/assets/characters/tft9_slime_crab/hud/tft9_slime_crab_square.png",
     "Đồng Minh Của Bụt": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/caretaker_s-chosen-i.png",
+    "Quyền Trượng Thiên Thần": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_archangelsstaff.png",
+    "Huyết Kiếm": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_bloodthirster.png",
+    "Bùa Xanh": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/standard/blue_buff.png",
+    "Vương Miện Hoàng Gia": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_crownguard.png",
+    "Kiếm Tử Thần": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/tft_item_deathblade.png",
+    "Giáp Vai Nguyệt Thần": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_spectralgauntlet.png",
+    "Nỏ Sét": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_ionicspark.png",
+    "Lời Thề Hộ Vệ": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_frozenheart.png",
+    "Mũ Phù Thủy Rabadon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_rabadonsdeathcap.png",
+    "Ngọn Giáo Shojin": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_spearofshojin.png",
+    "Quyền Năng Khổng Lồ": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_titansresolve.png",
+    "Quyền Trượng Thiên Thần Ánh Sáng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_archangelsstaffradiant.png",
+    "Huyết Kiếm Ánh Sáng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_bloodthirsterradiant.png",
+    "Bùa Xanh Ánh Sáng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_bluebuffradiant.png",
+    "Vương Miện Hoàng Gia Ánh Sáng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_crownguardradiant.png",
+    "Kiếm Tử Thần Ánh Sáng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_deathbladeradiant.png",
+    "Giáp Vai Nguyệt Thần Ánh Sáng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_spectralgauntletradiant.png",
+    "Nỏ Sét Ánh Sáng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_ionicsparkradiant.png",
+    "Lời Thề Hộ Vệ Ánh Sáng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_frozenheartradiant.png",
+    "Áo Choàng Thủy Ngân Ánh Sáng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_quicksilverradiant.png",
+    "Mũ Phù Thủy Rabadon Ánh Sáng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_rabadonsdeathcapradiant.png",
+    "Ngọn Giáo Shojin Ánh Sáng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_spearofshojinradiant.png",
+    "Quyền Năng Khổng Lồ Ánh Sáng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_titansresolveradiant.png",
+    "Đá Hắc Hóa": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_blightingjewel.png",
+    "Khế Ước Vĩnh Hằng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft16_artifact_eternalpact.png",
+    "Bùa Thăng Hoa": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/tft11_storyweaveritems/tft11_storyweaver_ascension.png",
+    "Găng Hư Không": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft16_artifact_voidgauntlet.png",
+    "Lưỡng Cực Zhonya": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft4_item_ornnzhonyasparadox.png",
     "Dị Vật Tai Ương": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_forbiddenidol.png",
     "Áo Choàng Thủy Ngân": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_quicksilver.png",
     "Giáp Tay Seeker": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_seekersarmguard.png",
@@ -32,7 +107,6 @@
     "Thép Mạ Vàng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/gildedsteel_ii.png",
     "Cố Gắng Lật Kèo": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/comebackstory_iii.png",
     "Chờ Đợi Xứng Đáng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/worththewait_ii.png",
-    "Kiếm Tử Thần": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/tft_item_deathblade.png",
     "Huy Hiệu Lightshield": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_lightshieldcrest.png",
     "Nam Châm Ma Thuật": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_consumable_itemremover.png",
     "Bất Khuất": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_theindomitable.png",
@@ -40,39 +114,974 @@
     "Chỉ Một Con Đường": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/hardcommit_iii.png",
     "Thức Tỉnh Linh Hồn": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/awakenedsoul_iii.png",
     "Người Bạn Vàng": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/constructacompanion_iii.png",
-    "Hàng Chờ Đấu Đôi": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/duoqueue_ii.png"
+    "Hàng Chờ Đấu Đôi": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/duoqueue_ii.png",
+    "Ionic Spark": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_ionicspark.png",
+    "Pentakill": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/tftevent5yr/5year_traitarmory_pentakill.png",
+    "Illaoi": "https://raw.communitydragon.org/latest/game/assets/ux/tft/championsplashes/tft11_illaoi_square.png",
+    "Garen": "https://raw.communitydragon.org/latest/game/assets/ux/tft/championsplashes/tft11_garen_square.png",
+    "Wukong": "https://raw.communitydragon.org/latest/game/assets/ux/tft/championsplashes/tft11_wukong_square.png",
+    "Yone": "https://raw.communitydragon.org/latest/game/assets/ux/tft/championsplashes/tft11_yone_square.png",
+    "Akali (True Damage)": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_akali/skins/base/images/tft18_akali_splash_tile_2.png",
+    "Aphelios": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_aphelios/skins/base/images/tft18_aphelios_splash_tile_0.png",
+    "Lee Sin": "https://raw.communitydragon.org/latest/game/assets/ux/tft/championsplashes/tft11_leesin_square.png",
+    "Prodigy Emblem": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/traits/spatula/set15/tft15_emblem_prodigy.png",
+    "Hullcrusher": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/ornn_items/tft9_ornnitem_hullbreaker.png",
+    "Bard": "https://raw.communitydragon.org/latest/game/assets/ux/tft/championsplashes/tft11_bard_square.png",
+    "Ahri": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_ahri/skins/base/images/tft18_ahri_splash_tile_27.png",
+    "Kayle": "https://raw.communitydragon.org/latest/game/assets/characters/tft18_kayle/skins/base/images/tft18_kayle_splash_tile_42.png",
+    "Thresh": "https://raw.communitydragon.org/latest/game/assets/ux/tft/championsplashes/tft11_thresh_square.png",
+    "Training Dummy": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_consumable_trainingdummy.png",
+    "Scuttle Party": "https://raw.communitydragon.org/latest/game/assets/characters/tft9_slime_crab/hud/tft9_slime_crab_square.png",
+    "Bloodthirster": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_bloodthirster.png",
+    "Crownguard": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_crownguard.png",
+    "Deathblade": "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/tft_item_deathblade.png",
+    "Evenshroud": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_spectralgauntlet.png",
+    "Spear of Shojin": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_spearofshojin.png",
+    "Blighting Jewel": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_blightingjewel.png",
+    "Eternal Pact": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft16_artifact_eternalpact.png",
+    "Talisman Of Ascension": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_talismanofascension.png",
+    "Void Gauntlet": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft16_artifact_voidgauntlet.png",
+    "Forbidden Idol": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_forbiddenidol.png",
+    "The Indomitable": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_theindomitable.png",
+    "Quicksilver": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_quicksilver.png",
+    "Radiant Bramble Vest": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_bramblevestradiant.png",
+    "Hextech Gunblade": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_hextechgunblade.png",
+    "Investment Strategy I": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/investmentstrategy_ii.png",
+    "Money Hungry": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/moneyhungry1_ii.png",
+    "Gilded Steel": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/gildedsteel_ii.png",
+    "Comeback Story": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/comebackstory_iii.png",
+    "Worth the Wait": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/worththewait_ii.png",
+    "Deadlier Blades": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/deadlierblades_ii.png",
+    "Lightshield Crest": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_lightshieldcrest.png",
+    "Bonus Gifts": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png",
+    "Item Remover": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_consumable_itemremover.png",
+    "Find Your Center": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/findyourcenter_i.png",
+    "Slightly Magic Roll": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/slightlymagicroll_i.png",
+    "Soul Awakening": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/awakenedsoul_iii.png",
+    "Construct a Companion": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/constructacompanion_iii.png",
+    "Duo Queue": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/duoqueue_ii.png"
    },
    "sections": [
     {
-     "title": "Đấu Trường Chân Lý - Bản Cập Nhật 19.1",
+     "title": "MID-PATCH UPDATES",
+     "kind": "other",
+     "mid": true,
+     "notes": [
+      "The Tour goes on! We’re following up with a planned balance patch ahead of Convergence Fest Dec 11th through 13th! So whether you’re with us in Vegas, or at-home on your own pursuit of LP, enjoy a fresh balance pass, some new comps, and with them, new tunes!",
+      "K/DA: K/DA’s first breakpoint is proving to be the enabler of their highest performing comps, accelerating Ahri, Neeko, and their frontliners.",
+      "Illbeats: We’ve seen some very powerful Illbeats (4) boards, especially at elite levels of play, but we’re rarely seeing Illbeats (3) be played. With a little more volume in Illbeats (3) and a dampened (4), we’re hoping the audio is as balanced as Illaoi’s headphones.",
+      "Pentakill and Ionic Spark: Both traits have units that are doing well, but the vertical can use a little push to find success.",
+      "Illaoi: Going Platinum is often a luxury that Illaoi can’t afford, so we’re making it easier. Who knows, maybe one day she can pick up a Record Contract from that Mundo fellow (this is a joke do not contract her with Dr. Mundo).",
+      "Kai’Sa: Kai’Sa is the weakest amongst K/DA. To make sure she doesn’t fall out of relevance with the K/DA nerf, we’re boosting her damage to compensate.",
+      "Garen: Garen's been the focal point of 19.1's best compositions. The added tech of stacking Sterak’s Gages for massive Synthwave shields has put Garen outside the barrel and over the crest of our power levels. Stacking Sterak’s Gage will very-likely still be something you want to do, and you’ll still see massive Synthwave passive shields, but even if you can’t burst that shield down, it’ll come crashing down by itself after 4 seconds.",
+      "Vayne: Vayne’s become one of our most consistent 4-cost carries and a lot of that is due to how hard she is to take down. We’re on the lookout for a way to keep her counter-play in check and we think we’ve (Vayne)spotted an opening with her durability buff on rolling.",
+      "Wukong: While one of the easier unlocks for Gu Feng, Wukong isn’t holding his weight compared to other 4-cost tanks to make him worth investing in.",
+      "Yone: While he’s seen a few boards, it’s largely been to add his Heartsteel bonus. . This change will hopefully allow him to get through tanks faster and help with both Heartsteel and Slay comps.",
+      "Our opening patch proved to have a huge variety of comps and playstyles.However, most boards have been ending with the same few 5 costs. These changes are to push for a diverse end game board, allowing for different units to flourish.",
+      "As fun as a sun-bathing croc diving into the rescue and putting ALL the swimmers in danger is, we’ve got enough Florida-energy in other games at the moment.",
+      "We’re also making Heartsteel Prismatic Tour much easier to achieve so you can see your Bias without struggle.",
+      "The Collector has always been a strong early game item, but with how many of our late-game AD carries utilize it incredibly well (Jhin with his piercing attacks, Jinx with her missile barrages, Vayne with Trickshot, etc), it’s consistently strong throughout the game.",
+      "Prodigy Emblem has become one of the most powerful tank items in the game, super-charging tanks like Amumu and Alistar.",
+      "We’ve got another round of bug fixes to keep this Tour feeling Prismatic.",
+      "Usually we wouldn't patch balance content this quickly as we typically wait for the meta to settle, but since we're already shipping a patch with bug fixes, we wanted to add a few balance changes to address trends we're clearly seeing. We’ve also got more power to patch here with Unreal giving us the ability to change the same piece of content multiple times. So, with that in mind, we’ve got a few balance changes to make sure Prismatic Tour kicks off with the best possible opening weekend meta.",
+      "While the fixes for the following will not roll out with this mid-patch update, we’re working to have them resolved in following updates, ideally during 19.1. There are a few more we’re working on that are expected to have a longer fix timeline, but here’s the short list of what we’re tracking right now:"
+     ],
+     "changes": [
+      {
+       "subject": "Illbeats",
+       "stat": "Number of Decibels",
+       "before": "10/15/18",
+       "after": "10/16/18",
+       "dir": "buff",
+       "kind": "traits",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Illbeats",
+       "stat": "4-Piece Enhanced Bonuses",
+       "before": "65%",
+       "after": "50%",
+       "dir": "nerf",
+       "kind": "traits",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Ionic Spark",
+       "stat": "5-Piece AD/AP",
+       "before": "22%",
+       "after": "25%",
+       "dir": "buff",
+       "kind": "traits",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "K/DA",
+       "stat": "3-Star Level Mana Reduction",
+       "before": "10%",
+       "after": "8%",
+       "dir": "nerf",
+       "kind": "traits",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Pentakill",
+       "stat": "AD/AP",
+       "before": "15/30/35%",
+       "after": "15/35/40%",
+       "dir": "buff",
+       "kind": "traits",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Illaoi",
+       "stat": "Base Fame Per Cast",
+       "before": "2",
+       "after": "3",
+       "dir": "buff",
+       "kind": "items",
+       "group": "2-COST UNITS",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Illaoi",
+       "stat": "Fame Needed",
+       "before": "185",
+       "after": "175",
+       "dir": "nerf",
+       "kind": "items",
+       "group": "2-COST UNITS",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Kai’Sa",
+       "stat": "Ability Damage",
+       "before": "33/50/80 AD",
+       "after": "35/53/85",
+       "dir": "buff",
+       "kind": "other",
+       "group": "3-COST UNITS",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Garen",
+       "stat": "Synthwave Shield Amount",
+       "before": "50% of shielding/healing",
+       "after": "40%",
+       "dir": "nerf",
+       "kind": "items",
+       "group": "4-COST UNITS",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Garen",
+       "stat": "Synthwave Shield Duration",
+       "before": "6s",
+       "after": "4s",
+       "dir": "nerf",
+       "kind": "items",
+       "group": "4-COST UNITS",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Vayne",
+       "stat": "Damage Reduction",
+       "before": "50%",
+       "after": "40%",
+       "dir": "nerf",
+       "kind": "other",
+       "group": "4-COST UNITS",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Wukong",
+       "stat": "Heal",
+       "before": "375/450 AP",
+       "after": "400/500 AP",
+       "dir": "buff",
+       "kind": "items",
+       "group": "4-COST UNITS",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Yone",
+       "stat": "Final Strike Damage (AD or AP)",
+       "before": "200/300",
+       "after": "235/350",
+       "dir": "buff",
+       "kind": "items",
+       "group": "4-COST UNITS",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Yone",
+       "stat": "Heartsteel Bias Armor Penetration",
+       "before": "25%",
+       "after": "30%",
+       "dir": "buff",
+       "kind": "items",
+       "group": "4-COST UNITS",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Akali (True Damage)",
+       "stat": "Single Target Damage",
+       "before": "520/780 AP",
+       "after": "550/835 AP",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "5-COST + UNITS",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Akali (True Damage)",
+       "stat": "In-Ability Durability",
+       "before": "25%",
+       "after": "30%",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "5-COST + UNITS",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Aphelios",
+       "stat": "Mana",
+       "before": "40/180",
+       "after": "50/180",
+       "dir": "nerf",
+       "kind": "champions",
+       "group": "5-COST + UNITS",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Aphelios",
+       "stat": "Chakram Damage",
+       "before": "8/12 AD",
+       "after": "9/14 AD",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "5-COST + UNITS",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Gwen",
+       "stat": "Split Ability Damage",
+       "before": "830/1300 AP",
+       "after": "870/1375 AP",
+       "dir": "buff",
+       "kind": "other",
+       "group": "5-COST + UNITS",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Lee Sin",
+       "stat": "Health",
+       "before": "1200",
+       "after": "1300",
+       "dir": "buff",
+       "kind": "items",
+       "group": "5-COST + UNITS",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Lee Sin",
+       "stat": "Ability Base Damage",
+       "before": "175/280 AD",
+       "after": "200/320 AD",
+       "dir": "buff",
+       "kind": "items",
+       "group": "5-COST + UNITS",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Lee Sin",
+       "stat": "3rd Strike Damage",
+       "before": "250% of Base",
+       "after": "225% of Base",
+       "dir": "nerf",
+       "kind": "items",
+       "group": "5-COST + UNITS",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Mordekaiser",
+       "stat": "Health",
+       "before": "1200",
+       "after": "1250",
+       "dir": "buff",
+       "kind": "other",
+       "group": "5-COST + UNITS",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Mordekaiser",
+       "stat": "Slam Damage",
+       "before": "300/480 AP",
+       "after": "315/500 AP",
+       "dir": "buff",
+       "kind": "other",
+       "group": "5-COST + UNITS",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Smeech",
+       "stat": "AoE Damage",
+       "before": "315/475 AD",
+       "after": "225/350 AD",
+       "dir": "nerf",
+       "kind": "other",
+       "group": "5-COST + UNITS",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Smeech",
+       "stat": "Single Target Damage",
+       "before": "215/325 AD",
+       "after": "200/300 AD",
+       "dir": "nerf",
+       "kind": "other",
+       "group": "5-COST + UNITS",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Twisted Fate",
+       "stat": "4-of-a-kind Cashouts",
+       "before": "2x 4-costs",
+       "after": "1x 4-cost + 1x 3-cost",
+       "dir": "nerf",
+       "kind": "other",
+       "group": "5-COST + UNITS",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Twisted Fate",
+       "stat": "4-of-a-kind Cashouts",
+       "before": "8 gold",
+       "after": "6 gold",
+       "dir": "nerf",
+       "kind": "other",
+       "group": "5-COST + UNITS",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Zeri",
+       "stat": "Ability Armor Penetration",
+       "before": "40%",
+       "after": "35%",
+       "dir": "nerf",
+       "kind": "other",
+       "group": "5-COST + UNITS",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Lifeguard on Duty",
+       "stat": "Passive AD Per Second",
+       "before": "12%",
+       "after": "9%",
+       "dir": "nerf",
+       "kind": "augments",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Heartsteel Prismatic Tour",
+       "stat": "Damage Mitigated Requirement",
+       "before": "150,000",
+       "after": "130,000",
+       "dir": "nerf",
+       "kind": "augments",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Heartsteel Prismatic Tour",
+       "stat": "Physical Damage Required",
+       "before": "175,000",
+       "after": "125,000",
+       "dir": "nerf",
+       "kind": "augments",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Heartsteel Prismatic Tour",
+       "stat": "Magic Damage Required",
+       "before": "100,000",
+       "after": "75,000",
+       "dir": "nerf",
+       "kind": "augments",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Double Up Requirements",
+       "stat": "Damage Mitigated",
+       "before": "300,000",
+       "after": "185,000",
+       "dir": "nerf",
+       "kind": "augments",
+       "group": "Heartsteel Prismatic Tour",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Double Up Requirements",
+       "stat": "Magic Damage Required",
+       "before": "50,000",
+       "after": "100,000",
+       "dir": "buff",
+       "kind": "augments",
+       "group": "Heartsteel Prismatic Tour",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": null,
+       "stat": "The Collector (Artifact) Gold Chance",
+       "before": "33%",
+       "after": "25%",
+       "dir": "nerf",
+       "kind": "items",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Prodigy Emblem",
+       "stat": "Mana Per 1% HP",
+       "before": "10",
+       "after": "15",
+       "dir": "nerf",
+       "kind": "items",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Ghost army Sona now casts properly",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Hullcrusher",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Hullcrusher is no longer deactivated by Beach Pop instruments",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Olaf dying now properly triggers the enemy team’s Pentakill ghoul spawn",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Bard",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Bard meeps are no longer sellable midflight",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Aphelios",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Aphelios can no longer be unlocked by your double up partner for you",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Radiant Titan’s Resolve now properly gives the 30% Max Health upon fully stacking",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Radiant Sterak’s Gage now properly decays over 6 seconds instead of 4 seconds",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Champions equipped with Fishbones will no longer get confused by champions that are untargetable by attacks",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "K’Sante will no longer cause champions to end up in a different hex than they are physically in rare situations where he gets taunted mid cast, causing other champions to bug out and fail to attack anyone",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Fixed an issue where Mad Scientists could sometimes give you both Tiny and Huge buffs on the same champion.",
+       "date": "December 8th",
+       "hotfix": "d"
+      },
+      {
+       "subject": "Ionic Spark",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Ionic Spark Rewards Tracker: Retroactive rewards for the Ionic Spark Rewards tracker bug began rolling out late on December 3rd, completing over the next 24 hours. Players who were unable to claim these rewards due to the bug now can.",
+       "date": "December 7th",
+       "hotfix": "c"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Stuttering Fix: Fixed an issue with stuttering/lag due to log spam",
+       "date": "December 7th",
+       "hotfix": "c"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Nunu can no longer damage things he isn’t supposed to, such as Baron’s instruments.",
+       "date": "December 7th",
+       "hotfix": "c"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Smeech circle damage amount now displays correctly in his tooltip and uses an intended value.",
+       "date": "December 7th",
+       "hotfix": "c"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Gwen’s Graceful Gateway Portal is no longer missing from Loadouts",
+       "date": "December 7th",
+       "hotfix": "c"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Scoreboard ‘swords’ icon indicating potential opponents no longer disappears in rare scenarios",
+       "date": "December 7th",
+       "hotfix": "c"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Certain trait buffs no longer fall off dead champions in situations involving re-itemizing your board",
+       "date": "December 7th",
+       "hotfix": "c"
+      },
+      {
+       "subject": "Lee Sin",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Lee Sin Unlock condition now properly functions into ghost armies",
+       "date": "December 7th",
+       "hotfix": "c"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Players will no longer sometimes receive the incorrect placement when they get Eliminated by the “Scroll of the Beast” quest of Gu Feng",
+       "date": "December 7th",
+       "hotfix": "c"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Double Up: Enemy units no longer occasionally become unkillable when a player reinforces a partner’s board with a specific Augment/Champion combo",
+       "date": "December 7th",
+       "hotfix": "c"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Battlepass level purchasing should now be available",
+       "date": "December 7th",
+       "hotfix": "c"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Fixed bug where certain user preferences and settings were not persisting across sessions.",
+       "date": "December 7th",
+       "hotfix": "c"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "other",
+       "text": "Collab: Reward value lowered on Stage 3/4/5",
+       "group": "BALANCE CHANGES",
+       "date": "December 2nd",
+       "hotfix": "b"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "other",
+       "text": "Collab: Lowered the chance of 3-cost rewards on Stage 3/4",
+       "group": "BALANCE CHANGES",
+       "date": "December 2nd",
+       "hotfix": "b"
+      },
+      {
+       "subject": null,
+       "stat": "Seraphine 3-star Ability Damage",
+       "before": "1240 AP",
+       "after": "1160 AP",
+       "dir": "nerf",
+       "kind": "other",
+       "group": "BALANCE CHANGES",
+       "date": "December 2nd",
+       "hotfix": "b"
+      },
+      {
+       "subject": "Ahri",
+       "stat": "Foxfire Damage",
+       "before": "28/42 AP",
+       "after": "27/40",
+       "dir": "nerf",
+       "kind": "champions",
+       "group": "BALANCE CHANGES",
+       "date": "December 2nd",
+       "hotfix": "b"
+      },
+      {
+       "subject": "Kayle",
+       "stat": "Bonus Ability Damage Per Sword",
+       "before": "42/63 AP",
+       "after": "45/68 AP",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "BALANCE CHANGES",
+       "date": "December 2nd",
+       "hotfix": "b"
+      },
+      {
+       "subject": "Yone",
+       "stat": "% Strikes on Primary Target",
+       "before": "50%",
+       "after": "60%",
+       "dir": "buff",
+       "kind": "items",
+       "group": "BALANCE CHANGES",
+       "date": "December 2nd",
+       "hotfix": "b"
+      },
+      {
+       "subject": "Yone",
+       "stat": "Ability Damage Small Strikes",
+       "before": "40/60 AD/AP",
+       "after": "42/63 AD/AP",
+       "dir": "buff",
+       "kind": "items",
+       "group": "BALANCE CHANGES",
+       "date": "December 2nd",
+       "hotfix": "b"
+      },
+      {
+       "subject": "Yone",
+       "stat": "Primary Target Damage",
+       "before": "185/280 AD/AP",
+       "after": "200/300 AD/AP",
+       "dir": "buff",
+       "kind": "items",
+       "group": "BALANCE CHANGES",
+       "date": "December 2nd",
+       "hotfix": "b"
+      },
+      {
+       "subject": null,
+       "stat": "Sona KDA Mana Regen Per 3",
+       "before": "30",
+       "after": "22",
+       "dir": "nerf",
+       "kind": "other",
+       "group": "BALANCE CHANGES",
+       "date": "December 2nd",
+       "hotfix": "b"
+      },
+      {
+       "subject": null,
+       "stat": "Sona Total Mana",
+       "before": "220",
+       "after": "240",
+       "dir": "nerf",
+       "kind": "other",
+       "group": "BALANCE CHANGES",
+       "date": "December 2nd",
+       "hotfix": "b"
+      },
+      {
+       "subject": "Thresh",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Thresh now correctly captivates enemies with his passive ability",
+       "date": "December 2nd",
+       "hotfix": "b"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Vayne’s empowered attacks no longer visually linger after hitting the target",
+       "date": "December 2nd",
+       "hotfix": "b"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Ghouls no longer visually stutter if stunned while getting to their new hex after being summoned",
+       "date": "December 2nd",
+       "hotfix": "b"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Activating Rock before choosing the Deathbringer augment no longer fails to grant The Infernal Idol the buff until you toggle him.",
+       "date": "December 2nd",
+       "hotfix": "b"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Locke and Briar will no longer target units that are untargetable to attacks with their abilities",
+       "date": "December 2nd",
+       "hotfix": "b"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Locke now deals the correct spell damage in instances where he does not have to dash",
+       "date": "December 2nd",
+       "hotfix": "b"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "VFX leaks have been fixed for several arenas",
+       "date": "December 2nd",
+       "hotfix": "b"
+      },
+      {
+       "subject": "Ionic Spark",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "items",
+       "text": "Ionic Spark Rewards Tracker: With the Ionic Spark Rewards tracker coming online slightly after the store and distribution of compensation (Chibi Ionic Spark Briar) content, we ran into an issue with the tracker not updating with the already distributed content. Progress is now being tracked correctly, and we’re working on ensuring players get Sparks they should have earned retroactively.",
+       "group": "KNOWN ISSUES",
+       "date": "December 2nd",
+       "hotfix": "b"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "other",
+       "text": "Crashes: We’re tracking a GPU related crash on PC affecting a small number of players.",
+       "group": "KNOWN ISSUES",
+       "date": "December 2nd",
+       "hotfix": "b"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "other",
+       "text": "Graphics/Resolution: We’re tracking a few issues with Tactician Previews, exploded vertices, and shaders.",
+       "group": "KNOWN ISSUES",
+       "date": "December 2nd",
+       "hotfix": "b"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "other",
+       "text": "Mobile stuttering: We’ve noticed a few stuttering issues on mobile introduced after our 19.1B patch, these are currently under investigation.",
+       "group": "KNOWN ISSUES",
+       "date": "December 2nd",
+       "hotfix": "b"
+      }
+     ],
+     "locale": "en-us"
+    },
+    {
+     "title": "Tổng quan",
      "kind": "other",
      "mid": false,
      "notes": [
-      "Chào mừng! Cùng khởi động Nhạc Hội Muôn Màu thôi nào! Bản 19.1 đánh dấu sự ra mắt của mùa giải tiếp theo, với 94 Tướng trải rộng trên hơn 20 thể loại âm nhạc, cùng sự trở lại của cơ chế Mở Khóa Tướng. Ngoài mùa giải mới, chúng tôi còn mang đến loạt Nhiệm Vụ Tri Ân Người Chơi để nhận Kỉ Vật Kho Báu và Tướng Tí Nị Thần Thoại, đưa Ping trở lại, nâng cấp màn hình cuối trận và giới thiệu Bộ Sưu Tập Tour Diễn để bạn theo dõi tiến trình của mình xuyên suốt mùa! Trong Ghi Chú Bản Cập Nhật lần này, chúng tôi sẽ chỉ đề cập đến các hệ thống trở lại và những thay đổi hệ thống. Nếu muốn tìm hiểu tổng quan hơn về mùa giải, đừng quên xem Lịch Trình Phát Triển Nhạc Hội Muôn Màu ! Và khi bước vào Nhạc Hội Muôn Màu, nhớ bật nhạc và hiệu ứng âm thanh nhé, bởi mỗi thay đổi trong đội hình của bạn cũng sẽ làm thay đổi cả âm nhạc!",
+      "Chào mừng! Cùng khởi động Nhạc Hội Muôn Màu thôi nào! Bản 19.1 đánh dấu sự ra mắt của mùa giải tiếp theo, với 94 Tướng trải rộng trên hơn 20 thể loại âm nhạc, cùng sự trở lại của cơ chế Mở Khóa Tướng. Ngoài mùa giải mới, chúng tôi còn mang đến loạt Nhiệm Vụ Tri Ân Người Chơi để nhận Kỉ Vật Kho Báu và Tướng Tí Nị Thần Thoại, đưa Ping trở lại, nâng cấp màn hình cuối trận và giới thiệu Bộ Sưu Tập Tour Diễn để bạn theo dõi tiến trình của mình xuyên suốt mùa! Trong Ghi Chú Bản Cập Nhật lần này, chúng tôi sẽ chỉ đề cập đến các hệ thống trở lại và những thay đổi hệ thống. Nếu muốn tìm hiểu tổng quan hơn về mùa giải, đừng quên xem Lịch Trình Phát Triển Nhạc Hội Muôn Màu ! Và khi bước vào Nhạc Hội Muôn Màu, nhớ bật nhạc và hiệu ứng âm thanh nhé, bởi mỗi thay đổi trong đội hình của bạn cũng sẽ làm thay đổi cả âm nhạc!"
+     ],
+     "changes": []
+    },
+    {
+     "title": "NHIỆM VỤ TRI ÂN",
+     "kind": "other",
+     "mid": false,
+     "notes": [
       "Chúng tôi biết quá trình chuyển đổi sang Unreal vẫn còn gặp một vài trục trặc, và rất cảm kích sự kiên nhẫn cũng như ủng hộ của các bạn. Để gửi lời cảm ơn và chào mừng Nhạc Hội Muôn Màu, chúng tôi sẽ giới thiệu một loạt nhiệm vụ đơn giản trong Bản 19.1 với phần thưởng cao cấp hơn thường lệ.",
       "Ngoài ra, chúng tôi biết rằng trong mùa Đại Ngàn Kỳ Bí, một số người chơi đã không có cơ hội sử dụng những vật phẩm trang trí cao cấp yêu thích khi quá trình chuyển đổi vẫn đang diễn ra. Nếu muốn tìm hiểu kỹ hơn về những vấn đề phức tạp trong quá trình chuyển đổi engine, chúng tôi khuyên bạn nên xem bài viết tổng kết Đại Ngàn Kỳ Bí tại đây .",
-      "Với bản cập nhật này, chúng tôi đã chuyển đổi 99% tổng số vật phẩm trang trí sang Unreal. Chúng tôi vẫn cần hoàn tất chuyển đổi một vài Sân Đấu Thần Thoại cuối cùng, đồng thời đảm bảo mọi vật phẩm trong danh mục đều đẹp mắt và mang lại trải nghiệm sử dụng tốt. Vì vậy, chúng tôi sẽ kết thúc quyền sử dụng tạm thời đối với hầu hết các loại vật phẩm trang trí được \"cho mượn\" trong Đại Ngàn Kỳ Bí. Riêng Sân Đấu vẫn sẽ tiếp tục được cho mượn. Ngoài ra, chúng tôi sẽ bổ sung một nhiệm vụ dành cho người chơi sở hữu vật phẩm trang trí từ bậc Thần Thoại trở lên. Nhiệm vụ này sẽ ra mắt vài bản cập nhật sau khi Nhạc Hội Muôn Màu bắt đầu, ngay sau khi chúng tôi hoàn tất chuyển đổi các Sân Đấu Thần Thoại còn lại.",
-      "Khi Nhạc Hội Muôn Màu ra mắt, tất cả người chơi ĐTCL trên thiết bị di động sẽ trải qua một lần sửa chữa tệp game để chuẩn bị cho mùa giải mới. Tùy vào thiết bị của bạn, quá trình này sẽ mất từ 30 giây đến vài phút trước khi tiến hành tải xuống và cài đặt bản cập nhật mới.",
-      "Chúng tôi vừa đăng tải bài viết tổng kết mùa giải như thường lệ, trong đó nhìn lại những thành công và thiếu sót trong thiết kế của mùa trước. Dù các bài viết này thường tập trung vào khía cạnh thiết kế, lần này chúng tôi cũng chia sẻ khá nhiều về những thách thức đã gặp phải và vượt qua trong quá trình chuyển đổi đầy trắc trở sang Unreal. Bạn có thể đọc toàn bộ bài viết tại đây .",
-      "Ping đã trở lại! Giờ bạn có thể xem ai đang ping trên bảng điểm",
-      "Xin giới thiệu Bộ Sưu Tập Tour Diễn: căn phòng của riêng bạn để thỏa sức trang trí trong suốt mùa Nhạc Hội Muôn Màu. Hãy khoe tiến trình của bạn trong mùa giải bằng những món đồ lưu niệm từ các ban nhạc yêu thích. Mở khóa hơn 70 tùy chọn trang trí để tạo nên căn phòng hoàn hảo dành riêng cho thần tượng yêu thích của bạn.",
-      "Cơ Chế Mùa: Quy Tắc Cốt Lõi Của Mở Khóa Tướng",
-      "Các quy tắc cốt lõi của cơ chế Mở Khóa Tướng vẫn không thay đổi kể từ Truyền Thuyết & Huyền Thoại. Nếu chưa từng trải nghiệm cơ chế này hoặc muốn ôn lại đôi chút, hãy đọc tiếp nhé!",
-      "5 Tộc chủ đạo của chúng tôi (các ban nhạc/nhóm nhạc lớn) giờ sẽ có Nhiệm Vụ Tộc/Hệ Kim Cương dưới dạng Nâng Cấp Kim Cương để người chơi theo đuổi các mốc Kim Cương tương ứng. Các mốc Tộc Kim Cương của Heartsteel, K/DA, Pentakill, True Damage và Ionic Spark chỉ có thể đạt được thông qua những nhiệm vụ này.",
-      "Vì Tinh Linh là một cơ chế mùa giải đòi hỏi người chơi phải đầu tư nhiều vàng hơn, chúng tôi đã giảm lượng XP cần thiết để lên cấp 8. Giờ đây, khi Tinh Linh đã thuộc về quá khứ, chúng tôi sẽ đưa lượng XP cần để lên từ cấp 7 lên cấp 8 trở về mức trước mùa Đại Ngàn Kỳ Bí.",
-      "Ai cũng muốn có một khởi đầu thuận lợi, nên việc chỉ nhận được 1 mảnh trang bị ở đầu trận thực sự không mang lại trải nghiệm tốt.",
-      "Những Vòng Đi Chợ toàn tướng 2/3 vàng không thực sự thú vị, nên chúng tôi đã loại bỏ chúng!",
-      "Trước đây, chúng tôi đã giảm sức mạnh của Hình Nhân khi các Nâng Cấp đưa chúng vào sân có phần quá mạnh. Giờ đây, những Nâng Cấp này đã ở mức cân bằng hơn, nên chúng tôi sẽ tăng trở lại lượng máu của Hình Nhân.",
-      "Chúng tôi có một số Kỳ Ngộ mới để khuấy động mỗi trận đấu. Chúng tôi sẽ giữ lại nhiều Kỳ Ngộ từ Đại Ngàn Kỳ Bí vốn mang tính truyền thống hơn của ĐTCL, nên với các Kỳ Ngộ mới lần này, chúng tôi sẽ mạnh tay hơn để mang đến những trải nghiệm thật bùng nổ. Nghe đồn Vòng Kỳ Ngộ Siêu Sao được đặt theo tên bạn đấy...",
-      "Với việc các Tộc/Hệ như Collab có thể tạo ra hộp vật phẩm, chúng tôi sẽ giảm tỷ lệ kích hoạt hiệu ứng của Quà Tặng Thêm từ những hộp vật phẩm không đến từ các vòng PvE.",
-      "Các đơn vị triệu hồi của bạn, chẳng hạn như Hỏa Ngục, giờ cũng có thể nhận chỉ số cộng thêm từ những Nâng Cấp như Tập Chịu Đòn, Giữ Vững Hàng Ngũ và Ôm Tập Thể. Chúng tôi có thể thực hiện điều chỉnh này vì mùa giải hiện không còn Tộc/Hệ nào sở hữu nhiều đơn vị triệu hồi như Thần Rừng nữa.",
-      "Tập Chịu Đòn, Giữ Vững Hàng Ngũ và Ôm Tập Thể giờ áp dụng lên tất cả đơn vị đồng minh, thay vì chỉ các tướng.",
-      "Các Nâng Cấp sau giờ sẽ hiển thị tên tướng được nhận từ hiệu ứng của chúng:",
-      "Chúng tôi sẽ làm lại một số trang bị chủ đạo để chúng phát huy rõ nét hơn bản sắc riêng trong lối chơi. Huyết Kiếm giờ sẽ cho NHIỀU Hút Máu Toàn Phần hơn nữa, Bùa Xanh giờ gần như hoàn toàn tập trung vào Năng Lượng, Vương Miện Hoàng Gia giờ bảo vệ tốt hơn (và cũng ra dáng vương miện hơn), Mũ Phù Thủy Rabadon và Kiếm Tử Thần giờ lần lượt tăng SMPT và SMCK nhận được từ mọi nguồn (để tiễn thêm nhiều kẻ địch lên bảng đếm số), còn Quyền Năng Khổng Lồ giờ sẽ thực sự biến bạn thành người khổng lồ (nhờ lượng máu cộng thêm). Một lưu ý về Quyền Năng Khổng Lồ: trang bị này giờ phù hợp hơn với các tướng chống chịu và là lựa chọn tốt nhất nếu bạn muốn ghép một trang bị phòng thủ từ Cung Gỗ.",
-      "Quyền Trượng Thiên Thần Ánh Sáng",
-      "Một mùa mới luôn có vô vàn điều để khám phá! May mắn là chúng tôi có rất nhiều người bạn sẵn sàng trợ giúp với những thứ như hướng dẫn đội hình, bảng thông tin tổng hợp đẹp mắt và nhiều thứ khác!",
-      "Dù chúng tôi vẫn sẽ liệt kê các bản sửa lỗi của phiên bản này tại đây, đừng quên truy cập trang web Follow the Fix (FTF) để xem tổng quan đầy đủ hơn về các bản sửa lỗi, cải thiện trải nghiệm, tiến trình chuyển đổi vật phẩm trang trí và nhiều nội dung khác dự kiến triển khai trong bản này, bản tiếp theo và xa hơn nữa.",
-      "202 Vật Phẩm Trang Trí sẽ được đưa trở lại trong bản cập nhật này."
+      "Với bản cập nhật này, chúng tôi đã chuyển đổi 99% tổng số vật phẩm trang trí sang Unreal. Chúng tôi vẫn cần hoàn tất chuyển đổi một vài Sân Đấu Thần Thoại cuối cùng, đồng thời đảm bảo mọi vật phẩm trong danh mục đều đẹp mắt và mang lại trải nghiệm sử dụng tốt. Vì vậy, chúng tôi sẽ kết thúc quyền sử dụng tạm thời đối với hầu hết các loại vật phẩm trang trí được \"cho mượn\" trong Đại Ngàn Kỳ Bí. Riêng Sân Đấu vẫn sẽ tiếp tục được cho mượn. Ngoài ra, chúng tôi sẽ bổ sung một nhiệm vụ dành cho người chơi sở hữu vật phẩm trang trí từ bậc Thần Thoại trở lên. Nhiệm vụ này sẽ ra mắt vài bản cập nhật sau khi Nhạc Hội Muôn Màu bắt đầu, ngay sau khi chúng tôi hoàn tất chuyển đổi các Sân Đấu Thần Thoại còn lại."
      ],
      "changes": [
       {
@@ -129,6 +1138,67 @@
        "dir": "adjust",
        "kind": "other",
        "text": "Cùng thời điểm đó, chúng tôi cũng sẽ ra mắt Châu Báu đặc biệt \"Tuyển Tập Đình Đám\" trong Xứ Sở Kho Báu, quy tụ một số vật phẩm trang trí được yêu thích nhất của ĐTCL. Thông tin chi tiết sẽ được chia sẻ trong một bản cập nhật sắp tới!"
+      }
+     ]
+    },
+    {
+     "title": "CẬP NHẬT PHIÊN BẢN THIẾT BỊ DI ĐỘNG",
+     "kind": "other",
+     "mid": false,
+     "notes": [
+      "Khi Nhạc Hội Muôn Màu ra mắt, tất cả người chơi ĐTCL trên thiết bị di động sẽ trải qua một lần sửa chữa tệp game để chuẩn bị cho mùa giải mới. Tùy vào thiết bị của bạn, quá trình này sẽ mất từ 30 giây đến vài phút trước khi tiến hành tải xuống và cài đặt bản cập nhật mới."
+     ],
+     "changes": []
+    },
+    {
+     "title": "/ĐNPT ĐTCL: NHÌN LẠI ĐẠI NGÀN KỲ BÍ",
+     "kind": "other",
+     "mid": false,
+     "notes": [
+      "Chúng tôi vừa đăng tải bài viết tổng kết mùa giải như thường lệ, trong đó nhìn lại những thành công và thiếu sót trong thiết kế của mùa trước. Dù các bài viết này thường tập trung vào khía cạnh thiết kế, lần này chúng tôi cũng chia sẻ khá nhiều về những thách thức đã gặp phải và vượt qua trong quá trình chuyển đổi đầy trắc trở sang Unreal. Bạn có thể đọc toàn bộ bài viết tại đây ."
+     ],
+     "changes": []
+    },
+    {
+     "title": "PING",
+     "kind": "other",
+     "mid": false,
+     "notes": [
+      "Ping đã trở lại! Giờ bạn có thể xem ai đang ping trên bảng điểm"
+     ],
+     "changes": []
+    },
+    {
+     "title": "BỘ SƯU TẬP TOUR DIỄN",
+     "kind": "other",
+     "mid": false,
+     "notes": [
+      "Xin giới thiệu Bộ Sưu Tập Tour Diễn: căn phòng của riêng bạn để thỏa sức trang trí trong suốt mùa Nhạc Hội Muôn Màu. Hãy khoe tiến trình của bạn trong mùa giải bằng những món đồ lưu niệm từ các ban nhạc yêu thích. Mở khóa hơn 70 tùy chọn trang trí để tạo nên căn phòng hoàn hảo dành riêng cho thần tượng yêu thích của bạn."
+     ],
+     "changes": []
+    },
+    {
+     "title": "THAY ĐỔI VỀ HỆ THỐNG",
+     "kind": "mechanics",
+     "mid": false,
+     "notes": [
+      "Các quy tắc cốt lõi của cơ chế Mở Khóa Tướng vẫn không thay đổi kể từ Truyền Thuyết & Huyền Thoại. Nếu chưa từng trải nghiệm cơ chế này hoặc muốn ôn lại đôi chút, hãy đọc tiếp nhé!",
+      "5 Tộc chủ đạo của chúng tôi (các ban nhạc/nhóm nhạc lớn) giờ sẽ có Nhiệm Vụ Tộc/Hệ Kim Cương dưới dạng Nâng Cấp Kim Cương để người chơi theo đuổi các mốc Kim Cương tương ứng. Các mốc Tộc Kim Cương của Heartsteel, K/DA, Pentakill, True Damage và Ionic Spark chỉ có thể đạt được thông qua những nhiệm vụ này.",
+      "Vì Tinh Linh là một cơ chế mùa giải đòi hỏi người chơi phải đầu tư nhiều vàng hơn, chúng tôi đã giảm lượng XP cần thiết để lên cấp 8. Giờ đây, khi Tinh Linh đã thuộc về quá khứ, chúng tôi sẽ đưa lượng XP cần để lên từ cấp 7 lên cấp 8 trở về mức trước mùa Đại Ngàn Kỳ Bí.",
+      "Ai cũng muốn có một khởi đầu thuận lợi, nên việc chỉ nhận được 1 mảnh trang bị ở đầu trận thực sự không mang lại trải nghiệm tốt.",
+      "Những Vòng Đi Chợ toàn tướng 2/3 vàng không thực sự thú vị, nên chúng tôi đã loại bỏ chúng!",
+      "Trước đây, chúng tôi đã giảm sức mạnh của Hình Nhân khi các Nâng Cấp đưa chúng vào sân có phần quá mạnh. Giờ đây, những Nâng Cấp này đã ở mức cân bằng hơn, nên chúng tôi sẽ tăng trở lại lượng máu của Hình Nhân."
+     ],
+     "changes": [
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Trong Nhạc Hội Muôn Màu, một số tướng cần được mở khóa trước khi có thể xuất hiện trong cửa hàng của bạn.",
+       "group": "Cơ Chế Mùa: Quy Tắc Cốt Lõi Của Mở Khóa Tướng"
       },
       {
        "subject": null,
@@ -136,8 +1206,9 @@
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "other",
-       "text": "Trong Nhạc Hội Muôn Màu, một số tướng cần được mở khóa trước khi có thể xuất hiện trong cửa hàng của bạn."
+       "kind": "mechanics",
+       "text": "Điều kiện mở khóa sẽ khác nhau tùy theo từng tướng: một số yêu cầu bạn ghép vài trang bị cho một tướng nhất định, tăng tổng số sao của các tướng thuộc một Tộc/Hệ nhất định trên sân, trong khi số khác đòi hỏi bạn đáp ứng những điều kiện cụ thể và phức tạp hơn.",
+       "group": "Cơ Chế Mùa: Quy Tắc Cốt Lõi Của Mở Khóa Tướng"
       },
       {
        "subject": null,
@@ -145,8 +1216,9 @@
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "other",
-       "text": "Điều kiện mở khóa sẽ khác nhau tùy theo từng tướng: một số yêu cầu bạn ghép vài trang bị cho một tướng nhất định, tăng tổng số sao của các tướng thuộc một Tộc/Hệ nhất định trên sân, trong khi số khác đòi hỏi bạn đáp ứng những điều kiện cụ thể và phức tạp hơn."
+       "kind": "mechanics",
+       "text": "Sau khi được mở khóa, tướng sẽ xuất hiện ở ô ngoài cùng bên phải trong cửa hàng của bạn ở lần làm mới tiếp theo.",
+       "group": "Cơ Chế Mùa: Quy Tắc Cốt Lõi Của Mở Khóa Tướng"
       },
       {
        "subject": null,
@@ -154,8 +1226,9 @@
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "other",
-       "text": "Sau khi được mở khóa, tướng sẽ xuất hiện ở ô ngoài cùng bên phải trong cửa hàng của bạn ở lần làm mới tiếp theo."
+       "kind": "mechanics",
+       "text": "Tướng Đã Mở Khóa sẽ có cùng số lượng bản sao như các tướng khác cùng bậc. Lưu ý rằng các tướng trên 5 vàng vẫn được tính là Huyền Thoại (khung vàng trong cửa hàng) và có số lượng bản sao tương tự (9 với tướng Huyền Thoại).",
+       "group": "Cơ Chế Mùa: Quy Tắc Cốt Lõi Của Mở Khóa Tướng"
       },
       {
        "subject": null,
@@ -163,8 +1236,9 @@
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "other",
-       "text": "Tướng Đã Mở Khóa sẽ có cùng số lượng bản sao như các tướng khác cùng bậc. Lưu ý rằng các tướng trên 5 vàng vẫn được tính là Huyền Thoại (khung vàng trong cửa hàng) và có số lượng bản sao tương tự (9 với tướng Huyền Thoại)."
+       "kind": "mechanics",
+       "text": "Nếu nhiều người chơi cùng mở khóa một tướng, họ sẽ mua các bản sao của tướng đó từ cùng một bể tướng chung.",
+       "group": "Cơ Chế Mùa: Quy Tắc Cốt Lõi Của Mở Khóa Tướng"
       },
       {
        "subject": null,
@@ -172,8 +1246,9 @@
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "other",
-       "text": "Nếu nhiều người chơi cùng mở khóa một tướng, họ sẽ mua các bản sao của tướng đó từ cùng một bể tướng chung."
+       "kind": "mechanics",
+       "text": "Nếu bạn mở khóa một tướng nhưng không có bản sao tướng đó trên bàn đấu/hàng chờ của mình, bạn sẽ ít thấy tướng đó hơn. Nếu bạn tiếp tục không mua và cũng không đặt tướng này trên bàn đấu hoặc hàng chờ, tần suất xuất hiện của tướng đó sẽ tiếp tục giảm, xuống tối thiểu bằng 20% tỉ lệ xuất hiện thông thường. Việc này sẽ giúp cửa hàng của bạn tập trung vào các tướng bạn muốn triển khai. Nếu sau đó bạn mua tướng từng bị bỏ qua này trong cửa hàng, tỷ lệ xuất hiện của tướng sẽ trở lại mức bình thường.",
+       "group": "Cơ Chế Mùa: Quy Tắc Cốt Lõi Của Mở Khóa Tướng"
       },
       {
        "subject": null,
@@ -181,8 +1256,9 @@
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "other",
-       "text": "Nếu bạn mở khóa một tướng nhưng không có bản sao tướng đó trên bàn đấu/hàng chờ của mình, bạn sẽ ít thấy tướng đó hơn. Nếu bạn tiếp tục không mua và cũng không đặt tướng này trên bàn đấu hoặc hàng chờ, tần suất xuất hiện của tướng đó sẽ tiếp tục giảm, xuống tối thiểu bằng 20% tỉ lệ xuất hiện thông thường. Việc này sẽ giúp cửa hàng của bạn tập trung vào các tướng bạn muốn triển khai. Nếu sau đó bạn mua tướng từng bị bỏ qua này trong cửa hàng, tỷ lệ xuất hiện của tướng sẽ trở lại mức bình thường."
+       "kind": "mechanics",
+       "text": "Nếu bạn bán một tướng Mở Khóa, bản sao đó sẽ được trả về bể tướng chung của tướng này.",
+       "group": "Cơ Chế Mùa: Quy Tắc Cốt Lõi Của Mở Khóa Tướng"
       },
       {
        "subject": null,
@@ -190,25 +1266,17 @@
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "other",
-       "text": "Nếu bạn bán một tướng Mở Khóa, bản sao đó sẽ được trả về bể tướng chung của tướng này."
+       "kind": "mechanics",
+       "text": "Đối với các tướng Mở Khóa 4 và 5 vàng: Nếu chỉ có một số ít người chơi mở khóa tướng đó, tỷ lệ xuất hiện của tướng sẽ giảm sau khi bạn sở hữu 3 bản sao. Điều này nhằm đảm bảo độ khó khi nâng các tướng này lên 3 sao tương đương với các tướng thông thường. Lưu ý, khi có 4 người chơi mở khóa cùng một tướng, tỷ lệ xuất hiện sẽ trở lại mức bình thường vì đã có đủ sự cạnh tranh trong bể tướng.",
+       "group": "Cơ Chế Mùa: Quy Tắc Cốt Lõi Của Mở Khóa Tướng"
       },
       {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Đối với các tướng Mở Khóa 4 và 5 vàng: Nếu chỉ có một số ít người chơi mở khóa tướng đó, tỷ lệ xuất hiện của tướng sẽ giảm sau khi bạn sở hữu 3 bản sao. Điều này nhằm đảm bảo độ khó khi nâng các tướng này lên 3 sao tương đương với các tướng thông thường. Lưu ý, khi có 4 người chơi mở khóa cùng một tướng, tỷ lệ xuất hiện sẽ trở lại mức bình thường vì đã có đủ sự cạnh tranh trong bể tướng."
-      },
-      {
-       "subject": null,
+       "subject": "XP Mỗi Cấp",
        "stat": "Giá XP từ cấp 7 lên cấp 8",
        "before": "56",
        "after": "60",
        "dir": "nerf",
-       "kind": "other"
+       "kind": "mechanics"
       },
       {
        "subject": null,
@@ -216,51 +1284,67 @@
        "before": null,
        "after": null,
        "dir": "removed",
-       "kind": "other",
+       "kind": "mechanics",
        "text": "- Loại bỏ các khởi đầu chỉ nhận được 1 mảnh trang bị từ lính ở giai đoạn 1"
       },
       {
-       "subject": null,
+       "subject": "Vòng Đi Chợ",
        "stat": null,
        "before": null,
        "after": null,
        "dir": "removed",
-       "kind": "other",
+       "kind": "mechanics",
        "text": "Giai Đoạn 2 - Loại bỏ Vòng Đi Chợ toàn tướng 2 vàng"
       },
       {
-       "subject": null,
+       "subject": "Vòng Đi Chợ",
        "stat": null,
        "before": null,
        "after": null,
        "dir": "removed",
-       "kind": "other",
+       "kind": "mechanics",
        "text": "Giai Đoạn 3 - Loại bỏ Vòng Đi Chợ toàn tướng 3 vàng"
       },
       {
-       "subject": null,
+       "subject": "Vòng Đi Chợ",
        "stat": null,
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "other",
+       "kind": "mechanics",
        "text": "Giai Đoạn 4 trở đi - Giảm tỷ lệ xuất hiện Vòng Đi Chợ \"Nhiều Tướng 5 Vàng Hơn\""
       },
       {
-       "subject": null,
+       "subject": "Hình Nhân",
        "stat": "Máu",
        "before": "550",
        "after": "650",
        "dir": "buff",
-       "kind": "other"
-      },
+       "kind": "items"
+      }
+     ]
+    },
+    {
+     "title": "THAY ĐỔI LỚN",
+     "kind": "mechanics",
+     "mid": false,
+     "notes": [
+      "Chúng tôi có một số Kỳ Ngộ mới để khuấy động mỗi trận đấu. Chúng tôi sẽ giữ lại nhiều Kỳ Ngộ từ Đại Ngàn Kỳ Bí vốn mang tính truyền thống hơn của ĐTCL, nên với các Kỳ Ngộ mới lần này, chúng tôi sẽ mạnh tay hơn để mang đến những trải nghiệm thật bùng nổ. Nghe đồn Vòng Kỳ Ngộ Siêu Sao được đặt theo tên bạn đấy...",
+      "Với việc các Tộc/Hệ như Collab có thể tạo ra hộp vật phẩm, chúng tôi sẽ giảm tỷ lệ kích hoạt hiệu ứng của Quà Tặng Thêm từ những hộp vật phẩm không đến từ các vòng PvE.",
+      "Các đơn vị triệu hồi của bạn, chẳng hạn như Hỏa Ngục, giờ cũng có thể nhận chỉ số cộng thêm từ những Nâng Cấp như Tập Chịu Đòn, Giữ Vững Hàng Ngũ và Ôm Tập Thể. Chúng tôi có thể thực hiện điều chỉnh này vì mùa giải hiện không còn Tộc/Hệ nào sở hữu nhiều đơn vị triệu hồi như Thần Rừng nữa.",
+      "Tập Chịu Đòn, Giữ Vững Hàng Ngũ và Ôm Tập Thể giờ áp dụng lên tất cả đơn vị đồng minh, thay vì chỉ các tướng.",
+      "Các Nâng Cấp sau giờ sẽ hiển thị tên tướng được nhận từ hiệu ứng của chúng:",
+      "Chúng tôi sẽ làm lại một số trang bị chủ đạo để chúng phát huy rõ nét hơn bản sắc riêng trong lối chơi. Huyết Kiếm giờ sẽ cho NHIỀU Hút Máu Toàn Phần hơn nữa, Bùa Xanh giờ gần như hoàn toàn tập trung vào Năng Lượng, Vương Miện Hoàng Gia giờ bảo vệ tốt hơn (và cũng ra dáng vương miện hơn), Mũ Phù Thủy Rabadon và Kiếm Tử Thần giờ lần lượt tăng SMPT và SMCK nhận được từ mọi nguồn (để tiễn thêm nhiều kẻ địch lên bảng đếm số), còn Quyền Năng Khổng Lồ giờ sẽ thực sự biến bạn thành người khổng lồ (nhờ lượng máu cộng thêm). Một lưu ý về Quyền Năng Khổng Lồ: trang bị này giờ phù hợp hơn với các tướng chống chịu và là lựa chọn tốt nhất nếu bạn muốn ghép một trang bị phòng thủ từ Cung Gỗ.",
+      "Một mùa mới luôn có vô vàn điều để khám phá! May mắn là chúng tôi có rất nhiều người bạn sẵn sàng trợ giúp với những thứ như hướng dẫn đội hình, bảng thông tin tổng hợp đẹp mắt và nhiều thứ khác!"
+     ],
+     "changes": [
       {
        "subject": "Đổi Nhịp",
        "stat": null,
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "other",
+       "kind": "mechanics",
        "text": "Nhận một quả cầu chứa phần thưởng mạnh mẽ khi còn 40 máu người chơi.",
        "group": "Vòng Kỳ Ngộ Khai Cuộc Mới"
       },
@@ -270,7 +1354,7 @@
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "other",
+       "kind": "mechanics",
        "text": "Tất cả các Nâng Cấp nhận được trong trận này sẽ ở bậc kim cương. Nhận 3 thành viên Nhạc Hội Muôn Màu 1 vàng.",
        "group": "Vòng Kỳ Ngộ Khai Cuộc Mới"
       },
@@ -280,7 +1364,7 @@
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "other",
+       "kind": "mechanics",
        "text": "Ở vòng 3-5, tất cả người chơi nhận 1 Rương Trang Bị Ánh Sáng May Mắn.",
        "group": "Vòng Kỳ Ngộ Khai Cuộc Mới"
       },
@@ -290,7 +1374,7 @@
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "other",
+       "kind": "mechanics",
        "text": "Nhận 1 tướng 5 vàng mang theo trang bị đề xuất, nhưng không thể triển khai tướng này cho đến Vòng 4-6.",
        "group": "Vòng Kỳ Ngộ Khai Cuộc Mới"
       },
@@ -300,7 +1384,7 @@
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "other",
+       "kind": "mechanics",
        "text": "Nhận thêm 1 bản sao của tướng khởi đầu sau mỗi 2 vòng giao tranh.",
        "group": "Vòng Kỳ Ngộ Khai Cuộc Mới"
       },
@@ -310,7 +1394,7 @@
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "other",
+       "kind": "mechanics",
        "text": "Các Nâng Cấp trong trận này lần lượt thuộc bậc Bạc, Vàng và Kim Cương.",
        "group": "Vòng Kỳ Ngộ Trở Lại"
       },
@@ -320,7 +1404,7 @@
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "other",
+       "kind": "mechanics",
        "text": "Sau 2 vòng đi chợ đầu tiên, Gwen sẽ tặng cho người chơi 1 trang bị thành phần và 1 chiếc kéo đặc biệt.",
        "group": "Vòng Kỳ Ngộ Trở Lại"
       },
@@ -340,7 +1424,7 @@
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "other",
+       "kind": "mechanics",
        "text": "Không Có Vòng Kỳ Ngộ",
        "group": "Vòng kỳ ngộ bị loại bỏ"
       },
@@ -350,7 +1434,7 @@
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "other",
+       "kind": "mechanics",
        "text": "Giờ trao 2 trang bị hoàn chỉnh ngẫu nhiên và 2 búa rèn ở vòng 3-3.",
        "group": "Điều chỉnh vòng kỳ ngộ"
       },
@@ -360,8 +1444,7 @@
        "before": "Vàng 22",
        "after": "24",
        "dir": "buff",
-       "kind": "other",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "augments"
       },
       {
        "subject": null,
@@ -369,8 +1452,7 @@
        "before": "Tỉ lệ kích hoạt 25%",
        "after": "35%",
        "dir": "buff",
-       "kind": "other",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "augments"
       },
       {
        "subject": null,
@@ -378,9 +1460,8 @@
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "other",
-       "text": "Các hộp vật phẩm không đến từ vòng PvE giờ có tỷ lệ rơi thêm hộp vật phẩm thấp hơn.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "augments",
+       "text": "Các hộp vật phẩm không đến từ vòng PvE giờ có tỷ lệ rơi thêm hộp vật phẩm thấp hơn."
       },
       {
        "subject": null,
@@ -388,9 +1469,8 @@
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "other",
-       "text": "Thay đổi này sẽ được cập nhật vào mô tả trong Phiên Bản 19.2.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "augments",
+       "text": "Thay đổi này sẽ được cập nhật vào mô tả trong Phiên Bản 19.2."
       },
       {
        "subject": null,
@@ -398,8 +1478,7 @@
        "before": "Tất cả các chỉ số 25",
        "after": "30",
        "dir": "buff",
-       "kind": "other",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "augments"
       },
       {
        "subject": null,
@@ -407,8 +1486,7 @@
        "before": "Máu mỗi ấn 30",
        "after": "18",
        "dir": "nerf",
-       "kind": "other",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "augments"
       },
       {
        "subject": null,
@@ -416,8 +1494,7 @@
        "before": "Tỉ lệ rớt 40%",
        "after": "45%",
        "dir": "buff",
-       "kind": "other",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "augments"
       },
       {
        "subject": null,
@@ -425,9 +1502,8 @@
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "other",
-       "text": "Các tướng giờ sẽ được biến đổi sớm hơn",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "augments",
+       "text": "Các tướng giờ sẽ được biến đổi sớm hơn"
       },
       {
        "subject": null,
@@ -435,9 +1511,8 @@
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "other",
-       "text": "Giờ trao trang bị thứ hai sau 1 vòng đấu.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "augments",
+       "text": "Giờ trao trang bị thứ hai sau 1 vòng đấu."
       },
       {
        "subject": null,
@@ -445,9 +1520,8 @@
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "other",
-       "text": "Giờ trao trang bị thứ hai sau 1 vòng đấu.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "augments",
+       "text": "Giờ trao trang bị thứ hai sau 1 vòng đấu."
       },
       {
        "subject": null,
@@ -455,8 +1529,7 @@
        "before": "12%",
        "after": "10%",
        "dir": "nerf",
-       "kind": "other",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "augments"
       },
       {
        "subject": null,
@@ -464,8 +1537,7 @@
        "before": "9%",
        "after": "8%",
        "dir": "nerf",
-       "kind": "other",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "augments"
       },
       {
        "subject": null,
@@ -473,9 +1545,8 @@
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "other",
-       "text": "Giờ hiển thị đúng hiệu ứng hình ảnh khi hồi máu",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "augments",
+       "text": "Giờ hiển thị đúng hiệu ứng hình ảnh khi hồi máu"
       },
       {
        "subject": null,
@@ -483,9 +1554,8 @@
        "before": null,
        "after": null,
        "dir": "removed",
-       "kind": "other",
-       "text": "Loại bỏ mốc 10, 11 và 12",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "augments",
+       "text": "Loại bỏ mốc 10, 11 và 12"
       },
       {
        "subject": "phần thưởng 9 tướng",
@@ -493,8 +1563,7 @@
        "before": "2x tướng 5 vàng, 2 vàng",
        "after": "3x tướng 5 vàng, 20 vàng, Rương Trang Bị May Mắn",
        "dir": "buff",
-       "kind": "other",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "augments"
       },
       {
        "subject": "phần thưởng 13 mảnh",
@@ -502,8 +1571,7 @@
        "before": "8 vàng, nam châm ma thuật, 4 mảnh trang bị",
        "after": "Găng Đạo Tặc Ánh Sáng, máy nhân bản tướng, 30 vàng, nam châm ma thuật",
        "dir": "buff",
-       "kind": "other",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "augments"
       },
       {
        "subject": null,
@@ -511,9 +1579,8 @@
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "other",
-       "text": "Đã cập nhật mô tả để làm rõ rằng hiệu ứng không bị giới hạn một lần trên mỗi tướng",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "augments",
+       "text": "Đã cập nhật mô tả để làm rõ rằng hiệu ứng không bị giới hạn một lần trên mỗi tướng"
       },
       {
        "subject": null,
@@ -521,8 +1588,7 @@
        "before": "SMCK/SMPT 1,5/2,5/4",
        "after": "1/2/3,5",
        "dir": "nerf",
-       "kind": "other",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "augments"
       },
       {
        "subject": null,
@@ -530,8 +1596,7 @@
        "before": "Kháng Phép 1,5/2/3,5",
        "after": "1,5/2/3",
        "dir": "nerf",
-       "kind": "other",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "augments"
       },
       {
        "subject": "Đồng Minh Của Bụt",
@@ -540,888 +1605,126 @@
        "after": null,
        "dir": "adjust",
        "kind": "augments",
-       "text": "Đồng Minh Của Bụt, Ép Bốn",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "text": "Đồng Minh Của Bụt, Ép Bốn"
       },
       {
-       "subject": null,
+       "subject": "Quyền Trượng Thiên Thần",
        "stat": null,
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "other",
-       "text": "Đã xóa cụm \"Bắt Đầu Giao Tranh:\" khỏi mô tả để làm rõ rằng trang bị vẫn có thể tích lũy SMPT ngay cả khi được trang bị sau khi giao tranh bắt đầu.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "items",
+       "text": "Đã xóa cụm \"Bắt Đầu Giao Tranh:\" khỏi mô tả để làm rõ rằng trang bị vẫn có thể tích lũy SMPT ngay cả khi được trang bị sau khi giao tranh bắt đầu."
       },
       {
-       "subject": null,
+       "subject": "Huyết Kiếm",
        "stat": null,
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "other",
-       "text": "Giờ cho tướng sở hữu thêm 15% Hút Máu Toàn Phần sau khi lá chắn được kích hoạt.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "items",
+       "text": "Giờ cho tướng sở hữu thêm 15% Hút Máu Toàn Phần sau khi lá chắn được kích hoạt."
       },
       {
-       "subject": null,
+       "subject": "Huyết Kiếm",
        "stat": "SMCK/SMPT",
        "before": "18%",
        "after": "15%",
        "dir": "nerf",
-       "kind": "other",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "items"
       },
       {
-       "subject": null,
+       "subject": "Huyết Kiếm",
        "stat": "Tỉ Lệ Máu Của Lá Chắn",
        "before": "30%",
        "after": "25%",
        "dir": "nerf",
-       "kind": "other",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "items"
       },
       {
-       "subject": null,
+       "subject": "Bùa Xanh",
        "stat": null,
        "before": null,
        "after": null,
        "dir": "removed",
-       "kind": "other",
-       "text": "Hiệu ứng không còn tăng SMCK và SMPT nhận được từ mọi nguồn.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "items",
+       "text": "Hiệu ứng không còn tăng SMCK và SMPT nhận được từ mọi nguồn."
       },
       {
-       "subject": null,
+       "subject": "Bùa Xanh",
        "stat": null,
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "other",
-       "text": "Giờ cho 10 năng lượng khi bắt đầu giao tranh.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "items",
+       "text": "Giờ cho 10 năng lượng khi bắt đầu giao tranh."
       },
       {
-       "subject": null,
+       "subject": "Bùa Xanh",
        "stat": "Hồi Năng Lượng",
        "before": "5",
        "after": "6",
        "dir": "buff",
-       "kind": "other",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "items"
       },
       {
-       "subject": null,
+       "subject": "Vương Miện Hoàng Gia",
        "stat": null,
        "before": null,
        "after": null,
        "dir": "removed",
-       "kind": "other",
-       "text": "Không còn cho SMPT cộng thêm khi lá chắn hết hiệu lực.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "items",
+       "text": "Không còn cho SMPT cộng thêm khi lá chắn hết hiệu lực."
       },
       {
-       "subject": null,
+       "subject": "Vương Miện Hoàng Gia",
        "stat": "Máu",
        "before": "100",
        "after": "150",
        "dir": "buff",
-       "kind": "other",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "items"
       },
       {
-       "subject": null,
+       "subject": "Vương Miện Hoàng Gia",
        "stat": null,
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "other",
-       "text": "Giờ tăng 20% hiệu quả hồi máu và tạo lá chắn từ mọi nguồn.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "items",
+       "text": "Giờ tăng 20% hiệu quả hồi máu và tạo lá chắn từ mọi nguồn."
       },
       {
-       "subject": null,
+       "subject": "Vương Miện Hoàng Gia",
        "stat": "SMPT",
        "before": "20",
        "after": "10",
        "dir": "nerf",
-       "kind": "other",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "items"
       },
       {
-       "subject": null,
+       "subject": "Vương Miện Hoàng Gia",
        "stat": "Tỉ Lệ Máu Của Lá Chắn",
        "before": "25%",
        "after": "20%",
        "dir": "nerf",
-       "kind": "other",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "items"
       },
       {
-       "subject": null,
+       "subject": "Kiếm Tử Thần",
        "stat": "SMCK",
        "before": "55%",
        "after": "60%",
        "dir": "buff",
-       "kind": "other",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "items"
       },
       {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "removed",
-       "kind": "other",
-       "text": "Không còn cho Khuếch Đại Sát Thương.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Giờ sẽ cho thêm 15% SMCK từ mọi nguồn.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Thời lượng hiệu ứng tăng giáp và kháng phép giờ được tính từ thời điểm bắt đầu giao tranh, bất kể trang bị đã được trang bị hay chưa.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": "Máu",
-       "before": "250",
-       "after": "350",
-       "dir": "buff",
-       "kind": "other",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "removed",
-       "kind": "other",
-       "text": "Giờ chỉ cho năng lượng tại thời điểm bắt đầu giao tranh, không còn cho năng lượng khi được trang bị giữa giao tranh.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Áo Choàng Thủy Ngân",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Thời lượng hiệu ứng không thể cản phá và kháng phép giờ được tính từ thời điểm bắt đầu giao tranh, bất kể trang bị đã được trang bị hay chưa.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": "SMPT",
-       "before": "55%",
-       "after": "60%",
-       "dir": "buff",
-       "kind": "other",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "removed",
-       "kind": "other",
-       "text": "Không còn cho Khuếch Đại Sát Thương.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Giờ sẽ cho thêm 15% SMPT từ mọi nguồn.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": "SMCK/SMPT",
-       "before": "15%",
-       "after": "18%",
-       "dir": "buff",
-       "kind": "other",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "removed",
-       "kind": "other",
-       "text": "Không còn cho 10% Khuếch Đại Sát Thương khi đạt tối đa cộng dồn.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Giờ cho 15% Máu cộng thêm",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Đã xóa cụm \"Bắt Đầu Giao Tranh:\" khỏi mô tả để làm rõ rằng trang bị vẫn có thể tích lũy SMPT ngay cả khi được trang bị sau khi giao tranh bắt đầu.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Giờ cho tướng sở hữu thêm 30% Hút Máu Toàn Phần sau khi lá chắn được kích hoạt.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": "SMCK/SMPT",
-       "before": "40%",
-       "after": "30%",
-       "dir": "nerf",
-       "kind": "other",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": "Tỉ Lệ Máu Của Lá Chắn",
-       "before": "60%",
-       "after": "50%",
-       "dir": "nerf",
-       "kind": "other",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "removed",
-       "kind": "other",
-       "text": "Hiệu ứng không còn tăng SMCK và SMPT nhận được từ mọi nguồn.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Giờ cho 20 năng lượng khi bắt đầu giao tranh.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": "SMCK/SMPT",
-       "before": "25%",
-       "after": "40%",
-       "dir": "buff",
-       "kind": "other",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": "Hồi Năng Lượng",
-       "before": "10",
-       "after": "12",
-       "dir": "buff",
-       "kind": "other",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "removed",
-       "kind": "other",
-       "text": "Không còn cho SMPT cộng thêm khi lá chắn hết hiệu lực.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Giờ tăng 50% hiệu quả hồi máu và tạo lá chắn từ mọi nguồn.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": "SMPT",
-       "before": "40",
-       "after": "10",
-       "dir": "nerf",
-       "kind": "other",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": "Giáp",
-       "before": "40",
-       "after": "20",
-       "dir": "nerf",
-       "kind": "other",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": "Tỉ Lệ Máu Của Lá Chắn",
-       "before": "50%",
-       "after": "30%",
-       "dir": "nerf",
-       "kind": "other",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "removed",
-       "kind": "other",
-       "text": "Không còn cho Khuếch Đại Sát Thương.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Giờ sẽ cho thêm 30% SMCK từ mọi nguồn.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Thời lượng hiệu ứng tăng giáp và kháng phép giờ được tính từ thời điểm bắt đầu giao tranh, bất kể trang bị đã được trang bị hay chưa.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": "Máu",
-       "before": "500",
-       "after": "700",
-       "dir": "buff",
-       "kind": "other",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "removed",
-       "kind": "other",
-       "text": "Giờ chỉ cho năng lượng tại thời điểm bắt đầu giao tranh, không còn cho năng lượng khi được trang bị giữa giao tranh.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Thời lượng hiệu ứng không thể cản phá và kháng phép giờ được tính từ thời điểm bắt đầu giao tranh, bất kể trang bị đã được trang bị hay chưa.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "removed",
-       "kind": "other",
-       "text": "Không còn cho Khuếch Đại Sát Thương.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Giờ sẽ cho thêm 30% SMPT từ mọi nguồn.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": "SMPT",
-       "before": "100",
-       "after": "115",
-       "dir": "buff",
-       "kind": "other",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": "SMCK/SMPT",
-       "before": "18%",
-       "after": "35%",
-       "dir": "buff",
-       "kind": "other",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "removed",
-       "kind": "other",
-       "text": "Không còn cho 20% Khuếch Đại Sát Thương khi đạt tối đa cộng dồn.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Giờ cho 30% Máu cộng thêm",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Nước Cappa",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Vũ Khúc Tử Thần",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Giờ chỉ có hồi chiêu nội bộ đối với các hiệu ứng Sát Thương theo thời gian.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "\"Gây sát thương phép sẽ giảm Kháng Phép của mục tiêu đi 3. Nếu Kháng Phép của mục tiêu là 0, thay vào đó, tăng Năng Lượng cho chủ sở hữu. Hiệu ứng sát thương theo thời gian chỉ có thể kích hoạt trên mỗi kẻ địch 1 lần mỗi 0,5 giây.\"",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Đã điều chỉnh mô tả để làm rõ rằng khế ước vẫn được thiết lập nếu trang bị được gắn cho tướng giữa giao tranh.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Bộ đếm thời gian giờ chỉ chạy khi trang bị được gắn cho tướng và sẽ không tính tiến trình thăng hoa khi tướng ở trên hàng chờ.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Đã điều chỉnh mô tả để làm rõ rằng trang bị vẫn ghi nhận lượng máu ban đầu ngay cả khi được gắn cho tướng giữa giao tranh.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Giờ cũng cho tướng sở hữu hiệu ứng không thể cản phá bên cạnh hiệu ứng bất tử.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Thực hiện nhiều cải tiến hiệu năng trên các thiết bị Android nhằm khắc phục tình trạng giật khựng trong các vòng giao tranh.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Lớp Phủ Giao Diện Của Bên Thứ Ba: Chúng tôi đang điều tra một tỷ lệ rất nhỏ các trường hợp văng game có thể liên quan đến xung đột với một số lớp phủ giao diện của bên thứ ba đang hoạt động trong khi chơi.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Xem Trước Vật Phẩm Trang Trí: Tính năng xem trước hoạt ảnh mở đầu Sân Đấu chưa khả dụng trong Phiên Bản 19.1 và sẽ trở lại trong Phiên Bản 19.2.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "TFTAcademy",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "TFTips.app",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "LoL Chess",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Mobalytics",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Blitz.gg",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "MetaTFT",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "OPGG",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Tacter",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Tactics.tools",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "TFTactics",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "TRACKER.GG",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Đã sửa một lỗi khiến tướng trông như bị đứng hình sau khi bị làm choáng, bị chặn đường di chuyển hoặc quay về sau khi nhận trang bị từ Găng Đạo Tặc.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "removed",
-       "kind": "other",
-       "text": "Các tướng không còn quay về phía hàng chờ khi kẻ địch duy nhất còn sống không thể bị chọn làm mục tiêu.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Kiếm Súng Ánh Sáng giờ cho đúng lượng hồi năng lượng dự kiến.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Hiệu ứng hình ảnh gắn trang bị giờ chỉ hiển thị trên các đơn vị thuộc đội hình.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Khi trang bị nhiều Chùy Đoản Côn, lượng khuếch đại sát thương giờ được tính chính xác.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": "Dị Vật Tai Ương",
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "items",
-       "text": "Dị Vật Tai Ương giờ hoạt động đúng như dự kiến khi sử dụng nhiều bản sao.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "removed",
-       "kind": "other",
-       "text": "Hiệu ứng kéo của Bất Khuất giờ có cơ chế chống kích hoạt thất bại và không còn bị vô hiệu trong một số tình huống.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": "Áo Choàng Thủy Ngân",
+       "subject": "Kiếm Tử Thần",
        "stat": null,
        "before": null,
        "after": null,
        "dir": "removed",
        "kind": "items",
-       "text": "Áo Choàng Thủy Ngân và Áo Choàng Thủy Ngân Ánh Sáng không còn áp dụng hiệu ứng lên tướng trên hàng chờ.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": "Giáp Tay Seeker",
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "removed",
-       "kind": "items",
-       "text": "Giáp Tay Seeker không còn nhận cộng dồn khi hạ gục các đơn vị không được tính là tướng trong giao tranh.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Lượng máu cộng thêm theo phần trăm của Giáp Gai Ánh Sáng giờ được tính theo phép cộng thay vì phép nhân.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Đã cải thiện hiệu ứng hình ảnh của vật thể bay và hiệu ứng hồi máu từ Kiếm Súng Hextech.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Trứng Vàng: Chiến thắng vòng PvE giờ cho 2 điểm tiến trình, bất kể kết quả của vòng giao tranh với người chơi trước đó.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": "Chiến Thuật Đầu Tư I",
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "augments",
-       "text": "Chiến Thuật Đầu Tư I/II: Máu cộng thêm giờ tương tác chính xác với các hiệu ứng điều chỉnh máu tối đa theo phần trăm.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": "Cơn Khát Vàng",
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "augments",
-       "text": "Cơn Khát Vàng: Đã sửa các lỗi liên quan đến việc nhặt đồng xu và duy trì kích cỡ Linh Thú khi do thám.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": "Thép Mạ Vàng",
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "augments",
-       "text": "Thép Mạ Vàng: Chống chịu giờ được tính theo phép nhân đúng như dự kiến.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": "Cố Gắng Lật Kèo",
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "augments",
-       "text": "Cố Gắng Lật Kèo: Tốc độ đánh giờ được cộng dồn theo phép cộng và mô tả sẽ hiển thị giá trị hiện tại.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": "Chờ Đợi Xứng Đáng",
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "augments",
-       "text": "Chờ Đợi Xứng Đáng: Hiển thị tên tướng được trao.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "text": "Không còn cho Khuếch Đại Sát Thương."
       },
       {
        "subject": "Kiếm Tử Thần",
@@ -1430,8 +1733,390 @@
        "after": null,
        "dir": "adjust",
        "kind": "items",
-       "text": "Kiếm Tử Thần/Mũ Tử Thần: Đã sửa lỗi về cơ chế hoạt động và bộ đếm của trang bị.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "text": "Giờ sẽ cho thêm 15% SMCK từ mọi nguồn."
+      },
+      {
+       "subject": "Giáp Vai Nguyệt Thần",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "items",
+       "text": "Thời lượng hiệu ứng tăng giáp và kháng phép giờ được tính từ thời điểm bắt đầu giao tranh, bất kể trang bị đã được trang bị hay chưa."
+      },
+      {
+       "subject": "Nỏ Sét",
+       "stat": "Máu",
+       "before": "250",
+       "after": "350",
+       "dir": "buff",
+       "kind": "items"
+      },
+      {
+       "subject": "Lời Thề Hộ Vệ",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "items",
+       "text": "Giờ chỉ cho năng lượng tại thời điểm bắt đầu giao tranh, không còn cho năng lượng khi được trang bị giữa giao tranh."
+      },
+      {
+       "subject": "Lời Thề Hộ Vệ",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "items",
+       "text": "Áo Choàng Thủy Ngân"
+      },
+      {
+       "subject": "Lời Thề Hộ Vệ",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "items",
+       "text": "Thời lượng hiệu ứng không thể cản phá và kháng phép giờ được tính từ thời điểm bắt đầu giao tranh, bất kể trang bị đã được trang bị hay chưa."
+      },
+      {
+       "subject": "Mũ Phù Thủy Rabadon",
+       "stat": "SMPT",
+       "before": "55%",
+       "after": "60%",
+       "dir": "buff",
+       "kind": "items"
+      },
+      {
+       "subject": "Mũ Phù Thủy Rabadon",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "items",
+       "text": "Không còn cho Khuếch Đại Sát Thương."
+      },
+      {
+       "subject": "Mũ Phù Thủy Rabadon",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "items",
+       "text": "Giờ sẽ cho thêm 15% SMPT từ mọi nguồn."
+      },
+      {
+       "subject": "Ngọn Giáo Shojin",
+       "stat": "SMCK/SMPT",
+       "before": "15%",
+       "after": "18%",
+       "dir": "buff",
+       "kind": "items"
+      },
+      {
+       "subject": "Quyền Năng Khổng Lồ",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "items",
+       "text": "Không còn cho 10% Khuếch Đại Sát Thương khi đạt tối đa cộng dồn."
+      },
+      {
+       "subject": "Quyền Năng Khổng Lồ",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "items",
+       "text": "Giờ cho 15% Máu cộng thêm"
+      },
+      {
+       "subject": "Quyền Trượng Thiên Thần Ánh Sáng",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "items",
+       "text": "Đã xóa cụm \"Bắt Đầu Giao Tranh:\" khỏi mô tả để làm rõ rằng trang bị vẫn có thể tích lũy SMPT ngay cả khi được trang bị sau khi giao tranh bắt đầu."
+      },
+      {
+       "subject": "Huyết Kiếm Ánh Sáng",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "items",
+       "text": "Giờ cho tướng sở hữu thêm 30% Hút Máu Toàn Phần sau khi lá chắn được kích hoạt."
+      },
+      {
+       "subject": "Huyết Kiếm Ánh Sáng",
+       "stat": "SMCK/SMPT",
+       "before": "40%",
+       "after": "30%",
+       "dir": "nerf",
+       "kind": "items"
+      },
+      {
+       "subject": "Huyết Kiếm Ánh Sáng",
+       "stat": "Tỉ Lệ Máu Của Lá Chắn",
+       "before": "60%",
+       "after": "50%",
+       "dir": "nerf",
+       "kind": "items"
+      },
+      {
+       "subject": "Bùa Xanh Ánh Sáng",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "items",
+       "text": "Hiệu ứng không còn tăng SMCK và SMPT nhận được từ mọi nguồn."
+      },
+      {
+       "subject": "Bùa Xanh Ánh Sáng",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "items",
+       "text": "Giờ cho 20 năng lượng khi bắt đầu giao tranh."
+      },
+      {
+       "subject": "Bùa Xanh Ánh Sáng",
+       "stat": "SMCK/SMPT",
+       "before": "25%",
+       "after": "40%",
+       "dir": "buff",
+       "kind": "items"
+      },
+      {
+       "subject": "Bùa Xanh Ánh Sáng",
+       "stat": "Hồi Năng Lượng",
+       "before": "10",
+       "after": "12",
+       "dir": "buff",
+       "kind": "items"
+      },
+      {
+       "subject": "Vương Miện Hoàng Gia Ánh Sáng",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "items",
+       "text": "Không còn cho SMPT cộng thêm khi lá chắn hết hiệu lực."
+      },
+      {
+       "subject": "Vương Miện Hoàng Gia Ánh Sáng",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "items",
+       "text": "Giờ tăng 50% hiệu quả hồi máu và tạo lá chắn từ mọi nguồn."
+      },
+      {
+       "subject": "Vương Miện Hoàng Gia Ánh Sáng",
+       "stat": "SMPT",
+       "before": "40",
+       "after": "10",
+       "dir": "nerf",
+       "kind": "items"
+      },
+      {
+       "subject": "Vương Miện Hoàng Gia Ánh Sáng",
+       "stat": "Giáp",
+       "before": "40",
+       "after": "20",
+       "dir": "nerf",
+       "kind": "items"
+      },
+      {
+       "subject": "Vương Miện Hoàng Gia Ánh Sáng",
+       "stat": "Tỉ Lệ Máu Của Lá Chắn",
+       "before": "50%",
+       "after": "30%",
+       "dir": "nerf",
+       "kind": "items"
+      },
+      {
+       "subject": "Kiếm Tử Thần Ánh Sáng",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "items",
+       "text": "Không còn cho Khuếch Đại Sát Thương."
+      },
+      {
+       "subject": "Kiếm Tử Thần Ánh Sáng",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "items",
+       "text": "Giờ sẽ cho thêm 30% SMCK từ mọi nguồn."
+      },
+      {
+       "subject": "Giáp Vai Nguyệt Thần Ánh Sáng",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "items",
+       "text": "Thời lượng hiệu ứng tăng giáp và kháng phép giờ được tính từ thời điểm bắt đầu giao tranh, bất kể trang bị đã được trang bị hay chưa."
+      },
+      {
+       "subject": "Nỏ Sét Ánh Sáng",
+       "stat": "Máu",
+       "before": "500",
+       "after": "700",
+       "dir": "buff",
+       "kind": "items"
+      },
+      {
+       "subject": "Lời Thề Hộ Vệ Ánh Sáng",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "items",
+       "text": "Giờ chỉ cho năng lượng tại thời điểm bắt đầu giao tranh, không còn cho năng lượng khi được trang bị giữa giao tranh."
+      },
+      {
+       "subject": "Áo Choàng Thủy Ngân Ánh Sáng",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "items",
+       "text": "Thời lượng hiệu ứng không thể cản phá và kháng phép giờ được tính từ thời điểm bắt đầu giao tranh, bất kể trang bị đã được trang bị hay chưa."
+      },
+      {
+       "subject": "Mũ Phù Thủy Rabadon Ánh Sáng",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "items",
+       "text": "Không còn cho Khuếch Đại Sát Thương."
+      },
+      {
+       "subject": "Mũ Phù Thủy Rabadon Ánh Sáng",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "items",
+       "text": "Giờ sẽ cho thêm 30% SMPT từ mọi nguồn."
+      },
+      {
+       "subject": "Mũ Phù Thủy Rabadon Ánh Sáng",
+       "stat": "SMPT",
+       "before": "100",
+       "after": "115",
+       "dir": "buff",
+       "kind": "items"
+      },
+      {
+       "subject": "Ngọn Giáo Shojin Ánh Sáng",
+       "stat": "SMCK/SMPT",
+       "before": "18%",
+       "after": "35%",
+       "dir": "buff",
+       "kind": "items"
+      },
+      {
+       "subject": "Quyền Năng Khổng Lồ Ánh Sáng",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "items",
+       "text": "Không còn cho 20% Khuếch Đại Sát Thương khi đạt tối đa cộng dồn."
+      },
+      {
+       "subject": "Quyền Năng Khổng Lồ Ánh Sáng",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "items",
+       "text": "Giờ cho 30% Máu cộng thêm"
+      },
+      {
+       "subject": "Tái Xuất",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Nước Cappa"
+      },
+      {
+       "subject": "Tái Xuất",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Vũ Khúc Tử Thần"
+      },
+      {
+       "subject": "Đá Hắc Hóa",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "items",
+       "text": "Giờ chỉ có hồi chiêu nội bộ đối với các hiệu ứng Sát Thương theo thời gian."
+      },
+      {
+       "subject": "Đá Hắc Hóa",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "items",
+       "text": "\"Gây sát thương phép sẽ giảm Kháng Phép của mục tiêu đi 3. Nếu Kháng Phép của mục tiêu là 0, thay vào đó, tăng Năng Lượng cho chủ sở hữu. Hiệu ứng sát thương theo thời gian chỉ có thể kích hoạt trên mỗi kẻ địch 1 lần mỗi 0,5 giây.\""
+      },
+      {
+       "subject": "Khế Ước Vĩnh Hằng",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "items",
+       "text": "Đã điều chỉnh mô tả để làm rõ rằng khế ước vẫn được thiết lập nếu trang bị được gắn cho tướng giữa giao tranh."
+      },
+      {
+       "subject": "Bùa Thăng Hoa",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "items",
+       "text": "Bộ đếm thời gian giờ chỉ chạy khi trang bị được gắn cho tướng và sẽ không tính tiến trình thăng hoa khi tướng ở trên hàng chờ."
+      },
+      {
+       "subject": "Găng Hư Không",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "items",
+       "text": "Đã điều chỉnh mô tả để làm rõ rằng trang bị vẫn ghi nhận lượng máu ban đầu ngay cả khi được gắn cho tướng giữa giao tranh."
+      },
+      {
+       "subject": "Lưỡng Cực Zhonya",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "items",
+       "text": "Giờ cũng cho tướng sở hữu hiệu ứng không thể cản phá bên cạnh hiệu ứng bất tử."
       },
       {
        "subject": null,
@@ -1439,544 +2124,766 @@
        "before": null,
        "after": null,
        "dir": "adjust",
-       "kind": "other",
-       "text": "Thời gian chọn Nâng Cấp đã được kéo dài đến hết vòng đấu để tránh tình trạng chọn nhầm.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "kind": "mechanics",
+       "text": "Thực hiện nhiều cải tiến hiệu năng trên các thiết bị Android nhằm khắc phục tình trạng giật khựng trong các vòng giao tranh.",
+       "group": "CẢI THIỆN HIỆU NĂNG"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Lớp Phủ Giao Diện Của Bên Thứ Ba: Chúng tôi đang điều tra một tỷ lệ rất nhỏ các trường hợp văng game có thể liên quan đến xung đột với một số lớp phủ giao diện của bên thứ ba đang hoạt động trong khi chơi.",
+       "group": "SỰ CỐ ĐÃ XÁC NHẬN"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Xem Trước Vật Phẩm Trang Trí: Tính năng xem trước hoạt ảnh mở đầu Sân Đấu chưa khả dụng trong Phiên Bản 19.1 và sẽ trở lại trong Phiên Bản 19.2.",
+       "group": "SỰ CỐ ĐÃ XÁC NHẬN"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "TFTAcademy",
+       "group": "CÁC CHIẾN HỮU BÊN THỨ BA"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "TFTips.app",
+       "group": "CÁC CHIẾN HỮU BÊN THỨ BA"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "LoL Chess",
+       "group": "CÁC CHIẾN HỮU BÊN THỨ BA"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Mobalytics",
+       "group": "CÁC CHIẾN HỮU BÊN THỨ BA"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Blitz.gg",
+       "group": "CÁC CHIẾN HỮU BÊN THỨ BA"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "MetaTFT",
+       "group": "CÁC CHIẾN HỮU BÊN THỨ BA"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "OPGG",
+       "group": "CÁC CHIẾN HỮU BÊN THỨ BA"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Tacter",
+       "group": "CÁC CHIẾN HỮU BÊN THỨ BA"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Tactics.tools",
+       "group": "CÁC CHIẾN HỮU BÊN THỨ BA"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "TFTactics",
+       "group": "CÁC CHIẾN HỮU BÊN THỨ BA"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "TRACKER.GG",
+       "group": "CÁC CHIẾN HỮU BÊN THỨ BA"
+      }
+     ]
+    },
+    {
+     "title": "SỬA LỖI VÀ CẬP NHẬT FOLLOW THE FIX",
+     "kind": "fixes",
+     "mid": false,
+     "notes": [
+      "Dù chúng tôi vẫn sẽ liệt kê các bản sửa lỗi của phiên bản này tại đây, đừng quên truy cập trang web Follow the Fix (FTF) để xem tổng quan đầy đủ hơn về các bản sửa lỗi, cải thiện trải nghiệm, tiến trình chuyển đổi vật phẩm trang trí và nhiều nội dung khác dự kiến triển khai trong bản này, bản tiếp theo và xa hơn nữa."
+     ],
+     "changes": [
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Đã sửa một lỗi khiến tướng trông như bị đứng hình sau khi bị làm choáng, bị chặn đường di chuyển hoặc quay về sau khi nhận trang bị từ Găng Đạo Tặc."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Các tướng không còn quay về phía hàng chờ khi kẻ địch duy nhất còn sống không thể bị chọn làm mục tiêu."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Kiếm Súng Ánh Sáng giờ cho đúng lượng hồi năng lượng dự kiến."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Hiệu ứng hình ảnh gắn trang bị giờ chỉ hiển thị trên các đơn vị thuộc đội hình."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Khi trang bị nhiều Chùy Đoản Côn, lượng khuếch đại sát thương giờ được tính chính xác."
+      },
+      {
+       "subject": "Dị Vật Tai Ương",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Dị Vật Tai Ương giờ hoạt động đúng như dự kiến khi sử dụng nhiều bản sao."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Hiệu ứng kéo của Bất Khuất giờ có cơ chế chống kích hoạt thất bại và không còn bị vô hiệu trong một số tình huống."
+      },
+      {
+       "subject": "Áo Choàng Thủy Ngân",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Áo Choàng Thủy Ngân và Áo Choàng Thủy Ngân Ánh Sáng không còn áp dụng hiệu ứng lên tướng trên hàng chờ."
+      },
+      {
+       "subject": "Giáp Tay Seeker",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Giáp Tay Seeker không còn nhận cộng dồn khi hạ gục các đơn vị không được tính là tướng trong giao tranh."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Lượng máu cộng thêm theo phần trăm của Giáp Gai Ánh Sáng giờ được tính theo phép cộng thay vì phép nhân."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Đã cải thiện hiệu ứng hình ảnh của vật thể bay và hiệu ứng hồi máu từ Kiếm Súng Hextech."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Trứng Vàng: Chiến thắng vòng PvE giờ cho 2 điểm tiến trình, bất kể kết quả của vòng giao tranh với người chơi trước đó."
+      },
+      {
+       "subject": "Chiến Thuật Đầu Tư I",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Chiến Thuật Đầu Tư I/II: Máu cộng thêm giờ tương tác chính xác với các hiệu ứng điều chỉnh máu tối đa theo phần trăm."
+      },
+      {
+       "subject": "Cơn Khát Vàng",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Cơn Khát Vàng: Đã sửa các lỗi liên quan đến việc nhặt đồng xu và duy trì kích cỡ Linh Thú khi do thám."
+      },
+      {
+       "subject": "Thép Mạ Vàng",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Thép Mạ Vàng: Chống chịu giờ được tính theo phép nhân đúng như dự kiến."
+      },
+      {
+       "subject": "Cố Gắng Lật Kèo",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Cố Gắng Lật Kèo: Tốc độ đánh giờ được cộng dồn theo phép cộng và mô tả sẽ hiển thị giá trị hiện tại."
+      },
+      {
+       "subject": "Chờ Đợi Xứng Đáng",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Chờ Đợi Xứng Đáng: Hiển thị tên tướng được trao."
+      },
+      {
+       "subject": "Kiếm Tử Thần",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Kiếm Tử Thần/Mũ Tử Thần: Đã sửa lỗi về cơ chế hoạt động và bộ đếm của trang bị."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Thời gian chọn Nâng Cấp đã được kéo dài đến hết vòng đấu để tránh tình trạng chọn nhầm."
       },
       {
        "subject": "Huy Hiệu Lightshield",
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "removed",
-       "kind": "items",
-       "text": "Huy Hiệu Lightshield không còn hoạt động trên hàng chờ.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Huy Hiệu Lightshield không còn hoạt động trên hàng chờ."
       },
       {
        "subject": "Huy Hiệu Lightshield",
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "adjust",
-       "kind": "items",
-       "text": "Huy Hiệu Lightshield giờ hiển thị đúng biểu tượng.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Huy Hiệu Lightshield giờ hiển thị đúng biểu tượng."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Nội dung văn bản của Vòng Kỳ Ngộ và Gà Máy giờ mờ dần rồi biến mất đúng cách.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Nội dung văn bản của Vòng Kỳ Ngộ và Gà Máy giờ mờ dần rồi biến mất đúng cách."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "removed",
-       "kind": "other",
-       "text": "Thử Thách Của Gà Máy không còn hiển thị đánh giá Huyền Thoại khi thành tích chưa đạt mức tương ứng.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Thử Thách Của Gà Máy không còn hiển thị đánh giá Huyền Thoại khi thành tích chưa đạt mức tương ứng."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "removed",
-       "kind": "other",
-       "text": "Thanh XP không còn bị tràn khiến các điểm ảnh hiển thị sai.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Thanh XP không còn bị tràn khiến các điểm ảnh hiển thị sai."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Đã sửa lỗi đánh máy trong mô tả chuỗi thắng/thua.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Đã sửa lỗi đánh máy trong mô tả chuỗi thắng/thua."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "removed",
-       "kind": "other",
-       "text": "Hiệu ứng vật thể bay khi trở về bàn đấu không còn xuất hiện trên các đơn vị đã tử trận.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Hiệu ứng vật thể bay khi trở về bàn đấu không còn xuất hiện trên các đơn vị đã tử trận."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Đã giảm đáng kể thời gian chuyển tiếp khỏi giai đoạn chuẩn bị trong Thử Thách Của Gà Máy.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Đã giảm đáng kể thời gian chuyển tiếp khỏi giai đoạn chuẩn bị trong Thử Thách Của Gà Máy."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Nội dung văn bản của Vòng Kỳ Ngộ giờ sẽ mờ dần rồi biến mất.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Nội dung văn bản của Vòng Kỳ Ngộ giờ sẽ mờ dần rồi biến mất."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Đã sửa lỗi xung đột độ sâu hiển thị (Z-fighting) của hiệu ứng hình ảnh khi xem thông tin tướng, Vòng Đi Chợ và Tộc/Hệ (giảm tình trạng nhấp nháy ở Vòng Đi Chợ).",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Đã sửa lỗi xung đột độ sâu hiển thị (Z-fighting) của hiệu ứng hình ảnh khi xem thông tin tướng, Vòng Đi Chợ và Tộc/Hệ (giảm tình trạng nhấp nháy ở Vòng Đi Chợ)."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Đã sửa lỗi đánh máy trong mô tả Lò Rèn Tiềm Ẩn.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Đã sửa lỗi đánh máy trong mô tả Lò Rèn Tiềm Ẩn."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Đã sửa một lỗi với Gói Trang Bị Bất Ngờ khiến người chơi không nhận được búa rèn mảnh trang bị nếu đi qua hộp vật phẩm khi hàng chờ đã đầy, ngay cả khi đã tạo thêm chỗ trống sau đó.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Đã sửa một lỗi với Gói Trang Bị Bất Ngờ khiến người chơi không nhận được búa rèn mảnh trang bị nếu đi qua hộp vật phẩm khi hàng chờ đã đầy, ngay cả khi đã tạo thêm chỗ trống sau đó."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "removed",
-       "kind": "other",
-       "text": "Khi phòng chờ Cặp Đôi Hoàn Hảo có số người chơi lẻ, thông báo \"Đã Xảy Ra Lỗi Không Xác Định\" sẽ không còn xuất hiện. Thay vào đó, hệ thống sẽ hiển thị thông báo về giới hạn số lượng người chơi khi vào hàng chờ.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Khi phòng chờ Cặp Đôi Hoàn Hảo có số người chơi lẻ, thông báo \"Đã Xảy Ra Lỗi Không Xác Định\" sẽ không còn xuất hiện. Thay vào đó, hệ thống sẽ hiển thị thông báo về giới hạn số lượng người chơi khi vào hàng chờ."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Nội dung văn bản của Gà Máy giờ sẽ mờ dần rồi biến mất.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Nội dung văn bản của Gà Máy giờ sẽ mờ dần rồi biến mất."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Đã sửa các lỗi liên quan đến đội hình bản sao đối với các Nâng Cấp Cố Gắng Lật Kèo, Bài Học Sơ Khai, Thép Mạ Vàng, Tiền Tuyến Vững Chãi, Thức Tỉnh Linh Hồn, Hang Ổ Baron, Kiếm Tử Thần, Mũ Tử Thần, Trái Tim Sắt Đá, Xúc Xắc Ma Pháp (máu) và Tôi Thăng Cấp Một Mình.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Đã sửa các lỗi liên quan đến đội hình bản sao đối với các Nâng Cấp Cố Gắng Lật Kèo, Bài Học Sơ Khai, Thép Mạ Vàng, Tiền Tuyến Vững Chãi, Thức Tỉnh Linh Hồn, Hang Ổ Baron, Kiếm Tử Thần, Mũ Tử Thần, Trái Tim Sắt Đá, Xúc Xắc Ma Pháp (máu) và Tôi Thăng Cấp Một Mình."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Đã bổ sung các khoảng trắng còn thiếu trong mô tả của Tất Tay Bậc Đồng I, Tất Tay Bậc Đồng II, Đại Tiệc Trang Bị, Cuộc Viễn Chinh, Cảm Thấy May Mắn, Vận Mệnh Vàng, Được Cái Này Mất Cái Kia I, Một, Hai, Năm!, Hộp Pandora I, Hộp Pandora II, Hộp Pandora II+, Hộp Pandora II++, Hộp Pandora III, Ăn Trộm, Thệ Ước Bảo Hộ, Vận Mệnh Bạc+, Vận Mệnh Bạc++, Nhất Thống, Món Quà Ngọt Ngào, Cộng Mệt Nghỉ! và CỘNG Mệt Nghỉ!",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Đã bổ sung các khoảng trắng còn thiếu trong mô tả của Tất Tay Bậc Đồng I, Tất Tay Bậc Đồng II, Đại Tiệc Trang Bị, Cuộc Viễn Chinh, Cảm Thấy May Mắn, Vận Mệnh Vàng, Được Cái Này Mất Cái Kia I, Một, Hai, Năm!, Hộp Pandora I, Hộp Pandora II, Hộp Pandora II+, Hộp Pandora II++, Hộp Pandora III, Ăn Trộm, Thệ Ước Bảo Hộ, Vận Mệnh Bạc+, Vận Mệnh Bạc++, Nhất Thống, Món Quà Ngọt Ngào, Cộng Mệt Nghỉ! và CỘNG Mệt Nghỉ!"
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Các hộp vật phẩm từ Quà Tặng Thêm rơi ra ở giai đoạn 2 nhưng được nhặt ở giai đoạn 3 (hoặc được tạo ra nối tiếp từ một hộp vật phẩm ở giai đoạn 2) giờ sẽ chứa phần thưởng của giai đoạn 2 thay vì giai đoạn 3.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Các hộp vật phẩm từ Quà Tặng Thêm rơi ra ở giai đoạn 2 nhưng được nhặt ở giai đoạn 3 (hoặc được tạo ra nối tiếp từ một hộp vật phẩm ở giai đoạn 2) giờ sẽ chứa phần thưởng của giai đoạn 2 thay vì giai đoạn 3."
       },
       {
        "subject": "Nam Châm Ma Thuật",
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "adjust",
-       "kind": "items",
-       "text": "Nam Châm Ma Thuật giờ sẽ hiển thị thông báo lỗi cụ thể khi bạn cố sử dụng lên một tướng không có trang bị nào có thể tháo gỡ.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Nam Châm Ma Thuật giờ sẽ hiển thị thông báo lỗi cụ thể khi bạn cố sử dụng lên một tướng không có trang bị nào có thể tháo gỡ."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "removed",
-       "kind": "other",
-       "text": "Nếu một tướng bị xóa bỏ hoàn toàn trong khi bạn đang mở giao diện Nâng Cấp Tuyệt Phẩm (chẳng hạn như do Hàng Chờ Pandora), bạn sẽ được hoàn lại Nâng Cấp Tuyệt Phẩm.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Nếu một tướng bị xóa bỏ hoàn toàn trong khi bạn đang mở giao diện Nâng Cấp Tuyệt Phẩm (chẳng hạn như do Hàng Chờ Pandora), bạn sẽ được hoàn lại Nâng Cấp Tuyệt Phẩm."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Hiệu ứng hình ảnh trên bàn đấu của Hàng Chờ Pandora giờ sẽ hiển thị trên bàn đấu của người sở hữu nâng cấp.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Hiệu ứng hình ảnh trên bàn đấu của Hàng Chờ Pandora giờ sẽ hiển thị trên bàn đấu của người sở hữu nâng cấp."
       },
       {
        "subject": "Bất Khuất",
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "adjust",
-       "kind": "items",
-       "text": "Bất Khuất giờ chỉ kéo những tướng đã là mục tiêu đòn đánh thường của chủ sở hữu trong ít nhất 0,25 giây.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Bất Khuất giờ chỉ kéo những tướng đã là mục tiêu đòn đánh thường của chủ sở hữu trong ít nhất 0,25 giây."
       },
       {
        "subject": "Bất Khuất",
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "adjust",
-       "kind": "items",
-       "text": "Bất Khuất giờ sẽ thử kéo mục tiêu lại sau một khoảng thời gian ngắn nếu hiệu ứng kéo bị gián đoạn hoặc mục tiêu di chuyển ra ngoài tầm đánh của chủ sở hữu.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Bất Khuất giờ sẽ thử kéo mục tiêu lại sau một khoảng thời gian ngắn nếu hiệu ứng kéo bị gián đoạn hoặc mục tiêu di chuyển ra ngoài tầm đánh của chủ sở hữu."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Đã sửa một lỗi khiến nam châm ma thuật và búa rèn không thể được sử dụng lên các tướng trên hàng chờ trong vòng đi chợ.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Đã sửa một lỗi khiến nam châm ma thuật và búa rèn không thể được sử dụng lên các tướng trên hàng chờ trong vòng đi chợ."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Vũ Điệu Tử Thần giờ gây đúng lượng sát thương lên chủ sở hữu.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Vũ Điệu Tử Thần giờ gây đúng lượng sát thương lên chủ sở hữu."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "removed",
-       "kind": "other",
-       "text": "Không còn hiển thị lời nhắc rằng không thể gắn trang bị khi trận đấu kết thúc.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Không còn hiển thị lời nhắc rằng không thể gắn trang bị khi trận đấu kết thúc."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Giờ không thể nhấp vào trang bị trong 2/3 quãng đường bay đầu tiên khi chúng di chuyển về hàng chờ trang bị, tránh tình trạng vô tình nhấp lại vào chúng khi đang di chuyển tướng.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Giờ không thể nhấp vào trang bị trong 2/3 quãng đường bay đầu tiên khi chúng di chuyển về hàng chờ trang bị, tránh tình trạng vô tình nhấp lại vào chúng khi đang di chuyển tướng."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "removed",
-       "kind": "other",
-       "text": "Các giá trị phần trăm có từ 4 chữ số trở lên ở cuối mô tả kỹ năng của tướng không còn hiển thị dấu phân cách hàng nghìn.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Các giá trị phần trăm có từ 4 chữ số trở lên ở cuối mô tả kỹ năng của tướng không còn hiển thị dấu phân cách hàng nghìn."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "removed",
-       "kind": "other",
-       "text": "Làm mới nâng cấp không còn khiến văn bản bị ngắt dòng sai.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Làm mới nâng cấp không còn khiến văn bản bị ngắt dòng sai."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "removed",
-       "kind": "other",
-       "text": "Các ô tướng trong Chuẩn Bị Đội Hình không còn nháy trắng trong một khung hình ngay sau khi mở giao diện.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Các ô tướng trong Chuẩn Bị Đội Hình không còn nháy trắng trong một khung hình ngay sau khi mở giao diện."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "removed",
-       "kind": "other",
-       "text": "Chỉ báo số lượng tướng của tộc/hệ không còn hiển thị khi tộc/hệ chưa được kích hoạt.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Chỉ báo số lượng tướng của tộc/hệ không còn hiển thị khi tộc/hệ chưa được kích hoạt."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Ấn không thể ghép và Ấn có thể ghép giờ có thể được rèn lại thành nhau.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Ấn không thể ghép và Ấn có thể ghép giờ có thể được rèn lại thành nhau."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Thao tác cuộn trong Chuẩn Bị Đội Hình trên PC giờ nhanh và mượt mà hơn.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Thao tác cuộn trong Chuẩn Bị Đội Hình trên PC giờ nhanh và mượt mà hơn."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Lượng năng lượng nhận được từ mũ thích nghi và nâng cấp thệ ước bảo hộ giờ được tính theo phép nhân thay vì phép cộng.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Lượng năng lượng nhận được từ mũ thích nghi và nâng cấp thệ ước bảo hộ giờ được tính theo phép nhân thay vì phép cộng."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Các Kho Vũ Khí giờ sẽ được thu gọn đúng cách thay vì đóng lại ngay lập tức.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Các Kho Vũ Khí giờ sẽ được thu gọn đúng cách thay vì đóng lại ngay lập tức."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "removed",
-       "kind": "other",
-       "text": "Hiệu ứng hình ảnh của Cào Xé và Phân Tách không còn biến mất sau 6 giây.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Hiệu ứng hình ảnh của Cào Xé và Phân Tách không còn biến mất sau 6 giây."
       },
       {
        "subject": "Chùy Đoản Côn Ánh Sáng",
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "removed",
-       "kind": "items",
-       "text": "Chùy Đoản Côn Ánh Sáng không còn khiến bàn tay của bạn xanh lè.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Chùy Đoản Côn Ánh Sáng không còn khiến bàn tay của bạn xanh lè."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "removed",
-       "kind": "other",
-       "text": "Hiệu ứng cường hóa từ nâng cấp Tiền Vệ Trung Tâm không còn bị mất trong một số trường hợp hiếm gặp.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Hiệu ứng cường hóa từ nâng cấp Tiền Vệ Trung Tâm không còn bị mất trong một số trường hợp hiếm gặp."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Phần thưởng Khổng Lồ Hóa từ Quay Trúng Thưởng và Xúc Xắc Ma Pháp giờ được áp dụng chính xác cho đội hình của người chơi ở mỗi vòng đấu mà không cần đưa các tướng lên sân lại.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Phần thưởng Khổng Lồ Hóa từ Quay Trúng Thưởng và Xúc Xắc Ma Pháp giờ được áp dụng chính xác cho đội hình của người chơi ở mỗi vòng đấu mà không cần đưa các tướng lên sân lại."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Phần thưởng Khổng Lồ Hóa từ Quay Trúng Thưởng và Xúc Xắc Ma Pháp giờ cũng áp dụng chính xác lên đội hình bản sao",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Phần thưởng Khổng Lồ Hóa từ Quay Trúng Thưởng và Xúc Xắc Ma Pháp giờ cũng áp dụng chính xác lên đội hình bản sao"
       },
       {
        "subject": "Chỉ Một Con Đường",
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "removed",
-       "kind": "augments",
-       "text": "Chỉ Một Con Đường không còn tạm thời mất tác dụng khi gắn trang bị giữa giao tranh.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Chỉ Một Con Đường không còn tạm thời mất tác dụng khi gắn trang bị giữa giao tranh."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Đã điều chỉnh cài đặt Nhấp và Kéo để gần với cơ chế trên engine Hextech hơn, đồng thời giúp thao tác dễ dàng hơn đôi chút.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Đã điều chỉnh cài đặt Nhấp và Kéo để gần với cơ chế trên engine Hextech hơn, đồng thời giúp thao tác dễ dàng hơn đôi chút."
       },
       {
        "subject": "Thức Tỉnh Linh Hồn",
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "removed",
-       "kind": "augments",
-       "text": "Thức Tỉnh Linh Hồn không còn đôi khi bắt đầu giao tranh với số cộng dồn tối đa.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Thức Tỉnh Linh Hồn không còn đôi khi bắt đầu giao tranh với số cộng dồn tối đa."
       },
       {
        "subject": "Người Bạn Vàng",
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "removed",
-       "kind": "augments",
-       "text": "Người Bạn Vàng không còn trao một bản sao tướng 2 sao trong một số trường hợp hiếm gặp.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Người Bạn Vàng không còn trao một bản sao tướng 2 sao trong một số trường hợp hiếm gặp."
       },
       {
        "subject": "Đồng Minh Của Bụt",
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "adjust",
-       "kind": "augments",
-       "text": "Đồng Minh Của Bụt giờ hiển thị tên tướng được nhận.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Đồng Minh Của Bụt giờ hiển thị tên tướng được nhận."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Đã sửa lỗi định dạng mô tả của Phân Phối Tướng.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Đã sửa lỗi định dạng mô tả của Phân Phối Tướng."
       },
       {
        "subject": "Hàng Chờ Đấu Đôi",
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "adjust",
-       "kind": "augments",
-       "text": "Hàng Chờ Đấu Đôi giờ trao đúng 2 mảnh trang bị giống nhau.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Hàng Chờ Đấu Đôi giờ trao đúng 2 mảnh trang bị giống nhau."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Chúng tôi đã bổ sung một số hiệu ứng hình ảnh và cải thiện độ rõ ràng của màn hình cuối trận.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Chúng tôi đã bổ sung một số hiệu ứng hình ảnh và cải thiện độ rõ ràng của màn hình cuối trận."
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "removed",
-       "kind": "other",
-       "text": "Vòng tròn dưới chân tướng tại vòng đi chợ không còn biến mất hoặc nhấp nháy",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Vòng tròn dưới chân tướng tại vòng đi chợ không còn biến mất hoặc nhấp nháy"
       },
       {
        "subject": null,
        "stat": null,
        "before": null,
        "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Số lượng tướng trong đội hình bản sao giờ được hiển thị nhất quán trong suốt vòng giao tranh",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Linh Thú (167): Fenroar Hỏa Tiễn, Đế Giang Thiên Lý Nhãn, Kỳ Lân Giả Lập, Scribble Giả Lập, Arcane Kỳ Nhông Rio, Rùa Thủy Hoa Trạng Nguyên, Cún Sừng Hệ Chiến, Cún Sừng Cỗ Máy Chiến Đấu, Blubble Ong Mật, Silkee Ong Mật, Kỳ Lân Sương Đen, Quái Sừng Sao Sáng, Đế Giang Nở Rộ, Blubble, Kỳ Nhông Rio Tóc Lam, Bobabear Việt Quất, Bobabear, Chip Gai Đỏ, Kỳ Lân Cầu Vồng, Burno Thiên Tài, Kỳ Nhông Hoá Kỹ, Chip, Burno Siêu Đầu Bếp, Fenroar Tiên Hắc Ám, Scribble Huyết Hội, Đuôi Xù Bánh Sừng Trâu, Kỳ Lân Tinh Thể, Chip Hắc Tinh, Lumie Hắc Tinh, Đuôi Xù Hắc Tinh, Prancie Bạo Long, Rùa Hắc Ám Trạng Nguyên, Fenroar Thần Sứ, Đế Giang Sao Sớm, Đế Giang Suối Thánh, DJ Thạch Dẻo, Thủy Thần Sủi Cảo, Silkee Thần Rừng, Rùa Viêm Hỏa Trạng Nguyên, Prancie Băng Giá, Melisma Lửa Hội, Burno Tương Lai Phong Kiến, Thạch Dẻo Nóng Bỏng, Kỳ Nhông Rio Ánh Lửa, Scribble Ánh Lửa, Burno Phun Lửa, Chuột Nhanh Nhạy Suy Vong, Kỳ Nhông Thanh Long, Đuôi Xù Hoa Quả, Rùa Phong Linh Trạng Nguyên, Noctero Huýt Sáo, Chip Băng Giá, Fenroar Thần Vương, Thạch Dẻo Trứng Sữa Hoàng Kim, Kỳ Lân Sành Điệu, Moomulus Sữa Lắc Thất Tình, Hamlentine, Cuppy Tình Ái, Thạch Dẻo Súp Ngũ Vị, Melisma Ngọc Thượng Giới, Thạch Dẻo Công Nghệ, Kỳ Lân Công Nghệ, Kỳ Nhông Công Nghệ, Kỳ Lân Địa Ngục, Scribble Cao Bồi, Thạch Dẻo Mật Ong, Kỳ Nhông Ong Mật, Kỳ Lân Nóng Bỏng, Kỳ Lân Tiên Hiệp, Kỳ Lân Mặc Ảnh, Prancie Ngọc Long, Snek Ngọc Thạch, Kỳ Lân K/DA ALL OUT, Kỳ Lân K/DA POP/STARS, Khaat’Sai, Khat'sai, Chuột Nhanh Nhạy Nhẫn Giả, Fenroar Hiệp Sĩ, Prancie Cá Koi, Khat'Sai Thủy Quái, Kỳ Lân Đèn Lồng, Prancie Đèn Lồng, Snek Đèn Lồng, Đuôi Xù Da Báo, Kỳ Lân, Poggles Múa Lân, Prancie Ngọc Đá, Melisma Vũ Công Hoa Sen, Prancie Hoa Sen, Melisma Thỏ May Mắn, Lumie, Bobabear Matcha, Burno Chiến Giáp, Chip Máy Móc, Đàn Chim Biến Dị, Snek Nấm, Kỳ Lân Thần Thoại, Chuột Nhanh Nhạy Lụi Tàn, Chuột Nhanh Nhạy Ma Sứ, Lumie Vệ Binh Pyjama, Thạch Dẻo Đào, Khat'Sai Kháng Ma, Thạch Dẻo Pizza, Scribble Tiệc Bể Bơi, Đuôi Xù, Thạch Dẻo Sứ Thanh Hoa, Kỳ Lân Sứ Thanh Hoa, Melisma Sứ Thanh Hoa, Prancie Sứ Thanh Hoa, Snek Sứ Thanh Hoa, SIÊU PHẨM: Burno, SIÊU PHẨM: Cún Sừng, Cún Sừng Vũ Khí Tối Thượng, Kỳ Lân Vũ Khi Tối Thượng, Prancie Cuồng Long, Chim Biến Dị, Kỳ Nhông Rio Chuộc Tội, Hamlet Đỏ Rực, Cá Koi Hoàng Đế, Kỳ Nhông Rio, Prancie Hoàng Gia, Scratch, Kỳ Lân Sơn Hải Hoạ Đồ, Tinh Khuyển Lam Hỏa, Blubble Shimmer, Kỳ Nhông Lung Linh, Kỳ Nhông Rio Nhuốm Shimmer, Thạch Dẻo Tôm, Silkee, Tiên Linh Linh Thần Tượng, Blubble Soda, Blubble Hành Tinh Diệu Kỳ, Burno Bóng Bẩy, Lumie Hành Tinh Diệu Kỳ, Kỳ Lân U Hồn - Hoa Linh Lục Địa, Kỳ Lân Tịnh Hồn - Hoa Linh Lục Địa, Kỳ Nhông Đốm, Noctero Vệ Binh Tinh Tú, Snek Vệ Binh Tinh Tú, Gà Máy Vệ Binh Tinh Tú, Quái Sừng Tinh Tú Lụi Tàn, Đế Giang Tinh Tú Lụi Tàn, Noctero Tinh Tú Lụi Tàn, Quái Sừng Đuổi Sao, Quái Sừng Sao Đen Đủi, Đế Giang Sao Đen Đủi, Kỳ Lân Tinh Vân, Chip Bánh Ngọt, Lính Xe Pháo Hảo Ngọt, Burno Kẹo Ngọt, Khat'Sai Kẹo Ngọt, Kỳ Lân Kẹo Ngọt, Đuôi Xù Kẹo Ngọt, Blubble Lễ Hội Mùa Hè, Noctero Siêu Cấp, Lumie Mũi Tên Tình Ái, Rùa Địa Thạch Trạng Nguyên, Hamlet Hổ, Bobabear Sữa Hổ, Chim Toucan Biến Dị, Đế Giang Tinh Vân Hoàng Hôn, Lumie Ma Cà Rồng, Chuột Nhanh Nhạy Tiên Tộc, Silkee Xứ Tuyết Diệu Kỳ, Woolibell, Lính Xe Pháo Lơ Lửng.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Chưởng Lực Tiêu Chuẩn (22): Tay Trống Cừ Khôi, Hố Đen Vũ Trụ, Công Lý Demacia, Disco Cực Bốc, Thần Nhãn, Pháo Thủy Lực, Súng Ánh Sáng Laser, Xe Công Thành Noxus, Bắt Tay Kiểu Noxus, Máy Bắn Sơn V65, Mèo Điện, Đĩa Mặt Trời Siêu Phàm, Khe Nứt Thực Tại, Lửa Cổ Ngữ, Căng Buồm!, Tim Tan Tâm Tàn, Đá Nảy, Tinh Lực, Hút Hồn, Cán Phẳng, Xúc Tu Tàn Phá, Người Bạn Bay Không Xác Định.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Sân Đấu Huyền Thoại (1): Phòng Thí Nghiệm Đột Biến Của Whisker.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
-      },
-      {
-       "subject": null,
-       "stat": null,
-       "before": null,
-       "after": null,
-       "dir": "adjust",
-       "kind": "other",
-       "text": "Sân Đấu Thần Thoại (12): Khu Nhạc Chill Của Choncc, Quán Giọt Cuối Cùng, Bình Nguyên Volrachnun, Cao Ốc Kim Long, Tiệm Cà Phê Paris, Quái Vật Tấn Công!, Chân Trời Mộng Ước, U Mộng Hoa Cảnh, Sân Đấu Giải Đấu Tinh Võ, Sân Chơi Của Yuumi, Tiệc Sinh Nhật 7 Tuổi Của Pengu, Everything Goes On.",
-       "group": "Điều chỉnh vòng kỳ ngộ"
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Số lượng tướng trong đội hình bản sao giờ được hiển thị nhất quán trong suốt vòng giao tranh"
       }
      ]
     }
    ],
-   "source_hash": "dbef8808f3d6c2f0"
+   "source_hash": "41aef64d5a244110+443ee2884c865775"
   },
   {
    "version": "18.7",
@@ -2653,7 +3560,7 @@
      ]
     }
    ],
-   "source_hash": "5e3de550f19e7f88"
+   "source_hash": "5e3de550f19e7f88+d883ecdf15ed79e7"
   },
   {
    "version": "18.6",
@@ -3285,7 +4192,6 @@
     "Gói Trang Bị Bất Ngờ": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t3.png",
     "Quái Rừng Omega": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/missing-t2.png",
     "Hàng Chờ Pandora": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/pandoras-bench-ii.png",
-    "Hộp Pandora II": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/pandora2.png",
     "Kiên Nhẫn Là Một Đức Tính": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/patienceisavirtue_i.png",
     "Vận Mệnh Kim Cương": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/prismaticdestiny_iii.png",
     "Thệ Ước Bảo Hộ": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/augments/hexcore/promisedprotection_ii.png",
@@ -4063,44 +4969,44 @@
        "group": "Phình Đại"
       },
       {
-       "subject": "Hộp Pandora II",
+       "subject": "MỚI: Hộp Pandora II+",
        "stat": null,
        "before": null,
        "after": null,
        "dir": "adjust",
        "kind": "augments",
        "text": "Xuất hiện ở vòng 3-2",
-       "group": "Phình Đại · MỚI: Hộp Pandora II+"
+       "group": "Phình Đại · Hộp Pandora II"
       },
       {
-       "subject": "Hộp Pandora II",
+       "subject": "MỚI: Hộp Pandora II+",
        "stat": null,
        "before": null,
        "after": null,
        "dir": "adjust",
        "kind": "augments",
        "text": "Cho 4 vàng",
-       "group": "Phình Đại · MỚI: Hộp Pandora II+"
+       "group": "Phình Đại · Hộp Pandora II"
       },
       {
-       "subject": "Hộp Pandora II",
+       "subject": "MỚI: Hộp Pandora II++",
        "stat": null,
        "before": null,
        "after": null,
        "dir": "adjust",
        "kind": "augments",
        "text": "Xuất hiện ở vòng 4-2",
-       "group": "Phình Đại · MỚI: Hộp Pandora II++"
+       "group": "Phình Đại · Hộp Pandora II"
       },
       {
-       "subject": "Hộp Pandora II",
+       "subject": "MỚI: Hộp Pandora II++",
        "stat": null,
        "before": null,
        "after": null,
        "dir": "adjust",
        "kind": "augments",
        "text": "Cho 6 vàng",
-       "group": "Phình Đại · MỚI: Hộp Pandora II++"
+       "group": "Phình Đại · Hộp Pandora II"
       },
       {
        "subject": "Phình Đại",
@@ -13727,7 +14633,7 @@
      ]
     }
    ],
-   "source_hash": "62998542d7d83248"
+   "source_hash": "213d48b1fc862226"
   },
   {
    "version": "17.5",
@@ -18958,7 +19864,8 @@
        "before": "400",
        "after": "550",
        "dir": "buff",
-       "kind": "items"
+       "kind": "items",
+       "group": "Siêu Linh Mốc 4 - Trang Bị"
       },
       {
        "subject": "Kết Nối Drone",
@@ -18966,7 +19873,8 @@
        "before": "25",
        "after": "30",
        "dir": "buff",
-       "kind": "items"
+       "kind": "items",
+       "group": "Siêu Linh Mốc 4 - Trang Bị"
       },
       {
        "subject": null,
@@ -18974,7 +19882,8 @@
        "before": "20",
        "after": "25%",
        "dir": "buff",
-       "kind": "items"
+       "kind": "mechanics",
+       "group": "Siêu Linh Mốc 4 - Trang Bị"
       },
       {
        "subject": "Cảm Quan Cấy Ghép",
@@ -18982,7 +19891,8 @@
        "before": "2",
        "after": "4",
        "dir": "buff",
-       "kind": "items"
+       "kind": "items",
+       "group": "Siêu Linh Mốc 4 - Trang Bị"
       },
       {
        "subject": null,
@@ -18990,7 +19900,8 @@
        "before": "20%",
        "after": "25%",
        "dir": "buff",
-       "kind": "items"
+       "kind": "mechanics",
+       "group": "Siêu Linh Mốc 4 - Trang Bị"
       },
       {
        "subject": "Kính Khóa Mục Tiêu",
@@ -18998,7 +19909,8 @@
        "before": "15%",
        "after": "25%",
        "dir": "buff",
-       "kind": "items"
+       "kind": "items",
+       "group": "Siêu Linh Mốc 4 - Trang Bị"
       },
       {
        "subject": null,
@@ -19006,7 +19918,8 @@
        "before": "15%",
        "after": "20%",
        "dir": "buff",
-       "kind": "items"
+       "kind": "mechanics",
+       "group": "Siêu Linh Mốc 4 - Trang Bị"
       },
       {
        "subject": "1 vàng",
@@ -35964,7 +36877,7 @@
      ]
     }
    ],
-   "source_hash": "e190bcd751775e12"
+   "source_hash": "fe164bdbb3bb162f"
   },
   {
    "version": "15.8",
@@ -37181,7 +38094,7 @@
      ]
     }
    ],
-   "source_hash": "f27f671c2d86178d"
+   "source_hash": "9ae1c5be610726d1"
   },
   {
    "version": "15.6",
@@ -38570,7 +39483,7 @@
      ]
     }
    ],
-   "source_hash": "89dce2917f646528"
+   "source_hash": "e211963f1c160d0c"
   },
   {
    "version": "15.5",
@@ -43323,7 +44236,7 @@
      ]
     }
    ],
-   "source_hash": "92cf56856249b125"
+   "source_hash": "ee39054c8c315bcd"
   },
   {
    "version": "15.4",
@@ -45640,7 +46553,7 @@
      ]
     }
    ],
-   "source_hash": "4326f62c44e793ce"
+   "source_hash": "a65f620bb77303d3"
   },
   {
    "version": "15.3",
@@ -47355,7 +48268,7 @@
      ]
     }
    ],
-   "source_hash": "50e31fb0ad60d14d"
+   "source_hash": "1c550c7ec2a376c6"
   },
   {
    "version": "15.2",
@@ -49433,7 +50346,7 @@
      ]
     }
    ],
-   "source_hash": "10d0b3c6790b3325"
+   "source_hash": "40bfb99f48925a71"
   },
   {
    "version": "15.1",
@@ -52572,8 +53485,8 @@
      ]
     }
    ],
-   "source_hash": "6e557e858729a30e"
+   "source_hash": "908165f586c66a5c"
   }
  ],
- "parser": 5
+ "parser": 6
 }

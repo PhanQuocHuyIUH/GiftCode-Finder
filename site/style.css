@@ -3,7 +3,8 @@
    The rules everything below follows:
    1. One neutral surface scale. Regions are told apart by space and a hairline,
       not by color.
-   2. One accent (--accent) for what you can act on and for where you are.
+   2. One accent, a calm blue (--accent), for what you can act on and for where
+      you are; the same blue tints the surfaces faintly and glows behind headers.
    3. Any other color carries meaning and nothing else:
       green = stronger (buff), red = weaker (nerf), amber = running out of time.
       A game's own color appears only on its monogram; TFT's cost and tier
@@ -11,41 +12,65 @@
    4. Emphasis comes from size and weight first, color last. */
 
 :root {
-  --bg: #0f1115;
-  --surface: #171a20;
-  --surface-2: #1f232b;
-  --line: #272c35;
-  --line-2: #363c48;
-  --text: #e7e9ee;
-  --muted: #a3aab7;
-  --faint: #737c8b;
-  --accent: #8f99ff;
-  --accent-strong: #5a63e0;
-  --accent-soft: rgba(143, 153, 255, .13);
+  --bg: #0b1220;
+  --surface: #111a2b;
+  --surface-2: #172238;
+  --line: #1e2a42;
+  --line-2: #2b3a57;
+  --text: #e6edf7;
+  --muted: #9fb0c8;
+  --faint: #6d7f9b;
+  --accent: #5aa9ff;
+  --accent-strong: #2f7fe6;
+  --accent-soft: rgba(90, 169, 255, .14);
+  --glow: rgba(47, 127, 230, .16);
   --buff: #48ba8b;
   --buff-soft: rgba(72, 186, 139, .13);
   --nerf: #ef6e7e;
   --nerf-soft: rgba(239, 110, 126, .13);
   --warn: #dba73f;
+  color-scheme: dark;
   --radius: 10px;
   --font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  color-scheme: dark;
+}
+
+/* Light: chosen with the ☀ button (data-theme), or the system's choice when none was made. */
+:root[data-theme="light"] {
+  --bg: #f3f7fc;
+  --surface: #ffffff;
+  --surface-2: #e9f1fb;
+  --line: #dce5f1;
+  --line-2: #c5d3e6;
+  --text: #0f1b2d;
+  --muted: #4b5c77;
+  --faint: #7d8ca6;
+  --accent: #1d6fe0;
+  --accent-strong: #1a64cc;
+  --accent-soft: rgba(29, 111, 224, .1);
+  --glow: rgba(29, 111, 224, .1);
+  --buff: #11855c;
+  --buff-soft: rgba(17, 133, 92, .1);
+  --nerf: #cd3a4d;
+  --nerf-soft: rgba(205, 58, 77, .09);
+  --warn: #996300;
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: light) {
-  :root {
-    --bg: #f5f6f8;
+  :root:not([data-theme="dark"]) {
+    --bg: #f3f7fc;
     --surface: #ffffff;
-    --surface-2: #eff1f4;
-    --line: #e2e5ea;
-    --line-2: #ccd1d9;
-    --text: #181b21;
-    --muted: #596170;
-    --faint: #8a92a0;
-    --accent: #4750d4;
-    --accent-strong: #4750d4;
-    --accent-soft: rgba(71, 80, 212, .09);
+    --surface-2: #e9f1fb;
+    --line: #dce5f1;
+    --line-2: #c5d3e6;
+    --text: #0f1b2d;
+    --muted: #4b5c77;
+    --faint: #7d8ca6;
+    --accent: #1d6fe0;
+    --accent-strong: #1a64cc;
+    --accent-soft: rgba(29, 111, 224, .1);
+    --glow: rgba(29, 111, 224, .1);
     --buff: #11855c;
     --buff-soft: rgba(17, 133, 92, .1);
     --nerf: #cd3a4d;
@@ -78,11 +103,14 @@ img { max-width: 100%; }
 
 /* --- Top bar ----------------------------------------------------------------- */
 
-.topbar { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.topbar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); border-bottom: 1px solid var(--line); box-shadow: 0 1px 0 var(--glow); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.topbar::after { content: ""; position: absolute; inset: auto 0 -1px; height: 1px; background: linear-gradient(90deg, transparent, var(--accent) 30%, var(--accent) 70%, transparent); opacity: .35; }
 .topbar-in { display: flex; align-items: center; gap: 28px; height: 56px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; }
 .brand:hover { text-decoration: none; }
-.brand-mark { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: var(--accent-strong); color: #fff; font-weight: 700; font-size: .9rem; }
+.brand-mark { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: linear-gradient(135deg, #5aa9ff, #1f5fd6); box-shadow: 0 2px 10px var(--glow); color: #fff; font-weight: 700; font-size: .9rem; }
+.theme-btn { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border: 1px solid var(--line-2); border-radius: 9px; background: var(--surface); color: var(--muted); font-size: 1rem; line-height: 1; cursor: pointer; }
+.theme-btn:hover { color: var(--accent); border-color: var(--accent); }
 .nav { display: flex; gap: 4px; }
 .nav-link { padding: 6px 12px; border-radius: 7px; color: var(--muted); font-weight: 500; font-size: .93rem; }
 .nav-link:hover { color: var(--text); text-decoration: none; }
@@ -112,7 +140,7 @@ img { max-width: 100%; }
 /* The side column lines up with the list, not with its heading. */
 .split > .aside { margin-top: 36px; }
 
-.pagehead { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.pagehead { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
 .pagehead h1 { font-size: 1.6rem; font-weight: 700; line-height: 1.25; }
 .pagehead p { margin-top: 6px; color: var(--muted); }
 .facts { display: flex; gap: 32px; }
@@ -123,6 +151,8 @@ img { max-width: 100%; }
 
 /* --- Shared pieces ----------------------------------------------------------- */
 
+.badge-live { margin-left: 6px; }
+.hf-lang { color: var(--faint); }
 .badge { display: inline-block; padding: 1px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font: 600 .68rem/1.6 var(--font); letter-spacing: .02em; vertical-align: middle; }
 h1 .badge { margin-left: 10px; }
 
@@ -198,7 +228,7 @@ h1 .badge { margin-left: 10px; }
 .crumbs { margin-bottom: -16px; }
 .back { color: var(--muted); font-size: .88rem; }
 .back:hover { color: var(--text); text-decoration: none; }
-.ghead { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.ghead { position: relative; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
 .ghead-text { flex: 1; min-width: 200px; }
 .ghead-text h1 { font-size: 1.5rem; font-weight: 700; line-height: 1.25; }
 .ghead-text p { color: var(--muted); font-size: .9rem; }
@@ -259,7 +289,7 @@ h1 .badge { margin-left: 10px; }
 [data-dir="nerf"] > i:first-child, .pchip-nums [data-dir="nerf"], .mover[data-dir="nerf"] em { color: var(--nerf); }
 
 /* The patch on screen. */
-.phead { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 48px; align-items: end; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.phead { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 48px; align-items: end; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
 .phead-main h1 { margin: 4px 0 6px; font-size: 1.7rem; font-weight: 700; line-height: 1.25; }
 .phead-meta { display: flex; flex-wrap: wrap; gap: 4px 18px; max-width: 72ch; color: var(--muted); font-size: .88rem; }
 .phead-stats { min-width: 260px; }
@@ -344,6 +374,9 @@ h1 .badge { margin-left: 10px; }
 /* Cards flow in columns, so short ones leave no gaps. */
 .cards { columns: 330px; column-gap: 12px; }
 .cards.wide-cards { columns: 480px; }
+.sc-wide { column-span: all; }
+.sc-wide .lines { columns: 300px; column-gap: 28px; }
+.sc-wide .lines > li { break-inside: avoid; }
 .sc { position: relative; break-inside: avoid; margin-bottom: 12px; padding: 12px 14px 12px 17px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 /* The edge says which way the change goes. */
 .sc::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--line-2); }
@@ -497,6 +530,13 @@ dialog::backdrop { background: rgba(0, 0, 0, .6); }
 .more-loot summary { padding: 6px 0; border-top: 1px solid var(--line); }
 .loot-src { color: var(--faint); font-size: .76rem; }
 
+/* --- A little blue light behind page headers ---------------------------------------- */
+
+.phead::before, .pagehead::before, .ghead::before { content: ""; position: absolute; z-index: -1; inset: -28px 0 0; background: radial-gradient(ellipse 45% 70% at 18% 45%, var(--glow), transparent 75%); pointer-events: none; }
+.nav-link.is-active { color: var(--accent); background: var(--accent-soft); }
+.panel, .sc, .champ-grid .champ, .gcard { transition: border-color .15s, box-shadow .15s; }
+.gcard:hover, .champ-grid .champ:hover, .panel.promo:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line-2)); box-shadow: 0 6px 24px -12px var(--glow); }
+
 /* --- Neo Monsters ----------------------------------------------------------------- */
 
 .neo-body { display: flex; flex-direction: column; gap: 14px; }
@@ -504,6 +544,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .6); }
 .neo-grid .champ { gap: 4px; }
 .neo-grid .av { border-radius: 10px; }
 .neo-more { align-self: center; }
+.av-none { background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, var(--surface-2)), var(--surface-2)); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 30%, var(--line)); }
 .neo-el { display: inline-flex; align-items: center; gap: 5px; }
 .neo-tiers { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 4px; }
 .sheet-title .neo-tiers { justify-content: flex-start; margin-top: 8px; }
@@ -553,6 +594,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .6); }
   #view { gap: 26px; padding-top: 20px; }
   .topbar-in { gap: 12px; }
   .brand-text, .topmeta { display: none; }
+  .theme-btn { margin-left: auto; width: 32px; height: 32px; }
   .pagehead h1, .ghead-text h1, .phead-main h1 { font-size: 1.35rem; }
   .facts, .counts { gap: 24px; }
   .gcards { grid-template-columns: minmax(0, 1fr); }

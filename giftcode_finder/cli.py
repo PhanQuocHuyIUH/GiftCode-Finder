@@ -11,6 +11,10 @@ from .config import ConfigError, Game, load_config
 from .extractors import FEEDS, extract
 from .fetch import Fetcher
 from .inspect import inspect_url
+from .neo import USER_AGENT as NEO_USER_AGENT
+from .neo import NeoResult, load_neo_config
+from .neo import summary as neo_summary
+from .neo import update as update_neo
 from .publish import build_site, codes_markdown, site_data, update_readme, write_step_summary
 from .state import SourceResult, attach_events, load_state, now_iso, save_state, split_hidden, update_state
 from .tft import TftResult, load_history, load_tft_config, save_history, update_history
@@ -52,6 +56,9 @@ def _parser() -> argparse.ArgumentParser:
     run.add_argument("--tft-data", default="data/tft.json")
     run.add_argument("--tft-db", default="data/tft_db", help="thư mục bảng thông số TFT theo mùa")
     run.add_argument("--no-tft", action="store_true", help="bỏ qua phần cập nhật TFT")
+    run.add_argument("--neo-config", default="config/neo.yaml")
+    run.add_argument("--neo-data", default="data/neo.json")
+    run.add_argument("--no-neo", action="store_true", help="bỏ qua phần thông tin Neo Monsters")
     run.set_defaults(func=cmd_run)
 
     tft = sub.add_parser("tft", help="đọc patch notes Teamfight Tactics (không ghi file)")
@@ -134,6 +141,7 @@ def cmd_run(args: argparse.Namespace) -> int:
     failed = [r for r in results if not r.ok]
 
     tft = None if args.dry_run or args.no_tft else run_tft(args.tft_config, args.tft_data, Fetcher(), args.tft_db)
+    neo = None if args.dry_run or args.no_neo else run_neo(args.neo_config, args.neo_data, Fetcher())
 
     if not args.dry_run:
         now = now_iso()
@@ -141,7 +149,16 @@ def cmd_run(args: argparse.Namespace) -> int:
         save_state(args.state, state)
         data = site_data(games, state, results, now)
         tft_data = None if args.no_tft else tft_site_data(tft, args.tft_data)
-        build_site(data, args.site_template, args.site_dir, tft=tft_data, tft_db_dir=None if args.no_tft else args.tft_db)
+        neo_site = None if args.no_neo or load_neo_config(args.neo_config) is None else neo_summary(neo, args.neo_data)
+        build_site(
+            data,
+            args.site_template,
+            args.site_dir,
+            tft=tft_data,
+            tft_db_dir=None if args.no_tft else args.tft_db,
+            neo=neo_site,
+            neo_data=args.neo_data if neo_site else None,
+        )
         update_readme(args.readme, codes_markdown(data))
         write_step_summary(data, new_by_game)
         new = [e for entries in new_by_game.values() for e in entries]
@@ -154,6 +171,23 @@ def cmd_run(args: argparse.Namespace) -> int:
                 fh.write(f"new_patches={len(tft.new_versions) if tft else 0}\n")
 
     return 1 if args.strict and failed else 0
+
+
+def run_neo(config_path: str, data_path: str, fetcher: Fetcher) -> NeoResult | None:
+    """Rebuild the Neo Monsters lookup; never fails the run."""
+    try:
+        config = load_neo_config(config_path)
+    except Exception as exc:  # a broken optional file must not stop the giftcodes
+        print(f"✗ neo: {exc}")
+        return None
+    if config is None:
+        return None
+    print("Neo Monsters: đọc wiki và tier list")
+    result = update_neo(config, data_path, lambda url: fetcher.fetch(url, headers={"User-Agent": NEO_USER_AGENT}).text)
+    for error in result.errors:
+        if IN_CI:
+            print(f"::warning title=Lỗi đọc dữ liệu Neo Monsters::{error}")
+    return result
 
 
 def run_tft(config_path: str, data_path: str, fetcher: Fetcher, db_dir: str | None = None) -> TftResult | None:

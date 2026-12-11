@@ -1,0 +1,20 @@
+# Neo Monsters (ZigZaGame): mục tra cứu monster trên trang web.
+#
+# Game không có hệ thống giftcode (trang Facebook chính thức và diễn đàn của
+# ZigZaGame không đăng code; các trang "code Neo Monsters" khác không rõ nguồn),
+# nên ở đây chỉ có thông tin monster:
+#   - chỉ số, kỹ năng, tiến hoá, cách lấy: wiki Neo Monsters trên Fandom
+#     (do cộng đồng viết, có monster mới chưa có trang riêng);
+#   - tier list PvE/PvP: chủ đề "Neo Monsters tier list" trên diễn đàn ZigZaGame.
+#
+# Xoá file này (hoặc mục `neo`) để tắt tính năng.
+
+neo:
+  # API MediaWiki của wiki và địa chỉ trang wiki (để mở trang của từng monster).
+  api: https://neomonsters.fandom.com/api.php
+  wiki: https://neomonsters.fandom.com/wiki/
+
+  # Chủ đề tier list trên diễn đàn (Discourse); bỏ trống để không lấy tier list.
+  tier_topic: https://www.neomonstersforum.com/t/26946
+  # Bảng xếp hạng nằm ở các bài đầu của chủ đề (của người lập chủ đề).
+  tier_posts: 12

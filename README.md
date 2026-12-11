@@ -51,6 +51,25 @@ dựng lại mỗi ngày và khi có bản mới). Tăng hay giảm được x�
 [`config/tft.yaml`](config/tft.yaml); lịch sử lưu trong [`data/tft.json`](data/tft.json) nên các mùa
 cũ vẫn còn khi Riot không liệt kê nữa.
 
+### 🐉 Neo Monsters (ZigZaGame)
+
+[`…/#/neo`](https://phanquochuyiuh.github.io/GiftCode-Finder/#/neo):
+
+- **Tra cứu monster:** hơn 3.000 monster theo MonsterDex, tìm theo tên hoặc tên kỹ năng, lọc theo hệ
+  (Lửa, Nước, Đất, Bão, Bóng tối, Thánh) và độ hiếm, xếp theo máu/tấn công/phòng thủ/tốc độ hoặc tier.
+  Bấm vào một monster để xem chỉ số cấp 1 và cấp tối đa, kỹ năng (thời gian, mô tả, mạnh với/bị khắc
+  chế bởi), kỹ năng bị động và bí mật, chuỗi tiến hoá và cách lấy.
+- **Tier list** ([`…/#/neo/tier-list`](https://phanquochuyiuh.github.io/GiftCode-Finder/#/neo/tier-list)):
+  PvE và PvP cho Mythic, Legendary, Super Epic, Epic, theo tier list cộng đồng trên diễn đàn ZigZaGame.
+
+Dữ liệu từ [wiki Neo Monsters trên Fandom](https://neomonsters.fandom.com/) (do cộng đồng viết, mô tả
+kỹ năng bằng tiếng Anh; monster mới, nhất là mythic, thường chưa có trang riêng nên chỉ có tên, ảnh và
+hạng tier) và [chủ đề tier list](https://www.neomonstersforum.com/t/26946) trên diễn đàn ZigZaGame,
+dựng lại mỗi lần chạy và lưu ở [`data/neo.json`](data/neo.json). Cấu hình ở
+[`config/neo.yaml`](config/neo.yaml). Neo Monsters **không có hệ thống giftcode** (Facebook chính thức
+và diễn đàn của ZigZaGame không đăng code; các trang "code Neo Monsters" khác không rõ nguồn), nên game
+này không có trong bảng code.
+
 (Bảng bên dưới cũng tự cập nhật, dùng được ngay cả khi chưa bật trang web.)
 
 ## Code hiện có

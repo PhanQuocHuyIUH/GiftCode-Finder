@@ -1,0 +1,594 @@
+"""Neo Monsters (ZigZaGame): a monster lookup built from the community wiki,
+with the community tier list.
+
+- Monsters, stats, skills, evolutions and where to get them: the Neo Monsters
+  wiki on Fandom (MediaWiki API). Each monster page holds a ``{{Monsterbox}}``
+  template; each skill page a ``{{MoveBox}}``. The ``MonsterDex/<from>-<to>``
+  pages list every monster by index, including the newest ones (mostly
+  mythics) that have no page yet.
+- Tier list: the first posts of the "Neo Monsters tier list" thread on the
+  ZigZaGame forum (Discourse), one image per monster, titled with its name.
+
+The game has no gift code system, so there are no codes to collect here.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import urlencode
+
+import yaml
+from bs4 import BeautifulSoup
+
+NEO_VERSION = 1
+BATCH = 50  # titles per MediaWiki query
+# Fandom's Cloudflare challenges a script that calls itself a browser; an
+# honest bot name is let through (MediaWiki asks API clients to name themselves).
+USER_AGENT = "GiftCodeFinder-bot/1.0"
+
+# Stars as the wiki writes them: "4.5" is a 4-star monster that evolves to 5.
+RARITY = {
+    "0": "Common",
+    "1": "Uncommon",
+    "2": "Rare",
+    "3": "Super Rare",
+    "3.5": "Epic",
+    "3.55": "Epic",
+    "4": "Epic",
+    "4.5": "Super Epic",
+    "4.55": "Super Epic",
+    "5": "Super Epic",
+    "5.5": "Legendary",
+    "5.55": "Legendary",
+    "6": "Legendary",
+    "6.5": "Mythic",
+    "7": "Mythic",
+}
+TIER_GROUPS = {"Mythics": "Mythic", "Legendaries": "Legendary", "Super Epics": "Super Epic", "Epics": "Epic"}
+TIER_MODES = {"PvE tier list": "pve", "PvP tier list": "pvp"}
+TIERS = ["S+", "S", "S-", "A", "B", "C", "D", "E", "F"]
+STATS = {"hp": "hp", "atk": "atk", "def": "def", "spd": "spd"}
+FORMS = ("initform", "2ndform", "3rdform", "4thform", "finalform")
+
+
+@dataclass
+class NeoConfig:
+    api: str = "https://neomonsters.fandom.com/api.php"
+    wiki: str = "https://neomonsters.fandom.com/wiki/"
+    tier_topic: str | None = "https://www.neomonstersforum.com/t/26946"
+    tier_posts: int = 12  # the list is in the first posts of the thread
+
+
+@dataclass
+class NeoResult:
+    data: dict | None = None
+    errors: list[str] = field(default_factory=list)
+    checked_at: str | None = None
+    changed: bool = False
+
+
+def load_neo_config(path: str | Path) -> NeoConfig | None:
+    """None when the file (or its ``neo`` section) is missing: the feature is off."""
+    path = Path(path)
+    if not path.exists():
+        return None
+    raw = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("neo")
+    if not isinstance(raw, dict):
+        return None
+    config = NeoConfig()
+    for key in ("api", "wiki", "tier_topic"):
+        if key in raw:
+            setattr(config, key, raw[key] or None)
+    if isinstance(raw.get("tier_posts"), int):
+        config.tier_posts = raw["tier_posts"]
+    return config
+
+
+# --- Wikitext -------------------------------------------------------------------
+
+
+def _split_top(text: str) -> list[str]:
+    """Split on "|" outside of {{...}} and [[...]]."""
+    parts, depth, start, i = [], 0, 0, 0
+    while i < len(text):
+        two = text[i : i + 2]
+        if two in ("{{", "[["):
+            depth += 1
+            i += 2
+            continue
+        if two in ("}}", "]]") and depth:
+            depth -= 1
+            i += 2
+            continue
+        if text[i] == "|" and depth == 0:
+            parts.append(text[start:i])
+            start = i + 1
+        i += 1
+    parts.append(text[start:])
+    return parts
+
+
+def template(wikitext: str, name: str) -> dict | None:
+    """Parameters of the first ``{{name|...}}`` (named ones by name, positional by number)."""
+    match = re.search(r"\{\{\s*" + re.escape(name).replace(r"\ ", r"[ _]") + r"\s*(?=[|}])", wikitext or "", re.I)
+    if not match:
+        return None
+    i, depth = match.end(), 1
+    while i < len(wikitext) and depth:
+        two = wikitext[i : i + 2]
+        if two == "{{":
+            depth, i = depth + 1, i + 2
+        elif two == "}}":
+            depth, i = depth - 1, i + 2
+        else:
+            i += 1
+    inner = wikitext[match.end() : i - 2 if depth == 0 else i]
+    params, n = {}, 0
+    for part in _split_top(inner)[1:] if inner.startswith("|") else _split_top(inner):
+        if "=" in part and not part.split("=", 1)[0].strip().startswith(("{{", "[[")):
+            key, value = part.split("=", 1)
+            params[key.strip().lower()] = value.strip()
+        else:
+            n += 1
+            params[str(n)] = part.strip()
+    return params
+
+
+def _inline_template(match: re.Match) -> str:
+    parts = _split_top(match.group(1))
+    name = parts[0].strip().lower()
+    args = [p for p in parts[1:] if "=" not in p]
+    named = dict(p.split("=", 1) for p in parts[1:] if "=" in p)
+    if name in ("ct", "tooltip"):
+        return args[0] if args else ""
+    if name == "sl":
+        return (args[-1] if args else named.get("name", "")).strip()
+    return ""
+
+
+def clean(text: str | None) -> str:
+    """Wikitext to plain text."""
+    text = str(text or "")
+    text = re.sub(r"<!--.*?-->|<ref[^>]*>.*?</ref>|<ref[^>]*/>", "", text, flags=re.S)
+    for _ in range(5):  # innermost templates first
+        new = re.sub(r"\{\{((?:(?!\{\{|\}\}).)*)\}\}", _inline_template, text, flags=re.S)
+        if new == text:
+            break
+        text = new
+    text = re.sub(r"\[\[(?:File|Image):[^\]]*\]\]", "", text, flags=re.I)
+    text = re.sub(r"\[\[:?(?:[^\]|]*\|)?([^\]|]*)\]\]", r"\1", text)
+    text = re.sub(r"\[https?://\S+\s+([^\]]+)\]", r"\1", text)
+    text = re.sub(r"'''?", "", text)
+    text = re.sub(r"<br\s*/?>", "\n", text, flags=re.I)
+    text = re.sub(r"<[^>]+>", "", text)
+    text = text.replace("&nbsp;", " ").replace("&amp;", "&")
+    return "\n".join(" ".join(line.split()) for line in text.splitlines()).strip()
+
+
+def skill_key(name: str) -> str:
+    """"Ultrathunder  (All)" and "ultrathunder (all)" are the same skill."""
+    return " ".join(str(name).replace("(", " (").split()).lower()
+
+
+def _num(value: str | None):
+    text = re.sub(r"[,\s]", "", clean(value))
+    try:
+        number = float(text)
+    except ValueError:
+        return None
+    return int(number) if number.is_integer() else number
+
+
+def parse_monster(title: str, wikitext: str) -> dict | None:
+    box = template(wikitext, "Monsterbox")
+    if box is None:
+        return None
+    stars = clean(box.get("stars")) or None
+    sources = []
+    for n in range(1, 6):
+        kind = clean(box.get(f"loc_type{n}"))
+        if not kind:
+            continue
+        desc = [clean(box.get(f"loc_desc{n}{c}")) for c in "abcd"]
+        sources.append({"type": kind, "desc": [d for d in desc if d]})
+    evo = []
+    for key in FORMS:
+        form = clean(box.get(key))
+        if form and form not in evo:
+            evo.append(form)
+    stats = {}
+    for short in STATS:
+        start, end = _num(box.get(f"stat_i{short}")), _num(box.get(f"stat_m{short}"))
+        if start is not None or end is not None:
+            stats[short] = [start, end]
+    element = clean(box.get("element")).capitalize() or None
+    return {
+        "name": title,
+        "no": _num(box.get("number")),
+        "element": element,
+        "stars": stars,
+        "rarity": RARITY.get(stars or ""),
+        "cost": _num(box.get("cost")),
+        "image": clean(box.get("image") or box.get("img")) or None,
+        "shiny": clean(box.get("shiny")).lower() == "enabled",
+        "skills": {
+            "active": [s for s in (clean(box.get(f"askill{n}")) for n in range(1, 5)) if s],
+            "passive": [s for s in (clean(box.get(f"pskill{n}")) for n in range(1, 3)) if s],
+            "secret": clean(box.get("sskill")) or None,
+        },
+        "stats": stats,
+        "evo": evo if len(evo) > 1 else [],
+        "from": sources,
+    }
+
+
+def parse_skill(wikitext: str) -> dict | None:
+    box = template(wikitext, "MoveBox")
+    if box is None:
+        return None
+    seconds = clean(box.get("seconds"))
+    return {
+        "time": seconds if seconds and seconds != "-" else None,
+        "passive": seconds.lower() == "passive",
+        "desc": clean(box.get("description")) or None,
+        "strong": clean(box.get("strong")) or None,
+        "weak": clean(box.get("weak")) or None,
+        "synergy": clean(box.get("synergy")) or None,
+        "notes": clean(box.get("notes")) or None,
+    }
+
+
+def parse_dex(title: str, wikitext: str) -> list[tuple[int, str]]:
+    """``MonsterDex/3001-3100`` -> [(3001, "Momo (7 Star)"), ...]."""
+    match = re.search(r"/(\d+)-\d+$", title)
+    box = template(wikitext, "MonsterDex")
+    if not match or not box:
+        return []
+    first = int(match[1])
+    out = []
+    for key, value in box.items():
+        name = clean(value)
+        if key.isdigit() and name and name.lower() != "monster":
+            out.append((first + int(key) - 1, name))
+    return sorted(out)
+
+
+# --- Tier list (Discourse) ---------------------------------------------------------
+
+
+def parse_tiers(posts: list[dict]) -> tuple[dict, dict]:
+    """({"pve": {"Mythic": {"S+": [names]}}, "pvp": ...}, {name: image url})."""
+    tiers: dict = {}
+    images: dict[str, str] = {}
+    author = posts[0].get("username") if posts else None
+    for post in posts:
+        if post.get("username") != author:
+            continue
+        soup = BeautifulSoup(post.get("cooked") or "", "html.parser")
+        mode = group = tier = None
+        for node in soup.find_all(["h1", "h2", "h3", "summary", "a", "img"]):
+            if node.name in ("h1", "h2", "h3"):
+                text = node.get_text(" ", strip=True)
+                if text in TIER_MODES:
+                    mode, group, tier = TIER_MODES[text], None, None
+                elif text in TIERS:
+                    tier = text
+                else:
+                    tier = None
+                continue
+            if node.name == "summary":
+                group = TIER_GROUPS.get(node.get_text(" ", strip=True))
+                tier = None
+                continue
+            if node.name == "a" and "lightbox" not in (node.get("class") or []):
+                continue
+            if node.name == "img" and node.find_parent("a", class_="lightbox"):
+                continue
+            name = (node.get("title") or node.get("alt") or "").strip()
+            src = node.get("href") if node.name == "a" else node.get("src")
+            if not name or re.fullmatch(r"image|[\w-]+\.(png|jpe?g|gif|webp)", name, re.I):
+                continue
+            if src and src.startswith("http"):
+                images.setdefault(name.lower(), src)
+            if mode and group and tier:
+                names = tiers.setdefault(mode, {}).setdefault(group, {}).setdefault(tier, [])
+                if name not in names:
+                    names.append(name)
+    return tiers, images
+
+
+def tier_name(name: str) -> tuple[str, bool]:
+    """"Kamiwyrm (s)" -> ("kamiwyrm", True): the secret-skill version."""
+    secret = bool(re.search(r"\(s\)\s*$", name, re.I))
+    return re.sub(r"\s*\(s\)\s*$", "", name, flags=re.I).strip().lower(), secret
+
+
+# --- Fetching ---------------------------------------------------------------------
+
+
+class Wiki:
+    def __init__(self, config: NeoConfig, fetch):
+        self.config, self.fetch = config, fetch
+
+    def get(self, **params) -> dict:
+        params.update(format="json", formatversion="2")
+        return json.loads(self.fetch(f"{self.config.api}?{urlencode(params)}"))
+
+    def query_all(self, list_name: str, prefix: str, **params) -> list[dict]:
+        out, cont = [], {}
+        for _ in range(100):  # 100 pages of 500 is far more than the wiki has
+            data = self.get(action="query", list=list_name, **params, **cont)
+            out += data.get("query", {}).get(list_name, [])
+            if "continue" not in data:
+                return out
+            cont = {k: v for k, v in data["continue"].items() if k.startswith(prefix) or k == "continue"}
+        return out
+
+    def contents(self, titles: list[str], redirects: bool = False) -> dict[str, str]:
+        """{asked title: wikitext}, following redirects when asked."""
+        out = {}
+        for i in range(0, len(titles), BATCH):
+            chunk = titles[i : i + BATCH]
+            params = dict(action="query", prop="revisions", rvprop="content", rvslots="main", titles="|".join(chunk))
+            if redirects:
+                params["redirects"] = "1"
+            data = self.get(**params).get("query", {})
+            back = {t: t for t in chunk}
+            for step in ("normalized", "redirects"):
+                for m in data.get(step, []):
+                    for asked, now in list(back.items()):
+                        if now == m["from"]:
+                            back[asked] = m["to"]
+            text = {p["title"]: p["revisions"][0]["slots"]["main"]["content"] for p in data.get("pages", []) if p.get("revisions")}
+            for asked, final in back.items():
+                if final in text:
+                    out[asked] = text[final]
+        return out
+
+    def thumbs(self, files: list[str], width: int = 96) -> dict[str, str]:
+        """{file name: scaled image url} for the files that exist."""
+        out = {}
+        for i in range(0, len(files), BATCH):
+            chunk = files[i : i + BATCH]
+            data = self.get(action="query", prop="imageinfo", iiprop="url", iiurlwidth=str(width), titles="|".join(f"File:{f}" for f in chunk)).get("query", {})
+            back = {f"File:{f}": f for f in chunk}
+            for m in data.get("normalized", []):
+                if m["from"] in back:
+                    back[m["to"]] = back.pop(m["from"])
+            for page in data.get("pages", []):
+                info = (page.get("imageinfo") or [{}])[0]
+                url = info.get("thumburl") or info.get("url")
+                if url and page.get("title") in back:
+                    out[back[page["title"]]] = url
+        return out
+
+
+def squash(name: str) -> str:
+    """"Garden Fairy Lily" and "Gardenfairy Lily" are one name."""
+    return re.sub(r"[^a-z0-9]", "", str(name).lower())
+
+
+def _attach_tiers(monsters: list[dict], lists: dict, images: dict) -> dict:
+    """Each monster gets its ranks: {"pve": "S", "pvp": "A", "pve_secret": ...};
+    every star form of a mythic gets the mythic's. Names the dex lacks keep
+    their forum picture for the tier list page."""
+    ranks: dict[str, dict] = {}
+    for mode, groups in lists.items():
+        for group, by_tier in groups.items():
+            for tier, names in by_tier.items():
+                for name in names:
+                    base, secret = tier_name(name.strip(" ,."))
+                    keys = {squash(base)} | ({squash(base.split("/")[-1])} if "/" in base else set())
+                    for key in keys:
+                        ranks.setdefault(key, {}).setdefault(f"{mode}_secret" if secret else mode, tier)
+    matched = set()
+    for m in monsters:
+        for key in (squash(m["name"]), squash(_base_name(m["name"]))):
+            if key in ranks:
+                m["tier"] = ranks[key]
+                matched.add(key)
+                break
+    lists_images = {}
+    for key in ranks:
+        if key not in matched:
+            for name, url in images.items():
+                if squash(tier_name(name)[0]) == key or squash(tier_name(name)[0].split("/")[-1]) == key:
+                    lists_images[name] = url
+                    break
+    return lists_images
+
+
+def _base_name(name: str) -> str:
+    """"Jingwei (5 Star)" / "Cynthia (5 Star) (Skin)" -> "jingwei" / "cynthia"."""
+    return re.sub(r"\s*\((?:\d Star|Skin|Secret Skill|Shiny)\)", "", name, flags=re.I).strip().lower()
+
+
+def build(config: NeoConfig, fetch, log=print) -> dict:
+    wiki = Wiki(config, fetch)
+    titles = [p["title"] for p in wiki.query_all("embeddedin", "ei", eititle="Template:Monsterbox", einamespace="0", eilimit="500")]
+    pages = wiki.contents(titles)
+    by_name: dict[str, dict] = {}
+    for title, text in pages.items():
+        monster = parse_monster(title, text)
+        if monster:
+            by_name[title.lower()] = monster
+    log(f"  wiki: {len(titles)} trang monster, đọc được {len(by_name)}")
+
+    dex_titles = [p["title"] for p in wiki.query_all("allpages", "ap", apprefix="MonsterDex/", apnamespace="0", aplimit="500")]
+    dex: list[tuple[int, str]] = []
+    for title, text in wiki.contents(dex_titles).items():
+        dex += parse_dex(title, text)
+    log(f"  wiki: MonsterDex {len(dex)} mục ({len(dex_titles)} trang)")
+
+    tiers, tier_images = {}, {}
+    if config.tier_topic:
+        try:
+            tiers, tier_images = fetch_tiers(config, fetch)
+            counted = sum(len(v) for m in tiers["lists"].values() for g in m.values() for v in g.values())
+            log(f"  tier list: {counted} xếp hạng")
+        except Exception as exc:  # the lookup is still worth publishing
+            log(f"  tier list: lỗi {exc}")
+            tiers = {"error": str(exc)}
+
+    # One entry per MonsterDex index; monsters with a page but not (yet) in the dex keep their own.
+    monsters: list[dict] = []
+    seen = set()
+    for no, name in dex:
+        page = by_name.get(name.lower())
+        entry = dict(page) if page else {"name": name, "no": no, "skills": {}, "stats": {}, "evo": [], "from": []}
+        entry["no"] = no
+        entry["page"] = bool(page)
+        monsters.append(entry)
+        seen.add(name.lower())
+    for key, page in by_name.items():
+        if key not in seen:
+            monsters.append({**page, "page": True})
+
+    rarity_from_tiers: dict[str, str] = {}
+    for mode in (tiers.get("lists") or {}).values():
+        for group, by_tier in mode.items():
+            for names in by_tier.values():
+                for name in names:
+                    rarity_from_tiers.setdefault(tier_name(name)[0], group)
+    for m in monsters:
+        name = m["name"]
+        m["skin"] = bool(re.search(r"\(Skin\)", name, re.I))
+        if not m.get("rarity"):
+            m["rarity"] = rarity_from_tiers.get(name.lower()) or rarity_from_tiers.get(_base_name(name))
+            if not m["rarity"] and re.search(r"\([567] Star\)", name):
+                m["rarity"] = "Mythic"  # mythics come in 5, 6 and 7-star forms
+
+    if tiers.get("lists"):
+        tiers["images"] = _attach_tiers(monsters, tiers["lists"], tier_images)
+
+    # Pictures: the wiki's thumbnails, else the tier list's.
+    thumbs = wiki.thumbs([f"{m['name']} Thumb.png" for m in monsters])
+    missing = 0
+    for m in monsters:
+        m["img"] = thumbs.get(f"{m['name']} Thumb.png") or tier_images.get(m["name"].lower()) or tier_images.get(_base_name(m["name"]))
+        missing += not m["img"]
+        m.pop("image", None)
+    log(f"  ảnh: {len(monsters) - missing}/{len(monsters)}")
+
+    wanted = sorted({skill_key(s) for m in monsters for s in [*m["skills"].get("active", []), *m["skills"].get("passive", []), m["skills"].get("secret")] if s})
+    # Monster pages spell a skill many ways ("Gigawave(all)", "single sleep
+    # revenge"); its page has one title, which these spellings mostly find.
+    candidates = {key: _skill_titles(key) for key in wanted}
+    skills_text = wiki.contents(sorted({t for titles in candidates.values() for t in titles}), redirects=True)
+    skills = {}
+    for key, titles in candidates.items():
+        for title in titles:
+            parsed = parse_skill(skills_text.get(title, ""))
+            if parsed:
+                skills[key] = parsed
+                break
+    log(f"  kỹ năng: {len(skills)}/{len(wanted)} có mô tả")
+
+    monsters.sort(key=lambda m: (m.get("no") or 0, m["name"]), reverse=True)
+    return {
+        "version": NEO_VERSION,
+        "wiki": config.wiki,
+        "tier_topic": config.tier_topic,
+        "monsters": monsters,
+        "skills": skills,
+        "tiers": tiers,
+    }
+
+
+def _skill_titles(key: str) -> list[str]:
+    """Page titles a skill may have: "ultrathunder (all)" -> "Ultrathunder (All)", ..."""
+    words = key.split()
+    cap = lambda w: "(" + w[1:2].upper() + w[2:] if w.startswith("(") else w[:1].upper() + w[1:]
+    out = [
+        " ".join(cap(w) for w in words),  # Each Word Capitalised
+        key[:1].upper() + key[1:],  # only the first letter
+        " ".join(w.upper() if w in ("link", "raw") else cap(w) for w in words),  # LINK / RAW moves
+    ]
+    return list(dict.fromkeys(out))
+
+
+def fetch_tiers(config: NeoConfig, fetch) -> tuple[dict, dict]:
+    base = config.tier_topic.rstrip("/")
+    topic = json.loads(fetch(f"{base}.json"))
+    stream = topic.get("post_stream", {})
+    posts = list(stream.get("posts", []))
+    have = {p["id"] for p in posts}
+    wanted = [i for i in stream.get("stream", [])[: config.tier_posts] if i not in have]
+    if wanted:
+        more = json.loads(fetch(f"{base}/posts.json?{urlencode([('post_ids[]', i) for i in wanted])}"))
+        posts += more.get("post_stream", {}).get("posts", [])
+    posts = sorted(posts, key=lambda p: p.get("post_number", 0))[: config.tier_posts]
+    lists, images = parse_tiers(posts)
+    if not lists:
+        raise ValueError("không tìm thấy bảng xếp hạng trong bài đầu của chủ đề")
+    return {
+        "lists": lists,
+        "updated_at": max((p.get("updated_at") or "" for p in posts), default="") or None,
+        "url": base,
+        "title": topic.get("title"),
+        "author": (posts[0] if posts else {}).get("username"),
+    }, images
+
+
+# --- Saving -------------------------------------------------------------------------
+
+
+def load_neo(path: str | Path) -> dict | None:
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def update(config: NeoConfig, path: str | Path, fetch, log=print) -> NeoResult:
+    """Rebuild the data; the saved file changes only when its content does.
+    Errors are collected, the saved data is kept."""
+    result = NeoResult(checked_at=_now())
+    old = load_neo(path)
+    try:
+        data = build(config, fetch, log)
+    except Exception as exc:
+        result.errors.append(str(exc))
+        log(f"✗ neo: {exc}")
+        result.data = old
+        return result
+    if old and old.get("tiers", {}).get("error") is None and isinstance(data["tiers"], dict) and data["tiers"].get("error"):
+        data["tiers"] = old.get("tiers")  # keep the last good tier list
+    if not data["monsters"]:
+        result.errors.append("không đọc được monster nào từ wiki")
+        result.data = old
+        return result
+    same = old is not None and {k: v for k, v in old.items() if k != "updated_at"} == data
+    data["updated_at"] = old.get("updated_at") if same else result.checked_at
+    if not same:
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        result.changed = True
+    result.data = data
+    log(f"✓ neo: {len(data['monsters'])} monster, {len(data['skills'])} kỹ năng{' (mới)' if result.changed else ''}")
+    return result
+
+
+def summary(result: NeoResult | None, path: str | Path) -> dict | None:
+    """What the page needs before loading the whole file."""
+    data = result.data if result else load_neo(path)
+    if not data or not data.get("monsters"):
+        return None
+    tiers = data.get("tiers") or {}
+    return {
+        "count": len(data["monsters"]),
+        "updated_at": data.get("updated_at"),
+        "checked_at": result.checked_at if result else None,
+        "tiers_updated_at": tiers.get("updated_at"),
+        "errors": result.errors if result else [],
+        "version": (data.get("updated_at") or "")[:19],
+    }

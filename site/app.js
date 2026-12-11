@@ -400,7 +400,7 @@ function renderHome(data) {
             ? el("ul", { class: "codes" }, latest.map(({ game, item }) => codeRow(game, item, true)))
             : el("p", { class: "none" }, "Chưa có code nào đang hoạt động."),
         ),
-        el("aside", { class: "aside" }, TFT.promo(data.tft), howTo()),
+        el("aside", { class: "aside" }, TFT.promo(data.tft), NEO.promo(data.neo), howTo()),
       ),
     ].filter(Boolean),
   );
@@ -488,12 +488,14 @@ function route() {
   }
   const tft = path.match(/^tft(?:\/(.+))?$/);
   if (tft) return { key: `tft:${tft[1] || ""}`, tft: tft[1] || "" };
+  const neo = path.match(/^neo(?:\/(.+))?$/);
+  if (neo) return { key: `neo:${neo[1] || ""}`, neo: neo[1] || "" };
   const game = DATA.games.find((g) => g.id === path);
   return game ? { key: `game:${game.id}`, game } : { key: "home" };
 }
 
 function markNav(key) {
-  const section = key.startsWith("tft") ? "tft" : "home";
+  const section = key.startsWith("tft") ? "tft" : key.startsWith("neo") ? "neo" : "home";
   for (const link of document.querySelectorAll("[data-nav]")) {
     link.classList.toggle("is-active", link.dataset.nav === section);
     if (link.dataset.nav === section) link.setAttribute("aria-current", "page");
@@ -515,6 +517,8 @@ function show(animate = true) {
     } else if (where.tft !== undefined) {
       TFT.render(document.getElementById("view"), DATA, where.tft, { keepScroll: sameTft });
       if (!sameTft) window.scrollTo(0, 0);
+    } else if (where.neo !== undefined) {
+      NEO.render(document.getElementById("view"), DATA, where.neo);
     } else {
       renderHome(DATA);
       window.scrollTo(0, homeScroll);

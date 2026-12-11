@@ -1627,10 +1627,10 @@ const TFT = (() => {
       viewSwitch("notes", patch.set),
       pick.wrap,
       patchHead(patch, latest),
-      movers(patch, openName),
+      movers(patch, openName) || "",
       controls.node,
       body,
-      problems,
+      problems || "", // replaceChildren() would print null as text
       el(
         "p",
         { class: "fineprint" },

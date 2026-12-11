@@ -1,0 +1,167 @@
+import json
+
+from giftcode_finder.neo import (
+    NeoConfig,
+    _skill_titles,
+    build,
+    clean,
+    parse_dex,
+    parse_monster,
+    parse_skill,
+    parse_tiers,
+    skill_key,
+    template,
+    update,
+)
+
+NIGHTLORD = """{{Monsterbox
+|image = Nightlord.png
+|element = Shadow
+|number = 833
+|stars = 6
+|cost = 13
+|loc_type1 = Ultra-Evolve
+|loc_desc1a = Nighthorse
+|askill1 = Gigablight
+|askill2 = Timestrike
+|askill3 = Ultradusk (All)
+|pskill1 = Poison Revenge
+|sskill = Timestrike All
+|stat_ihp = 1155
+|stat_mhp = 3,868
+|stat_ispd = 34
+|stat_mspd = 68
+|initform = Ponyus
+|2ndform = Nighthorse
+|finalform = Nightlord
+}}
+----
+-- [[User:Someone|Someone]] 22:32, October 16, 2016 (UTC)"""
+
+# Older pages close the template on the same line and use lower-case elements.
+MANTIS = "{{Monsterbox\n|number = 9\n|element = water\n|stars = 4.5\n|askill1 = Gigawave(all)\n|finalform = Mantisamurai\n|initform=Mantisword|2ndform=Mantislayer}}"
+
+SKILL = """{{MoveBox
+|seconds         = Passive
+|description     = When {{CT|this monster is killed|green}}, it {{CT|poisons|blue}} [[:Category:Holy|Holy]] foes.<br>Once.
+|strong          = [[Hold Ground]]
+|weak            =
+}}
+[[Category:Moves]]"""
+
+
+def test_template_and_clean():
+    box = template(MANTIS, "Monsterbox")
+    assert box["initform"] == "Mantisword" and box["2ndform"] == "Mantislayer"
+    assert clean("{{CT|1 enemy|green}} and [[Foo|bar]] '''x''' {{Unknown|y}}") == "1 enemy and bar x"
+
+
+def test_monster_page():
+    m = parse_monster("Nightlord", NIGHTLORD)
+    assert (m["no"], m["element"], m["stars"], m["rarity"], m["cost"]) == (833, "Shadow", "6", "Legendary", 13)
+    assert m["skills"] == {"active": ["Gigablight", "Timestrike", "Ultradusk (All)"], "passive": ["Poison Revenge"], "secret": "Timestrike All"}
+    assert m["stats"] == {"hp": [1155, 3868], "spd": [34, 68]}
+    assert m["evo"] == ["Ponyus", "Nighthorse", "Nightlord"]
+    assert m["from"] == [{"type": "Ultra-Evolve", "desc": ["Nighthorse"]}]
+    old = parse_monster("Mantisword", MANTIS)
+    assert old["element"] == "Water" and old["rarity"] == "Super Epic" and old["evo"] == ["Mantisword", "Mantislayer", "Mantisamurai"]
+
+
+def test_skill_page_and_names():
+    s = parse_skill(SKILL)
+    assert s["passive"] and s["desc"] == "When this monster is killed, it poisons Holy foes.\nOnce." and s["strong"] == "Hold Ground"
+    assert skill_key("Gigawave(all)") == skill_key("Gigawave  (All)") == "gigawave (all)"
+    assert "Gigawave (All)" in _skill_titles("gigawave (all)")
+    assert "LINK Double Poison Eater" in _skill_titles("link double poison eater")
+
+
+def test_dex_page():
+    text = "{{MonsterDex\n|1=Momo (7 Star)\n|2=Mojicore\n|3=\n}}"
+    assert parse_dex("MonsterDex/3001-3100", text) == [(3001, "Momo (7 Star)"), (3002, "Mojicore")]
+
+
+def lightbox(name, url="https://cdn.test/x.png"):
+    return f'<a class="lightbox" href="{url}" title="{name}"><img src="{url}" alt="{name}"></a>'
+
+
+TIER_POSTS = [
+    {"username": "Killer", "cooked": "<p>Notes</p>"},
+    {
+        "username": "Killer",
+        "cooked": "<h2>PvE tier list</h2><details><summary>Mythics</summary><h2>S+</h2><p>"
+        + lightbox("Jingwei")
+        + "</p><h2>A</h2><p>"
+        + lightbox("Kamiwyrm (s)")
+        + "</p></details>",
+    },
+    {"username": "Killer", "cooked": "<h2>PvP tier list</h2><details><summary>Legendaries</summary><h2>S</h2><p>" + lightbox("Garden Fairy Lily") + "</p></details>"},
+    {"username": "Someone", "cooked": "<h2>PvP tier list</h2><details><summary>Mythics</summary><h2>F</h2><p>" + lightbox("Jingwei") + "</p></details>"},
+]
+
+
+def test_tier_list_posts():
+    tiers, images = parse_tiers(TIER_POSTS)
+    assert tiers == {"pve": {"Mythic": {"S+": ["Jingwei"], "A": ["Kamiwyrm (s)"]}}, "pvp": {"Legendary": {"S": ["Garden Fairy Lily"]}}}
+    assert images["jingwei"] == "https://cdn.test/x.png"
+
+
+class FakeSite:
+    """The wiki API and the forum, answering from small fixtures."""
+
+    def __init__(self):
+        self.pages = {"Nightlord": NIGHTLORD, "Gardenfairy Lily": NIGHTLORD.replace("833", "900").replace("Shadow", "Holy"), "Poison Revenge": SKILL}
+
+    def __call__(self, url):
+        from urllib.parse import parse_qs, urlparse
+
+        u = urlparse(url)
+        if "forum.test" in url:
+            if url.endswith("/t/1.json"):
+                return json.dumps({"title": "Tier list", "post_stream": {"stream": [1, 2, 3], "posts": [dict(p, id=i + 1, post_number=i + 1, updated_at="2026-11-30T00:00:00Z") for i, p in enumerate(TIER_POSTS[:3])]}})
+            raise AssertionError(url)
+        q = {k: v[0] for k, v in parse_qs(u.query).items()}
+        if q.get("list") == "embeddedin":
+            return json.dumps({"query": {"embeddedin": [{"title": "Nightlord"}, {"title": "Gardenfairy Lily"}]}})
+        if q.get("list") == "allpages":
+            return json.dumps({"query": {"allpages": [{"title": "MonsterDex/801-900"}]}})
+        if q.get("prop") == "imageinfo":
+            pages = [{"title": t, "imageinfo": [{"thumburl": f"https://img.test/{t}"}]} for t in q["titles"].split("|") if "Nightlord" in t]
+            return json.dumps({"query": {"pages": pages}})
+        if q.get("prop") == "revisions":
+            text = dict(self.pages, **{"MonsterDex/801-900": "{{MonsterDex\n|33=Nightlord\n|50=Jingwei (5 Star)\n}}"})
+            pages = [{"title": t, "revisions": [{"slots": {"main": {"content": text[t]}}}]} for t in q["titles"].split("|") if t in text]
+            return json.dumps({"query": {"pages": pages}})
+        raise AssertionError(url)
+
+
+def test_build_and_update(tmp_path):
+    config = NeoConfig(api="https://wiki.test/api.php", wiki="https://wiki.test/wiki/", tier_topic="https://forum.test/t/1")
+    data = build(config, FakeSite(), log=lambda *_: None)
+    names = [m["name"] for m in data["monsters"]]
+    assert names == ["Gardenfairy Lily", "Jingwei (5 Star)", "Nightlord"]
+    night = data["monsters"][2]
+    assert night["no"] == 833 and night["page"] and night["img"] == "https://img.test/File:Nightlord Thumb.png"
+    jing = data["monsters"][1]
+    # No wiki page: rarity and picture come from the tier list, ranks to every star form.
+    assert jing["rarity"] == "Mythic" and jing["tier"] == {"pve": "S+"} and jing["img"] == "https://cdn.test/x.png" and not jing["page"]
+    assert data["monsters"][0]["tier"] == {"pvp": "S"}  # "Garden Fairy Lily" in the tier list
+    assert data["skills"]["poison revenge"]["passive"]
+    assert data["tiers"]["images"] == {"kamiwyrm (s)": "https://cdn.test/x.png"}
+
+    path = tmp_path / "neo.json"
+    first = update(config, path, FakeSite(), log=lambda *_: None)
+    assert first.changed and not first.errors
+    again = update(config, path, FakeSite(), log=lambda *_: None)
+    assert not again.changed and again.data["updated_at"] == first.data["updated_at"]
+
+
+def test_a_broken_site_keeps_the_saved_data(tmp_path):
+    path = tmp_path / "neo.json"
+    path.write_text(json.dumps({"monsters": [{"name": "Old"}], "updated_at": "x"}), encoding="utf-8")
+
+    def down(url):
+        raise OSError("HTTP 503")
+
+    result = update(NeoConfig(), path, down, log=lambda *_: None)
+    assert result.errors and result.data["monsters"] == [{"name": "Old"}]
+    assert json.loads(path.read_text(encoding="utf-8"))["updated_at"] == "x"

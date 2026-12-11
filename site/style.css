@@ -497,6 +497,41 @@ dialog::backdrop { background: rgba(0, 0, 0, .6); }
 .more-loot summary { padding: 6px 0; border-top: 1px solid var(--line); }
 .loot-src { color: var(--faint); font-size: .76rem; }
 
+/* --- Neo Monsters ----------------------------------------------------------------- */
+
+.neo-body { display: flex; flex-direction: column; gap: 14px; }
+.neo-count { color: var(--faint); font-size: .82rem; }
+.neo-grid .champ { gap: 4px; }
+.neo-grid .av { border-radius: 10px; }
+.neo-more { align-self: center; }
+.neo-el { display: inline-flex; align-items: center; gap: 5px; }
+.neo-tiers { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 4px; }
+.sheet-title .neo-tiers { justify-content: flex-start; margin-top: 8px; }
+.neo-tier { padding: 0 7px; border: 1px solid var(--line-2); border-radius: 99px; color: var(--muted); font-size: .7rem; font-weight: 600; line-height: 1.6; }
+.neo-tier[data-tier="Sp"], .neo-tier[data-tier="S"], .neo-tier[data-tier="Sm"] { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+.neo-skills { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; padding: 0; list-style: none; }
+.neo-stiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.neo-skill { padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.neo-skill-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+.neo-skill-head small { flex: none; color: var(--faint); font-size: .76rem; font-variant-numeric: tabular-nums; }
+.neo-skill p { font-size: .88rem; }
+.neo-skill .neo-skill-vs { margin-top: 4px; color: var(--muted); font-size: .8rem; }
+.neo-skill-vs span { color: var(--faint); }
+.neo-evo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.neo-evo .mini.is-on { border-color: var(--accent); background: var(--accent-soft); }
+.neo-evo .mini:disabled { cursor: default; }
+.neo-arrow { color: var(--faint); }
+.neo-from { display: flex; flex-direction: column; gap: 4px; padding-left: 18px; font-size: .9rem; }
+.stile small + b + small { margin-top: 2px; }
+.neo-tier-row { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.neo-tier-label { display: grid; place-items: center; height: 44px; border-radius: 8px; background: var(--surface-2); color: var(--muted); font-size: 1.05rem; font-weight: 700; }
+.neo-tier-label[data-tier="Sp"], .neo-tier-label[data-tier="S"], .neo-tier-label[data-tier="Sm"] { background: var(--accent-soft); color: var(--text); }
+.neo-tier-mons { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
+.neo-tmon { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--text); font-size: .72rem; line-height: 1.25; text-align: center; cursor: pointer; }
+.neo-tmon:hover { border-color: var(--line-2); background: var(--surface-2); }
+.neo-tmon .av { width: 44px; height: 44px; border-radius: 9px; }
+.neo-tmon sup { margin-left: 2px; color: var(--accent); font-size: .6rem; font-weight: 700; }
+
 /* --- Page changes fade, nothing else moves -------------------------------------- */
 
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .15s; }
@@ -534,4 +569,9 @@ dialog::backdrop { background: rgba(0, 0, 0, .6); }
   .sheet { width: 100vw; max-width: 100vw; max-height: 92vh; margin-bottom: 0; border-radius: 14px 14px 0 0; }
   .sheet-in { padding: 20px 16px 24px; }
   .loot-row { grid-template-columns: 56px minmax(0, 1fr); gap: 10px; }
+  .neo-tier-row { grid-template-columns: 40px minmax(0, 1fr); gap: 8px; }
+  .neo-stiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nav { gap: 0; min-width: 0; overflow-x: auto; }
+  .nav-link { padding: 6px 8px; font-size: .86rem; white-space: nowrap; }
+  .neo-tier-mons { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }
 }

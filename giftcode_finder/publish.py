@@ -74,7 +74,13 @@ def newest_first(entries: list[dict]) -> list[dict]:
 
 
 def build_site(
-    data: dict, template_dir: str | Path, out_dir: str | Path, tft: dict | None = None, tft_db_dir: str | Path | None = None
+    data: dict,
+    template_dir: str | Path,
+    out_dir: str | Path,
+    tft: dict | None = None,
+    tft_db_dir: str | Path | None = None,
+    neo: dict | None = None,
+    neo_data: str | Path | None = None,
 ) -> Path:
     template_dir, out_dir = Path(template_dir), Path(out_dir)
     if out_dir.exists():
@@ -97,6 +103,10 @@ def build_site(
     if tft is not None:
         data = {**data, "tft": _tft_summary(tft, db_sets, reward_sets)}
         (out_dir / "tft.json").write_text(json.dumps(tft, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # Neo Monsters: the whole lookup loads only when its page opens.
+    if neo is not None and neo_data and Path(neo_data).is_file():
+        shutil.copyfile(neo_data, out_dir / "neo.json")
+        data = {**data, "neo": neo}
     index = out_dir / "index.html"
     # "</" would let the data close the <script> tag it is embedded in.
     embedded = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")

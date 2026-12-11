@@ -47,3 +47,13 @@ def test_only_pictures_on_known_hosts():
     assert is_icon("https://raw.communitydragon.org/latest/x.png")
     assert not is_icon("https://example.com/x.png")
     assert not is_icon("https://raw.communitydragon.org/latest/cdragon/tft/vi_vn.json")
+
+
+def test_pictures_in_the_page_itself_too(tmp_path):
+    site = tmp_path / "site"
+    site.mkdir()
+    url = "https://raw.communitydragon.org/latest/game/assets/b.png"
+    (site / "index.html").write_text(f'<script id="gcf-data" type="application/json">{{"movers": [{{"icon": "{url}"}}]}}</script>', encoding="utf-8")
+    counts = localize(site, tmp_path / "cache", get=lambda u: png(), workers=1, log=lambda *_: None)
+    assert counts["local"] == 1
+    assert url not in (site / "index.html").read_text(encoding="utf-8") and "icons/" in (site / "index.html").read_text(encoding="utf-8")

@@ -299,25 +299,175 @@ function countText(game) {
 
 // --- Home ------------------------------------------------------------------
 
-function pageHead(data, soonCount) {
+const ICONS = {
+  gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C9.5 3 12 8 12 8s2.5-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+  swords: '<path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/><path d="m5 14 4 4M7 17l-3 3M3 19l2 2"/>',
+  paw: '<circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.05Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+};
+
+// A small inline icon (Lucide shapes, ISC license).
+function icon(name, cls = "ico") {
+  const span = el("span", { class: cls, "aria-hidden": "true" });
+  span.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;
+  return span;
+}
+
+// A round picture that turns into initials when it does not load.
+function pic(name, src, cls = "pic") {
+  const fallback = () => el("span", { class: `${cls} pic-none` }, initials(name));
+  if (!src) return fallback();
+  const img = el("img", { class: cls, src, alt: "", loading: "lazy", decoding: "async", referrerpolicy: "no-referrer", title: name });
+  img.addEventListener("error", () => img.replaceWith(fallback()), { once: true });
+  return img;
+}
+
+const baseName = (name) => String(name).replace(/\s*\((?:\d Star|Skin)\)/gi, "");
+
+async function copyCode(game, item, node) {
+  if (!(await copyText(item.code))) return toast("Không sao chép được");
+  copied.add(item.code);
+  store.write(copied);
+  if (node) {
+    node.classList.remove("is-copied");
+    void node.offsetWidth; // restart the little pop
+    node.classList.add("is-copied");
+  }
+  toast(`Đã sao chép ${item.code}`);
+}
+
+// The welcome: what the site does, how fresh it is, where to go.
+function hero(data, latest) {
   const codeCount = data.games.reduce((n, game) => n + codesOf(game).length, 0);
-  const fact = (value, label, tone = "") => el("div", { class: `fact ${tone}`.trim() }, el("b", {}, value), el("span", {}, label));
+  const tft = data.tft && data.tft.latest;
+  const live = tft && (tft.hotfixes || []).slice(-1)[0];
+  const tftCounts = (tft && tft.counts) || {};
+  const tftChanges = (tftCounts.buff || 0) + (tftCounts.nerf || 0) + (tftCounts.adjust || 0);
+  const stat = (value, label) => el("div", { class: "hstat fact" }, el("b", {}, Number(value).toLocaleString("vi-VN")), el("span", {}, label));
+  const first = latest[0];
+  const ticket =
+    first &&
+    el(
+      "button",
+      { type: "button", class: "ticket", "aria-label": `Sao chép code ${first.item.code}`, onclick: (e) => copyCode(first.game, first.item, e.currentTarget) },
+      el("span", { class: "ticket-top" }, monogram(first.game, "mono-sm"), el("span", {}, first.game.name), isNew(first.item) && el("span", { class: "badge" }, "Mới")),
+      el("span", { class: "ticket-code" }, first.item.code),
+      first.item.reward && el("span", { class: "ticket-reward" }, first.item.reward),
+      el("span", { class: "ticket-cta" }, icon("copy"), copied.has(first.item.code) ? "Đã chép · chép lại" : "Chạm để sao chép"),
+    );
+  const floaters = [
+    ...((data.tft && data.tft.movers && data.tft.movers.buff) || []).slice(0, 3).map((m) => ({ ...m, tone: "buff" })),
+    ...((data.neo && data.neo.featured) || []).slice(0, 3).map((m) => ({ name: baseName(m.name), icon: m.img, tone: "neo" })),
+  ];
   return el(
-    "header",
-    { class: "pagehead" },
+    "section",
+    { class: "hero" },
     el(
       "div",
-      { class: "pagehead-text" },
-      el("h1", {}, "Giftcode mới nhất"),
-      el("p", {}, `Bấm vào code để sao chép. Trang tự kiểm tra các nguồn, lần gần nhất ${ago(data.generated_at)}.`),
+      { class: "hero-text" },
+      el("p", { class: "live-chip" }, el("i", { class: "live-dot" }), "Tự cập nhật 12 giờ một lần · kiểm tra ", ago(data.generated_at)),
+      el("h1", {}, "Code game, bản cập nhật TFT ", el("span", { class: "grad" }, "và tra cứu Neo Monsters"), " ở một chỗ"),
+      el("p", { class: "hero-sub" }, "Chạm là chép code đang dùng được, xem tướng nào vừa được tăng hay bị giảm trong bản TFT mới nhất, tra chỉ số và kỹ năng của hơn 3.000 monster."),
+      el(
+        "div",
+        { class: "hero-cta" },
+        el("a", { class: "btn btn-primary btn-lg", href: "#codes", onclick: (e) => { e.preventDefault(); document.getElementById("codes").scrollIntoView({ behavior: "smooth", block: "start" }); } }, icon("gift"), "Lấy code ngay"),
+        tft && el("a", { class: "btn btn-lg", href: "#/tft" }, icon("swords"), `Bản ${live ? live.label : tft.version}`),
+        data.neo && el("a", { class: "btn btn-lg", href: "#/neo" }, icon("paw"), "Tra cứu monster"),
+      ),
+      el(
+        "div",
+        { class: "hero-stats" },
+        stat(codeCount, "code đang dùng được"),
+        stat(data.games.length, "game theo dõi"),
+        tft && stat(tftChanges, `thay đổi bản ${tft.version}`),
+        data.neo && stat(data.neo.count, "monster"),
+      ),
     ),
     el(
       "div",
-      { class: "facts" },
-      fact(codeCount, "code đang dùng được"),
-      fact(data.games.length, "game"),
-      soonCount > 0 && fact(soonCount, "sắp hết hạn", "is-warn"),
+      { class: "hero-art", "aria-hidden": first ? null : "true" },
+      el("div", { class: "orbit" }, floaters.map((f, i) => el("span", { class: `float f${i} tone-${f.tone}` }, pic(f.name, f.icon, "float-pic")))),
+      ticket || el("div", { class: "ticket ticket-empty" }, el("span", { class: "ticket-code" }, "Chưa có code"), el("span", { class: "ticket-reward" }, "Trang tự kiểm tra lại định kỳ.")),
     ),
+  );
+}
+
+// The three things the site does, side by side.
+function bento(data, latest) {
+  const tiles = [];
+  tiles.push(
+    el(
+      "section",
+      { class: "tile tile-codes", id: "codes" },
+      el("div", { class: "tile-head" }, el("span", { class: "tile-ico" }, icon("gift")), el("div", {}, el("h2", {}, "Code mới nhất"), el("p", {}, latest.length ? `${latest.length} code gần đây · chạm để sao chép` : "Chưa có code nào đang hoạt động."))),
+      latest.length > 0 && el("ul", { class: "codes" }, latest.map(({ game, item }) => codeRow(game, item, true))),
+      // The games, under their newest codes.
+      el("div", { class: "tile-sub" }, gamePicker(data)),
+    ),
+  );
+  const tft = data.tft && data.tft.latest;
+  if (tft) {
+    const counts = tft.counts || {};
+    const live = (tft.hotfixes || []).slice(-1)[0];
+    const movers = (data.tft.movers || {});
+    const row = (list, dir) =>
+      (list || []).length > 0 &&
+      el(
+        "div",
+        { class: `mrow tone-${dir}` },
+        el("span", { class: "mrow-label" }, dir === "buff" ? "▲ Được tăng" : "▼ Bị giảm"),
+        el("div", { class: "mrow-pics" }, list.map((m) => el("span", { class: "mpic", title: `${m.name} (${m.count})` }, pic(m.name, m.icon, "mpic-img")))),
+      );
+    tiles.push(
+      el(
+        "a",
+        { class: "tile tile-tft", href: "#/tft" },
+        el("div", { class: "tile-head" }, el("span", { class: "tile-ico" }, icon("swords")), el("div", {}, el("h2", {}, "Đấu Trường Chân Lý"), el("p", {}, `Bản ${tft.version}${tft.set_name ? ` · ${tft.set_name}` : ""}`))),
+        el("div", { class: "tile-big" }, el("b", {}, live ? live.label : tft.version), el("span", {}, live ? `bản vá mới nhất · ${live.count} thay đổi` : "bản mới nhất")),
+        el("div", { class: "dirs" }, ["buff", "nerf", "adjust"].filter((d) => counts[d]).map((d) => el("span", { class: "dpill", "data-dir": d }, el("b", {}, counts[d]), " ", { buff: "tăng", nerf: "giảm", adjust: "điều chỉnh" }[d]))),
+        row(movers.buff, "buff"),
+        row(movers.nerf, "nerf"),
+        el("span", { class: "tile-cta" }, "Xem bản cập nhật", icon("arrow")),
+      ),
+    );
+  }
+  if (data.neo) {
+    const featured = data.neo.featured || [];
+    tiles.push(
+      el(
+        "a",
+        { class: "tile tile-neo", href: "#/neo" },
+        el("div", { class: "tile-head" }, el("span", { class: "tile-ico" }, icon("paw")), el("div", {}, el("h2", {}, "Neo Monsters"), el("p", {}, "Chỉ số, kỹ năng, tiến hoá, tier list"))),
+        el("div", { class: "tile-big" }, el("b", {}, data.neo.count.toLocaleString("vi-VN")), el("span", {}, "monster để tra cứu")),
+        featured.length > 0 &&
+          el(
+            "div",
+            { class: "neo-stack" },
+            featured.map((m) => el("span", { class: "spic", title: `${baseName(m.name)} · PvP ${m.tier}` }, pic(m.name, m.img, "spic-img"), el("i", {}, m.tier))),
+          ),
+        el("span", { class: "tile-note" }, "Top tier PvP theo tier list cộng đồng"),
+        el("span", { class: "tile-cta" }, "Mở tra cứu", icon("arrow")),
+      ),
+    );
+  }
+  // Few codes: the codes and the games side by side across the top instead of a tall, half-empty column.
+  return el("div", { class: `bento${latest.length < 3 ? " few" : ""}` }, tiles);
+}
+
+function steps() {
+  const list = [
+    ["Chọn game", "Mỗi game có trang riêng với đủ code, hạn dùng và cách nhập."],
+    ["Chạm vào code", "Code được chép ngay và đánh dấu là đã chép."],
+    ["Nhập trong game", "Code có hạn dùng kèm đồng hồ đếm ngược, sắp hết hạn sẽ được nhắc."],
+  ];
+  return el(
+    "section",
+    { class: "steps" },
+    el("h2", { class: "steps-title" }, "Dùng trong 3 bước"),
+    el("ol", {}, list.map(([title, text], i) => el("li", {}, el("span", { class: "step-no" }, i + 1), el("b", {}, title), el("span", {}, text)))),
   );
 }
 
@@ -379,29 +529,18 @@ function howTo() {
 }
 
 function renderHome(data) {
-  document.title = "GiftCode Finder – Chọn game";
+  document.title = "GiftCode Finder – Code game, cập nhật TFT, Neo Monsters";
   const soon = expiringSoon(data);
   const latest = latestCodes(data, LATEST_COUNT);
   const view = document.getElementById("view");
   view.className = "wrap home";
   view.replaceChildren(
     ...[
-      pageHead(data, soon.length),
+      hero(data, latest),
       soon.length > 0 &&
         region("Sắp hết hạn", "chép trước khi hết hạn", el("ul", { class: "codes" }, soon.map(({ game, item }) => codeRow(game, item, true))), "is-warn"),
-      gamePicker(data),
-      el(
-        "div",
-        { class: "split" },
-        region(
-          "Code mới nhất",
-          latest.length ? `${latest.length} code gần đây` : "",
-          latest.length
-            ? el("ul", { class: "codes" }, latest.map(({ game, item }) => codeRow(game, item, true)))
-            : el("p", { class: "none" }, "Chưa có code nào đang hoạt động."),
-        ),
-        el("aside", { class: "aside" }, TFT.promo(data.tft), NEO.promo(data.neo), howTo()),
-      ),
+      bento(data, latest),
+      steps(),
     ].filter(Boolean),
   );
 }

@@ -711,4 +711,23 @@ def summary(result: NeoResult | None, path: str | Path) -> dict | None:
         "tiers_updated_at": tiers.get("updated_at"),
         "errors": result.errors if result else [],
         "version": (data.get("updated_at") or "")[:19],
+        "featured": _featured(data["monsters"]),
     }
+
+
+def _featured(monsters: list[dict], count: int = 8) -> list[dict]:
+    """The best-rated monsters with a picture, for the home page."""
+    order = ["S+", "S", "S-", "A"]
+    rank = {"Mythic": 0, "Legendary": 1, "Super Epic": 2}
+    seen, out = set(), []
+    picks = [m for m in monsters if m.get("img") and not m.get("skin") and (m.get("tier") or {}).get("pvp") in order]
+    picks.sort(key=lambda m: (order.index(m["tier"]["pvp"]), rank.get(m.get("rarity"), 9), -(m.get("no") or 0)))
+    for m in picks:
+        base = _base_name(m["name"])
+        if base in seen:
+            continue
+        seen.add(base)
+        out.append({"name": m["name"], "img": m["img"], "rarity": m.get("rarity"), "tier": m["tier"]["pvp"], "element": m.get("element")})
+        if len(out) == count:
+            break
+    return out

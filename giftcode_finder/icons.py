@@ -124,6 +124,9 @@ def localize(site_dir: str | Path, cache_dir: str | Path, get=None, workers: int
         except ValueError:
             continue
         _walk(files[path], found)
+    index = site_dir / "index.html"
+    html = index.read_text(encoding="utf-8") if index.exists() else ""
+    found.update(u for u in re.findall(r'https://[^"\'\s<>\\]+', html) if is_icon(u))
     urls = sorted(found)
     get = get or _requests_get()
     with ThreadPoolExecutor(max_workers=workers) as pool:
@@ -142,6 +145,12 @@ def localize(site_dir: str | Path, cache_dir: str | Path, get=None, workers: int
             indent = 2 if path.read_text(encoding="utf-8").startswith("{\n") else None
             separators = None if indent else (",", ":")
             path.write_text(json.dumps(new, ensure_ascii=False, indent=indent, separators=separators) + "\n", encoding="utf-8")
+    if html:
+        new_html = html
+        for url in sorted(mapping, key=len, reverse=True):
+            new_html = new_html.replace(url, mapping[url])
+        if new_html != html:
+            index.write_text(new_html, encoding="utf-8")
     failed = len(urls) - len(mapping)
     log(f"  ảnh: {len(mapping)}/{len(urls)} phục vụ từ trang{f', {failed} giữ địa chỉ gốc' if failed else ''}")
     return {"icons": len(urls), "local": len(mapping), "failed": failed}

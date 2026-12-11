@@ -134,7 +134,25 @@ def _tft_summary(tft: dict | None, db_sets: list[int] | None = None, reward_sets
         "version": (tft.get("updated_at") or "")[:19],
         "db_sets": sorted(db_sets or [], reverse=True),
         "reward_sets": sorted(reward_sets or [], reverse=True),
+        "movers": _movers(latest),
     }
+
+
+def _movers(patch: dict, count: int = 6) -> dict:
+    """The champions, traits and items the newest patch changed most, with
+    their icons, for the home page: {"buff": [...], "nerf": [...]}."""
+    icons = patch.get("icons") or {}
+    tally: dict[str, dict[str, int]] = {}
+    for section in patch.get("sections") or []:
+        for change in section.get("changes") or []:
+            subject, direction = change.get("subject"), change.get("dir")
+            if subject and direction in ("buff", "nerf") and icons.get(subject):
+                tally.setdefault(subject, {"buff": 0, "nerf": 0})[direction] += 1
+    out = {}
+    for direction in ("buff", "nerf"):
+        ranked = sorted((s for s, t in tally.items() if t[direction] > t["nerf" if direction == "buff" else "buff"]), key=lambda s: -tally[s][direction])
+        out[direction] = [{"name": s, "icon": icons[s], "count": tally[s][direction]} for s in ranked[:count]]
+    return out
 
 
 def vn_time(iso: str | None, with_time: bool = True) -> str:

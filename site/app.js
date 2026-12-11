@@ -501,7 +501,27 @@ function markNav(key) {
     if (link.dataset.nav === section) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
+  movePill();
 }
+
+// The highlight behind the current section slides to it.
+function movePill() {
+  const pill = document.querySelector(".nav-pill");
+  const active = document.querySelector(".nav-link.is-active");
+  if (!pill || !active) return;
+  pill.style.width = `${active.offsetWidth}px`;
+  pill.style.height = `${active.offsetHeight}px`;
+  pill.style.transform = `translate(${active.offsetLeft}px, ${active.offsetTop}px)`;
+  pill.classList.add("on");
+}
+window.addEventListener("resize", movePill);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
+
+// The bar firms up once the page scrolls under it.
+const topbar = document.querySelector(".topbar");
+const onScroll = () => topbar && topbar.classList.toggle("is-scrolled", window.scrollY > 6);
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
 
 function show(animate = true) {
   const where = route();
@@ -558,7 +578,10 @@ function showTheme() {
   const button = document.getElementById("theme");
   if (!button) return;
   const light = currentTheme() === "light";
-  button.textContent = light ? "☾" : "☀";
+  // A moon to go dark, a sun to go light.
+  button.innerHTML = light
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
   const label = light ? "Chuyển sang giao diện tối" : "Chuyển sang giao diện sáng";
   button.title = label;
   button.setAttribute("aria-label", label);

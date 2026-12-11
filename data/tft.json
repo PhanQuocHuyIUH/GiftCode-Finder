@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T05:53:06Z",
+ "updated_at": "2026-12-11T06:52:35Z",
  "patches": [
   {
    "version": "19.1",
@@ -171,11 +171,22 @@
     "Verticality": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_VerticalityI.png",
     "Soul Awakening": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_SoulAwakening.png",
     "Construct a Companion": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_ConstructACompanion.png",
-    "Duo Queue": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_DuoQueue.png"
+    "Duo Queue": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_DuoQueue.png",
+    "Ngộ Không": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Wukong19.png",
+    "Cứu Hộ Sẵn Sàng": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Renekton19_HeroAugment.png",
+    "Heartsteel Nhạc Hội Muôn Màu": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_HeartsteelPrismaticTour.png",
+    "Ấn Phi Thường": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/TFT_Emblem_CHANGEME.png",
+    "Thần Búa Tiến Công": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Artifact_Hullcrusher.png",
+    "Áo Choàng Gai Ánh Sáng": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_BrambleVestRadiant.png",
+    "Kiếm Súng Hextech": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_HextechGunblade.png",
+    "Huy Hiệu Thánh Khiên": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Artifact_LightshieldCrest.png",
+    "Quà Tặng Thêm": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_BonusGift.png",
+    "Tiền Vệ Trung Tâm": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_FindYourCenter.png",
+    "Quay Trúng Thưởng": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_SlightlyMagicRoll.png"
    },
    "sections": [
     {
-     "title": "MID-PATCH UPDATES",
+     "title": "Cập nhật giữa phiên bản",
      "kind": "other",
      "mid": true,
      "notes": [
@@ -206,7 +217,7 @@
        "after": "10/16/18",
        "dir": "buff",
        "kind": "traits",
-       "date": "December 8th",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
@@ -216,17 +227,17 @@
        "after": "50%",
        "dir": "nerf",
        "kind": "traits",
-       "date": "December 8th",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
-       "subject": "Ionic Spark",
+       "subject": "Nỏ Sét",
        "stat": "5-Piece AD/AP",
        "before": "22%",
        "after": "25%",
        "dir": "buff",
        "kind": "traits",
-       "date": "December 8th",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
@@ -236,17 +247,17 @@
        "after": "8%",
        "dir": "nerf",
        "kind": "traits",
-       "date": "December 8th",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
        "subject": "Pentakill",
-       "stat": "AD/AP",
+       "stat": "SMCK/SMPT",
        "before": "15/30/35%",
        "after": "15/35/40%",
        "dir": "buff",
        "kind": "traits",
-       "date": "December 8th",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
@@ -256,8 +267,8 @@
        "after": "3",
        "dir": "buff",
        "kind": "champions",
-       "group": "2-COST UNITS",
-       "date": "December 8th",
+       "group": "Tướng 2 vàng",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
@@ -267,19 +278,19 @@
        "after": "175",
        "dir": "nerf",
        "kind": "champions",
-       "group": "2-COST UNITS",
-       "date": "December 8th",
+       "group": "Tướng 2 vàng",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
        "subject": "Kai’Sa",
-       "stat": "Ability Damage",
+       "stat": "Sát Thương Kỹ Năng",
        "before": "33/50/80 AD",
        "after": "35/53/85",
        "dir": "buff",
        "kind": "other",
-       "group": "3-COST UNITS",
-       "date": "December 8th",
+       "group": "Tướng 3 vàng",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
@@ -289,8 +300,8 @@
        "after": "40%",
        "dir": "nerf",
        "kind": "champions",
-       "group": "4-COST UNITS",
-       "date": "December 8th",
+       "group": "Tướng 4 vàng",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
@@ -300,30 +311,30 @@
        "after": "4s",
        "dir": "nerf",
        "kind": "champions",
-       "group": "4-COST UNITS",
-       "date": "December 8th",
+       "group": "Tướng 4 vàng",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
        "subject": "Vayne",
-       "stat": "Damage Reduction",
+       "stat": "Giảm Sát Thương",
        "before": "50%",
        "after": "40%",
        "dir": "nerf",
        "kind": "champions",
-       "group": "4-COST UNITS",
-       "date": "December 8th",
+       "group": "Tướng 4 vàng",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
-       "subject": "Wukong",
-       "stat": "Heal",
+       "subject": "Ngộ Không",
+       "stat": "Hồi Máu",
        "before": "375/450 AP",
        "after": "400/500 AP",
        "dir": "buff",
        "kind": "champions",
-       "group": "4-COST UNITS",
-       "date": "December 8th",
+       "group": "Tướng 4 vàng",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
@@ -333,8 +344,8 @@
        "after": "235/350",
        "dir": "buff",
        "kind": "champions",
-       "group": "4-COST UNITS",
-       "date": "December 8th",
+       "group": "Tướng 4 vàng",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
@@ -344,8 +355,8 @@
        "after": "30%",
        "dir": "buff",
        "kind": "champions",
-       "group": "4-COST UNITS",
-       "date": "December 8th",
+       "group": "Tướng 4 vàng",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
@@ -355,8 +366,8 @@
        "after": "550/835 AP",
        "dir": "buff",
        "kind": "champions",
-       "group": "5-COST + UNITS",
-       "date": "December 8th",
+       "group": "Tướng 5 vàng trở lên",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
@@ -366,19 +377,19 @@
        "after": "30%",
        "dir": "buff",
        "kind": "champions",
-       "group": "5-COST + UNITS",
-       "date": "December 8th",
+       "group": "Tướng 5 vàng trở lên",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
        "subject": "Aphelios",
-       "stat": "Mana",
+       "stat": "Năng Lượng",
        "before": "40/180",
        "after": "50/180",
        "dir": "nerf",
        "kind": "champions",
-       "group": "5-COST + UNITS",
-       "date": "December 8th",
+       "group": "Tướng 5 vàng trở lên",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
@@ -388,8 +399,8 @@
        "after": "9/14 AD",
        "dir": "buff",
        "kind": "champions",
-       "group": "5-COST + UNITS",
-       "date": "December 8th",
+       "group": "Tướng 5 vàng trở lên",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
@@ -399,30 +410,30 @@
        "after": "870/1375 AP",
        "dir": "buff",
        "kind": "champions",
-       "group": "5-COST + UNITS",
-       "date": "December 8th",
+       "group": "Tướng 5 vàng trở lên",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
        "subject": "Lee Sin",
-       "stat": "Health",
+       "stat": "Máu",
        "before": "1200",
        "after": "1300",
        "dir": "buff",
        "kind": "champions",
-       "group": "5-COST + UNITS",
-       "date": "December 8th",
+       "group": "Tướng 5 vàng trở lên",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
        "subject": "Lee Sin",
-       "stat": "Ability Base Damage",
+       "stat": "Kỹ Năng - Sát Thương Cơ Bản",
        "before": "175/280 AD",
        "after": "200/320 AD",
        "dir": "buff",
        "kind": "champions",
-       "group": "5-COST + UNITS",
-       "date": "December 8th",
+       "group": "Tướng 5 vàng trở lên",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
@@ -432,19 +443,19 @@
        "after": "225% of Base",
        "dir": "nerf",
        "kind": "champions",
-       "group": "5-COST + UNITS",
-       "date": "December 8th",
+       "group": "Tướng 5 vàng trở lên",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
        "subject": "Mordekaiser",
-       "stat": "Health",
+       "stat": "Máu",
        "before": "1200",
        "after": "1250",
        "dir": "buff",
        "kind": "champions",
-       "group": "5-COST + UNITS",
-       "date": "December 8th",
+       "group": "Tướng 5 vàng trở lên",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
@@ -454,19 +465,19 @@
        "after": "315/500 AP",
        "dir": "buff",
        "kind": "champions",
-       "group": "5-COST + UNITS",
-       "date": "December 8th",
+       "group": "Tướng 5 vàng trở lên",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
        "subject": "Smeech",
-       "stat": "AoE Damage",
+       "stat": "Sát Thương Diện Rộng",
        "before": "315/475 AD",
        "after": "225/350 AD",
        "dir": "nerf",
        "kind": "champions",
-       "group": "5-COST + UNITS",
-       "date": "December 8th",
+       "group": "Tướng 5 vàng trở lên",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
@@ -476,8 +487,8 @@
        "after": "200/300 AD",
        "dir": "nerf",
        "kind": "champions",
-       "group": "5-COST + UNITS",
-       "date": "December 8th",
+       "group": "Tướng 5 vàng trở lên",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
@@ -487,8 +498,8 @@
        "after": "1x 4-cost + 1x 3-cost",
        "dir": "nerf",
        "kind": "champions",
-       "group": "5-COST + UNITS",
-       "date": "December 8th",
+       "group": "Tướng 5 vàng trở lên",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
@@ -498,8 +509,8 @@
        "after": "6 gold",
        "dir": "nerf",
        "kind": "champions",
-       "group": "5-COST + UNITS",
-       "date": "December 8th",
+       "group": "Tướng 5 vàng trở lên",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
@@ -509,70 +520,70 @@
        "after": "35%",
        "dir": "nerf",
        "kind": "champions",
-       "group": "5-COST + UNITS",
-       "date": "December 8th",
+       "group": "Tướng 5 vàng trở lên",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
-       "subject": "Lifeguard on Duty",
+       "subject": "Cứu Hộ Sẵn Sàng",
        "stat": "Passive AD Per Second",
        "before": "12%",
        "after": "9%",
        "dir": "nerf",
        "kind": "augments",
-       "date": "December 8th",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
-       "subject": "Heartsteel Prismatic Tour",
+       "subject": "Heartsteel Nhạc Hội Muôn Màu",
        "stat": "Damage Mitigated Requirement",
        "before": "150,000",
        "after": "130,000",
        "dir": "nerf",
        "kind": "augments",
-       "date": "December 8th",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
-       "subject": "Heartsteel Prismatic Tour",
+       "subject": "Heartsteel Nhạc Hội Muôn Màu",
        "stat": "Physical Damage Required",
        "before": "175,000",
        "after": "125,000",
        "dir": "nerf",
        "kind": "augments",
-       "date": "December 8th",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
-       "subject": "Heartsteel Prismatic Tour",
+       "subject": "Heartsteel Nhạc Hội Muôn Màu",
        "stat": "Magic Damage Required",
        "before": "100,000",
        "after": "75,000",
        "dir": "nerf",
        "kind": "augments",
-       "date": "December 8th",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
-       "subject": "Heartsteel Prismatic Tour",
+       "subject": "Heartsteel Nhạc Hội Muôn Màu",
        "stat": "Damage Mitigated",
        "before": "300,000",
        "after": "185,000",
        "dir": "nerf",
        "kind": "augments",
        "group": "Double Up Requirements",
-       "date": "December 8th",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
-       "subject": "Heartsteel Prismatic Tour",
+       "subject": "Heartsteel Nhạc Hội Muôn Màu",
        "stat": "Magic Damage Required",
        "before": "50,000",
        "after": "100,000",
        "dir": "buff",
        "kind": "augments",
        "group": "Double Up Requirements",
-       "date": "December 8th",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
@@ -582,17 +593,17 @@
        "after": "25%",
        "dir": "nerf",
        "kind": "items",
-       "date": "December 8th",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
-       "subject": "Prodigy Emblem",
+       "subject": "Ấn Phi Thường",
        "stat": "Mana Per 1% HP",
        "before": "10",
        "after": "15",
        "dir": "nerf",
        "kind": "items",
-       "date": "December 8th",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
@@ -603,18 +614,18 @@
        "dir": "fix",
        "kind": "fixes",
        "text": "Ghost army Sona now casts properly",
-       "date": "December 8th",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
-       "subject": "Hullcrusher",
+       "subject": "Thần Búa Tiến Công",
        "stat": null,
        "before": null,
        "after": null,
        "dir": "fix",
        "kind": "fixes",
        "text": "Hullcrusher is no longer deactivated by Beach Pop instruments",
-       "date": "December 8th",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
@@ -625,7 +636,7 @@
        "dir": "fix",
        "kind": "fixes",
        "text": "Olaf dying now properly triggers the enemy team’s Pentakill ghoul spawn",
-       "date": "December 8th",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
@@ -636,7 +647,7 @@
        "dir": "fix",
        "kind": "fixes",
        "text": "Bard meeps are no longer sellable midflight",
-       "date": "December 8th",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
@@ -647,7 +658,7 @@
        "dir": "fix",
        "kind": "fixes",
        "text": "Aphelios can no longer be unlocked by your double up partner for you",
-       "date": "December 8th",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
@@ -658,7 +669,7 @@
        "dir": "fix",
        "kind": "fixes",
        "text": "Radiant Titan’s Resolve now properly gives the 30% Max Health upon fully stacking",
-       "date": "December 8th",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
@@ -669,7 +680,7 @@
        "dir": "fix",
        "kind": "fixes",
        "text": "Radiant Sterak’s Gage now properly decays over 6 seconds instead of 4 seconds",
-       "date": "December 8th",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
@@ -680,7 +691,7 @@
        "dir": "fix",
        "kind": "fixes",
        "text": "Champions equipped with Fishbones will no longer get confused by champions that are untargetable by attacks",
-       "date": "December 8th",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
@@ -691,7 +702,7 @@
        "dir": "fix",
        "kind": "fixes",
        "text": "K’Sante will no longer cause champions to end up in a different hex than they are physically in rare situations where he gets taunted mid cast, causing other champions to bug out and fail to attack anyone",
-       "date": "December 8th",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
@@ -702,18 +713,18 @@
        "dir": "fix",
        "kind": "fixes",
        "text": "Fixed an issue where Mad Scientists could sometimes give you both Tiny and Huge buffs on the same champion.",
-       "date": "December 8th",
+       "date": "08/12",
        "hotfix": "d"
       },
       {
-       "subject": "Ionic Spark",
+       "subject": "Nỏ Sét",
        "stat": null,
        "before": null,
        "after": null,
        "dir": "fix",
        "kind": "fixes",
        "text": "Ionic Spark Rewards Tracker: Retroactive rewards for the Ionic Spark Rewards tracker bug began rolling out late on December 3rd, completing over the next 24 hours. Players who were unable to claim these rewards due to the bug now can.",
-       "date": "December 7th",
+       "date": "07/12",
        "hotfix": "c"
       },
       {
@@ -724,7 +735,7 @@
        "dir": "fix",
        "kind": "fixes",
        "text": "Stuttering Fix: Fixed an issue with stuttering/lag due to log spam",
-       "date": "December 7th",
+       "date": "07/12",
        "hotfix": "c"
       },
       {
@@ -735,7 +746,7 @@
        "dir": "fix",
        "kind": "fixes",
        "text": "Nunu can no longer damage things he isn’t supposed to, such as Baron’s instruments.",
-       "date": "December 7th",
+       "date": "07/12",
        "hotfix": "c"
       },
       {
@@ -746,7 +757,7 @@
        "dir": "fix",
        "kind": "fixes",
        "text": "Smeech circle damage amount now displays correctly in his tooltip and uses an intended value.",
-       "date": "December 7th",
+       "date": "07/12",
        "hotfix": "c"
       },
       {
@@ -757,7 +768,7 @@
        "dir": "fix",
        "kind": "fixes",
        "text": "Gwen’s Graceful Gateway Portal is no longer missing from Loadouts",
-       "date": "December 7th",
+       "date": "07/12",
        "hotfix": "c"
       },
       {
@@ -768,7 +779,7 @@
        "dir": "fix",
        "kind": "fixes",
        "text": "Scoreboard ‘swords’ icon indicating potential opponents no longer disappears in rare scenarios",
-       "date": "December 7th",
+       "date": "07/12",
        "hotfix": "c"
       },
       {
@@ -779,7 +790,7 @@
        "dir": "fix",
        "kind": "fixes",
        "text": "Certain trait buffs no longer fall off dead champions in situations involving re-itemizing your board",
-       "date": "December 7th",
+       "date": "07/12",
        "hotfix": "c"
       },
       {
@@ -790,7 +801,7 @@
        "dir": "fix",
        "kind": "fixes",
        "text": "Lee Sin Unlock condition now properly functions into ghost armies",
-       "date": "December 7th",
+       "date": "07/12",
        "hotfix": "c"
       },
       {
@@ -801,7 +812,7 @@
        "dir": "fix",
        "kind": "fixes",
        "text": "Players will no longer sometimes receive the incorrect placement when they get Eliminated by the “Scroll of the Beast” quest of Gu Feng",
-       "date": "December 7th",
+       "date": "07/12",
        "hotfix": "c"
       },
       {
@@ -812,7 +823,7 @@
        "dir": "fix",
        "kind": "fixes",
        "text": "Double Up: Enemy units no longer occasionally become unkillable when a player reinforces a partner’s board with a specific Augment/Champion combo",
-       "date": "December 7th",
+       "date": "07/12",
        "hotfix": "c"
       },
       {
@@ -823,7 +834,7 @@
        "dir": "fix",
        "kind": "fixes",
        "text": "Battlepass level purchasing should now be available",
-       "date": "December 7th",
+       "date": "07/12",
        "hotfix": "c"
       },
       {
@@ -834,7 +845,7 @@
        "dir": "fix",
        "kind": "fixes",
        "text": "Fixed bug where certain user preferences and settings were not persisting across sessions.",
-       "date": "December 7th",
+       "date": "07/12",
        "hotfix": "c"
       },
       {
@@ -845,8 +856,8 @@
        "dir": "adjust",
        "kind": "traits",
        "text": "Collab: Reward value lowered on Stage 3/4/5",
-       "group": "BALANCE CHANGES",
-       "date": "December 2nd",
+       "group": "Thay đổi cân bằng",
+       "date": "02/12",
        "hotfix": "b"
       },
       {
@@ -857,8 +868,8 @@
        "dir": "adjust",
        "kind": "traits",
        "text": "Collab: Lowered the chance of 3-cost rewards on Stage 3/4",
-       "group": "BALANCE CHANGES",
-       "date": "December 2nd",
+       "group": "Thay đổi cân bằng",
+       "date": "02/12",
        "hotfix": "b"
       },
       {
@@ -868,19 +879,19 @@
        "after": "1160 AP",
        "dir": "nerf",
        "kind": "champions",
-       "group": "BALANCE CHANGES",
-       "date": "December 2nd",
+       "group": "Thay đổi cân bằng",
+       "date": "02/12",
        "hotfix": "b"
       },
       {
        "subject": "Ahri",
-       "stat": "Foxfire Damage",
+       "stat": "Sát Thương từ Lửa Hồ Ly",
        "before": "28/42 AP",
        "after": "27/40",
        "dir": "nerf",
        "kind": "champions",
-       "group": "BALANCE CHANGES",
-       "date": "December 2nd",
+       "group": "Thay đổi cân bằng",
+       "date": "02/12",
        "hotfix": "b"
       },
       {
@@ -890,8 +901,8 @@
        "after": "45/68 AP",
        "dir": "buff",
        "kind": "champions",
-       "group": "BALANCE CHANGES",
-       "date": "December 2nd",
+       "group": "Thay đổi cân bằng",
+       "date": "02/12",
        "hotfix": "b"
       },
       {
@@ -901,8 +912,8 @@
        "after": "60%",
        "dir": "buff",
        "kind": "champions",
-       "group": "BALANCE CHANGES",
-       "date": "December 2nd",
+       "group": "Thay đổi cân bằng",
+       "date": "02/12",
        "hotfix": "b"
       },
       {
@@ -912,19 +923,19 @@
        "after": "42/63 AD/AP",
        "dir": "buff",
        "kind": "champions",
-       "group": "BALANCE CHANGES",
-       "date": "December 2nd",
+       "group": "Thay đổi cân bằng",
+       "date": "02/12",
        "hotfix": "b"
       },
       {
        "subject": "Yone",
-       "stat": "Primary Target Damage",
+       "stat": "Sát Thương Lên Mục Tiêu Chính",
        "before": "185/280 AD/AP",
        "after": "200/300 AD/AP",
        "dir": "buff",
        "kind": "champions",
-       "group": "BALANCE CHANGES",
-       "date": "December 2nd",
+       "group": "Thay đổi cân bằng",
+       "date": "02/12",
        "hotfix": "b"
       },
       {
@@ -934,8 +945,8 @@
        "after": "22",
        "dir": "nerf",
        "kind": "champions",
-       "group": "BALANCE CHANGES",
-       "date": "December 2nd",
+       "group": "Thay đổi cân bằng",
+       "date": "02/12",
        "hotfix": "b"
       },
       {
@@ -945,8 +956,8 @@
        "after": "240",
        "dir": "nerf",
        "kind": "champions",
-       "group": "BALANCE CHANGES",
-       "date": "December 2nd",
+       "group": "Thay đổi cân bằng",
+       "date": "02/12",
        "hotfix": "b"
       },
       {
@@ -957,7 +968,7 @@
        "dir": "fix",
        "kind": "fixes",
        "text": "Thresh now correctly captivates enemies with his passive ability",
-       "date": "December 2nd",
+       "date": "02/12",
        "hotfix": "b"
       },
       {
@@ -968,7 +979,7 @@
        "dir": "fix",
        "kind": "fixes",
        "text": "Vayne’s empowered attacks no longer visually linger after hitting the target",
-       "date": "December 2nd",
+       "date": "02/12",
        "hotfix": "b"
       },
       {
@@ -979,7 +990,7 @@
        "dir": "fix",
        "kind": "fixes",
        "text": "Ghouls no longer visually stutter if stunned while getting to their new hex after being summoned",
-       "date": "December 2nd",
+       "date": "02/12",
        "hotfix": "b"
       },
       {
@@ -990,7 +1001,7 @@
        "dir": "fix",
        "kind": "fixes",
        "text": "Activating Rock before choosing the Deathbringer augment no longer fails to grant The Infernal Idol the buff until you toggle him.",
-       "date": "December 2nd",
+       "date": "02/12",
        "hotfix": "b"
       },
       {
@@ -1001,7 +1012,7 @@
        "dir": "fix",
        "kind": "fixes",
        "text": "Locke and Briar will no longer target units that are untargetable to attacks with their abilities",
-       "date": "December 2nd",
+       "date": "02/12",
        "hotfix": "b"
       },
       {
@@ -1012,7 +1023,7 @@
        "dir": "fix",
        "kind": "fixes",
        "text": "Locke now deals the correct spell damage in instances where he does not have to dash",
-       "date": "December 2nd",
+       "date": "02/12",
        "hotfix": "b"
       },
       {
@@ -1023,19 +1034,19 @@
        "dir": "fix",
        "kind": "fixes",
        "text": "VFX leaks have been fixed for several arenas",
-       "date": "December 2nd",
+       "date": "02/12",
        "hotfix": "b"
       },
       {
-       "subject": "Ionic Spark",
+       "subject": "Nỏ Sét",
        "stat": null,
        "before": null,
        "after": null,
        "dir": "adjust",
        "kind": "traits",
        "text": "Ionic Spark Rewards Tracker: With the Ionic Spark Rewards tracker coming online slightly after the store and distribution of compensation (Chibi Ionic Spark Briar) content, we ran into an issue with the tracker not updating with the already distributed content. Progress is now being tracked correctly, and we’re working on ensuring players get Sparks they should have earned retroactively.",
-       "group": "KNOWN ISSUES",
-       "date": "December 2nd",
+       "group": "Sự cố đã biết",
+       "date": "02/12",
        "hotfix": "b"
       },
       {
@@ -1046,8 +1057,8 @@
        "dir": "adjust",
        "kind": "other",
        "text": "Crashes: We’re tracking a GPU related crash on PC affecting a small number of players.",
-       "group": "KNOWN ISSUES",
-       "date": "December 2nd",
+       "group": "Sự cố đã biết",
+       "date": "02/12",
        "hotfix": "b"
       },
       {
@@ -1058,8 +1069,8 @@
        "dir": "adjust",
        "kind": "other",
        "text": "Graphics/Resolution: We’re tracking a few issues with Tactician Previews, exploded vertices, and shaders.",
-       "group": "KNOWN ISSUES",
-       "date": "December 2nd",
+       "group": "Sự cố đã biết",
+       "date": "02/12",
        "hotfix": "b"
       },
       {
@@ -1070,8 +1081,8 @@
        "dir": "adjust",
        "kind": "other",
        "text": "Mobile stuttering: We’ve noticed a few stuttering issues on mobile introduced after our 19.1B patch, these are currently under investigation.",
-       "group": "KNOWN ISSUES",
-       "date": "December 2nd",
+       "group": "Sự cố đã biết",
+       "date": "02/12",
        "hotfix": "b"
       }
      ],
@@ -38111,7 +38122,7 @@
      ]
     }
    ],
-   "source_hash": "0c5aa23dc0ae5909"
+   "source_hash": "d241bf7230d11348"
   },
   {
    "version": "15.6",
@@ -44253,7 +44264,7 @@
      ]
     }
    ],
-   "source_hash": "ee39054c8c315bcd"
+   "source_hash": "753d1c3d14f1d62a"
   },
   {
    "version": "15.4",
@@ -48285,7 +48296,7 @@
      ]
     }
    ],
-   "source_hash": "1c550c7ec2a376c6"
+   "source_hash": "2574f10be7819aaa"
   },
   {
    "version": "15.2",
@@ -50363,7 +50374,7 @@
      ]
     }
    ],
-   "source_hash": "40bfb99f48925a71"
+   "source_hash": "6ad6f2e5c3b93cc1"
   },
   {
    "version": "15.1",
@@ -53502,8 +53513,8 @@
      ]
     }
    ],
-   "source_hash": "8011822bad508dc3"
+   "source_hash": "142377bc0f16d036"
   }
  ],
- "parser": 6
+ "parser": 7
 }

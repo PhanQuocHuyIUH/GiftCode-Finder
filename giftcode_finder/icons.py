@@ -23,6 +23,7 @@ from urllib.parse import urlparse
 HOSTS = {
     "raw.communitydragon.org",
     "ddragon.leagueoflegends.com",
+    "neo-monsters-warroom.pages.dev",
     "static.wikia.nocookie.net",
     "us1.discourse-cdn.com",
     "cdn.dak.gg",

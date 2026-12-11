@@ -223,7 +223,7 @@ const NEO = (() => {
         const [a, b] = st[key] || [];
         return el("div", { class: "stile" }, el("small", {}, label), el("b", {}, fmt(b ?? a)), a != null && b != null && el("small", {}, `cấp 1: ${fmt(a)}`));
       };
-      parts.push(el("section", { class: "sheet-sec" }, el("h3", {}, "Chỉ số (cấp tối đa)"), el("div", { class: "stiles neo-stiles" }, tile("Máu (HP)", "hp"), tile("Tấn công (ATK)", "atk"), tile("Phòng thủ (DEF)", "def"), tile("Tốc độ (SPD)", "spd"))));
+      parts.push(el("section", { class: "sheet-sec" }, el("h3", {}, m.stats_from === "WarRoom" ? "Chỉ số (theo Neo Monsters WarRoom)" : "Chỉ số (cấp tối đa)"), el("div", { class: "stiles neo-stiles" }, tile("Máu (HP)", "hp"), tile("Tấn công (ATK)", "atk"), tile("Phòng thủ (DEF)", "def"), tile("Tốc độ (SPD)", "spd"))));
     }
     const sk = m.skills || {};
     if ((sk.active || []).length || (sk.passive || []).length || sk.secret) {
@@ -267,9 +267,22 @@ const NEO = (() => {
         ),
       );
     }
-    if (!m.page) parts.push(el("p", { class: "note" }, "Wiki chưa có trang riêng cho monster này nên chưa có chỉ số và kỹ năng (thường là monster mới hoặc mythic)."));
+    if (!m.page)
+      parts.push(
+        el(
+          "p",
+          { class: "note" },
+          m.stats_from === "WarRoom"
+            ? "Wiki chưa có trang riêng cho monster này: hệ, cost và chỉ số lấy từ Neo Monsters WarRoom (dựng từ dữ liệu game), chưa có kỹ năng và cách lấy."
+            : "Wiki chưa có trang riêng cho monster này nên chưa có chỉ số và kỹ năng.",
+        ),
+      );
     const wikiUrl = `${data.wiki}${encodeURIComponent(m.name.replace(/ /g, "_"))}`;
-    parts.push(el("p", { class: "fineprint" }, m.page ? el("a", { href: wikiUrl, target: "_blank", rel: "noopener" }, "Xem trên wiki Neo Monsters ↗") : "Nguồn: wiki Neo Monsters (Fandom)."));
+    parts.push(el("p", { class: "fineprint" }, m.page
+          ? el("a", { href: wikiUrl, target: "_blank", rel: "noopener" }, "Xem trên wiki Neo Monsters ↗")
+          : m.stats_from === "WarRoom"
+            ? el("a", { href: "https://neo-monsters-warroom.pages.dev/database/", target: "_blank", rel: "noopener" }, "Nguồn: Neo Monsters WarRoom ↗")
+            : "Nguồn: wiki Neo Monsters (Fandom)."));
     return parts;
   }
 
@@ -433,7 +446,9 @@ const NEO = (() => {
       { class: "fineprint" },
       "Dữ liệu monster từ ",
       el("a", { href: data.wiki, target: "_blank", rel: "noopener" }, "wiki Neo Monsters (Fandom)"),
-      " do cộng đồng viết, mô tả kỹ năng bằng tiếng Anh. Neo Monsters không có hệ thống giftcode nên trang không có code cho game này.",
+      " do cộng đồng viết (mô tả kỹ năng bằng tiếng Anh); ảnh, hệ và chỉ số các monster wiki còn thiếu từ ",
+      el("a", { href: "https://neo-monsters-warroom.pages.dev/", target: "_blank", rel: "noopener" }, "Neo Monsters WarRoom"),
+      ". Neo Monsters không có hệ thống giftcode nên trang không có code cho game này.",
       summary && summary.updated_at ? ` Dữ liệu đổi lần cuối ${dateFmt.format(new Date(summary.updated_at))}.` : "",
     );
   }

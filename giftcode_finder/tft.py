@@ -115,6 +115,9 @@ class TftConfig:
     asset_base: str = "https://raw.communitydragon.org/latest/game/"
     # Riot's Data Dragon: names and icons of a season Community Dragon lacks (set 19 on).
     ddragon: str | None = "https://ddragon.leagueoflegends.com"
+    # League of Legends Wiki (MediaWiki API): stats, abilities and traits of a season
+    # only Data Dragon has (it has no stats).
+    lolwiki: str | None = "https://wiki.leagueoflegends.com/en-us/api.php"
     sets: dict = field(default_factory=dict)
     min_version: str | None = None
     db_locale: str = "vi_vn"
@@ -137,6 +140,7 @@ def load_tft_config(path: str | Path) -> TftConfig | None:
         names_url=raw.get("names_url"),
         asset_base=raw.get("asset_base") or TftConfig.asset_base,
         ddragon=raw["ddragon"] if "ddragon" in raw else TftConfig.ddragon,
+        lolwiki=raw["lolwiki"] if "lolwiki" in raw else TftConfig.lolwiki,
         sets={str(k): str(v) for k, v in (raw.get("sets") or {}).items()},
         min_version=str(raw["min_version"]) if raw.get("min_version") else None,
         db_locale=str(raw.get("db_locale") or "vi_vn"),
@@ -1118,6 +1122,8 @@ def _update_dbs(config, patches, db_dir, parsed_any, now, cache, fetcher, log, r
         if db is None:
             log(f"  thông số mùa {number}: Community Dragon chưa có dữ liệu game của mùa này")
             continue
+        if db.get("source") == "Data Dragon" and config.lolwiki:
+            _fill_from_lolwiki(db, number, number == sets[0], config, cache, fetcher, log)
         if not _fill_from_lolchess(db, number, Path(db_dir) / f"{number}.json", lolchess, log):
             result.db_sets.append(number)
             continue
@@ -1129,6 +1135,34 @@ def _update_dbs(config, patches, db_dir, parsed_any, now, cache, fetcher, log, r
         )
     if result.db_sets:
         _mark_done(db_dir, "sheets", now)
+
+
+def _fill_from_lolwiki(db: dict, number: int, newest: bool, config, cache: dict, fetcher: Fetcher, log) -> None:
+    """Stats, abilities, traits and item texts of a Data Dragon sheet, from the
+    League of Legends Wiki (in English; names matched through Data Dragon's
+    English names). A failure leaves the sheet as it was."""
+    from .tft_lolwiki import enrich, enrich_items, module, season
+
+    try:
+        key = ("lolwiki", config.lolwiki)
+        if key not in cache:
+            fetch = lambda url: fetcher.fetch(url, headers={"User-Agent": "GiftCodeFinder-bot/1.0"}).text
+            cache[key] = {name: module(f"{name}/data", fetch, config.lolwiki) for name in ("TFTUnitData", "TFTTraitData", "TFTItemData")}
+        modules = cache[key]
+        english, _ = _game_data(config, "en_us", number, cache, fetcher, lambda *_: None, TftResult(history={}, checked_at=""), "")
+        names: dict[str, str] = {}  # English name -> the sheet's (Vietnamese) name, by Data Dragon id
+        mine = {e.get("apiName"): e.get("name") for e in [*db.get("traits", []), *db.get("items", []), *db.get("augments", [])] if isinstance(e, dict)}
+        mine.update({t["id"]: t["name"] for t in db.get("traits", []) + db.get("items", []) if t.get("id")})
+        if english:
+            entry = next((s for s in english.get("setData") or [] if s.get("number") == number), {})
+            for raw in [*(entry.get("traits") or []), *(english.get("items") or [])]:
+                if raw.get("apiName") in mine and raw.get("name"):
+                    names[raw["name"]] = mine[raw["apiName"]]
+        counts = enrich(db, season(modules["TFTUnitData"], number), season(modules["TFTTraitData"], number), names)
+        items = enrich_items(db, modules["TFTItemData"], "Current" if newest else str(number), names)
+        log(f"  thông số mùa {number}: League of Legends Wiki bổ sung {counts['champions']} tướng, {counts['traits']} tộc/hệ, {items} trang bị")
+    except Exception as exc:
+        log(f"  thông số mùa {number}: không đọc được League of Legends Wiki ({exc})")
 
 
 def _unknowns(db: dict) -> dict:

@@ -14,6 +14,10 @@ neo:
   api: https://neomonsters.fandom.com/api.php
   wiki: https://neomonsters.fandom.com/wiki/
 
+  # Neo Monsters WarRoom (trang cộng đồng dựng từ dữ liệu game): ảnh, hệ, cost và
+  # chỉ số của mọi monster, bù cho những con wiki chưa có. Bỏ trống để không dùng.
+  warroom: https://neo-monsters-warroom.pages.dev
+
   # Chủ đề tier list trên diễn đàn (Discourse); bỏ trống để không lấy tier list.
   tier_topic: https://www.neomonstersforum.com/t/26946
   # Bảng xếp hạng nằm ở các bài đầu của chủ đề (của người lập chủ đề).

@@ -20,6 +20,10 @@ tft:
   # Dragon chính thức của Riot (không có chỉ số tướng). Bỏ trống để tắt.
   ddragon: https://ddragon.leagueoflegends.com
 
+  # Chỉ số, kỹ năng, tộc/hệ và trang bị của mùa chỉ có trên Data Dragon (không có
+  # chỉ số) lấy từ League of Legends Wiki (tiếng Anh). Bỏ trống để tắt.
+  lolwiki: https://wiki.leagueoflegends.com/en-us/api.php
+
   # Từ bản 15.1 (mùa K.O. Đại Chiến Anh Hùng, 2025) số đầu của phiên bản là số mùa.
   # Các bản cũ hơn đánh số theo năm nên không xếp được vào mùa: bỏ qua.
   min_version: "15.1"

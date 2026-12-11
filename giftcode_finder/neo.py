@@ -61,6 +61,9 @@ class NeoConfig:
     wiki: str = "https://neomonsters.fandom.com/wiki/"
     tier_topic: str | None = "https://www.neomonstersforum.com/t/26946"
     tier_posts: int = 12  # the list is in the first posts of the thread
+    # Neo Monsters WarRoom, a community site built from the game's own data:
+    # icon, element, cost and stats of every monster, the wiki's gaps included.
+    warroom: str | None = "https://neo-monsters-warroom.pages.dev"
 
 
 @dataclass
@@ -80,7 +83,7 @@ def load_neo_config(path: str | Path) -> NeoConfig | None:
     if not isinstance(raw, dict):
         return None
     config = NeoConfig()
-    for key in ("api", "wiki", "tier_topic"):
+    for key in ("api", "wiki", "tier_topic", "warroom"):
         if key in raw:
             setattr(config, key, raw[key] or None)
     if isinstance(raw.get("tier_posts"), int):
@@ -402,6 +405,68 @@ def _attach_tiers(monsters: list[dict], lists: dict, images: dict) -> dict:
     return lists_images
 
 
+WARROOM_SPEED = 12  # WarRoom's speed is the game's raw number, 12 times the wiki's
+
+
+def _attach_warroom(monsters: list[dict], base: str, fetch, log=print) -> dict[int, str]:
+    """Fill what the wiki lacks from Neo Monsters WarRoom (data/game/*.json):
+    element, cost, rarity and, for monsters without a wiki page, stats.
+    Records are matched by MonsterDex index, the same name preferred.
+    Returns {id(monster): icon url} for the pictures."""
+    from urllib.parse import quote
+
+    base = base.rstrip("/")
+    records = json.loads(fetch(f"{base}/data/game/monsters.json"))
+    elements = json.loads(fetch(f"{base}/data/game/elements.json"))
+    rarities = sorted(json.loads(fetch(f"{base}/data/game/rarities.json")), key=lambda r: -(r.get("min") or 0))
+    by_index: dict[int, list[dict]] = {}
+    for record in (records.values() if isinstance(records, dict) else records):
+        if isinstance(record, dict) and isinstance(record.get("index"), int):
+            by_index.setdefault(record["index"], []).append(record)
+
+    # WarRoom names its levels one step off the wiki ("Basic", "Common"...): by level instead.
+    names = {0: "Common", 1: "Uncommon", 2: "Rare", 3: "Super Rare", 4: "Epic", 5: "Super Epic", 6: "Legendary", 7: "Mythic"}
+
+    def rarity_of(stars):
+        for r in rarities:
+            if r.get("min") is not None and isinstance(stars, (int, float)) and stars >= r["min"]:
+                return names.get(r.get("level"), r.get("name"))
+        return names[0] if isinstance(stars, (int, float)) else None
+
+    icons, filled, stats = {}, 0, 0
+    for m in monsters:
+        found = by_index.get(m.get("no")) or []
+        same = [r for r in found if squash(r.get("name", "")) == squash(_base_name(m["name"])) or squash(r.get("name", "")) == squash(m["name"])]
+        if m.get("skin"):
+            pool = [r for r in same + found if r.get("skinOf")] or same
+        else:
+            pool = [r for r in same + found if not r.get("shiny") and not r.get("skinOf") and not r.get("revivedOf")] or same
+        if not pool:
+            continue
+        r = pool[0]
+        icons[id(m)] = f"{base}/assets/icons/game/{quote(r['id'])}.png"
+        if not m.get("element") and r.get("element"):
+            m["element"] = elements.get(r["element"], r["element"])
+            filled += 1
+        if m.get("cost") is None and isinstance(r.get("cost"), int):
+            m["cost"] = r["cost"]
+        if not m.get("rarity"):
+            m["rarity"] = rarity_of(r.get("stars"))
+        st = r.get("stats") or {}
+        if not m.get("stats") and st:
+            speed = st.get("Speed")
+            m["stats"] = {
+                "hp": [None, st.get("HP")],
+                "atk": [None, st.get("Attack")],
+                "def": [None, st.get("Defense")],
+                "spd": [None, round(speed / WARROOM_SPEED) if isinstance(speed, (int, float)) else None],
+            }
+            m["stats_from"] = "WarRoom"
+            stats += 1
+    log(f"  WarRoom: {len(icons)} monster khớp, thêm hệ cho {filled}, chỉ số cho {stats}")
+    return icons
+
+
 def _base_name(name: str) -> str:
     """"Jingwei (5 Star)" / "Cynthia (5 Star) (Skin)" -> "jingwei" / "cynthia"."""
     return re.sub(r"\s*\((?:\d Star|Skin|Secret Skill|Shiny)\)", "", name, flags=re.I).strip().lower()
@@ -465,6 +530,13 @@ def build(config: NeoConfig, fetch, log=print) -> dict:
     if tiers.get("lists"):
         tiers["images"] = _attach_tiers(monsters, tiers["lists"], tier_images)
 
+    warroom_icons: dict[int, str] = {}
+    if config.warroom:
+        try:
+            warroom_icons = _attach_warroom(monsters, config.warroom, fetch, log)
+        except Exception as exc:  # the wiki's data is still worth publishing
+            log(f"  WarRoom: lỗi {exc}")
+
     # Pictures: the wiki's thumbnail; else its other names for the same picture
     # (the page's own image, "<name>.png", the base form's for star forms and
     # skins); else the tier list's.
@@ -492,7 +564,7 @@ def build(config: NeoConfig, fetch, log=print) -> dict:
     missing = 0
     for m in monsters:
         found = next((thumbs[f] for f in [*files(m), *m.pop("_files", [])] if f in thumbs), None)
-        m["img"] = found or tier_images.get(m["name"].lower()) or tier_images.get(_base_name(m["name"]))
+        m["img"] = found or warroom_icons.get(id(m)) or tier_images.get(m["name"].lower()) or tier_images.get(_base_name(m["name"]))
         missing += not m["img"]
         m.pop("image", None)
     log(f"  ảnh: {len(monsters) - missing}/{len(monsters)}")

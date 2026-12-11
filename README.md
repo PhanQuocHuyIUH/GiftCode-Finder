@@ -46,6 +46,12 @@ hạn). Mỗi game có link riêng để lưu ra màn hình chính điện tho�
   Community Dragon không kèm số liệu kỹ năng, nên với mùa đó số liệu kỹ năng lấy từ các dòng patch
   notes gần nhất.
 
+Từ mùa 19 TFT chạy trên client riêng (Unreal) nên Community Dragon không còn dữ liệu: tên, biểu tượng,
+giá tiền lấy từ [Data Dragon](https://developer.riotgames.com/docs/tft) của Riot, còn chỉ số, kỹ năng,
+tộc/hệ và trang bị từ [League of Legends Wiki](https://wiki.leagueoflegends.com/en-us/TFT:List_of_champions/Base_statistics/Set_19)
+(tiếng Anh). Bản vá giữa phiên bản (19.1b, c, d…) có ở bài tiếng Anh trước bài tiếng Việt nên được ghép
+vào từ bài tiếng Anh.
+
 Dữ liệu đọc từ [bài patch notes chính thức tiếng Việt](https://teamfighttactics.leagueoflegends.com/vi-vn/news/tags/patch-notes/)
 của Riot (bản nào chưa có tiếng Việt thì lấy tiếng Anh), tên và biểu tượng tướng/trang bị từ
 [Community Dragon](https://www.communitydragon.org/) (bảng thông số lưu ở [`data/tft_db/`](data/tft_db),
@@ -66,8 +72,8 @@ cũ vẫn còn khi Riot không liệt kê nữa.
   PvE và PvP cho Mythic, Legendary, Super Epic, Epic, theo tier list cộng đồng trên diễn đàn ZigZaGame.
 
 Dữ liệu từ [wiki Neo Monsters trên Fandom](https://neomonsters.fandom.com/) (do cộng đồng viết, mô tả
-kỹ năng bằng tiếng Anh; monster mới, nhất là mythic, thường chưa có trang riêng nên chỉ có tên, ảnh và
-hạng tier) và [chủ đề tier list](https://www.neomonstersforum.com/t/26946) trên diễn đàn ZigZaGame,
+kỹ năng bằng tiếng Anh), ảnh, hệ và chỉ số các monster wiki còn thiếu từ
+[Neo Monsters WarRoom](https://neo-monsters-warroom.pages.dev/) (trang cộng đồng dựng từ dữ liệu game) và [chủ đề tier list](https://www.neomonstersforum.com/t/26946) trên diễn đàn ZigZaGame,
 dựng lại mỗi lần chạy và lưu ở [`data/neo.json`](data/neo.json). Cấu hình ở
 [`config/neo.yaml`](config/neo.yaml). Neo Monsters **không có hệ thống giftcode** (Facebook chính thức
 và diễn đàn của ZigZaGame không đăng code; các trang "code Neo Monsters" khác không rõ nguồn), nên game

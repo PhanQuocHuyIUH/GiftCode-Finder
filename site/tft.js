@@ -1000,7 +1000,17 @@ const TFT = (() => {
             b.setAttribute("aria-pressed", String(on));
           }
           body.replaceChildren(
-            ...(db.source === "Data Dragon" ? [el("p", { class: "note" }, `Mùa ${current}: tên, biểu tượng và giá tiền từ Data Dragon của Riot. ${NO_STATS}`)] : []),
+            ...(db.source === "Data Dragon"
+              ? [
+                  el(
+                    "p",
+                    { class: "note" },
+                    db.stats_from
+                      ? `Mùa ${current}: tên, biểu tượng và giá tiền từ Data Dragon của Riot; chỉ số, kỹ năng, tộc/hệ và trang bị từ League of Legends Wiki (mô tả bằng tiếng Anh) vì Riot không đưa chúng vào dữ liệu mở từ mùa 19.`
+                      : `Mùa ${current}: tên, biểu tượng và giá tiền từ Data Dragon của Riot. ${NO_STATS}`,
+                  ),
+                ]
+              : []),
             ...dbGrid(db, current, dbState.type, q),
           );
         };

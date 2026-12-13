@@ -117,3 +117,19 @@ def test_score_milestones_and_gifts_paired_with_gold():
     score, spark = repair({"tables": [score, spark]}, db)["tables"]
     assert score["title"] == "8-Bit" and [r["chance"] for r in score["groups"][0]["rows"]] == ["50.000", "80.000"]
     assert [[i["name"] for i in r["items"]] for r in spark["groups"][0]["rows"]] == [["Bùa Sung Mãn", "5 Vàng"], ["Bùa Cuồng Nhiệt", "5 Vàng"]]
+
+
+def test_set19_groups_get_their_names():
+    from giftcode_finder.tft_rewards import relabel
+
+    row = lambda chance, *names: {"chance": chance, "items": [{"key": None, "name": n, "qty": None, "icon": None} for n in names]}
+    collab = {"slug": "collab", "groups": [{"title": "", "columns": ["Tỉ lệ"], "rows": [row("40%", "Tướng Collab 1 vàng")]} for _ in range(4)]}
+    relabel(collab)
+    assert [g["title"] for g in collab["groups"]] == ["Giai đoạn 2", "Giai đoạn 3", "Giai đoạn 4", "Giai đoạn 5"]
+    illaoi = {"slug": "gold-subscription", "groups": [{"title": "", "columns": ["Tỉ lệ"], "rows": [row("15%", "1 2 3 4")]}]}
+    relabel(illaoi)
+    assert illaoi["groups"][0]["rows"][0]["items"][0]["name"] == "1/2/3/4 Vàng"
+    smeech = {"slug": "smeech", "groups": [{"title": "", "columns": ["Mốc phần thưởng"], "rows": [row("15", "15"), row("105", "120")]}]}
+    relabel(smeech)
+    relabel(smeech)  # once only
+    assert [(r["chance"], r["items"][0]["name"]) for r in smeech["groups"][0]["rows"]] == [("Ấn thứ 1", "15 Nhịp"), ("Ấn thứ 2", "+105 Nhịp (tổng 120)")]

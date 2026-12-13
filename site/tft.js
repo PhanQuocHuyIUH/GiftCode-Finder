@@ -1413,7 +1413,10 @@ const TFT = (() => {
   function lootItem(item, set) {
     const db = dbLoaded[set];
     const known = db && db.index.get(fold(item.name));
-    const icon = (known && known.entry.icon) || item.icon;
+    // LoLCHESS.GG's "?" picture means "random/unknown": the name says it better.
+    const icon = (known && known.entry.icon) || (/ico-unknown/.test(item.icon || "") ? null : item.icon);
+    if (!icon && !known && /ico-unknown/.test(item.icon || ""))
+      return el("span", { class: "rchip loot-item" }, item.qty && item.qty > 1 && el("em", { class: "rchip-qty" }, `${item.qty}×`), el("span", { class: "rchip-name" }, item.name));
     // A plain value (no picture, nothing of the season): text, not a chip with initials.
     if (!icon && !known && !item.desc) return el("span", { class: "loot-text" }, item.name);
     const champ = item.kind === "champions" || (known && known.type === "champions");
@@ -1437,8 +1440,9 @@ const TFT = (() => {
     const db = dbLoaded[set];
     // A group of bare numbers whose column names the page did not give (Indie's
     // per-stage and per-cost weights) reads as noise: left to LoLCHESS.GG.
+    const words = (text) => /\p{L}{2,}/u.test(String(text || "").replace(/(?:từ\s+\d+\s+)?bản sao/gi, ""));
     const readable = (group) =>
-      group.rows.some((row) => row.items.some((item) => item.icon || item.desc || (db && db.index.get(fold(item.name)))));
+      group.rows.some((row) => row.items.some((item) => item.icon || item.desc || words(item.name) || (db && db.index.get(fold(item.name)))));
     const groups = table.groups.filter(readable);
     const hidden = table.groups.length - groups.length;
     return el(

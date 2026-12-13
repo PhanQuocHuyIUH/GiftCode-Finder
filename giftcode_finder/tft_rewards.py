@@ -204,6 +204,7 @@ def link_to_db(table: dict, db: dict | None) -> None:
     name_table(table, db)
     fill_milestones(table, db)
     split_pairs(table)
+    relabel(table)
 
 
 def fill_milestones(table: dict, db: dict | None) -> None:
@@ -306,3 +307,85 @@ def save_rewards(directory: str | Path, rewards: dict) -> bool:
     directory.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
     return True
+
+
+def _text_item(name: str) -> dict:
+    return {"key": None, "name": name, "qty": None, "icon": None}
+
+
+def _values(row: dict) -> list[str]:
+    return " ".join(i["name"] for i in row["items"]).split()
+
+
+def relabel(table: dict) -> None:
+    """Name the groups and rows of set 19 tables whose page lost its column
+    names (LoLCHESS.GG keeps only the first): checked against the game's own
+    loot tables (MetaTFT) and the traits' texts. Each fix applies only to the
+    shape it was written for, once."""
+    groups = table.get("groups") or []
+    slug = table.get("slug")
+    for group in groups:  # a random item reads as one
+        for row in group["rows"]:
+            for item in row["items"]:
+                if item.get("key") == "COMPLETEDITEMS" and item["name"] == "Trang Bị Hoàn Chỉnh":
+                    item["name"] = "Trang Bị Hoàn Chỉnh ngẫu nhiên"
+    if not groups or any(g.get("labelled") for g in groups):
+        return
+    heads = [(g.get("columns") or [""])[0] for g in groups]
+
+    def done(group, title=None):
+        group["labelled"] = True
+        if title:
+            group["title"] = title
+
+    if slug == "collab" and len(groups) == 4 and set(heads) == {"Tỉ lệ"}:
+        for stage, group in enumerate(groups, start=2):
+            done(group, f"Giai đoạn {stage}")
+    elif slug == "twisted-fate" and heads[:1] == ["Twisted Fate TF"] and len(groups) == 6:
+        first = groups[0]
+        golds = [re.sub(r"\D", "", i["name"]) for i in first["rows"][0]["items"]][:3]
+        first["rows"] = [{"chance": "1★/2★/3★", "items": [_text_item(f"{'/'.join(golds)} Vàng")]}]
+        done(first, "Đơn hoặc Đôi")
+        for group, title in zip(groups[1:5], ("Bộ Ba", "Tứ Quý (Hộp Bí Ẩn)", "Ngũ Quý (Hộp Bí Ẩn Hoàng Gia)", "Ngũ Quý lần sau")):
+            done(group, title)
+        for row in groups[5]["rows"]:
+            row["chance"] = f"Ưu tiên {row['chance']}" if row.get("chance") and row["chance"].isdigit() else row.get("chance")
+        done(groups[5], "Bài đặc biệt (xét theo thứ tự ưu tiên)")
+    elif slug == "gufeng" and heads == ["Cấp độ"] and len(groups[0]["rows"]) == 3:
+        labels = ("SMCK & SMPT", "Giáp & Kháng phép", "Máu (từ mốc 3)")
+        rows = []
+        for label, row in zip(labels, groups[0]["rows"]):
+            values = _values(row)
+            per = row.get("chance") or ""
+            span = f" (cấp 2: {values[0]} → cấp {len(values) + 1}: {values[-1]})" if values else ""
+            rows.append({"chance": label, "items": [_text_item(f"{per} × cấp người chơi{span}")]})
+        groups[0]["rows"] = rows
+        done(groups[0], "Chỉ số theo cấp độ người chơi")
+    elif slug == "gold-subscription" and heads == ["Tỉ lệ"]:
+        for row in groups[0]["rows"]:
+            values = _values(row)
+            if values and all(v.isdigit() for v in values):
+                row["items"] = [_text_item(f"{'/'.join(values)} Vàng")]
+        done(groups[0], "Vàng mỗi giai đoạn theo sao Illaoi (1★/2★/3★/4★)")
+    elif slug == "smeech" and heads == ["Mốc phần thưởng"]:
+        for n, row in enumerate(groups[0]["rows"], start=1):
+            step = row.get("chance") or ""
+            total = " ".join(i["name"] for i in row["items"])
+            row["chance"] = f"Ấn thứ {n}"
+            row["items"] = [_text_item(f"+{step} Nhịp (tổng {total})" if step != total else f"{total} Nhịp")]
+        done(groups[0], "Số Nhịp cần cho mỗi Ấn")
+    elif slug == "seraphine" and heads[:1] == ["Nâng cấp"] and len(groups[0]["rows"]) == 2:
+        for row, label in zip(groups[0]["rows"], ("Tân Binh", "Siêu Sao")):
+            row["chance"] = row.get("chance") or label
+        done(groups[0], "Quà khi Seraphine nâng cấp")
+    elif slug in ("reroll-subscription", "scuttle-party") and heads in (["Vòng"], ["Vòng đấu"]):
+        for n, row in enumerate(groups[0]["rows"], start=1):
+            row["chance"] = row.get("chance") or f"Lần {n}"
+        done(groups[0], "Mỗi giai đoạn, tăng dần" if slug == "reroll-subscription" else "Theo từng vòng PvE")
+    elif slug == "pve" and len(groups) == 2 and heads[1:] == ["Lượt quay"]:
+        for row in groups[1]["rows"]:
+            label, value = row.get("chance"), " ".join(i["name"] for i in row["items"])
+            if label and re.fullmatch(r"[\d.,]+%", value):
+                row["chance"], row["items"] = value, [_text_item(label)]
+        done(groups[1], "Số lần ra thưởng cao")
+        done(groups[0], "Phần thưởng PvE")

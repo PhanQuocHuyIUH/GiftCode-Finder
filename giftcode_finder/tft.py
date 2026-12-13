@@ -118,6 +118,9 @@ class TftConfig:
     # League of Legends Wiki (MediaWiki API): stats, abilities and traits of a season
     # only Data Dragon has (it has no stats).
     lolwiki: str | None = "https://wiki.leagueoflegends.com/en-us/api.php"
+    # MetaTFT's game data (https://www.metatft.com/tables): stats, abilities, traits,
+    # items and augments of a season Community Dragon lacks, in Vietnamese.
+    metatft: str | None = "https://data.metatft.com/lookups"
     sets: dict = field(default_factory=dict)
     min_version: str | None = None
     db_locale: str = "vi_vn"
@@ -141,6 +144,7 @@ def load_tft_config(path: str | Path) -> TftConfig | None:
         asset_base=raw.get("asset_base") or TftConfig.asset_base,
         ddragon=raw["ddragon"] if "ddragon" in raw else TftConfig.ddragon,
         lolwiki=raw["lolwiki"] if "lolwiki" in raw else TftConfig.lolwiki,
+        metatft=raw["metatft"] if "metatft" in raw else TftConfig.metatft,
         sets={str(k): str(v) for k, v in (raw.get("sets") or {}).items()},
         min_version=str(raw["min_version"]) if raw.get("min_version") else None,
         db_locale=str(raw.get("db_locale") or "vi_vn"),
@@ -1378,22 +1382,30 @@ def _game_data(config: TftConfig, locale: str, set_number: int, cache: dict, fet
 
     Community Dragon's live data first. Since set 19 TFT runs on its own
     (Unreal) client that Community Dragon does not read, so a season it lacks
-    comes from Riot's Data Dragon (names, icons, costs: no stats), else from
-    Community Dragon's PBE data (a season on the test server before release)."""
+    comes from MetaTFT (the whole season, icons from Data Dragon), else from
+    Riot's Data Dragon (names, icons, costs: no stats), else from Community
+    Dragon's PBE data (a season on the test server before release)."""
     from .tft_db import has_set
 
     url = config.names_url.replace("{locale}", locale)
     tries = [("cdragon", url, config.asset_base, True)]
+    if config.metatft:
+        tries.append(("metatft", config.metatft, None, False))
     if config.ddragon:
         tries.append(("ddragon", config.ddragon, None, False))
     if "/latest/" in url:
         tries.append(("cdragon", url.replace("/latest/", "/pbe/"), config.asset_base.replace("/latest/", "/pbe/"), False))
     first = None
     for source, link, base, required in tries:
-        key = (link, locale, set_number) if source == "ddragon" else link
+        key = (link, locale, set_number) if source in ("ddragon", "metatft") else link
         if key not in cache:
             try:
-                cache[key] = _ddragon(link, locale, set_number, fetcher) if source == "ddragon" else json.loads(fetcher.fetch(link).text)
+                if source == "metatft":
+                    cache[key] = _metatft(config, link, locale, set_number, cache, fetcher)
+                elif source == "ddragon":
+                    cache[key] = _ddragon(link, locale, set_number, fetcher)
+                else:
+                    cache[key] = json.loads(fetcher.fetch(link).text)
             except Exception as exc:
                 cache[key] = None
                 log(f"  {link}: lỗi {exc}")
@@ -1405,12 +1417,32 @@ def _game_data(config: TftConfig, locale: str, set_number: int, cache: dict, fet
         if has_set(data, set_number):
             if not required and (key, "said") not in cache:
                 cache[(key, "said")] = True
-                where = "Data Dragon của Riot" if source == "ddragon" else "bản PBE của Community Dragon"
+                where = {"ddragon": "Data Dragon của Riot", "metatft": "dữ liệu game của MetaTFT"}.get(source, "bản PBE của Community Dragon")
                 log(f"  mùa {set_number} ({locale}): Community Dragon chưa có, dùng {where}")
             return data, base or config.asset_base
         if source == "cdragon":
             first = first or (data, base)
     return first or (None, config.asset_base)
+
+
+def _metatft(config: TftConfig, base: str, locale: str, set_number: int, cache: dict, fetcher: Fetcher) -> dict | None:
+    """MetaTFT's file of the season in Community Dragon's shape, or None when it
+    has not the season. Icons come from Data Dragon (same ids)."""
+    from .tft_metatft import has_set, icons_from, to_game_data, url
+
+    raw = json.loads(fetcher.fetch(url(base, set_number, locale)).text)
+    if not has_set(raw, set_number):
+        return None
+    icons: dict = {}
+    if config.ddragon:
+        key = (config.ddragon, locale, set_number)
+        if key not in cache:
+            try:
+                cache[key] = _ddragon(config.ddragon, locale, set_number, fetcher)
+            except Exception:  # icons only: the season is still read
+                cache[key] = None
+        icons = icons_from(cache[key])
+    return to_game_data(raw, set_number, icons)
 
 
 def _ddragon(base: str, locale: str, set_number: int, fetcher: Fetcher) -> dict | None:

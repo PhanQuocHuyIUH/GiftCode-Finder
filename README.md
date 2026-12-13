@@ -46,10 +46,12 @@ hạn). Mỗi game có link riêng để lưu ra màn hình chính điện tho�
   Community Dragon không kèm số liệu kỹ năng, nên với mùa đó số liệu kỹ năng lấy từ các dòng patch
   notes gần nhất.
 
-Từ mùa 19 TFT chạy trên client riêng (Unreal) nên Community Dragon không còn dữ liệu: tên, biểu tượng,
-giá tiền lấy từ [Data Dragon](https://developer.riotgames.com/docs/tft) của Riot, còn chỉ số, kỹ năng,
-tộc/hệ và trang bị từ [League of Legends Wiki](https://wiki.leagueoflegends.com/en-us/TFT:List_of_champions/Base_statistics/Set_19)
-(tiếng Anh). Bản vá giữa phiên bản (19.1b, c, d…) có ở bài tiếng Anh trước bài tiếng Việt nên được ghép
+Từ mùa 19 TFT chạy trên client riêng (Unreal) nên Community Dragon không còn dữ liệu: chỉ số, kỹ năng
+(có số theo 1★/2★/3★), tộc/hệ, trang bị và nâng cấp (kèm bậc và vòng xuất hiện 2-1/3-2/4-2) lấy từ dữ liệu
+game do [MetaTFT](https://www.metatft.com/tables) công bố, bằng tiếng Việt của Riot; biểu tượng từ
+[Data Dragon](https://developer.riotgames.com/docs/tft) của Riot. Khi MetaTFT không đọc được, trang lùi về
+Data Dragon và [League of Legends Wiki](https://wiki.leagueoflegends.com/en-us/TFT:List_of_champions/Base_statistics/Set_19)
+(tiếng Anh) như trước. Bản vá giữa phiên bản (19.1b, c, d…) có ở bài tiếng Anh trước bài tiếng Việt nên được ghép
 vào từ bài tiếng Anh.
 
 Dữ liệu đọc từ [bài patch notes chính thức tiếng Việt](https://teamfighttactics.leagueoflegends.com/vi-vn/news/tags/patch-notes/)

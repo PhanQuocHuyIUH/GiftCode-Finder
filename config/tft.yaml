@@ -20,6 +20,12 @@ tft:
   # Dragon chính thức của Riot (không có chỉ số tướng). Bỏ trống để tắt.
   ddragon: https://ddragon.leagueoflegends.com
 
+  # Dữ liệu game do MetaTFT đọc từ client mới (https://www.metatft.com/tables):
+  # chỉ số, kỹ năng có số theo sao, tộc/hệ, trang bị, nâng cấp kèm vòng xuất hiện,
+  # bằng tiếng Việt của Riot. Dùng cho mùa Community Dragon chưa có (từ mùa 19),
+  # trước Data Dragon và League of Legends Wiki. Bỏ trống để tắt.
+  metatft: https://data.metatft.com/lookups
+
   # Chỉ số, kỹ năng, tộc/hệ và trang bị của mùa chỉ có trên Data Dragon (không có
   # chỉ số) lấy từ League of Legends Wiki (tiếng Anh). Bỏ trống để tắt.
   lolwiki: https://wiki.leagueoflegends.com/en-us/api.php

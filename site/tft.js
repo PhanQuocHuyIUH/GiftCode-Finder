@@ -661,11 +661,20 @@ const TFT = (() => {
         })
         .then((db) => {
           db.index = new Map();
+          db.byId = new Map();
           for (const type of Object.keys(TYPES)) {
             for (const entry of db[type] || []) {
+              if (entry.id) db.byId.set(entry.id, { type, entry });
               const key = fold(entry.name);
               // Champions win over same-named items (an emblem named after a trait...).
               if (entry.name && !db.index.has(key)) db.index.set(key, { type, entry });
+            }
+          }
+          // "Akali (K/DA)" is also found as "Akali", the name the patch notes use.
+          for (const type of Object.keys(TYPES)) {
+            for (const entry of db[type] || []) {
+              const key = bare(entry.name);
+              if (key && !db.index.has(key)) db.index.set(key, { type, entry });
             }
           }
           dbLoaded[set] = db;
@@ -751,7 +760,7 @@ const TFT = (() => {
       parts.push(
         el(
           "div",
-          { class: "stiles" },
+          { class: "stiles tft-stiles" },
           statTile("Máu", fmt(st.hp, 0)),
           statTile("Sức mạnh công kích", fmt(st.damage, 0)),
           statTile("Tốc độ đánh", fmt(st.attackSpeed)),
@@ -777,7 +786,7 @@ const TFT = (() => {
                 el("tbody", {}, ab.variables.map((v) => el("tr", {}, el("td", {}, v.name), el("td", {}, v.value)))),
               )
             : null,
-          latestValues(set, entry.name, !(ab.variables && ab.variables.length)),
+          latestValues(set, entry.name, !(ab.variables && ab.variables.length) && (!ab.desc || /(?<!\p{L})\?/u.test(ab.desc)), db.source === "MetaTFT"),
         ),
       );
     }
@@ -838,7 +847,7 @@ const TFT = (() => {
       const table = rewardTable(set, entry.name, !loot);
       if (table) parts.push(el("section", { class: "sheet-sec" }, table));
     } else if (type !== "champions") {
-      const values = latestValues(set, entry.name, false);
+      const values = latestValues(set, entry.name, false, db.source === "MetaTFT");
       if (values) parts.push(el("section", { class: "sheet-sec" }, values));
     }
     const history = seasonHistory(set, entry.name);
@@ -868,7 +877,8 @@ const TFT = (() => {
 
   // The newest value of every stat the season's patch notes changed: the
   // ability numbers when the game data leaves them out ("?").
-  function latestValues(set, name, primary) {
+  // ``newer``: the game data is a build the season's patch notes may have changed since (MetaTFT).
+  function latestValues(set, name, primary, newer = false) {
     const rows = new Map();
     for (const { patch, found } of seasonHistory(set, name)) {
       for (const change of found) {
@@ -883,7 +893,7 @@ const TFT = (() => {
     return el(
       "div",
       {},
-      el("h4", { class: "vars-title" }, primary ? "Số liệu kỹ năng (theo bản cập nhật gần nhất)" : "Số liệu mới nhất theo patch notes"),
+      el("h4", { class: "vars-title" }, primary ? "Số liệu kỹ năng (theo bản cập nhật gần nhất)" : newer ? "Số liệu mới nhất theo patch notes (dùng số này nếu khác mô tả trên)" : "Số liệu mới nhất theo patch notes"),
       el(
         "table",
         { class: "vars" },
@@ -902,7 +912,7 @@ const TFT = (() => {
   function miniChamp(c, open) {
     return el(
       "button",
-      { type: "button", class: "mini", style: `--tone:${COST_COLORS[c.cost] || GOLD}`, onclick: () => open(c.name), title: c.name },
+      { type: "button", class: "mini", style: `--tone:${COST_COLORS[c.cost] || GOLD}`, onclick: () => open(c.id || c.name), title: c.name },
       avatar(c.name, c.icon, "champions"),
       el("span", {}, c.name),
     );
@@ -931,7 +941,8 @@ const TFT = (() => {
     show(FX.skeleton("sheet"));
     Promise.all([loadDb(set), data ? Promise.resolve(data) : load(summaryRef), loadRewards(set)])
       .then(([db]) => {
-        const hit = db.index.get(fold(name)) || db.index.get(bare(name));
+        // Grids open by id: two entries can share a name (augment tiers, Akali).
+        const hit = db.byId.get(name) || db.index.get(fold(name)) || db.index.get(bare(name));
         if (!hit) {
           show([el("h2", {}, name), el("p", { class: "none" }, "Không tìm thấy thông số trong dữ liệu game (có thể là cơ chế, không phải tướng/trang bị)."), ...sheetHistoryOnly(set, name)]);
           return;
@@ -1000,7 +1011,17 @@ const TFT = (() => {
             b.setAttribute("aria-pressed", String(on));
           }
           body.replaceChildren(
-            ...(db.source === "Data Dragon"
+            ...(db.source === "MetaTFT"
+              ? [
+                  el(
+                    "p",
+                    { class: "note" },
+                    `Mùa ${current}: Riot không còn đưa chỉ số vào dữ liệu mở (từ mùa 19 TFT chạy trên client riêng), nên chỉ số, kỹ năng, tộc/hệ, trang bị và nâng cấp lấy từ dữ liệu game do `,
+                    el("a", { href: "https://www.metatft.com/tables", target: "_blank", rel: "noopener" }, "MetaTFT"),
+                    ` công bố (tiếng Việt của Riot)${db.release && /\d+\.\d+/.test(db.release) ? `, bản dựng ${db.release.match(/\d+\.\d+/)[0]} của game` : ""}, kiểm tra mỗi ngày; biểu tượng từ Data Dragon của Riot. Số liệu patch notes đổi sau bản dựng đó hiện ở bảng “Số liệu mới nhất theo patch notes” trong từng thẻ.`,
+                  ),
+                ]
+              : db.source === "Data Dragon"
               ? [
                   el(
                     "p",
@@ -1061,7 +1082,7 @@ const TFT = (() => {
             champs.map((c) =>
               el(
                 "button",
-                { type: "button", class: "champ", style: `--tone:${COST_COLORS[c.cost] || GOLD}`, onclick: () => open(c.name) },
+                { type: "button", class: "champ", style: `--tone:${COST_COLORS[c.cost] || GOLD}`, onclick: () => open(c.id || c.name) },
                 avatar(c.name, c.icon, "champions"),
                 el("b", {}, c.name),
                 el("small", {}, c.traits.join(" · ")),
@@ -1080,7 +1101,7 @@ const TFT = (() => {
           list.map((t, i) =>
             el(
               "article",
-              { class: "sc db-card", tabindex: "0", role: "button", onclick: () => open(t.name), onkeydown: (e) => e.key === "Enter" && open(t.name) },
+              { class: "sc db-card", tabindex: "0", role: "button", onclick: () => open(t.id || t.name), onkeydown: (e) => e.key === "Enter" && open(t.id || t.name) },
               el("header", { class: "sc-head" }, avatar(t.name, t.icon, "traits"), el("div", { class: "sc-name" }, el("h3", {}, t.name), t.breakpoints && t.breakpoints.length > 0 ? el("small", {}, `Mốc: ${t.breakpoints.map((b) => b.min).join(" / ")}`) : el("small", {}, "Tộc/hệ độc nhất"))),
               el("p", { class: "sheet-desc small" }, richText(t.desc || "")),
             ),
@@ -1134,8 +1155,8 @@ const TFT = (() => {
         style: `--tone:${tierColor}`,
         tabindex: "0",
         role: "button",
-        onclick: () => open(a.name),
-        onkeydown: (ev) => ev.key === "Enter" && open(a.name),
+        onclick: () => open(a.id || a.name),
+        onkeydown: (ev) => ev.key === "Enter" && open(a.id || a.name),
       },
       el(
         "header",
@@ -1245,7 +1266,7 @@ const TFT = (() => {
         shown.map((item, i) =>
           el(
             "article",
-            { class: "sc db-card item-card", tabindex: "0", role: "button", onclick: () => open(item.name), onkeydown: (ev) => ev.key === "Enter" && open(item.name) },
+            { class: "sc db-card item-card", tabindex: "0", role: "button", onclick: () => open(item.id || item.name), onkeydown: (ev) => ev.key === "Enter" && open(item.id || item.name) },
             el("header", { class: "sc-head" }, avatar(item.name, item.icon, "items"), el("div", { class: "sc-name" }, el("h3", {}, item.name), recipe(db, item.from))),
             item.stats && item.stats.length > 0 && el("div", { class: "item-stats" }, item.stats.map((x) => el("span", {}, `${x.label} `, el("b", {}, x.value)))),
             el("p", { class: "sheet-desc small" }, richText(item.desc || "")),

@@ -527,6 +527,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .6); }
 .sheet-title p { color: var(--muted); font-size: .88rem; }
 .sheet-title .chips { margin-top: 8px; }
 .stiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.tft-stiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .stile { display: flex; flex-direction: column; padding: 10px 12px; background: var(--surface); }
 .stile small { color: var(--faint); font-size: .74rem; }
 .stile b { font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -875,6 +876,7 @@ dialog.sheet::backdrop { background: var(--veil); -webkit-backdrop-filter: blur(
   .bg-fx i { filter: blur(50px); }
   .neo-tier-row { grid-template-columns: 40px minmax(0, 1fr); gap: 8px; }
   .neo-stiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tft-stiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nav-long { display: none; }
   .neo-tier-mons { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }
 }

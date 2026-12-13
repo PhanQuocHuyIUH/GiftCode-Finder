@@ -277,7 +277,7 @@ def test_a_season_missing_from_live_game_data_is_read_from_pbe():
             data = {"https://cd.test/latest/vi_vn.json": live, "https://cd.test/pbe/vi_vn.json": pbe}[url]
             return type("P", (), {"text": json.dumps(data)})()
 
-    config = TftConfig(listings=[], names_url="https://cd.test/latest/{locale}.json", asset_base="https://cd.test/latest/game/", ddragon=None)
+    config = TftConfig(listings=[], names_url="https://cd.test/latest/{locale}.json", asset_base="https://cd.test/latest/game/", ddragon=None, metatft=None)
     cache, result = {}, TftResult(history={}, checked_at="x")
     data, base = _game_data(config, "vi_vn", 18, cache, Fake(), lambda *_: None, result, "x")
     assert data == live and base == "https://cd.test/latest/game/" and len(asked) == 1

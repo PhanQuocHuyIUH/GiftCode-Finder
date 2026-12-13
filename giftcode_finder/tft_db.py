@@ -16,7 +16,7 @@ import json
 import re
 from pathlib import Path
 
-DB_VERSION = 9  # bump to rebuild every season's sheets on the next run
+DB_VERSION = 10  # bump to rebuild every season's sheets on the next run
 PLACEHOLDER = re.compile(r"@([A-Za-z0-9_{}.:]+?)(\*100)?@")
 ICON_TEXT = {
     "scaleap": "SMPT",
@@ -95,6 +95,8 @@ def _is_counter(line: str) -> bool:
     label, value = line.split(":", 1)
     if not label.strip() or "?" in label:
         return False
+    if value.strip().startswith("?"):  # "Thưởng Hiện Tại: ? Sức Mạnh Phép Thuật"
+        return True
     words = re.sub(r"[?\d%/+,:\s-]+", " ", value).split()
     return len(words) <= 3
 
@@ -119,7 +121,7 @@ def clean(text: str | None) -> str:
     # In-game progress counters ("Đòn Đánh: ?", "(Hiện tại: ?)") only have a
     # value during a game: drop them rather than show a "?".
     text = re.sub(r"\(\s*(?:hiện tại|current|đã nhận|tiến độ)[^()]*\?\s*\)", "", text, flags=re.I)
-    text = re.sub(r"\((tối đa|max)\s*\?\s*/\s*(\d+)\)", r"(\1 \2)", text, flags=re.I)
+    text = re.sub(r"\((tối đa|max):?\s*\?\s*/\s*(\d+)\)", r"(\1 \2)", text, flags=re.I)
     # "(Mũ: ?)", "(?/6)", "(Máu: ?, Tốc Độ Đánh: ?%)": short asides holding a count.
     text = re.sub(r"\s*\((?=[^()]*\?)[^().!]{1,60}\)", "", text)
     lines = [" ".join(line.split()) for line in text.split("\n")]
@@ -231,7 +233,9 @@ def _champion(raw: dict, base: str) -> dict:
                 {"name": entry["name"], "value": _per_star(entry.get("value"), False)}
                 for entry in ability.get("variables") or []
                 if isinstance(entry, dict) and isinstance(entry.get("name"), str) and not entry["name"].startswith("{")
-            ],
+            ]
+            # MetaTFT (set 19 on): labelled rows with their numbers already worked out.
+            + [{"name": row["name"], "value": row["text"]} for row in ability.get("rows") or [] if isinstance(row, dict)],
         },
     }
 
@@ -286,6 +290,8 @@ COMPONENTS = {
 
 def item_kind(raw: dict) -> str:
     """completed, component, radiant, artifact, emblem, support, mechanic, consumable or other."""
+    if raw.get("kind"):  # MetaTFT records come sorted already
+        return raw["kind"]
     api = str(raw.get("apiName") or "").lower()
     tags = {str(t).lower() for t in raw.get("tags") or []}
     icon = str(raw.get("icon") or "").lower()
@@ -311,7 +317,7 @@ def item_kind(raw: dict) -> str:
 
 def _item(raw: dict, base: str) -> dict:
     effects = raw.get("effects") or {}
-    stats = []
+    stats = [dict(s) for s in raw.get("stats") or [] if isinstance(s, dict)]
     for key, value in effects.items():
         if key in ITEM_STATS and isinstance(value, (int, float)) and value:
             label, unit, times = ITEM_STATS[key]
@@ -335,6 +341,11 @@ _TIER = re.compile(r"(?:^|[_\s-])(III|II|I)$|(\d)$")
 def _augment(raw: dict, base: str) -> dict:
     entry = _item(raw, base)
     entry.pop("kind", None)
+    if raw.get("augment") and "pool" in raw:  # MetaTFT: rounds and rarity given
+        entry["pool"] = bool(raw["pool"])
+        entry["stages"] = [s for s in STAGES if s in (raw.get("stages") or [])]
+        entry["tier"] = raw.get("tier")
+        return entry
     tags = set(raw.get("tags") or [])
     entry["pool"] = TAG_IN_POOL in tags
     if TAG_IN_POOL not in tags and not tags & TAG_NOT_AT.keys() and str(raw.get("apiName") or "").startswith("DA_"):
@@ -355,6 +366,8 @@ def _augment(raw: dict, base: str) -> dict:
 
 
 def _is_augment(raw: dict) -> bool:
+    if raw.get("augment"):
+        return True
     api = str(raw.get("apiName") or "").lower()
     icon = str(raw.get("icon") or "").lower()
     return "augment" in api or "/augments/" in icon or "/tft-augment/" in icon
@@ -443,6 +456,14 @@ def build_db(data: dict, set_number: int, base: str) -> dict | None:
         for c in entry.get("champions") or []
         if isinstance(c, dict) and (c.get("traits") or c.get("ddragon")) and isinstance(c.get("cost"), int) and c.get("cost", 0) <= 7
     ]
+    # Two champions of one name (set 19: K/DA Akali and True Damage Akali) are
+    # told apart by their first trait, so each opens its own sheet.
+    counts: dict[str, int] = {}
+    for champ in champions:
+        counts[champ["name"]] = counts.get(champ["name"], 0) + 1
+    for champ in champions:
+        if counts.get(champ["name"], 0) > 1 and champ["traits"]:
+            champ["name"] = f"{champ['name']} ({champ['traits'][0]})"
     traits = [_trait(t, base) for t in entry.get("traits") or [] if isinstance(t, dict) and t.get("name")]
 
     all_items = [i for i in data.get("items") or [] if isinstance(i, dict) and i.get("name") and i.get("apiName")]
@@ -493,7 +514,8 @@ def build_db(data: dict, set_number: int, base: str) -> dict | None:
     for item in items:  # recipe ids to names
         item["from"] = [names.get(c) or by_id.get(c, {}).get("name") or c for c in item["from"]]
     unique_items = merge_items(items)
-    return {
+    extra = {"release": entry["release"]} if entry.get("release") else {}  # MetaTFT: the game build read
+    return extra | {
         "version": DB_VERSION,
         "set": set_number,
         "name": entry.get("name"),

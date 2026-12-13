@@ -70,6 +70,16 @@ games:
       #   name: Discord chính thức
       #   type: discord
       #   url: https://discord.com/channels/<id server của bạn>/<id kênh>
+      # Code nhập tay khi các trang chưa kịp đăng (tự ẩn sau giờ hết hạn, giờ UTC).
+      - id: manual
+        name: Nhập tay (livestream phiên bản)
+        type: manual
+        url: https://www.threads.com/@wutheringwaves
+        codes:
+          # Livestream phiên bản 4.0 (11/12/2026); hết hạn 13/12 lúc 08:00 giờ Thái Bình Dương.
+          - {code: NEWFEDERATION, reward: "100 Astrite + vật phẩm", expires: "23:00 13/12/2026", expires_at: "2026-12-13T16:00:00Z"}
+          - {code: CHAPTEROFTHEYEAR, reward: "100 Astrite + vật phẩm", expires: "23:00 13/12/2026", expires_at: "2026-12-13T16:00:00Z"}
+          - {code: MECHREADY, reward: "100 Astrite + vật phẩm", expires: "23:00 13/12/2026", expires_at: "2026-12-13T16:00:00Z"}
       - id: pcgamesn
         name: PCGamesN
         type: html

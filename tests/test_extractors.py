@@ -101,3 +101,17 @@ def test_empty_result_is_an_error_unless_allowed():
     with pytest.raises(ExtractError):
         extract(source("html", code=".missing"), FakeFetcher(HTML))
     assert extract(source("html", code=".missing", allow_empty=True), FakeFetcher(HTML)) == []
+
+
+def test_manual_codes_go_away_once_expired():
+    from giftcode_finder.config import Source
+    from giftcode_finder.extractors import extract
+
+    source = Source(id="manual", name="Nhập tay", type="manual", url="https://example.com/post", options={"codes": [
+        {"code": "OLDCODE1", "expires_at": "2020-01-01T00:00:00Z"},
+        {"code": "NEWCODE1", "reward": "100 Astrite", "expires_at": "2999-01-01T00:00:00Z"},
+        {"code": "FOREVER1"},
+    ]})
+    codes = extract(source, None)
+    assert [(c.code, c.expires_at) for c in codes] == [("NEWCODE1", "2999-01-01T00:00:00Z"), ("FOREVER1", None)]
+    assert codes[0].link == "https://example.com/post"

@@ -159,3 +159,33 @@ def find_items(data, code_key: str) -> list[dict]:
 
 def _first(values: list):
     return values[0] if values else None
+
+
+@register("manual", empty_ok=True)
+def extract_manual(source: Source, fetcher: Fetcher) -> list[Code]:
+    """Codes typed into the config, for ones the sites have not listed yet:
+
+        - id: manual
+          type: manual
+          url: <the official post>
+          codes:
+            - {code: ABC123, reward: "100 Astrite", expires_at: "2026-12-13T16:00:00Z"}
+
+    A code past its ``expires_at`` (UTC) is left out, so it goes away on its own."""
+    from datetime import datetime, timezone
+
+    now = datetime.now(timezone.utc)
+    out = []
+    for entry in source.get("codes") or []:
+        if not isinstance(entry, dict) or not entry.get("code"):
+            raise ExtractError("Nguồn 'manual': mỗi mục trong 'codes' cần có 'code'")
+        expires_at = str(entry["expires_at"]) if entry.get("expires_at") else None
+        if expires_at:
+            when = datetime.fromisoformat(expires_at.replace("Z", "+00:00"))
+            if when.tzinfo is None:
+                when = when.replace(tzinfo=timezone.utc)
+            if when <= now:
+                continue
+            expires_at = when.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        out.append(Code(code=str(entry["code"]), reward=entry.get("reward"), expires=entry.get("expires"), expires_at=expires_at, link=entry.get("link") or source.url))
+    return out

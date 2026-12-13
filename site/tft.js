@@ -1485,10 +1485,22 @@ const TFT = (() => {
         "p",
         { class: "loot-src" },
         hidden > 0 ? `${hidden} bảng số liệu phụ xem tại ` : "Tỉ lệ & phần thưởng theo ",
-        el("a", { href: table.url, target: "_blank", rel: "noopener" }, "LoLCHESS.GG ↗"),
-        table.updated ? ` · ${table.updated.replace(/^Cập nhật lần cuối:\s*/i, "cập nhật ")}` : "",
+        el("a", { href: table.url, target: "_blank", rel: "noopener" }, `${sourceName(set)} ↗`),
+        table.updated ? ` · ${table.updated.replace(/^Cập nhật lần cuối:\s*/i, "cập nhật ")}` : sourceBuild(set),
       ),
     );
+  }
+
+  // Where a season's loot tables come from: MetaTFT's game data (set 19 on) or LoLCHESS.GG (saved earlier).
+  function sourceName(set) {
+    const rewards = rewardsLoaded[set];
+    return rewards && rewards.source === "MetaTFT" ? "dữ liệu game (MetaTFT)" : "LoLCHESS.GG";
+  }
+
+  function sourceBuild(set) {
+    const rewards = rewardsLoaded[set];
+    const build = rewards && rewards.release && String(rewards.release).match(/\d+\.\d+/);
+    return build ? ` · bản dựng ${build[0]}` : "";
   }
 
   // The trait a table is about wins; else an augment offered in choices.
@@ -1549,7 +1561,7 @@ const TFT = (() => {
     }
     const out = [
       augmentFilters(augs, set, false),
-      el("p", { class: "db-note" }, "Bảng phần thưởng có tỉ lệ (từ LoLCHESS.GG), tộc/hệ “nổ hũ”, lõi cho phần thưởng ngẫu nhiên hoặc cần điều kiện, lõi theo tộc/hệ. Bộ lọc giai đoạn và bậc áp dụng cho các lõi."),
+      el("p", { class: "db-note" }, `Bảng phần thưởng có tỉ lệ (theo ${sourceName(set)}), tộc/hệ “nổ hũ”, lõi cho phần thưởng ngẫu nhiên hoặc cần điều kiện, lõi theo tộc/hệ. Bộ lọc giai đoạn và bậc áp dụng cho các lõi.`),
     ];
     if (tables.length) {
       const linked = tables.filter((t) => t.links && t.links.length);

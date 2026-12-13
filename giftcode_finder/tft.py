@@ -1166,7 +1166,7 @@ def update_history(config: TftConfig, history: dict, fetcher: Fetcher, log=print
 
         lolchess = guarded(lambda url: fetcher.fetch(url).text, log)
         _update_dbs(config, patches, db_dir, parsed_any, now, names_cache, fetcher, log, result, lolchess)
-        _update_rewards(config, patches, db_dir, now, lolchess, log, result)
+        _update_rewards(config, patches, db_dir, now, fetcher, log, result)
     return result
 
 
@@ -1195,51 +1195,48 @@ def _mark_done(db_dir, key: str, now: datetime) -> None:
     path.write_text(json.dumps(done, sort_keys=True) + "\n", encoding="utf-8")
 
 
-def _update_rewards(config, patches, db_dir, now, lolchess, log, result) -> None:
-    """Loot tables (LoLCHESS.GG) next to the stat sheets: the newest season once
-    a day, older ones when they have none yet."""
-    from .tft_rewards import REWARDS_VERSION, build_rewards, save_rewards
+# Seasons whose loot tables come from MetaTFT's game data. Older ones keep the
+# tables saved from LoLCHESS.GG, which is no longer read (it refuses robots).
+METATFT_REWARDS_FROM = 19
 
+
+def _update_rewards(config, patches, db_dir, now, fetcher, log, result) -> None:
+    """Loot tables from MetaTFT's game data next to the stat sheets, once a day."""
+    from .tft_metatft import url as lookup_url
+    from .tft_metatft_loot import build_rewards, tables_url
+    from .tft_rewards import save_rewards
+
+    if not config.metatft:
+        return
     out_dir = Path(db_dir).parent / "tft_rewards"
-    sets = sorted({p["set"] for p in patches}, reverse=True)
+    sets = sorted({p["set"] for p in patches if p["set"] >= METATFT_REWARDS_FROM}, reverse=True)
     daily = _due_today(db_dir, "rewards", now)
     refreshed = False
     for number in sets:
         path = out_dir / f"{number}.json"
         try:
-            current = json.loads(path.read_text(encoding="utf-8")).get("version") == REWARDS_VERSION
+            current = json.loads(path.read_text(encoding="utf-8")).get("source") == "MetaTFT"
         except (OSError, ValueError):
             current = False
-        if current and not (number == sets[0] and daily):
+        if current and not daily:
             continue
         try:
             db = json.loads((Path(db_dir) / f"{number}.json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
             db = None
         try:
-            rewards = build_rewards(number, lolchess, db, log)
+            tables = json.loads(fetcher.fetch(tables_url(config.metatft, number)).text)
+            lookup = json.loads(fetcher.fetch(lookup_url(config.metatft, number, config.db_locale)).text)
+            rewards = build_rewards(number, tables, lookup, db)
         except Exception as exc:  # the site keeps the tables it had
-            result.errors.append(f"bảng phần thưởng mùa {number}: {exc}")
-            log(f"  bảng phần thưởng mùa {number}: lỗi {exc}")
+            log(f"  bảng phần thưởng mùa {number}: không đọc được MetaTFT ({exc}){' (giữ bảng đã lưu)' if path.exists() else ''}")
             continue
-        if rewards is None and path.exists() and db:
-            from .tft_rewards import repair
-
-            try:  # keep the saved tables, named and linked with the current sheet
-                saved = json.loads(path.read_text(encoding="utf-8"))
-                if save_rewards(out_dir, repair(saved, db)):
-                    log(f"  bảng phần thưởng mùa {number}: sửa tên/liên kết bảng đã lưu")
-            except (OSError, ValueError):
-                pass
         if rewards is None:
-            kept = " (giữ bảng đã lưu)" if path.exists() else ""
-            reason = "không đọc được LoLCHESS.GG" if lolchess.blocked() else "không có"
-            log(f"  bảng phần thưởng mùa {number}: {reason}{kept}")
+            log(f"  bảng phần thưởng mùa {number}: MetaTFT chưa có")
             continue
         written = save_rewards(out_dir, rewards)
-        refreshed = refreshed or number == sets[0]
-        linked = sum(1 for t in rewards["tables"] if t["links"])
-        log(f"  bảng phần thưởng mùa {number}: {len(rewards['tables'])} bảng, {linked} gắn với lõi/tộc hệ{' (mới)' if written else ''}")
+        refreshed = True
+        log(f"  bảng phần thưởng mùa {number}: {len(rewards['tables'])} bảng từ MetaTFT{' (mới)' if written else ''}")
     if daily and refreshed:
         _mark_done(db_dir, "rewards", now)
 
@@ -1274,7 +1271,8 @@ def _update_dbs(config, patches, db_dir, parsed_any, now, cache, fetcher, log, r
             continue
         if db.get("source") == "Data Dragon" and config.lolwiki:
             _fill_from_lolwiki(db, number, number == sets[0], config, cache, fetcher, log)
-        if not _fill_from_lolchess(db, number, Path(db_dir) / f"{number}.json", lolchess, log):
+        # MetaTFT's sheets come with their numbers: LoLCHESS.GG only fills older seasons' "?".
+        if db.get("source") != "MetaTFT" and not _fill_from_lolchess(db, number, Path(db_dir) / f"{number}.json", lolchess, log):
             result.db_sets.append(number)
             continue
         written = save_db(db_dir, db)

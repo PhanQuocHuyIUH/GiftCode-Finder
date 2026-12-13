@@ -37,14 +37,12 @@ hạn). Mỗi game có link riêng để lưu ra màn hình chính điện tho�
     trong vòng chọn của bản hiện tại; lõi chỉ đến từ nguồn khác hoặc đã gỡ được ẩn sau một nút.
   - **Trang bị:** chia theo trang bị ghép, thành phần, Ánh Sáng, Tạo tác (Ornn), Ấn, hỗ trợ, cơ chế
     mùa, tiêu hao; có chỉ số, hiệu ứng và công thức ghép nhỏ.
-  - **Phần thưởng & lõi đặc biệt:** bảng phần thưởng **có tỉ lệ** của lõi và tộc/hệ (Cuộc Viễn
-    Chinh, Đường Ra Trận, Triệu Gọi Hỗn Mang, Trứng Vàng, Gói Tăng Cường, Tiên Hắc Ám, Pha Lê…) hiện
-    bằng hình: ô tỉ lệ, vàng, tướng, trang bị kèm số lượng. Dùng chung bộ lọc giai đoạn 2-1/3-2/4-2 và
-    bậc Bạc/Vàng/Kim cương. Riot không đưa bảng phần thưởng vào dữ liệu game; các bảng này lấy từ
-    [LoLCHESS.GG](https://lolchess.gg/rewards) (mỗi ngày một lần, có ghi nguồn và ngày cập nhật trên
-    từng bảng), phần còn lại gom từ các dòng patch notes của mùa. Dữ liệu game mùa mới nhất của
-  Community Dragon không kèm số liệu kỹ năng, nên với mùa đó số liệu kỹ năng lấy từ các dòng patch
-  notes gần nhất.
+  - **Phần thưởng & lõi đặc biệt:** bảng phần thưởng **có tỉ lệ** của lõi và tộc/hệ (8-Bit, Hyperpop, True Damage,
+    Collab, Twisted Fate, Ionic Spark, Mã Gian Lận, Gói/Hộp Tăng Cường, Triệu Gọi Hỗn Mang, Kỳ Vọng Bất Ngờ, Ngọc
+    PvE…) hiện bằng hình: ô tỉ lệ, vàng, tướng, trang bị kèm số lượng. Từ mùa 19 các bảng này đọc thẳng từ bảng rơi đồ
+    của dữ liệu game do [MetaTFT](https://www.metatft.com/tables) công bố (mỗi ngày một lần); các mùa trước giữ bảng
+    đã lấy từ LoLCHESS.GG (trang này nay chặn truy cập tự động nên không đọc nữa). Dùng chung bộ lọc
+    giai đoạn 2-1/3-2/4-2 và bậc Bạc/Vàng/Kim cương.
 
 Từ mùa 19 TFT chạy trên client riêng (Unreal) nên Community Dragon không còn dữ liệu: chỉ số, kỹ năng
 (có số theo 1★/2★/3★), tộc/hệ, trang bị và nâng cấp (kèm bậc và vòng xuất hiện 2-1/3-2/4-2) lấy từ dữ liệu

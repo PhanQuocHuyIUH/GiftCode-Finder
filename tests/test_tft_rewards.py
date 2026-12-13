@@ -77,3 +77,23 @@ def test_a_refusing_site_keeps_the_saved_tables():
 
     # A table refused half way would save a partial season: nothing is saved.
     assert build_rewards(18, guarded(fetch, log=lambda *_: None), None, log=lambda *_: None) is None
+
+
+def test_a_table_with_only_the_page_heading_gets_its_subject_name():
+    from giftcode_finder.tft_rewards import parse_table, repair
+
+    page = (
+        '<div class="RewardContainer"><img src="https://cdn.dak.gg/tft/images2/locale-flags/tw.png">'
+        '<h2 class="title">Bảng phần thưởng Mùa 19</h2><table><tbody><tr><td class="probability">50%</td>'
+        '<td><div class="RewardItem"><span>2 Vàng</span></div></td></tr></tbody></table></div>'
+    )
+    table = parse_table(page, "gufeng", "https://lolchess.gg/rewards/set19/gufeng?hl=vi")
+    assert table["icon"] is None  # the language flag is not the table's icon
+    db = {
+        "traits": [{"id": "DA_Heavenscale19", "name": "Cổ Phong", "en": "Gu Feng", "icon": "trait.png"}],
+        "champions": [{"id": "DA_Smeech19", "name": "Smeech", "icon": "smeech.png"}],
+    }
+    saved = {"tables": [table, dict(table, slug="smeech", title="Bảng phần thưởng Mùa 19", links=[]), dict(table, slug="pve", title="pve")]}
+    tables = repair(saved, db)["tables"]
+    assert [(t["title"], t["icon"]) for t in tables] == [("Cổ Phong", "trait.png"), ("Smeech", "smeech.png"), ("Vòng PvE (lính & quái)", None)]
+    assert tables[0]["links"] == ["Cổ Phong"]  # matched through the English name

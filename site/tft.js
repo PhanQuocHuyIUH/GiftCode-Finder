@@ -1392,7 +1392,9 @@ const TFT = (() => {
           if (rewards) {
             rewards.byName = new Map();
             for (const table of rewards.tables) {
-              for (const name of table.links || []) rewards.byName.set(fold(name), [...(rewards.byName.get(fold(name)) || []), table]);
+              // Also by title: a champion's table (Smeech, Twisted Fate) shows on its sheet.
+              for (const name of new Set([...(table.links || []), table.title].filter(Boolean).map(fold)))
+                rewards.byName.set(name, [...(rewards.byName.get(name) || []), table]);
             }
           }
           rewardsLoaded[set] = rewards;

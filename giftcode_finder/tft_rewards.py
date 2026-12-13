@@ -32,6 +32,17 @@ SKIP = {"augment-exclusive", "augment-chance", "blackthorn"}  # lists and calcul
 # Tables whose name differs from the game's internal id of what they are about.
 ALIASES = {"crystal-gambit": "gemforce", "bounty-seeker": "draven", "riftbeast": "riftbeast", "coven": "coven"}
 GAME_ID = re.compile(r"^(?:DA|TFT\d*)_[A-Za-z0-9_]+$")
+# The page's own heading, not a table's name: set 19 pages give "Bảng phần thưởng Mùa 19".
+GENERIC_TITLE = re.compile(r"^(?:bảng phần thưởng|rewards?|loot tables?)\b.*\d+$|\bTables?$", re.I)
+# Tables named after no champion, trait or augment of the season.
+TITLES = {
+    "pve": "Vòng PvE (lính & quái)",
+    "double-up": "Đấu Đôi",
+    "gold-subscription": "Gói Đăng Ký Vàng (Illaoi)",
+    "reroll-subscription": "Gói Đăng Ký Lượt Đổi (Teemo)",
+    "beat-drop": "Beat Drop (Braum)",
+    "scuttle-party": "Scuttle Party",
+}
 
 
 def index_url(set_number: int) -> str:
@@ -94,9 +105,11 @@ def parse_table(html: str, slug: str, page_url: str) -> dict | None:
         box = node
     if box is None:
         return None
-    titles = [h for h in box.select("h2.title, h3.title") if not re.search(r"\bTables?$", _text(h), re.I)]
+    titles = [h for h in box.select("h2.title, h3.title") if not GENERIC_TITLE.search(_text(h))]
     title = titles[0] if titles else None
-    head_img = title.find_previous("img") if title else box.find("img")
+    head_img = title.find_previous("img") if title else None
+    if head_img is not None and "locale-flags" in str(head_img.get("src")):
+        head_img = None  # the language menu's flag, not the table's icon
     updated = box.select_one(".update-time, .updated-at")
     desc = " ".join(_text(p) for p in box.select(".description p")) or _text(box.select_one("p.description"))
     groups: list[dict] = []
@@ -183,10 +196,37 @@ def link_to_db(table: dict, db: dict | None) -> None:
     for kind in ("augments", "traits"):
         for entry in db.get(kind) or []:
             ident = _norm(re.sub(r"^(?:da|tft\d*)_(?:\d+_)?(?:augment_)?", "", str(entry.get("id") or "").lower())).rstrip("0123456789")
-            if ident and (ident == slug or ident.startswith(slug) or slug.startswith(ident) and len(ident) > 4):
+            named = slug in (_norm(entry.get("name")), _norm(entry.get("en")))  # "8-bit", "gufeng" (Gu Feng)
+            if named or ident and (ident == slug or ident.startswith(slug) or slug.startswith(ident) and len(ident) > 4):
                 if entry["name"] not in links:
                     links.append(entry["name"])
     table["links"] = links
+    name_table(table, db)
+
+
+def name_table(table: dict, db: dict | None) -> None:
+    """A table whose page gave only the generic heading (or a flag for icon)
+    gets the name of the champion, trait or augment it is about."""
+    if table.get("icon") and "locale-flags" in table["icon"]:
+        table["icon"] = None
+    if table.get("title") and table["title"] != table["slug"] and not GENERIC_TITLE.search(table["title"]):
+        return
+    slug = _norm(table["slug"])
+    for kind in ("traits", "champions", "augments"):
+        for entry in (db or {}).get(kind) or []:
+            if slug in (_norm(entry.get("name")), _norm(entry.get("en"))):
+                table["title"] = re.sub(r"\s*\([^)]*\)$", "", entry["name"])
+                table["icon"] = table.get("icon") or entry.get("icon")
+                return
+    table["title"] = TITLES.get(table["slug"]) or table["slug"].replace("-", " ").title()
+
+
+def repair(rewards: dict, db: dict | None) -> dict:
+    """Saved tables named and linked again with the season's current sheet
+    (when LoLCHESS.GG cannot be read, the saved tables stay but get fixed)."""
+    for table in rewards.get("tables") or []:
+        link_to_db(table, db)
+    return rewards
 
 
 def build_rewards(set_number: int, fetch, db: dict | None, log=print) -> dict | None:

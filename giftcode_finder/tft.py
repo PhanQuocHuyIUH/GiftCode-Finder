@@ -1222,6 +1222,15 @@ def _update_rewards(config, patches, db_dir, now, lolchess, log, result) -> None
             result.errors.append(f"bảng phần thưởng mùa {number}: {exc}")
             log(f"  bảng phần thưởng mùa {number}: lỗi {exc}")
             continue
+        if rewards is None and path.exists() and db:
+            from .tft_rewards import repair
+
+            try:  # keep the saved tables, named and linked with the current sheet
+                saved = json.loads(path.read_text(encoding="utf-8"))
+                if save_rewards(out_dir, repair(saved, db)):
+                    log(f"  bảng phần thưởng mùa {number}: sửa tên/liên kết bảng đã lưu")
+            except (OSError, ValueError):
+                pass
         if rewards is None:
             kept = " (giữ bảng đã lưu)" if path.exists() else ""
             reason = "không đọc được LoLCHESS.GG" if lolchess.blocked() else "không có"

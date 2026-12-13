@@ -284,6 +284,7 @@ def to_game_data(raw: dict, set_number: int, icons: dict | None = None, set_name
             {
                 "apiName": unit["apiName"],
                 "name": unit["name"],
+                "en": unit.get("en_name"),
                 "cost": unit.get("cost"),
                 "traits": [t for t in unit.get("traits") or [] if isinstance(t, str)],
                 "role": unit.get("role"),
@@ -304,6 +305,7 @@ def to_game_data(raw: dict, set_number: int, icons: dict | None = None, set_name
             {
                 "apiName": trait["apiName"],
                 "name": trait["name"],
+                "en": trait.get("en_name"),
                 "icon": icon(trait),
                 "desc": render(trait.get("desc"), trait, linear=True) + "".join(rows),
                 "effects": [{"minUnits": e.get("minUnits"), "maxUnits": e.get("maxUnits"), "style": e.get("style"), "variables": {}} for e in effects if e.get("desc")],
@@ -317,6 +319,7 @@ def to_game_data(raw: dict, set_number: int, icons: dict | None = None, set_name
             {
                 "apiName": item["apiName"],
                 "name": item["name"],
+                "en": item.get("en_name"),
                 "icon": icon(item, f"https://cdn.metatft.com/file/metatft/items/{item['apiName'].lower()}.png"),
                 "desc": render(item.get("desc"), item),
                 "stats": _stats_line(item),
@@ -336,6 +339,7 @@ def to_game_data(raw: dict, set_number: int, icons: dict | None = None, set_name
             {
                 "apiName": aug["apiName"],
                 "name": aug["name"],
+                "en": aug.get("en_name"),
                 # MetaTFT names an augment's picture after its texture.
                 "icon": icon(aug, f"https://cdn.metatft.com/file/metatft/augments/{aug['icon'].lower()}.png" if aug.get("icon") else None),
                 "desc": render(aug.get("desc"), aug),

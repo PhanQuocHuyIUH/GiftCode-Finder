@@ -198,6 +198,11 @@ def _asset(path, base: str) -> str | None:
     return base + re.sub(r"\.(tex|dds)$", ".png", path).lstrip("/")
 
 
+def _english(raw: dict) -> dict:
+    """The English name (MetaTFT ships it): LoLCHESS.GG names its tables in English."""
+    return {"en": raw["en"]} if isinstance(raw.get("en"), str) and raw["en"] and raw["en"] != raw.get("name") else {}
+
+
 def _champion(raw: dict, base: str) -> dict:
     stats = raw.get("stats") or {}
     ability = raw.get("ability") or {}
@@ -205,7 +210,7 @@ def _champion(raw: dict, base: str) -> dict:
     # Newer sets ship abilities without their numbers: those read "?" here and
     # the page shows the values from the latest patch notes instead.
     desc = clean(fill(ability.get("desc"), _ability_lookup(variables)))
-    return {
+    return _english(raw) | {
         "id": raw.get("apiName"),
         "name": raw.get("name"),
         "cost": raw.get("cost"),
@@ -265,7 +270,7 @@ def _trait(raw: dict, base: str) -> dict:
                 },
             }
         )
-    return {
+    return _english(raw) | {
         "id": raw.get("apiName"),
         "name": raw.get("name"),
         "icon": _asset(raw.get("icon"), base),
@@ -322,7 +327,7 @@ def _item(raw: dict, base: str) -> dict:
         if key in ITEM_STATS and isinstance(value, (int, float)) and value:
             label, unit, times = ITEM_STATS[key]
             stats.append({"label": label, "value": f"{_num(value * times)}{unit}"})
-    return {
+    return _english(raw) | {
         "id": raw.get("apiName"),
         "name": raw.get("name"),
         "icon": _asset(raw.get("icon"), base),

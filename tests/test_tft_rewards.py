@@ -97,3 +97,23 @@ def test_a_table_with_only_the_page_heading_gets_its_subject_name():
     tables = repair(saved, db)["tables"]
     assert [(t["title"], t["icon"]) for t in tables] == [("Cổ Phong", "trait.png"), ("Smeech", "smeech.png"), ("Vòng PvE (lính & quái)", None)]
     assert tables[0]["links"] == ["Cổ Phong"]  # matched through the English name
+
+
+def test_score_milestones_and_gifts_paired_with_gold():
+    from giftcode_finder.tft_rewards import repair
+
+    gold = {"key": "Gold", "name": "5 Vàng", "qty": None, "icon": "gold.png"}
+    gift = lambda key: {"key": key, "name": key, "qty": None, "icon": None}
+    db = {
+        "traits": [
+            {"id": "DA_MissFortune19_UniqueTrait", "name": "8-Bit", "en": "8-Bit", "desc": "Nhận phần thưởng.\n\nĐiểm Cao:\n50000\n80000"},
+            {"id": "DA_IonicSpark19", "name": "Ionic Spark", "desc": ""},
+        ],
+        "items": [{"id": "DA_IonicSpark19_SmallASConsumable", "name": "Bùa Sung Mãn"}, {"id": "DA_IonicSpark19_SmallAPConsumable", "name": "Bùa Cuồng Nhiệt"}],
+    }
+    score = {"slug": "8-bit", "title": "Bảng phần thưởng Mùa 19", "groups": [{"title": "", "columns": ["Điểm"], "rows": [{"chance": None, "items": [gold]}, {"chance": None, "items": [gold]}]}]}
+    spark = {"slug": "ionic-spark", "title": "Bảng phần thưởng Mùa 19", "groups": [{"title": "", "columns": ["Phần thưởng"], "rows": [
+        {"chance": None, "items": [gift("DA_IonicSpark19_SmallASConsumable"), dict(gold), gift("DA_IonicSpark19_SmallAPConsumable"), dict(gold)]}]}]}
+    score, spark = repair({"tables": [score, spark]}, db)["tables"]
+    assert score["title"] == "8-Bit" and [r["chance"] for r in score["groups"][0]["rows"]] == ["50.000", "80.000"]
+    assert [[i["name"] for i in r["items"]] for r in spark["groups"][0]["rows"]] == [["Bùa Sung Mãn", "5 Vàng"], ["Bùa Cuồng Nhiệt", "5 Vàng"]]

@@ -202,6 +202,43 @@ def link_to_db(table: dict, db: dict | None) -> None:
                     links.append(entry["name"])
     table["links"] = links
     name_table(table, db)
+    fill_milestones(table, db)
+    split_pairs(table)
+
+
+def fill_milestones(table: dict, db: dict | None) -> None:
+    """Rows keyed by a score whose numbers the page left out (8-Bit: "Điểm"),
+    from the trait's own list ("Điểm Cao: 50000 80000 …")."""
+    traits = {t.get("name"): t for t in (db or {}).get("traits") or []}
+    for group in table.get("groups") or []:
+        head = (group.get("columns") or [""])[0]
+        if not re.match(r"(?:điểm|score)", head or "", re.I) or any(r.get("chance") for r in group["rows"]):
+            continue
+        for name in table.get("links") or []:
+            desc = str((traits.get(name) or {}).get("desc") or "")
+            part = re.split(r"(?:điểm cao|high score)\s*:", desc, flags=re.I)
+            numbers = re.findall(r"\d[\d.,]*", part[-1]) if len(part) > 1 else []
+            if len(numbers) == len(group["rows"]):
+                for row, number in zip(group["rows"], numbers):
+                    value = int(re.sub(r"[.,]", "", number))
+                    row["chance"] = f"{value:,}".replace(",", ".")
+                group["title"] = group.get("title") or "Mốc điểm cao"
+                break
+
+
+def split_pairs(table: dict) -> None:
+    """A row "gift + 5 gold, gift + 5 gold" (Ionic Spark: each gift comes with
+    gold) becomes one row per gift."""
+    for group in table.get("groups") or []:
+        rows = []
+        for row in group["rows"]:
+            items = row["items"]
+            gold = [i.get("key") == "Gold" for i in items]
+            if len(items) >= 4 and len(items) % 2 == 0 and gold[1::2] == [True] * (len(items) // 2) and not any(gold[0::2]):
+                rows += [{"chance": row["chance"], "items": items[i : i + 2]} for i in range(0, len(items), 2)]
+            else:
+                rows.append(row)
+        group["rows"] = rows
 
 
 def name_table(table: dict, db: dict | None) -> None:

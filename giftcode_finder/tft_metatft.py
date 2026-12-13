@@ -245,7 +245,7 @@ def item_kind(raw: dict) -> str:
         return "support"
     if tagged("component", "item.equippable.item.component"):
         return "component"
-    if tagged("item.equippable.consumable"):
+    if tagged("consumable", "item.equippable.consumable"):
         return "consumable"
     if len(raw.get("composition") or []) == 2:
         return "completed"
@@ -312,9 +312,12 @@ def to_game_data(raw: dict, set_number: int, icons: dict | None = None, set_name
             }
         )
     items = []
-    for item in raw.get("items") or []:
-        if not isinstance(item, dict) or not item.get("name") or not item.get("apiName"):
+    seen: set[str] = set()
+    # "armory_items": consumables handed out as rewards (stat boosters, Ionic Spark's gifts...).
+    for item in [*(raw.get("items") or []), *(raw.get("armory_items") or [])]:
+        if not isinstance(item, dict) or not item.get("name") or not item.get("apiName") or item["apiName"] in seen:
             continue
+        seen.add(item["apiName"])
         items.append(
             {
                 "apiName": item["apiName"],

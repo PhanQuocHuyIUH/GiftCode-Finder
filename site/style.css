@@ -567,6 +567,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .6); }
 
 .rchips { display: flex; flex-wrap: wrap; gap: 6px; }
 .rchip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px 3px 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); font-size: .82rem; }
+.loot-text { align-self: center; font-size: .84rem; font-variant-numeric: tabular-nums; }
 .rchip .av { width: 24px; height: 24px; border-radius: 6px; font-size: .56rem; }
 .rchip.champ .av { border-color: var(--ring, var(--line-2)); }
 .rchip-ico { display: grid; place-items: center; width: 24px; height: 24px; font-size: .95rem; }

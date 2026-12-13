@@ -1414,6 +1414,8 @@ const TFT = (() => {
     const db = dbLoaded[set];
     const known = db && db.index.get(fold(item.name));
     const icon = (known && known.entry.icon) || item.icon;
+    // A plain value (no picture, nothing of the season): text, not a chip with initials.
+    if (!icon && !known && !item.desc) return el("span", { class: "loot-text" }, item.name);
     const champ = item.kind === "champions" || (known && known.type === "champions");
     const cost = item.cost || (known && known.entry.cost);
     return el(
@@ -1432,12 +1434,21 @@ const TFT = (() => {
 
   // One loot table: milestones, then one row per outcome with its chance.
   function lootView(table, set) {
+    const db = dbLoaded[set];
+    // A group of bare numbers whose column names the page did not give (Indie's
+    // per-stage and per-cost weights) reads as noise: left to LoLCHESS.GG.
+    const readable = (group) =>
+      group.rows.some((row) => row.items.some((item) => item.icon || item.desc || (db && db.index.get(fold(item.name)))));
+    const groups = table.groups.filter(readable);
+    const hidden = table.groups.length - groups.length;
     return el(
       "div",
       { class: "loot-box" },
-      table.groups.map((group) => {
+      groups.map((group) => {
         const chances = group.rows.map((r) => parseChance(r.chance)).filter((x) => x !== null);
-        const best = chances.length && new Set(chances).size > 1 ? Math.max(...chances) : null;
+        const best = chances.length && new Set(chances).size > 1 && group.rows.every((r) => !r.chance || /%/.test(r.chance)) ? Math.max(...chances) : null;
+        const head = (group.columns || [])[0] || "";
+        const sure = !head || /tỉ lệ|xác suất|chance|odds|%/i.test(head);
         return el(
           "div",
           { class: "loot-group-box" },
@@ -1447,7 +1458,12 @@ const TFT = (() => {
               el(
                 "div",
                 { class: `loot-row${best !== null && parseChance(row.chance) === best ? " top" : ""}` },
-                el("span", { class: `loot-chance${row.chance ? (/%/.test(row.chance) ? "" : " cond") : " none"}` }, row.chance || "chắc chắn"),
+                el(
+                  "span",
+                  { class: `loot-chance${row.chance ? (/%/.test(row.chance) ? "" : " cond") : " none"}` },
+                  // No chance under a column that is not one ("Nâng cấp"): a list of rewards, not "certain".
+                  row.chance || (sure ? "chắc chắn" : "•"),
+                ),
                 el("span", { class: "rchips" }, row.items.map((item) => lootItem(item, set))),
               );
             const first = group.rows.slice(0, 6);
@@ -1461,7 +1477,13 @@ const TFT = (() => {
           })(),
         );
       }),
-      el("p", { class: "loot-src" }, "Tỉ lệ & phần thưởng theo ", el("a", { href: table.url, target: "_blank", rel: "noopener" }, "LoLCHESS.GG ↗"), table.updated ? ` · cập nhật ${table.updated}` : ""),
+      el(
+        "p",
+        { class: "loot-src" },
+        hidden > 0 ? `${hidden} bảng số liệu phụ xem tại ` : "Tỉ lệ & phần thưởng theo ",
+        el("a", { href: table.url, target: "_blank", rel: "noopener" }, "LoLCHESS.GG ↗"),
+        table.updated ? ` · ${table.updated.replace(/^Cập nhật lần cuối:\s*/i, "cập nhật ")}` : "",
+      ),
     );
   }
 

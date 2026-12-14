@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T13:37:15Z",
+  "updated_at": "2026-12-14T03:46:23Z",
   "games": {
     "strinova": [
       {
@@ -95,48 +95,6 @@
     ],
     "wuthering-waves": [
       {
-        "code": "NEWFEDERATION",
-        "title": null,
-        "reward": "100 Astrite + vật phẩm",
-        "expires": "23:00 13/12/2026",
-        "expires_at": "2026-12-13T16:00:00Z",
-        "since": null,
-        "link": "https://www.threads.com/@wutheringwaves",
-        "sources": [
-          "manual"
-        ],
-        "first_seen": "2026-12-13T13:37:15Z",
-        "removed_at": null
-      },
-      {
-        "code": "CHAPTEROFTHEYEAR",
-        "title": null,
-        "reward": "100 Astrite + vật phẩm",
-        "expires": "23:00 13/12/2026",
-        "expires_at": "2026-12-13T16:00:00Z",
-        "since": null,
-        "link": "https://www.threads.com/@wutheringwaves",
-        "sources": [
-          "manual"
-        ],
-        "first_seen": "2026-12-13T13:37:15Z",
-        "removed_at": null
-      },
-      {
-        "code": "MECHREADY",
-        "title": null,
-        "reward": "100 Astrite + vật phẩm",
-        "expires": "23:00 13/12/2026",
-        "expires_at": "2026-12-13T16:00:00Z",
-        "since": null,
-        "link": "https://www.threads.com/@wutheringwaves",
-        "sources": [
-          "manual"
-        ],
-        "first_seen": "2026-12-13T13:37:15Z",
-        "removed_at": null
-      },
-      {
         "code": "WUTHERINGGIFT",
         "title": null,
         "reward": "50 Astrite, two Premium Resonance Potions, two Medium Revival Inhalers, a Medium Energy Bag, and 10k Shell Credits",
@@ -150,6 +108,48 @@
         ],
         "first_seen": "2026-10-23T13:23:08Z",
         "removed_at": null
+      },
+      {
+        "code": "NEWFEDERATION",
+        "title": null,
+        "reward": "100 Astrite + vật phẩm",
+        "expires": "23:00 13/12/2026",
+        "expires_at": "2026-12-13T16:00:00Z",
+        "since": null,
+        "link": "https://www.threads.com/@wutheringwaves",
+        "sources": [
+          "manual"
+        ],
+        "first_seen": "2026-12-13T13:37:15Z",
+        "removed_at": "2026-12-14T03:46:23Z"
+      },
+      {
+        "code": "CHAPTEROFTHEYEAR",
+        "title": null,
+        "reward": "100 Astrite + vật phẩm",
+        "expires": "23:00 13/12/2026",
+        "expires_at": "2026-12-13T16:00:00Z",
+        "since": null,
+        "link": "https://www.threads.com/@wutheringwaves",
+        "sources": [
+          "manual"
+        ],
+        "first_seen": "2026-12-13T13:37:15Z",
+        "removed_at": "2026-12-14T03:46:23Z"
+      },
+      {
+        "code": "MECHREADY",
+        "title": null,
+        "reward": "100 Astrite + vật phẩm",
+        "expires": "23:00 13/12/2026",
+        "expires_at": "2026-12-13T16:00:00Z",
+        "since": null,
+        "link": "https://www.threads.com/@wutheringwaves",
+        "sources": [
+          "manual"
+        ],
+        "first_seen": "2026-12-13T13:37:15Z",
+        "removed_at": "2026-12-14T03:46:23Z"
       },
       {
         "code": "TRAINOFSOULS",

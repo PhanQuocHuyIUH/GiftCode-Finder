@@ -1,6 +1,1953 @@
 {
- "updated_at": "2026-12-11T06:52:35Z",
+ "updated_at": "2026-12-16T05:54:27Z",
  "patches": [
+  {
+   "version": "19.2",
+   "set": 19,
+   "set_name": "Nhạc Hội Muôn Màu",
+   "title": "Đấu Trường Chân Lý - Bản Cập Nhật 19.2",
+   "url": "https://teamfighttactics.leagueoflegends.com/vi-vn/news/game-updates/teamfight-tactics-patch-19-2",
+   "locale": "vi-vn",
+   "published_at": "2026-12-15T19:00:00Z",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/9abc1ff08c69a5de6dd789db0d5cda2a42ffe1c4-1920x1083.jpg?accountingTag=TFT",
+   "highlights": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/6e47a7561d00b398b7039ea8abfcc3bff542fe13-1920x1080.png",
+   "description": "Đây là bản cập nhật cân bằng chính đầu tiên của mùa giải và chúng tôi muốn đảm bảo meta cho phép thật nhiều ban nhạc, nghệ sĩ và phong cách âm nhạc có cơ hội tỏa sáng, khuấy động và lọt top 4!",
+   "counts": {
+    "buff": 59,
+    "nerf": 34,
+    "adjust": 56,
+    "new": 0,
+    "removed": 4,
+    "fix": 37
+   },
+   "hotfixes": [],
+   "icons": {
+    "Siêu Sao": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Seraphine19_SuperstarTrait.png",
+    "Pháp Sư": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Arcanist19.png",
+    "Cổ Điển": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Virtuosos19.png",
+    "Heartsteel": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Heartsteel19.png",
+    "Hitmaker": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Hitmaker19.png",
+    "Illbeats": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Illbeats19.png",
+    "Ionic Spark": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_IonicSpark19.png",
+    "Jazz": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Jazz19.png",
+    "True Damage": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_TrueDamage19.png",
+    "Lillia": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Lillia19.png",
+    "Neeko": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Neeko19.png",
+    "Varus": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Varus19.png",
+    "Ziggs": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Ziggs19.png",
+    "Ashe": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Ashe19.png",
+    "Camille": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Camille19.png",
+    "Gragas": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Gragas19.png",
+    "Jax": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Jax19.png",
+    "Lulu": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Lulu19.png",
+    "Renata Glasc": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_RenataGlasc19.png",
+    "Seraphine": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Seraphine19_Indie.png",
+    "Tristana": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Tristana19.png",
+    "Briar": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Briar19.png",
+    "Ekko": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Ekko19.png",
+    "Evelynn": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Evelynn19.png",
+    "Aurora": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Aurora19.png",
+    "Graves": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Graves19.png",
+    "Jinx": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Jinx19.png",
+    "Kayle": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kayle19.png",
+    "Thresh": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Thresh19.png",
+    "Yuumi": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Yuumi19.png",
+    "Akali (K/DA)": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_AkaliKDA19.png",
+    "Aphelios": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Aphelios19.png",
+    "Dr. Mundo": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_DrMundo19.png",
+    "Smeech": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Smeech19.png",
+    "Twisted Fate": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_TwistedFate19.png",
+    "Ionic Spark Nhạc Hội Muôn Màu": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_IonicSparkPrismaticTour.png",
+    "Pentakill Nhạc Hội Muôn Màu": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_PentakillPrismaticTour.png",
+    "Vết Cắn": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Elise19_HeroAugment.png",
+    "Rìu Khúc Tột Đỉnh": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Olaf19_HeroAugment.png",
+    "Hướng Tới Đỉnh Cao": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_AimHigh.png",
+    "Mã Gian Lận": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_CheatCode.png",
+    "Nhân Bản": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Cloning.png",
+    "Quá Tải Tư Duy": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_CognitiveOverload.png",
+    "Tận Hưởng Nào": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Jazz19_DigOnThis.png",
+    "Hình Nhân Hóa": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Dummify.png",
+    "Kỷ Nguyên": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Epoch.png",
+    "Kỷ Nguyên+": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_EpochPlus.png",
+    "Ép Bốn": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_18_FOURcing.png",
+    "Thăng Cấp!": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_LevelUp.png",
+    "Khoa Học Điên Rồ": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_MadScience.png",
+    "Giáp Tự Chế II": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_MakeshiftArmorII.png",
+    "Tiến Trình Quản Lý+": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Augment19_Manager_ManagementTrackPlus.png",
+    "Đau Thương Hóa Đam Mê": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_TrueDamage19_PainIntoPassion.png",
+    "Thệ Ước Bảo Hộ": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_PromisedProtection.png",
+    "Mô Hình Đa Cấp Độ": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_PyramidScheme.png",
+    "Khiên Băng Randuin": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_RanduinsOmen.png",
+    "Biệt Đội Nhỏ": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Augment19_Heartsteel_SmallSquad.png",
+    "Quy Phục Đấu Trường": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_SubmitToThePit.png",
+    "Sức Mạnh Siêu Sao": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_KDA19_StarPower.png",
+    "Xứng Đáng Chờ Đợi": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_18_WeightTheWorth.png",
+    "Mũ Thích Nghi": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_AdaptiveHelm.png",
+    "Vuốt Rồng": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_DragonsClaw.png",
+    "Nanh Nashor": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_NashorsTooth.png",
+    "Trái Tim Kiên Định": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_SteadfastHeart.png",
+    "Đá Hắc Hóa": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Artifact_BlightingJewel.png",
+    "Bất Khuất": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Artifact_TheIndomitable.png",
+    "Dị Vật Tai Ương": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Artifact_ForbiddenIdol.png",
+    "Đại Bác Liên Thanh": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Artifact_RapidFireCannon.png",
+    "Giáp Tay Seeker": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Artifact_SeekersArmguard.png",
+    "Quà Tặng Thêm": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_BonusGift.png",
+    "Đo Ni Đóng Giày+": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_LuckyGlovesPlus.png",
+    "Là Ta Đây": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_ItsMeBaby.png",
+    "Hàng Chờ Pandora": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_PandorasBench.png",
+    "Song Ca Kỳ Lạ": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_DangerousDuet.png",
+    "Vòng Tròn Pháp Sư": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_ArcanistCirclet.png",
+    "Vương Miện Pháp Sư": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_ArcanistCrown.png",
+    "Vòng Tròn Beach Pop": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_OceanSongCirclet.png",
+    "Vương Miện Beach Pop": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_OceanSongCrown.png",
+    "Vòng Tròn Heartsteel": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_HeartsteelCirclet.png",
+    "Vương Miện Heartsteel": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_HeartsteelCrown.png",
+    "Vòng Tròn Hitmaker": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_HitmakerCirclet.png",
+    "Vương Miện Hitmaker": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_HitmakerCrown.png",
+    "Vương Miện Illbeats": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_IllBeatsCrown.png",
+    "Vương Miện Ionic Spark": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_IonicSparkCrown.png",
+    "Vòng Tròn Jazz": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_JazzCirclet.png",
+    "Vương Miện Jazz": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_JazzCrown.png",
+    "Vương Miện K/DA": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_KDACrown.png",
+    "Vòng Tròn Pentakill": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_PentakillCirclet.png",
+    "Vương Miện Ngoại Đạo": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_RenegadeCrown.png",
+    "Vòng Tròn Tốc Kích": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_SwiftstrikerCirclet.png",
+    "Vương Miện Tốc Kích": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_SwiftstrikerCrown.png",
+    "Vòng Tròn True Damage": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_TrueDamageCirclet.png",
+    "Garen": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Garen19.png",
+    "Leona": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Leona19.png",
+    "Shyvana": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Shyvana19.png",
+    "Yorick": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Yorick19.png",
+    "Zac": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Zac19.png",
+    "Nidalee": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Nidalee19.png",
+    "Pyke": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Pyke19.png",
+    "Vi": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Vi19.png",
+    "Vladimir": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Vladimir19.png",
+    "Giữ Vững Hàng Ngũ": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_HoldTheLine.png",
+    "Nhiệm Vụ Kim Cương Pentakill": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Pentakill19_PrismaticQuestItem.png",
+    "Vương Miện Hoàng Gia Ánh Sáng": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_CrownguardRadiant.png",
+    "Hyperpop": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_GlitterBomb19.png",
+    "Teemo": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Teemo19.png",
+    "Vuốt Rồng Ánh Sáng": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_DragonsClawRadiant.png",
+    "Đẩy Nhanh Tiến Độ": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_UpwardMobility.png"
+   },
+   "sections": [
+    {
+     "title": "Tổng quan",
+     "kind": "other",
+     "mid": false,
+     "notes": [
+      "Nhạc Hội Muôn Màu, nay còn muôn màu hơn nữa! 19.2 là bản cập nhật lớn đầu tiên của mùa giải. Chúng tôi muốn mở rộng meta để nhiều đội hình nhất có thể được bước lên sân khấu trong bản cập nhật cuối năm kéo dài hơn thường lệ này. Chúng tôi cũng có một số cải tiến và tinh chỉnh đã được mong đợi từ lâu dành cho Cặp Đôi Hoàn Hảo, nhằm giúp chế độ này mang lại cảm giác giống ĐTCL hơn là Kho Báu Của Choncc. Cụ thể, chúng tôi sẽ giảm bớt lợi thế về kinh tế trong chế độ này, dù vẫn sẽ cao hơn ĐTCL thông thường. Khi nhìn vào meta từ 19.1 đến 19.2, nhận định chung của chúng tôi là mùa giải này vốn đã có độ linh hoạt rất cao, phần lớn nhờ sức mạnh của các tướng 4 và 5 vàng, cho phép xây dựng nhiều đội hình đa dạng xoay quanh họ. Điều chúng tôi muốn cải thiện là tạo cơ hội cho nhiều tướng hơn tỏa sáng trong vai trò chủ lực, đồng thời tăng thêm sức mạnh cho các đội hình Tộc/Hệ mốc cao để chúng trở thành những lựa chọn khả thi khi có điều kiện phù hợp. Xin nhắc lại, chúng ta sẽ không gặp nhau cho đến năm mới, bởi chúng tôi cũng sẽ dành chút thời gian để nghỉ ngơi, nạp lại năng lượng và tranh thủ chơi vài trận. Vậy nên nếu tình cờ gặp chúng tôi trong ĐTCL hay đâu đó ngoài đời, đừng quên chào một tiếng nhé!"
+     ],
+     "changes": []
+    },
+    {
+     "title": "THAY ĐỔI VỀ HỆ THỐNG",
+     "kind": "mechanics",
+     "mid": false,
+     "notes": [
+      "Chúng tôi sẽ giúp các Vòng Kỳ Ngộ Khai Cuộc hoạt động nhất quán hơn bằng cách sửa một lỗi và thống nhất cách tính vòng đấu - giờ thì vòng nào cũng được tính là vòng đấu."
+     ],
+     "changes": [
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Đã sửa lỗi để vàng được trao ở mỗi Giai Đoạn thay vì chỉ ở các Giai Đoạn lẻ.",
+       "group": "Gói Đăng Ký Vàng"
+      },
+      {
+       "subject": "Siêu Sao",
+       "stat": "Số vòng đấu để nhận tướng",
+       "before": "2",
+       "after": "3",
+       "dir": "buff",
+       "kind": "traits"
+      },
+      {
+       "subject": "Siêu Sao",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "traits",
+       "text": "Tính tất cả các vòng giao tranh, thay vì chỉ các vòng giao tranh với người chơi"
+      }
+     ]
+    },
+    {
+     "title": "THAY ĐỔI LỚN",
+     "kind": "mechanics",
+     "mid": false,
+     "notes": [
+      "Pháp Sư: Trong khi một số Hệ đã được chơi ở các mốc cao, từ đội hình reroll Vệ Sĩ cho đến các đội hình Đồ Tể, Pháp Sư vẫn chưa được trọng dụng tương tự. Thêm một chút sức mạnh phép thuật sẽ giúp người chơi có thêm động lực theo đuổi mốc cao của Hệ này.",
+      "Cổ Điển: Một Thresh gần như không thể bị hạ gục có thể khiến đội hình Cổ Điển mốc cao trông rất mạnh, nhưng mốc (6) thực tế không mang lại nhiều giá trị ngoài việc thu về những tướng địch đã bị hạ gục trong vài vòng đấu (biết đâu bạn lại kiếm được Thresh từ đó). Chúng tôi sẽ giảm bớt khả năng chống chịu khiến Thresh khó bị hạ gục đến vậy và chuyển phần sức mạnh đó sang Khuếch Đại Sát Thương ở mốc (6).",
+      "Hitmaker: Đã muốn nghe những bản hit thì đừng chỉ chơi mỗi Hitmaker (2) chứ!",
+      "Jazz: Dù Jazz giúp tạo nên những đội hình lên 9 nhanh rất mạnh, nhưng ngoài Smeech ra thì các tướng Jazz lại hiếm khi có cơ hội tỏa sáng. Với một hiệu ứng cộng thêm mới khuyến khích lối chơi tham lam hơn dành cho các tướng Jazz, chúng tôi hy vọng người chơi sẽ tập trung đầu tư nhiều hơn vào chính những tướng này, đồng thời tận dụng Ấn để tạo ra những chủ lực Jazz mới đầy phong cách.",
+      "True Damage: Sau một mùa với tộc/hệ mạo hiểm (gần như) không phạt nặng khi làm đứt chuỗi thua, True Damage đang mang lại cảm giác đặc biệt khó chơi. Chúng tôi sẽ giảm bớt mức phạt khi mất chuỗi thua, đồng thời tăng lượng Hào Nhoáng nhận được từ những trận thua để giúp bạn mở khóa Akali sớm hơn và hướng tới một mức nổ hũ thật lớn (hy vọng là vậy).",
+      "Jazz: Dù Jazz giúp tạo nên những đội hình lên 9 nhanh rất mạnh, nhưng ngoài Smeech ra thì các tướng Jazz lại hiếm khi có cơ hội tỏa sáng. Với một hiệu ứng cộng thêm mới khuyến khích lối chơi tham lam hơn dành cho các tướng Jazz, chúng tôi hy vọng người chơi sẽ tập trung đầu tư nhiều hơn vào chính những tướng này, đồng thời tận dụng Ấn để tạo ra những chủ lực Jazz mới đầy phong cách.",
+      "True Damage: Sau một mùa với tộc/hệ mạo hiểm (gần như) không phạt nặng khi làm đứt chuỗi thua, True Damage đang mang lại cảm giác đặc biệt khó chơi. Chúng tôi sẽ giảm bớt mức phạt khi mất chuỗi thua, đồng thời tăng lượng Hào Nhoáng nhận được từ những trận thua để giúp bạn mở khóa Akali sớm hơn và hướng tới một mức nổ hũ thật lớn (hy vọng là vậy).",
+      "Lillia và Neeko: Dù K/DA có một vài đội hình mạnh, Lillia và Neeko thường chỉ được dùng để tích cấp sao chứ chưa thực sự là những ngôi sao của đội hình. Với việc những phần sức mạnh khác của K/DA đã và đang bị cắt giảm trong đợt cập nhật giữa phiên bản tuần trước cũng như cập nhật lần này, chúng tôi có thể trả lại một phần sức mạnh cho hai Fan Cứng đến từ mùa giải ngày ấy.",
+      "Lillia và Neeko: Dù K/DA có một vài đội hình mạnh, Lillia và Neeko thường chỉ được dùng để tích cấp sao chứ chưa thực sự là những ngôi sao của đội hình. Với việc những phần sức mạnh khác của K/DA đã và đang bị cắt giảm trong đợt cập nhật giữa phiên bản tuần trước cũng như cập nhật lần này, chúng tôi có thể trả lại một phần sức mạnh cho hai Fan Cứng đến từ mùa giải ngày ấy.",
+      "Varus: Một đợt tăng sức mạnh nhẹ sẽ mở ra thêm nhiều phương án khởi đầu, trong đó có đội hình mở màn Encore được tăng sức mạnh kép lần này.",
+      "Ziggs: Ziggs hiện là lựa chọn khởi đầu mạnh nhất trong game, cả với đội hình lên cấp 9 nhanh lẫn đội hình Hyperpop.",
+      "Gragas: Không có gì phải bàn cãi khi khả năng chống chịu của Gragas khiến hắn trở thành ngôi sao thực sự của K/DA. Nhưng biết đâu, chỉ là biết đâu thôi nhé - đây là một thuyết âm mưu hoàn toàn bịa đặt, nhưng cứ nghe tôi nói đã - BIẾT ĐÂU Gragas mới là người hát tất cả các bài, còn những thành viên khác chỉ hát nhép thì sao? Cũng có khả năng đấy chứ? Không đâu - nhưng việc giảm khả năng chống chịu của hắn sẽ giúp chúng tôi có thêm dư địa để tăng sức mạnh cho những tướng xung quanh đang gặp khó khăn.",
+      "Ashe và Lulu: Mối quan hệ giữa Lulu và Ashe có phần phức tạp. Trước bản cập nhật này, Lulu gặp một lỗi khiến hiệu ứng của cô không được tính theo tỉ lệ hiệu quả của hiệu ứng trên đòn đánh của một số tướng. Cụ thể với Ashe, Lulu áp dụng hiệu ứng cường hóa lên cả 3 đòn đánh của Ashe như thể chúng là một đòn đánh duy nhất, tức 33,3% hiệu quả mỗi đòn. Sau khi sửa lỗi, mỗi đòn trong số 3 đòn đánh này sẽ nhận 60% hiệu quả, nâng tổng hiệu quả lên tới 180% - một con số quá cao. Vì vậy, chúng tôi sẽ giảm tỉ lệ hiệu quả của Ashe xuống còn 45%, nhưng nhìn chung đây vẫn sẽ là một đợt tăng sức mạnh cho đội hình này. Chúng tôi cũng có điều chỉnh tương tự đối với tương tác giữa Lulu và Graves ở phần sau của bản cập nhật, nhưng thay đổi đó chủ yếu nhằm kiềm chế sức mạnh của Graves cầm Rìu Đại Mãng Xà (lối chơi này đang rất mạnh).",
+      "Jax: Jax vốn đã mạnh ở đầu trận, nhưng lại bứt phá quá mạnh khi kết hợp với EDM. Ngoài ra, đợt giảm sức mạnh Seraphine trong bản cập nhật này cũng sẽ phần nào làm giảm độ ổn định của Jax ở giữa trận.",
+      "Renata Glasc: Đội hình reroll Renata Glasc hiện phụ thuộc phần lớn vào việc high-roll được Jax rồi đến Vi, thay vì tận dụng cơ chế độc đáo của Renata Glasc là phát huy hiệu quả cao hơn khi đối đầu với các tướng có cấp sao thấp hơn. Với một chút sát thương cộng thêm, biết đâu bà trùm này sẽ khéo léo giành được vị trí ưu tiên ghép đồ trong đội hình.",
+      "Seraphine: Seraphine vốn được thiết kế để hỗ trợ các đội hình reroll chứ không phải trở thành chủ lực của những đội hình đó. Tuy nhiên, với lượng sát thương lớn hiện tại, cô không chỉ là một tướng cầm trang bị hỗ trợ hiệu quả mà còn tận dụng rất tốt các trang bị khác. Chúng tôi sẽ giảm sức mạnh của Seraphine ở 1 và 2 sao để khuyến khích người chơi ghép đồ cho những tướng khác trong đội hình reroll - chẳng hạn như cô nàng Tristana mà bạn đã bỏ quên bấy lâu nay? Nhắc mới nhớ...",
+      "Tristana: Đây có lẽ đã là mùa thứ ba liên tiếp Tristana ra mắt trong tình trạng mà phần lớn người chơi đều không muốn ghép đồ cho cô. Chúng tôi sẽ tăng tỉ lệ SMCK để khuyến khích người chơi đầu tư trang bị cho Tristana và triển khai các đội hình Tai To Mặt Lớn (mốc Tai To Mặt Lớn (4) cũng được tăng sức mạnh đấy).",
+      "Ekko: Bạn có biết Ekko có cơ chế máu xám không? Giờ thì có lẽ bạn sẽ dễ nhận ra nó hơn một chút đấy.",
+      "K’Sante: K'Sante đến đây để K'Sống Dai chứ không phải K'Sớm Bay Màu. Nếu mấy câu chơi chữ này khiến bạn mất máu thì đừng lo, chúng tôi sẽ tăng lượng lá chắn cho K'Sante để hắn có thể hứng chịu nhiều sát thương hơn khi khiêu khích kẻ địch - chắc cũng đủ để chống đỡ sát thương từ mấy dòng ghi chú này, đồng thời giúp hắn thoát khỏi cái bóng của Nasus 2 sao.",
+      "Aurora: Thỉnh thoảng, Aurora lại nhảy thẳng vào hàng sau và thổi bay một (hoặc hai) chủ lực, đôi khi trông như thể cô chọn mục tiêu hoàn toàn ngẫu nhiên. Chúng tôi sẽ giúp cơ chế này trở nên nhất quán hơn bằng cách giới hạn tầm nhảy của kỹ năng xuống còn 4 ô. Đây sẽ là một đợt giảm sức mạnh dành cho Aurora - trừ khi bạn muốn xếp cô nàng ở tuyến trước để vẫn có thể nhảy ra tuyến sau của địch, nhưng như thế thì bạn lại phải chơi Aurora tuyến trước rồi.",
+      "Graves: Chúng tôi sẽ giảm tỉ lệ hiệu quả hiệu ứng đòn đánh của các đòn đánh bắn 5 viên đạn của Graves, chủ yếu nhằm giảm sức mạnh tương tác giữa hắn và Rìu Đại Mãng Xà. Tuy nhiên, xét đến việc Lulu từng gặp lỗi tương tác với tỉ lệ hiệu quả hiệu ứng đòn đánh (xem mục Tướng 2 Vàng), đây thực chất lại là một đợt tăng sức mạnh cho bộ đôi Graves/Lulu.",
+      "Kayle: Mục tiêu của thay đổi dành cho Kayle lần này là giữ nguyên sức mạnh tổng thể của cô. Hiện tại, Kayle gặp một lỗi khiến thời lượng kỹ năng có thể kéo dài hơn đôi chút so với dự kiến, làm chậm thời điểm bùng nổ sát thương khi kết thúc kỹ năng.",
+      "Thresh: Với việc giảm sức mạnh Cổ Điển (4) nhằm hạn chế lượng hồi máu khổng lồ khiến Thresh gần như không thể bị hạ gục trong các đội hình Cổ Điển, chúng tôi có thể tăng nhẹ lượng hồi máu cơ bản khi hắn bắt đầu thi triển kỹ năng. Thay đổi này sẽ giúp ích cho Thresh trong những tình huống hắn bị hạ gục quá sớm trong giao tranh, còn đợt giảm sức mạnh Cổ Điển (4) chủ yếu nhằm hạ thấp trần sức mạnh của hắn trong những pha giao tranh kéo dài, khi Thresh càng lúc càng trở nên khó bị hạ gục.",
+      "Akali (K/DA): Akali mang lại rất nhiều giá trị hỗ trợ với hiệu ứng Suy Yếu 10%, khiến những lượng sát thương nhỏ lẻ lên hàng sau tích tụ thành một lượng sát thương đáng kể. Vì vậy, chúng tôi sẽ giảm nhẹ hiệu ứng này để hàng sau không bị thổi bay (quá nhanh).",
+      "Dr. Mundo: Với một bác sĩ vốn được thiết kế để tích thật nhiều máu, Dr. Mundo lại chẳng khỏe mạnh cho lắm. Chúng tôi sẽ tăng sức mạnh kỹ năng cùng giáp và kháng phép để hắn tận dụng lượng máu đó hiệu quả hơn nữa.",
+      "Nunu: Nunu sẽ mạnh hơn đáng kể khi được ghép đồ. Đừng xem thường Nunu 3 Mũ Thích Nghi nhé.",
+      "Twisted Fate: Dù là tướng 5 vàng, Twisted Fate vẫn chưa thể gây ra lượng sát thương xứng tầm Huyền Thoại. Điều đó cũng ổn thôi vì hắn còn mang lại nhiều giá trị khác. Nhưng nghĩ lại, có lẽ cũng chẳng ổn lắm, bởi mượn lời nhà thơ yêu thích của tôi, từ \"ổn\" có thể mang đủ mọi ý nghĩa, ngoại trừ \"tôi đang ở đây\". Để giúp Twisted Fate thực sự tìm được chỗ đứng, chúng tôi sẽ chuyển bớt sức mạnh từ những mốc rút thưởng có khả năng xoay chuyển cục diện trận đấu sang lượng sát thương ổn định hơn. Một thông tin thú vị: tỉ lệ ra Ngũ Quý ở cấp 7 chỉ là 1/100. Vậy nên nếu đằng nào cũng đang slow roll, ắt hẳn sẽ có những trận bạn gặp may và sở hữu một tướng 5 vàng 2 sao ngay ở cấp 7...",
+      "Smeech: Chúng tôi đã hơi quá tay khi giảm sức mạnh Smeech, khiến hắn không còn đủ mạnh để đảm nhiệm vai trò chủ lực khi có trang bị. Vì vậy, chúng tôi sẽ giữ nguyên đợt giảm sát thương diện rộng, đồng thời hoàn tác thay đổi giảm sát thương đơn mục tiêu dành cho anh chàng tội nghiệp này ở đợt cập nhật trước."
+     ],
+     "changes": [
+      {
+       "subject": "Pháp Sư",
+       "stat": "SMPT Toàn Đội Ở Mốc (6)",
+       "before": "30%",
+       "after": "35%",
+       "dir": "buff",
+       "kind": "traits"
+      },
+      {
+       "subject": "Pháp Sư",
+       "stat": "SMPT Pháp Sư Ở Mốc (6)",
+       "before": "75%",
+       "after": "80%",
+       "dir": "buff",
+       "kind": "traits"
+      },
+      {
+       "subject": "Cổ Điển",
+       "stat": "Hồi Máu Tướng Cổ Điển Ở Mốc (4)",
+       "before": "10%",
+       "after": "8%",
+       "dir": "nerf",
+       "kind": "traits"
+      },
+      {
+       "subject": "Cổ Điển",
+       "stat": "Khuếch Đại Sát Thương Ở Mốc (6)",
+       "before": "35%",
+       "after": "38%",
+       "dir": "buff",
+       "kind": "traits"
+      },
+      {
+       "subject": "Heartsteel",
+       "stat": "Hiệu Ứng Cường Hóa Ở Mốc (7)",
+       "before": "+120%",
+       "after": "+140%",
+       "dir": "buff",
+       "kind": "traits"
+      },
+      {
+       "subject": "Hitmaker",
+       "stat": "SMCK của Tai To Mặt Lớn ở Mốc Hitmaker (4)",
+       "before": "40%",
+       "after": "45%",
+       "dir": "buff",
+       "kind": "traits"
+      },
+      {
+       "subject": "Illbeats",
+       "stat": "Tỉ Lệ Nhận Vàng",
+       "before": "0-18%",
+       "after": "0-24%",
+       "dir": "nerf",
+       "kind": "traits",
+       "group": "Lượng Vàng Nhận Được"
+      },
+      {
+       "subject": "Illbeats",
+       "stat": "Giai Đoạn 4",
+       "before": "2",
+       "after": "1",
+       "dir": "nerf",
+       "kind": "traits",
+       "group": "Lượng Vàng Nhận Được · Vàng Mỗi Mạng Hạ Gục"
+      },
+      {
+       "subject": "Illbeats",
+       "stat": "Giai Đoạn 6+",
+       "before": "3/4/6",
+       "after": "2",
+       "dir": "nerf",
+       "kind": "traits",
+       "group": "Lượng Vàng Nhận Được · Vàng Mỗi Mạng Hạ Gục"
+      },
+      {
+       "subject": "Ionic Spark",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "traits",
+       "text": "Các đợt người hâm mộ ở mốc tộc/hệ Kim Cương giờ sẽ tăng dần theo thời gian giao tranh."
+      },
+      {
+       "subject": "Jazz",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "traits",
+       "text": "Mốc (4) được làm lại: các tướng Jazz giờ nhận thêm 50% hiệu ứng."
+      },
+      {
+       "subject": "Jazz",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "traits",
+       "text": "Đã Bổ Sung Hiệu Ứng Ăn Mừng Tộc/Hệ"
+      },
+      {
+       "subject": "True Damage",
+       "stat": "Phạt khi Thua",
+       "before": "20%",
+       "after": "10%",
+       "dir": "nerf",
+       "kind": "traits",
+       "group": "Mặt B"
+      },
+      {
+       "subject": "True Damage",
+       "stat": "Hào Nhoáng mỗi trận Thua",
+       "before": "20",
+       "after": "22",
+       "dir": "buff",
+       "kind": "traits",
+       "group": "Mặt B"
+      },
+      {
+       "subject": "True Damage",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "traits",
+       "text": "Chiến thắng ở Mặt B sau khi hoàn thành nhiệm vụ Kim Cương không còn tiêu hao Hào Nhoáng.",
+       "group": "Mặt B"
+      },
+      {
+       "subject": "Lillia",
+       "stat": "Hồi máu",
+       "before": "305/375/575/775 SMPT",
+       "after": "330/400/600/800 SMPT",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "Tướng 1 vàng"
+      },
+      {
+       "subject": "Neeko",
+       "stat": "Sát Thương Kỹ Năng",
+       "before": "70/105/155/275 SMPT",
+       "after": "74/110/165/285 SMPT",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "Tướng 1 vàng"
+      },
+      {
+       "subject": "Varus",
+       "stat": "Năng lượng cơ bản",
+       "before": "30/70",
+       "after": "30/65",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "Tướng 1 vàng"
+      },
+      {
+       "subject": "Ziggs",
+       "stat": "Sát Thương Trên Đòn Đánh",
+       "before": "37/56/84 SMPT",
+       "after": "33/50/75 SMPT",
+       "dir": "nerf",
+       "kind": "champions",
+       "group": "Tướng 1 vàng"
+      },
+      {
+       "subject": "Ashe",
+       "stat": "Hiệu Quả Trên Đòn Đánh",
+       "before": "60%",
+       "after": "45%",
+       "dir": "nerf",
+       "kind": "champions",
+       "group": "Tướng 2 vàng"
+      },
+      {
+       "subject": "Camille",
+       "stat": "Sát Thương Kỹ Năng",
+       "before": "180/270/450/800 SMPT",
+       "after": "195/290/475/825 SMPT",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "Tướng 2 vàng"
+      },
+      {
+       "subject": "Gragas",
+       "stat": "Hồi máu",
+       "before": "60/66/74/85 SMPT",
+       "after": "55/60/65/75 SMPT",
+       "dir": "nerf",
+       "kind": "champions",
+       "group": "Tướng 2 vàng"
+      },
+      {
+       "subject": "Jax",
+       "stat": "EDM - Sát Thương Laser",
+       "before": "50/75/115 SMPT",
+       "after": "42/63/100 SMPT",
+       "dir": "nerf",
+       "kind": "champions",
+       "group": "Tướng 2 vàng"
+      },
+      {
+       "subject": "Lulu",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "champions",
+       "text": "Sát thương hiệu ứng đòn đánh từ Biến Hóa giờ được tính chính xác theo hệ số hiệu quả đòn đánh của các tướng khác.",
+       "group": "Tướng 2 vàng"
+      },
+      {
+       "subject": "Renata Glasc",
+       "stat": "Sát Thương Kỹ Năng",
+       "before": "160/240/580/985 SMPT",
+       "after": "175/260/600/1.000 SMPT",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "Tướng 2 vàng"
+      },
+      {
+       "subject": "Seraphine",
+       "stat": "Sát Thương Kỹ Năng",
+       "before": "550/825/1.160 SMPT",
+       "after": "520/780/1.150 SMPT",
+       "dir": "nerf",
+       "kind": "champions",
+       "group": "Tướng 2 vàng"
+      },
+      {
+       "subject": "Tristana",
+       "stat": "Sát Thương Kỹ Năng",
+       "before": "135/205/310/530 SMCK",
+       "after": "140/210/315/535 SMCK",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "Tướng 2 vàng"
+      },
+      {
+       "subject": "Briar",
+       "stat": "Sát Thương Đòn Đánh Cường Hóa",
+       "before": "80/120/190 SMCK",
+       "after": "83/125/210 SMCK",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "TƯỚNG 3 VÀNG"
+      },
+      {
+       "subject": "Ekko",
+       "stat": "Nội Tại Rút Ngắn Thời Gian",
+       "before": "30%",
+       "after": "35%",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "TƯỚNG 3 VÀNG"
+      },
+      {
+       "subject": "Evelynn",
+       "stat": "Bỏ Qua Kháng",
+       "before": "40%",
+       "after": "35%",
+       "dir": "nerf",
+       "kind": "champions",
+       "group": "TƯỚNG 3 VÀNG"
+      },
+      {
+       "subject": "K’Sante",
+       "stat": "Lá Chắn",
+       "before": "550/650/800/950 SMPT",
+       "after": "600/700/850/1.000 SMPT",
+       "dir": "buff",
+       "kind": "mechanics",
+       "group": "TƯỚNG 3 VÀNG"
+      },
+      {
+       "subject": "Aurora",
+       "stat": "Tầm Nhảy Kỹ Năng Tối Đa",
+       "before": "10 ô",
+       "after": "4 ô",
+       "dir": "nerf",
+       "kind": "champions",
+       "group": "Tướng 4 vàng"
+      },
+      {
+       "subject": "Graves",
+       "stat": "Hiệu Quả Trên Đòn Đánh",
+       "before": "60%",
+       "after": "40%",
+       "dir": "nerf",
+       "kind": "champions",
+       "group": "Tướng 4 vàng"
+      },
+      {
+       "subject": "Jinx",
+       "stat": "Sát Thương Mỗi Tên Lửa",
+       "before": "43/65 SMCK",
+       "after": "45/68 SMCK",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "Tướng 4 vàng"
+      },
+      {
+       "subject": "Kayle",
+       "stat": "Thời Gian Hiệu Lực Kỹ Năng",
+       "before": "4 giây",
+       "after": "4,5 giây",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "Tướng 4 vàng"
+      },
+      {
+       "subject": "Kayle",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "champions",
+       "text": "Sửa một lỗi khiến thời lượng kỹ năng của Kayle dao động từ 4 - 4,4 giây tùy theo Tốc Độ Đánh của cô.",
+       "group": "Tướng 4 vàng"
+      },
+      {
+       "subject": "Thresh",
+       "stat": "Lượng Hồi Máu Ban Đầu",
+       "before": "320/440 SMPT",
+       "after": "340/475 SMPT",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "Tướng 4 vàng"
+      },
+      {
+       "subject": "Yuumi",
+       "stat": "Sát Thương Đĩa",
+       "before": "195/295 SMPT",
+       "after": "200/300 SMPT",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "Tướng 4 vàng"
+      },
+      {
+       "subject": "Yuumi",
+       "stat": "Tỉ Lệ Đổ Sụp Lên Mục Tiêu Chính",
+       "before": "40% lượng sát thương",
+       "after": "45% lượng sát thương",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "Tướng 4 vàng"
+      },
+      {
+       "subject": "Yuumi",
+       "stat": "Tỉ Lệ Đổ Sụp Diện Rộng",
+       "before": "45% lượng sát thương",
+       "after": "45% lượng sát thương",
+       "dir": "adjust",
+       "kind": "champions",
+       "group": "Tướng 4 vàng"
+      },
+      {
+       "subject": "Akali (K/DA)",
+       "stat": "Tỉ Lệ Gây Suy Yếu Từ Kỹ Năng",
+       "before": "10%",
+       "after": "8%",
+       "dir": "nerf",
+       "kind": "champions",
+       "group": "TƯỚNG 5 VÀNG TRỞ LÊN"
+      },
+      {
+       "subject": "Aphelios",
+       "stat": "SMCK Cơ Bản",
+       "before": "60",
+       "after": "65",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "TƯỚNG 5 VÀNG TRỞ LÊN"
+      },
+      {
+       "subject": "Dr. Mundo",
+       "stat": "Chống Chịu",
+       "before": "60",
+       "after": "65",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "TƯỚNG 5 VÀNG TRỞ LÊN"
+      },
+      {
+       "subject": "Dr. Mundo",
+       "stat": null,
+       "before": "Lượng hồi máu ban đầu 30%",
+       "after": "40%",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "TƯỚNG 5 VÀNG TRỞ LÊN"
+      },
+      {
+       "subject": "Dr. Mundo",
+       "stat": "Tỉ Lệ Hồi Máu (Máu)",
+       "before": "10%",
+       "after": "12%",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "TƯỚNG 5 VÀNG TRỞ LÊN"
+      },
+      {
+       "subject": "Dr. Mundo",
+       "stat": "Tỉ Lệ Hồi Máu (SMPT)",
+       "before": "425/475",
+       "after": "450/550",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "TƯỚNG 5 VÀNG TRỞ LÊN"
+      },
+      {
+       "subject": "Nunu",
+       "stat": "Số Lần Thi Triển Cần Thiết Để Kích Hoạt Disco",
+       "before": "6",
+       "after": "5",
+       "dir": "nerf",
+       "kind": "mechanics",
+       "group": "TƯỚNG 5 VÀNG TRỞ LÊN"
+      },
+      {
+       "subject": "Smeech",
+       "stat": "Sát Thương Cú Vả Cơ Bản",
+       "before": "200/300 SMCK",
+       "after": "215/330 SMCK",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "TƯỚNG 5 VÀNG TRỞ LÊN"
+      },
+      {
+       "subject": "Smeech",
+       "stat": "Lá Chắn",
+       "before": "200/300 SMPT",
+       "after": "250/325 SMPT",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "TƯỚNG 5 VÀNG TRỞ LÊN"
+      },
+      {
+       "subject": "Twisted Fate",
+       "stat": "Sát Thương Lên Mục Tiêu Chính (SMPT)",
+       "before": "110/165",
+       "after": "125/190",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "TƯỚNG 5 VÀNG TRỞ LÊN"
+      },
+      {
+       "subject": "Twisted Fate",
+       "stat": null,
+       "before": "2 Twisted Fate + 1 Gói Trang Bị Thành Phần + 5 Vàng",
+       "after": "1 Twisted Fate + 1 Gói Trang Bị Thành Phần + 12 Vàng",
+       "dir": "adjust",
+       "kind": "champions",
+       "group": "TƯỚNG 5 VÀNG TRỞ LÊN · Phần Thưởng Ngũ Quý"
+      }
+     ]
+    },
+    {
+     "title": "NÂNG CẤP",
+     "kind": "augments",
+     "mid": false,
+     "notes": [
+      "Nâng Cấp Mới: Nếu yêu thích Kai'Sa và Evelynn và muốn chơi một đội hình reroll xoay quanh hai cô nàng cá tính này, hãy để mắt đến Nâng Cấp mới của họ nhé!",
+      "True Damage Nhạc Hội Muôn Màu: Chúng tôi sẽ tăng đáng kể tỉ lệ xuất hiện của Nâng Cấp này, chúc các bạn may mắn!",
+      "Ionic Spark Nhạc Hội Muôn Màu: Dù đây là mốc Kim Cương dễ đạt nhất, sức mạnh của nó lại chưa thực sự ấn tượng. Chúng tôi muốn các mốc Kim Cương trở thành những khoảnh khắc bùng nổ sức mạnh thực sự, nên sẽ tăng độ khó để đạt mốc này, nhưng một khi đạt được, sức mạnh mang lại cũng sẽ lớn hơn rất nhiều.",
+      "Mã Gian Lận: Dễ chơi hơn một chút, nhưng sẽ cho ít vàng hơn về cuối trận.",
+      "Nhân Bản: Nâng Cấp này sẽ khó kiểm soát hơn và mang tính ngẫu nhiên cao hơn, với các tướng nhiều vàng xuất hiện sớm hơn thay vì từ từ nâng các tướng ít vàng lên 3 sao rồi mới chuyển sang nhóm tướng nhiều vàng.",
+      "Giáp Tự Chế: Rock được hưởng lợi từ đợt tăng sức mạnh này đấy!",
+      "Sức Mạnh Siêu Sao: Chúng tôi đã tạm thời vô hiệu hóa Sức Mạnh Siêu Sao, nhưng dự kiến sẽ đưa Nâng Cấp này trở lại sau khi làm lại."
+     ],
+     "changes": [
+      {
+       "subject": "Trăm Phần Trăm Là Màn Áp Đảo",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "augments",
+       "text": "Nhận 1 Kai’Sa và 1 Evelynn. Khi Kai'Sa mạnh nhất của bạn tấn công, cô và Evelynn mạnh nhất của bạn nhận 3% Tỉ Lệ Chí Mạng. Khi Evelynn đạt 100% Tỉ Lệ Chí Mạng, cô sẽ hành quyết kẻ địch dưới 12% Máu.",
+       "group": "Nâng Cấp Mới"
+      },
+      {
+       "subject": "Nâng Cấp Mới",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "augments",
+       "text": "Các Nâng Cấp Huy Hiệu và Vương Miện giờ sẽ trao tướng trực tiếp vào hàng chờ thay vì thông qua hộp vật phẩm. Nếu hàng chờ đã đầy, các tướng sẽ được đưa lên bàn đấu."
+      },
+      {
+       "subject": "Đã loại bỏ tổ hợp 4 trận thua",
+       "stat": "Lượng Máu Tối Thiểu Để Nâng Cấp Xuất Hiện",
+       "before": "50",
+       "after": "40",
+       "dir": "nerf",
+       "kind": "augments",
+       "group": "Nhiệm Vụ Kim Cương · True Damage Nhạc Hội Muôn Màu"
+      },
+      {
+       "subject": "Ionic Spark Nhạc Hội Muôn Màu",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "augments",
+       "text": "Ô Ký Tặng giờ yêu cầu tướng 2 sao mới có thể ký tên",
+       "group": "Nhiệm Vụ Kim Cương"
+      },
+      {
+       "subject": "Ionic Spark Nhạc Hội Muôn Màu",
+       "stat": "Sát Thương Đợt Fan Hâm Mộ",
+       "before": "595",
+       "after": "700",
+       "dir": "buff",
+       "kind": "augments",
+       "group": "Nhiệm Vụ Kim Cương"
+      },
+      {
+       "subject": "Không còn trao Máy Sao Chép Tướng Tí Hon",
+       "stat": "Lượt đổi miễn phí",
+       "before": "6",
+       "after": "8",
+       "dir": "buff",
+       "kind": "augments",
+       "group": "Nhiệm Vụ Kim Cương · K/DA Nhạc Hội Muôn Màu+"
+      },
+      {
+       "subject": "Pentakill Nhạc Hội Muôn Màu",
+       "stat": "Sát Thương Ma Sương",
+       "before": "10% Máu tối đa",
+       "after": "12% Máu tối đa",
+       "dir": "buff",
+       "kind": "augments",
+       "group": "Nhiệm Vụ Kim Cương"
+      },
+      {
+       "subject": "Vết Cắn",
+       "stat": "Đỡ đòn - Hệ số sát thương",
+       "before": "30%",
+       "after": "40%",
+       "dir": "buff",
+       "kind": "augments",
+       "group": "Nâng Cấp Tướng"
+      },
+      {
+       "subject": "Rìu Khúc Tột Đỉnh",
+       "stat": "Sát Thương Kỹ Năng",
+       "before": "155/235/375/640",
+       "after": "165/250/400/680",
+       "dir": "buff",
+       "kind": "augments",
+       "group": "Nâng Cấp Tướng"
+      },
+      {
+       "subject": "1.000 Nhát Cắt",
+       "stat": "Vàng Nhận Được Khi Rút Thưởng",
+       "before": "12",
+       "after": "7",
+       "dir": "nerf",
+       "kind": "augments"
+      },
+      {
+       "subject": "Hướng Tới Đỉnh Cao",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "augments",
+       "text": "Giờ cho thêm 7 vàng khi mua tướng đã mở khóa"
+      },
+      {
+       "subject": "Mã Gian Lận",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "augments",
+       "text": "Rút ngắn các mã từ giai đoạn 5 trở đi"
+      },
+      {
+       "subject": "Mã Gian Lận",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "augments",
+       "text": "Giảm lượng vàng ở Giai Đoạn 6 trở đi",
+       "group": "Bạc"
+      },
+      {
+       "subject": "Mã Gian Lận",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "augments",
+       "text": "Tăng lượng vàng ở Giai Đoạn 3 và 4, giảm lượng vàng từ Giai Đoạn 6 trở đi",
+       "group": "Vàng"
+      },
+      {
+       "subject": "Mã Gian Lận",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "augments",
+       "text": "Tăng lượng vàng từ Giai Đoạn 2 đến 5, giảm lượng vàng ở giai đoạn 6",
+       "group": "Kim Cương"
+      },
+      {
+       "subject": "Nhân Bản",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "augments",
+       "text": "Nhân Bản"
+      },
+      {
+       "subject": "Nhân Bản",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "augments",
+       "text": "Giờ có tỉ lệ trao các tướng nhiều vàng cao hơn đôi chút"
+      },
+      {
+       "subject": "Quá Tải Tư Duy",
+       "stat": "Vàng Kiếm Được",
+       "before": "7",
+       "after": "11",
+       "dir": "buff",
+       "kind": "augments"
+      },
+      {
+       "subject": "Tận Hưởng Nào",
+       "stat": "Thưởng Chỉ Số",
+       "before": "150%",
+       "after": "220%",
+       "dir": "buff",
+       "kind": "augments"
+      },
+      {
+       "subject": "Hình Nhân Hóa",
+       "stat": "Máu Nhận Được Từ Đồng Minh",
+       "before": "60%",
+       "after": "75%",
+       "dir": "buff",
+       "kind": "augments"
+      },
+      {
+       "subject": "Kỷ Nguyên",
+       "stat": "Lượt Đổi Kiếm Được",
+       "before": "2",
+       "after": "3",
+       "dir": "buff",
+       "kind": "augments"
+      },
+      {
+       "subject": "Kỷ Nguyên+",
+       "stat": "Lượt Đổi Kiếm Được",
+       "before": "2",
+       "after": "3",
+       "dir": "buff",
+       "kind": "augments"
+      },
+      {
+       "subject": "Ép Bốn",
+       "stat": "Máu Nhận Được",
+       "before": "100",
+       "after": "120",
+       "dir": "buff",
+       "kind": "augments"
+      },
+      {
+       "subject": "Thăng Cấp!",
+       "stat": "XP Ban Đầu Nhận Được",
+       "before": "10",
+       "after": "8",
+       "dir": "nerf",
+       "kind": "augments"
+      },
+      {
+       "subject": "Khoa Học Điên Rồ",
+       "stat": "SMCK/SMPT Của Đồng Minh Khổng Lồ",
+       "before": "20%",
+       "after": "16%",
+       "dir": "nerf",
+       "kind": "augments"
+      },
+      {
+       "subject": "Khoa Học Điên Rồ",
+       "stat": "Tốc Độ Đánh Của Đồng Minh Tí Hon",
+       "before": "20%",
+       "after": "16%",
+       "dir": "nerf",
+       "kind": "augments"
+      },
+      {
+       "subject": "Giáp Tự Chế I",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "augments",
+       "text": "Giờ áp dụng cả lên các đơn vị đồng minh không phải tướng"
+      },
+      {
+       "subject": "Giáp Tự Chế II",
+       "stat": "Giáp và Kháng Phép Nhận Được",
+       "before": "50",
+       "after": "55",
+       "dir": "buff",
+       "kind": "augments"
+      },
+      {
+       "subject": "Giáp Tự Chế II",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "augments",
+       "text": "Giờ áp dụng cả lên các đơn vị đồng minh không phải tướng"
+      },
+      {
+       "subject": "Tiến Trình Quản Lý+",
+       "stat": "Lượng Vàng Cần Để Rút Thưởng",
+       "before": "25",
+       "after": "20",
+       "dir": "nerf",
+       "kind": "augments"
+      },
+      {
+       "subject": "Đau Thương Hóa Đam Mê",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "augments",
+       "text": "Không còn trao vàng khi kết thúc giao tranh. Giờ trao vàng vào giai đoạn chuẩn bị tiếp theo."
+      },
+      {
+       "subject": "Thệ Ước Bảo Hộ",
+       "stat": "Thưởng Năng Lượng Nhận Được",
+       "before": "20%",
+       "after": "15%",
+       "dir": "nerf",
+       "kind": "augments"
+      },
+      {
+       "subject": "Mô Hình Đa Cấp Độ",
+       "stat": "Lượng Vàng Đánh Cắp Khi Giao Tranh",
+       "before": "3",
+       "after": "1",
+       "dir": "nerf",
+       "kind": "augments"
+      },
+      {
+       "subject": "Khiên Băng Randuin",
+       "stat": "Giáp và Kháng Phép Nhận Được",
+       "before": "33",
+       "after": "40",
+       "dir": "buff",
+       "kind": "augments"
+      },
+      {
+       "subject": "Biệt Đội Nhỏ",
+       "stat": "Tăng Chỉ Số",
+       "before": "125%",
+       "after": "140%",
+       "dir": "buff",
+       "kind": "augments"
+      },
+      {
+       "subject": "Quy Phục Đấu Trường",
+       "stat": "SMCK/SMPT mỗi Giây",
+       "before": "3%",
+       "after": "2,5%",
+       "dir": "nerf",
+       "kind": "augments"
+      },
+      {
+       "subject": "Sức Mạnh Siêu Sao",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "augments",
+       "text": "Tạm thời vô hiệu hóa, sẽ được làm lại trong Bản 19.3"
+      },
+      {
+       "subject": "Xứng Đáng Chờ Đợi",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "augments",
+       "text": "Giờ không thể xuất hiện cùng Cặp Đôi Hoàn Cảnh"
+      }
+     ]
+    },
+    {
+     "title": "TRANG BỊ",
+     "kind": "items",
+     "mid": false,
+     "notes": [
+      "Áo Choàng Bạc hiện không phải là một mảnh trang bị hấp dẫn. Chúng tôi sẽ tăng sức mạnh cho hai trang bị hoàn chỉnh ít được ghép nhất từ Áo Choàng Bạc để cải thiện giá trị của mảnh trang bị này.",
+      "Nanh Nashor hiện có vẻ là trang bị SMPT yếu nhất, nhưng việc tăng thêm SMPT sẽ khiến nó trở nên quá mạnh do trang bị này vốn đã có chỉ số chí mạng. Thay vào đó, chúng tôi sẽ tăng sức mạnh cho Nanh Nashor bằng cách điều chỉnh một chỉ số khác là Tốc Độ Đánh."
+     ],
+     "changes": [
+      {
+       "subject": "Mũ Thích Nghi",
+       "stat": "Chống Chịu Cộng Thêm",
+       "before": "30",
+       "after": "35",
+       "dir": "buff",
+       "kind": "items"
+      },
+      {
+       "subject": "Mũ Thích Nghi",
+       "stat": "Ánh Sáng - Chống Chịu Cộng Thêm",
+       "before": "80",
+       "after": "85",
+       "dir": "buff",
+       "kind": "items"
+      },
+      {
+       "subject": "Vuốt Rồng",
+       "stat": "Tỉ Lệ Máu tối đa",
+       "before": "6%",
+       "after": "9%",
+       "dir": "buff",
+       "kind": "items"
+      },
+      {
+       "subject": "Nanh Nashor",
+       "stat": "Tốc Độ Đánh",
+       "before": "10%",
+       "after": "15%",
+       "dir": "buff",
+       "kind": "items"
+      },
+      {
+       "subject": "Trái Tim Kiên Định",
+       "stat": "Máu",
+       "before": "250",
+       "after": "300",
+       "dir": "buff",
+       "kind": "items"
+      }
+     ]
+    },
+    {
+     "title": "TẠO TÁC",
+     "kind": "items",
+     "mid": false,
+     "notes": [
+      "Đá Hắc Hóa: Có rất nhiều tướng tận dụng tốt trang bị này trong mùa giải hiện tại, nên chúng tôi sẽ giảm bớt sức mạnh để nó không còn được ưu tiên quá mức.",
+      "Đại Bác Liên Thanh: Đại Bác Liên Thanh có nhiều tương tác thú vị với các tướng sở hữu kỹ năng lướt trong mùa này (Graves, Briar), nhưng vẫn chưa đủ mạnh. Vì vậy, chúng tôi sẽ tăng sức mạnh trang bị này để các bạn có thêm lý do khám phá những cách kết hợp với nó."
+     ],
+     "changes": [
+      {
+       "subject": "Đá Hắc Hóa",
+       "stat": "Giảm Kháng Phép",
+       "before": "3",
+       "after": "2",
+       "dir": "nerf",
+       "kind": "items"
+      },
+      {
+       "subject": "Bất Khuất",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "items",
+       "text": "Mô tả giờ ghi rõ \"Duy Nhất - chỉ 1 mỗi tướng\""
+      },
+      {
+       "subject": "Dị Vật Tai Ương",
+       "stat": "Giá Trị Lá Chắn Được Chuyển Hóa",
+       "before": "40%",
+       "after": "50%",
+       "dir": "nerf",
+       "kind": "items"
+      },
+      {
+       "subject": "Song Kiếm Tai Ương",
+       "stat": null,
+       "before": "200/200/300/400/500/600/600/600",
+       "after": "175/175/275/375/475/575/575/575",
+       "dir": "nerf",
+       "kind": "items"
+      },
+      {
+       "subject": "Đại Bác Liên Thanh",
+       "stat": "Khuếch Đại Sát Thương",
+       "before": "5%",
+       "after": "8%",
+       "dir": "buff",
+       "kind": "items"
+      },
+      {
+       "subject": "Giáp Tay Seeker",
+       "stat": "Giáp & Kháng Phép",
+       "before": "10",
+       "after": "15",
+       "dir": "buff",
+       "kind": "items"
+      },
+      {
+       "subject": "Giáp Tay Seeker",
+       "stat": "Hút Máu Toàn Phần",
+       "before": "20",
+       "after": "25",
+       "dir": "buff",
+       "kind": "items"
+      }
+     ]
+    },
+    {
+     "title": "THAY ĐỔI NHỎ",
+     "kind": "mechanics",
+     "mid": false,
+     "notes": [],
+     "changes": [
+      {
+       "subject": "Quà Tặng Thêm",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "augments",
+       "text": "Mô tả giờ ghi rõ rằng các vật phẩm rơi ra ngoài vòng PvE có tỉ lệ tạo thêm hộp vật phẩm thấp hơn. Chức năng không thay đổi.",
+       "group": "Nâng Cấp"
+      },
+      {
+       "subject": "Khuyến Mãi Kinh Nghiệm",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Các vạch chia trên thanh XP giờ cách nhau 6 XP.",
+       "group": "Nâng Cấp"
+      },
+      {
+       "subject": "Đo Ni Đóng Giày+",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "augments",
+       "text": "Giờ có bộ đếm số vòng đấu.",
+       "group": "Nâng Cấp"
+      },
+      {
+       "subject": "Là Ta Đây",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "augments",
+       "text": "Giờ có bộ theo dõi lượng vàng đã tạo ra.",
+       "group": "Nâng Cấp"
+      },
+      {
+       "subject": "Hàng Chờ Pandora",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "removed",
+       "kind": "augments",
+       "text": "Điều này cũng đồng nghĩa với việc các tướng không còn đủ bản sao trong bể tướng sẽ không thể được roll ra nữa.",
+       "group": "Nâng Cấp · Tỉ lệ roll ra tướng có cấp sao cao hơn giờ đây phản ánh chính xác hơn xác suất tìm thấy đủ số bản sao tương ứng trong bể tướng hiện tại."
+      },
+      {
+       "subject": "Hộp Pandora",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "mechanics",
+       "text": "Đổi tên thành Bất Ngờ Siêu Cấp",
+       "group": "Nâng Cấp"
+      },
+      {
+       "subject": "Sức Mạnh Siêu Sao",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "augments",
+       "text": "Giờ không thể xuất hiện cùng Xứng Đáng Chờ Đợi.",
+       "group": "Nâng Cấp"
+      },
+      {
+       "subject": "Song Ca Kỳ Lạ",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "augments",
+       "text": "Giờ hiển thị thông báo nhắc nhở nếu bạn trải qua một vòng đấu mà chỉ có tối đa 1 cặp tướng.",
+       "group": "Nâng Cấp"
+      },
+      {
+       "subject": "Vòng Tròn Pháp Sư",
+       "stat": "Tướng Nhận Được",
+       "before": "Swain",
+       "after": "Swain và Karthus",
+       "dir": "adjust",
+       "kind": "augments",
+       "group": "Nâng Cấp Huy Hiệu & Vương Miện"
+      },
+      {
+       "subject": "Vương Miện Pháp Sư",
+       "stat": "Tướng Nhận Được",
+       "before": "Swain",
+       "after": "Swain và Ziggs",
+       "dir": "adjust",
+       "kind": "augments",
+       "group": "Nâng Cấp Huy Hiệu & Vương Miện"
+      },
+      {
+       "subject": "Vòng Tròn Beach Pop",
+       "stat": "Tướng Nhận Được",
+       "before": "Syndra",
+       "after": "Renekton",
+       "dir": "adjust",
+       "kind": "augments",
+       "group": "Nâng Cấp Huy Hiệu & Vương Miện"
+      },
+      {
+       "subject": "Vương Miện Beach Pop",
+       "stat": "Trang Bị Nhận Được",
+       "before": "Bùa Xanh",
+       "after": "Nước Mắt Nữ Thần",
+       "dir": "adjust",
+       "kind": "augments",
+       "group": "Nâng Cấp Huy Hiệu & Vương Miện"
+      },
+      {
+       "subject": "Vòng Tròn Heartsteel",
+       "stat": "Tướng Nhận Được",
+       "before": "K'Sante",
+       "after": "K'Sante và Ezreal",
+       "dir": "adjust",
+       "kind": "augments",
+       "group": "Nâng Cấp Huy Hiệu & Vương Miện"
+      },
+      {
+       "subject": "Vương Miện Heartsteel",
+       "stat": "Tướng Nhận Được",
+       "before": "K'Sante",
+       "after": "K'Sante và Kayn",
+       "dir": "adjust",
+       "kind": "augments",
+       "group": "Nâng Cấp Huy Hiệu & Vương Miện"
+      },
+      {
+       "subject": "Vòng Tròn Hitmaker",
+       "stat": "Tướng Nhận Được",
+       "before": "Senna",
+       "after": "Senna và Lucian",
+       "dir": "adjust",
+       "kind": "augments",
+       "group": "Nâng Cấp Huy Hiệu & Vương Miện"
+      },
+      {
+       "subject": "Vương Miện Hitmaker",
+       "stat": "Tướng Nhận Được",
+       "before": "Senna",
+       "after": "Senna và Lucian",
+       "dir": "adjust",
+       "kind": "augments",
+       "group": "Nâng Cấp Huy Hiệu & Vương Miện"
+      },
+      {
+       "subject": "Vương Miện Illbeats",
+       "stat": "Trang Bị Nhận Được",
+       "before": "Ngọn Giáo Shojin",
+       "after": "Kiếm B.F.",
+       "dir": "adjust",
+       "kind": "augments",
+       "group": "Nâng Cấp Huy Hiệu & Vương Miện"
+      },
+      {
+       "subject": "Vương Miện Ionic Spark",
+       "stat": "Tướng Nhận Được",
+       "before": "Elise",
+       "after": "Elise và Annie",
+       "dir": "adjust",
+       "kind": "augments",
+       "group": "Nâng Cấp Huy Hiệu & Vương Miện"
+      },
+      {
+       "subject": "Vòng Tròn Jazz",
+       "stat": "Tướng Nhận Được",
+       "before": "Bard",
+       "after": "Bard và Lucian 2 sao",
+       "dir": "adjust",
+       "kind": "augments",
+       "group": "Nâng Cấp Huy Hiệu & Vương Miện"
+      },
+      {
+       "subject": "Vương Miện Jazz",
+       "stat": "Tướng Nhận Được",
+       "before": "Galio",
+       "after": "Galio và Lucian",
+       "dir": "adjust",
+       "kind": "augments",
+       "group": "Nâng Cấp Huy Hiệu & Vương Miện"
+      },
+      {
+       "subject": "Vương Miện K/DA",
+       "stat": "Tướng Nhận Được",
+       "before": "Neeko",
+       "after": "Neeko và Gragas",
+       "dir": "adjust",
+       "kind": "augments",
+       "group": "Nâng Cấp Huy Hiệu & Vương Miện"
+      },
+      {
+       "subject": "Vòng Tròn Pentakill",
+       "stat": "Tướng Nhận Được",
+       "before": "Viego",
+       "after": "Karthus",
+       "dir": "adjust",
+       "kind": "augments",
+       "group": "Nâng Cấp Huy Hiệu & Vương Miện"
+      },
+      {
+       "subject": "Vương Miện Ngoại Đạo",
+       "stat": "Tướng Nhận Được",
+       "before": "Qiyana",
+       "after": "2 Qiyana",
+       "dir": "adjust",
+       "kind": "augments",
+       "group": "Nâng Cấp Huy Hiệu & Vương Miện"
+      },
+      {
+       "subject": "Vòng Tròn Tốc Kích",
+       "stat": "Tướng Nhận Được",
+       "before": "Bard",
+       "after": "Bard và Yunara 2 sao",
+       "dir": "adjust",
+       "kind": "augments",
+       "group": "Nâng Cấp Huy Hiệu & Vương Miện"
+      },
+      {
+       "subject": "Vương Miện Tốc Kích",
+       "stat": "Tướng Nhận Được",
+       "before": "Bard",
+       "after": "Bard và Jax",
+       "dir": "adjust",
+       "kind": "augments",
+       "group": "Nâng Cấp Huy Hiệu & Vương Miện"
+      },
+      {
+       "subject": "Vòng Tròn True Damage",
+       "stat": "Tướng Nhận Được",
+       "before": "Ekko",
+       "after": "Ekko và Qiyana",
+       "dir": "adjust",
+       "kind": "augments",
+       "group": "Nâng Cấp Huy Hiệu & Vương Miện"
+      },
+      {
+       "subject": "Aurora",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "champions",
+       "text": "Tăng tốc độ bay của đòn đánh thường.",
+       "group": "4 vàng · Tướng"
+      },
+      {
+       "subject": "Garen",
+       "stat": "Hồi máu",
+       "before": "2.400 SMPT",
+       "after": "1.500 SMPT",
+       "dir": "nerf",
+       "kind": "champions",
+       "group": "Tướng 4 vàng 3 sao · Tướng"
+      },
+      {
+       "subject": "Garen",
+       "stat": "Sát Thương",
+       "before": "2.800 SMPT",
+       "after": "1.500 SMPT",
+       "dir": "nerf",
+       "kind": "champions",
+       "group": "Tướng 4 vàng 3 sao · Tướng"
+      },
+      {
+       "subject": "Leona",
+       "stat": "Lá Chắn",
+       "before": "2.000 SMPT",
+       "after": "1.500 SMPT",
+       "dir": "nerf",
+       "kind": "champions",
+       "group": "Tướng 4 vàng 3 sao · Tướng"
+      },
+      {
+       "subject": "Shyvana",
+       "stat": "Máu Rồng",
+       "before": "3.000",
+       "after": "2.000",
+       "dir": "nerf",
+       "kind": "champions",
+       "group": "Tướng 4 vàng 3 sao · Tướng"
+      },
+      {
+       "subject": "Thresh",
+       "stat": "Hồi Máu - SMPT",
+       "before": "2.000 SMPT",
+       "after": "1.500 SMPT",
+       "dir": "nerf",
+       "kind": "champions",
+       "group": "Tướng 4 vàng 3 sao · Tướng"
+      },
+      {
+       "subject": "Yorick",
+       "stat": "Hồi máu",
+       "before": "2.000 SMPT",
+       "after": "1.500 SMPT",
+       "dir": "nerf",
+       "kind": "champions",
+       "group": "Tướng 4 vàng 3 sao · Tướng"
+      },
+      {
+       "subject": "Zac",
+       "stat": "Hồi máu",
+       "before": "2.500 SMPT",
+       "after": "1.500 SMPT",
+       "dir": "nerf",
+       "kind": "champions",
+       "group": "Tướng 4 vàng 3 sao · Tướng"
+      },
+      {
+       "subject": "Aphelios",
+       "stat": "Sát Thương Kỹ Năng",
+       "before": "3.000 SMCK",
+       "after": "8.000 SMCK",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "Tướng 5 vàng 3 sao · Tướng"
+      },
+      {
+       "subject": "Nidalee",
+       "stat": "Sát Thương Giáo",
+       "before": "3.000 SMPT",
+       "after": "8.000 SMPT",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "Tướng 5 vàng 3 sao · Tướng"
+      },
+      {
+       "subject": "Nidalee",
+       "stat": "Sát Thương Vồ",
+       "before": "2.000 SMPT",
+       "after": "4.000 SMPT",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "Tướng 5 vàng 3 sao · Tướng"
+      },
+      {
+       "subject": "Pyke",
+       "stat": "Sát Thương X",
+       "before": "4.000 SMCK",
+       "after": "8.000 SMCK",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "Tướng 5 vàng 3 sao · Tướng"
+      },
+      {
+       "subject": "Pyke",
+       "stat": "Sát Thương Lướt",
+       "before": "800 SMCK",
+       "after": "1.000 SMCK",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "Tướng 5 vàng 3 sao · Tướng"
+      },
+      {
+       "subject": "Pyke",
+       "stat": "Sát Thương Lan",
+       "before": "1.600 SMCK",
+       "after": "2.000 SMCK",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "Tướng 5 vàng 3 sao · Tướng"
+      },
+      {
+       "subject": "Vi",
+       "stat": "Sát Thương Kỹ Năng",
+       "before": "1.500 SMCK",
+       "after": "8.000 SMCK",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "Tướng 5 vàng 3 sao · Tướng"
+      },
+      {
+       "subject": "Vladimir",
+       "stat": "Sát Thương Thi Triển Nhỏ",
+       "before": "999 SMPT",
+       "after": "1.500 SMPT",
+       "dir": "buff",
+       "kind": "champions",
+       "group": "Tướng 5 vàng 3 sao · Tướng"
+      }
+     ]
+    },
+    {
+     "title": "CẶP ĐÔI HOÀN HẢO",
+     "kind": "other",
+     "mid": false,
+     "notes": [
+      "Trong bản cập nhật này, chúng tôi sẽ thực hiện một số thay đổi đáng kể cho Cặp Đôi Hoàn Hảo nhằm giảm tần suất xuất hiện của các tướng 4 vàng 3 sao. Nhìn chung, Cặp Đôi Hoàn Hảo vẫn sẽ có lượng tài nguyên dồi dào hơn ĐTCL thông thường, nhưng chế độ này đang dần trở nên quá giống Kho Báu Choncc. Vì vậy, chúng tôi sẽ giảm bớt lượng chiến lợi phẩm, giảm sức mạnh một số lựa chọn quá mạnh trong Kho Vũ Khí Quà Tặng, đồng thời cải thiện Đại Bác Đồng Đội khi trao đổi tướng 1 vàng - nhóm tướng vốn ít được người chơi chú ý trong chế độ này."
+     ],
+     "changes": [
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "other",
+       "text": "Giảm tổng lượng chiến lợi phẩm nhận được trong Cặp Đôi Hoàn Hảo."
+      },
+      {
+       "subject": "Điều Chỉnh Kho Vũ Khí Quà Tặng",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "other",
+       "text": "Máy Sao Chép Cỡ Lớn + 10 vàng >> 3 Máy Sao Chép Cỡ Nhỏ + 10 vàng"
+      },
+      {
+       "subject": "Điều Chỉnh Kho Vũ Khí Quà Tặng",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "other",
+       "text": "2 Máy Sao Chép Cỡ Nhỏ >> 1 Máy Sao Chép Cỡ Nhỏ + 2 Máy Sao Chép Tí Hon"
+      },
+      {
+       "subject": "Thời Gian Hồi Đại Bác Đồng Đội Khi Gửi Tướng 1 Vàng",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "other",
+       "text": "3 vòng >> 2 vòng"
+      },
+      {
+       "subject": "Cập Nhật Hình Ảnh",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "other",
+       "text": "Đã khôi phục hiệu ứng Đại Bác bắn hộp vật phẩm khi gửi tướng và trang bị."
+      },
+      {
+       "subject": "Cập Nhật Hình Ảnh",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "other",
+       "text": "Đã cập nhật một số hiệu ứng hiển thị khi di chuột qua Đại Bác Đồng Đội."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "adjust",
+       "kind": "other",
+       "text": "Đã điều chỉnh mức giảm tỉ lệ xuất hiện của các tướng Mở Khóa không bị tranh bài trong Cặp Đôi Hoàn Hảo."
+      }
+     ]
+    },
+    {
+     "title": "SỬA LỖI",
+     "kind": "fixes",
+     "mid": false,
+     "notes": [],
+     "changes": [
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Đã xóa khoảng trắng thừa trong mô tả của Giữ Vững Hàng Ngũ."
+      },
+      {
+       "subject": "Giữ Vững Hàng Ngũ",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Giữ Vững Hàng Ngũ giờ luôn cấp SMCK chính xác cho các tướng hàng sau khi có đơn vị đồng minh không phải tướng được bố trí ở hàng đầu tiên."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Mô tả của các Nâng Cấp Bán Thăng Hoa, Thăng Hoa và Khoa Học Điên Rồ không còn gọi đồng minh là \"đơn vị\"."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Phần thưởng \"Khổng Lồ Hóa\" từ Quay Trúng Thưởng và Xúc Xắc Ma Pháp giờ có mô tả giải thích rõ rằng chúng cho đồng minh máu cộng thêm và tăng kích cỡ."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Người Hâm Mộ Ionic Spark siêu khủng trong nhiệm vụ Kim Cương Ionic Spark giờ sẽ nhảy múa đúng cách khi hoàn thành buổi ký tặng."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Các đợt fan Ionic Spark ở mốc Kim Cương giờ sẽ chạy so le thay vì nhảy đồng loạt, chọn mục tiêu thông minh hơn và bỏ qua 50% kháng phép."
+      },
+      {
+       "subject": "Nhiệm Vụ Kim Cương Pentakill",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Nhiệm vụ Kim Cương Pentakill không còn tính hai lần số lượt hạ gục khi xác định Lightbringer."
+      },
+      {
+       "subject": "Vương Miện Hoàng Gia Ánh Sáng",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Vương Miện Hoàng Gia Ánh Sáng giờ hiển thị đúng tên."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Hiệu ứng hình ảnh dạng Sát Thủ Bóng Tối của Kayn giờ được duy trì trong giai đoạn ăn mừng sau giao tranh."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Cộng dồn của Giáp Đại Hãn giờ được duy trì trong giai đoạn ăn mừng."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Cộng dồn của Giáp Tay Seeker giờ được duy trì trong giai đoạn ăn mừng."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Hiệu ứng hình ảnh sóng của Taliyah giờ sẽ tan biến khi đợt sóng kết thúc."
+      },
+      {
+       "subject": "Hyperpop",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Hyperpop không còn bị mất lượt rút thưởng nếu tộc này bị vô hiệu hóa ngay đầu giai đoạn dàn trận."
+      },
+      {
+       "subject": "Cặp Đôi Hoàn Hảo",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Đã sửa một lỗi khiến bạn không thể kiểm tra thời gian hồi của Đại Bác Đồng Đội khi do thám đồng đội hoặc đối thủ."
+      },
+      {
+       "subject": "Cặp Đôi Hoàn Hảo",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Đã sửa mô tả Tộc Freestyle của Akali để đề cập đến lượt làm mới cửa hàng thay vì hồi máu cho người chơi."
+      },
+      {
+       "subject": "Cặp Đôi Hoàn Hảo",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Đã sửa một lỗi khiến Zeri không thể hội quân cùng đồng đội khi sang viện trợ."
+      },
+      {
+       "subject": "Cặp Đôi Hoàn Hảo",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Đã sửa một lỗi khiến Smeech không thể thi triển kỹ năng khi sang viện trợ."
+      },
+      {
+       "subject": "Cặp Đôi Hoàn Hảo",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Đã sửa một lỗi khiến Rakan và các phân thân của hắn không thể hội quân cùng đồng đội khi sang viện trợ."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Mô tả của Braum giờ ghi chính xác rằng hắn chỉ làm choáng trong 1 giây."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Đã sửa lỗi đánh máy trong mô tả Cắm Rễ Phân Tán."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Đã sửa lỗi đánh máy trong mô tả Tộc K/DA."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Đã sửa các lỗi đánh máy trong mô tả Nâng Cấp Giọt Lệ Bi Ai, Lệ Lưu Ly và Trí Tuệ Siêu Công Nghệ."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Các tướng có khả năng lướt giờ sẽ ít chọn ô ở góc dưới bên phải hơn nếu có 2 đồng minh đứng ở các ô liền kề khiến họ bị mắc kẹt."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Đèn chùm của Vladimir 3 sao giờ hiển thị đúng cách."
+      },
+      {
+       "subject": "Teemo",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Teemo 3 sao không còn gặp lỗi không thể thi triển kỹ năng khi sang viện trợ trong Cặp Đôi Hoàn Hảo."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Hiệu ứng hình ảnh kích hoạt Tộc True Damage giờ hiển thị chính xác ở Mặt A."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Mô tả Hợp Đồng Thu Âm của Dr. Mundo không còn ghi rằng trang bị này không thể được gắn trong giao tranh."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Các đinh do Locke phóng ra không còn di chuyển bất thường khi cơ chế chống kích hoạt thất bại được áp dụng."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Các Jax do Vi 3 sao triệu hồi và các phân thân của Sona 3 sao không còn góp phần gây sát thương lên người chơi, đồng thời không thể được gắn trang bị."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Hiệu ứng hình ảnh của Nhảy Múa Tung Tăng giờ luôn hiển thị đúng vị trí."
+      },
+      {
+       "subject": "Vuốt Rồng Ánh Sáng",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Vuốt Rồng Ánh Sáng giờ hiển thị hiệu ứng hình ảnh đúng cách, tương tự phiên bản thường của trang bị."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Mô tả của Gragas giờ được cập nhật ngay khi gắn Ấn cho Gragas 3 sao."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Hiệu ứng hình ảnh ẩn mình của Evelynn giờ phản ánh chính xác việc cô có thể bị chọn làm mục tiêu của đòn đánh hay không."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Khi bạn khóa cửa hàng rồi chọn May Mắn Nhân Bốn, bản sao được đảm bảo của tướng vừa mở khóa sẽ không còn bị bỏ qua trong cửa hàng."
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Dạng Siêu Sao và Ngôi Sao Đang Lên của Seraphine giờ được lưu lại chính xác trong công cụ Xây Dựng Đội Hình."
+      },
+      {
+       "subject": "Đẩy Nhanh Tiến Độ",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Đẩy Nhanh Tiến Độ giờ vẫn cho máu đúng cách khi bạn đang có 100 máu."
+      },
+      {
+       "subject": "Đẩy Nhanh Tiến Độ",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Đẩy Nhanh Tiến Độ không còn thay đổi các vạch chia trên thanh XP"
+      }
+     ]
+    }
+   ],
+   "source_hash": "ae82f9075b92ca60+1c234b6a1915c407"
+  },
   {
    "version": "19.1",
    "set": 19,

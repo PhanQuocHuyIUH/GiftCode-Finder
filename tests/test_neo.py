@@ -298,3 +298,38 @@ def test_tier_names_the_list_writes_its_own_way():
     assert all(m.get("tier") == {"pvp": "S"} for m in monsters[:6])
     assert "tier" not in monsters[6]  # a faction name alone is no monster
     assert images == {"nobody here": "https://img/x.png"}
+
+
+def test_the_hp_boost_list_is_not_read_as_pvp_ranks():
+    from giftcode_finder.neo import parse_tiers
+
+    def post(n, html):
+        return {"post_number": n, "username": "kd", "cooked": html}
+
+    img = lambda name: f'<a class="lightbox" href="https://img/{name}.png" title="{name}"></a>'
+    posts = [
+        post(1, f"<h2>PvP tier list</h2><details><summary>Mythics</summary><h2>D</h2>{img('Jingwei')}</details>"),
+        post(2, f"<h2>Mythic monster second forms</h2><details><summary>Tier 1</summary>{img('Jingwei')}</details>"),
+        post(3, f"<h2>HP Boost tier list</h2><details><summary>Mythics</summary><h2>S</h2>{img('Jingwei')}</details>"),
+    ]
+    lists, _ = parse_tiers(posts)
+    assert lists == {"pvp": {"Mythic": {"D": ["Jingwei"]}}}
+
+
+def test_tier_list_quirks():
+    from giftcode_finder.neo import _attach_tiers, judge
+
+    lists = {
+        "pvp": {
+            "Mythic": {"S": ["Pandora"], "B": ["Pandora"]},  # twice: B, and S with a paid item
+            "Legendary": {"A": ["Stormoth"]},
+            "Super Epic": {"S-": ["Sharkrex (s - holy)"], "A": ["Sharkrex"], "C": ["Sharkrex (s - fire)"]},
+        }
+    }
+    pandora, moth = {"name": "Pandora (7 Star)", "rarity": "Mythic"}, {"name": "Stormoth (7 star)", "rarity": "Mythic"}
+    shark, holy = {"name": "Sharkrex", "rarity": "Super Epic"}, {"name": "Sharkrex (Holy)", "rarity": "Super Epic"}
+    _attach_tiers([pandora, moth, shark, holy], lists, {})
+    assert pandora["tier"] == {"pvp": "B"}
+    assert shark["tier"] == {"pvp": "A", "pvp_secret": "C"} and holy["tier"] == {"pvp": "S-"}
+    # The list ranks the moth among Legendaries: an A there is worth a look, not a Mythic's A.
+    assert moth["tier_group"] == "Legendary" and judge([moth], "pvp")["verdict"] == "skip"

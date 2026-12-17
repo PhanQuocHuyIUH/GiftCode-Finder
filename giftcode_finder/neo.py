@@ -286,6 +286,10 @@ def parse_tiers(posts: list[dict]) -> tuple[dict, dict]:
                     tier = text
                 else:
                     tier = None
+                    # Another list of the thread ("HP Boost tier list", "Mythic monster
+                    # second forms") ends the PvE/PvP one: its S/A/B are not ranks.
+                    if re.search(r"tier list|second form", text, re.I):
+                        mode = group = None
                 continue
             if node.name == "summary":
                 group = TIER_GROUPS.get(node.get_text(" ", strip=True))
@@ -397,20 +401,34 @@ def _attach_tiers(monsters: list[dict], lists: dict, images: dict) -> dict:
 
     ranks: dict[str, dict] = {}
     keys_of: dict[str, list[str]] = {}  # the list's name -> its keys
+    groups_of: dict[str, str] = {}  # key -> the rarity group the list ranks it in
+    names_here = {squash(m["name"]) for m in monsters}
     for mode, groups in lists.items():
         for group, by_tier in groups.items():
             for tier, names in by_tier.items():
                 for name in names:
                     base, secret = tier_name(name.strip(" ,."))
+                    # "Sharkrex (s - holy)": the monster "Sharkrex (Holy)" if there is
+                    # one, else the secret-skill version of Sharkrex.
+                    alt = re.match(r"^(.*?)\s*\(s\s*-\s*([^)]+)\)$", base, re.I)
+                    if alt:
+                        own = f"{alt[1]} ({alt[2]})"
+                        base, secret = (own, False) if squash(own) in names_here else (alt[1], True)
                     keys = [squash(base)] + ([squash(base.split("/")[-1])] if "/" in base else [])
                     keys_of.setdefault(name, keys)
                     for key in keys:
-                        ranks.setdefault(key, {}).setdefault(f"{mode}_secret" if secret else mode, tier)
+                        groups_of.setdefault(key, group)
+                        slot = f"{mode}_secret" if secret else mode
+                        have = ranks.setdefault(key, {}).get(slot)
+                        # Listed twice (Pandora: B, and S with a paid item): the lower rank.
+                        if have is None or TIERS.index(tier) > TIERS.index(have):
+                            ranks[key][slot] = tier
     matched = set()
     for m in monsters:
         for key in (squash(m["name"]), squash(_base_name(m["name"]))):
             if key in ranks:
                 m["tier"] = ranks[key]
+                m["tier_group"] = groups_of[key]
                 matched.add(key)
                 break
 
@@ -433,6 +451,7 @@ def _attach_tiers(monsters: list[dict], lists: dict, images: dict) -> dict:
                 found = [m for m in left if squash(_base_name(m["name"])) == scored[0][1]]
         for m in found:
             m["tier"] = ranks[key]
+            m["tier_group"] = groups_of[key]
         if found:
             matched.update(keys)
             left = [m for m in left if not m.get("tier")]
@@ -870,11 +889,16 @@ def _best_tier(m: dict | None, mode: str) -> str | None:
     return min(ranks, key=TIERS.index) if ranks else None
 
 
+def _rarity(m: dict) -> str | None:
+    """The rarity the tier list ranks the monster among (the moths are Legendaries there)."""
+    return m.get("tier_group") or m.get("rarity")
+
+
 def _verdict_of(m: dict, tier: str) -> str:
     rank = TIERS.index(tier)
-    if m.get("rarity") == "Mythic":
+    if _rarity(m) == "Mythic":
         return "buy" if rank <= TIERS.index("S-") else "consider" if rank <= TIERS.index("B") else "skip"
-    if m.get("rarity") == "Legendary" and rank <= TIERS.index("S"):
+    if _rarity(m) == "Legendary" and rank <= TIERS.index("S"):
         return "consider"
     return "skip"
 
@@ -892,9 +916,9 @@ def judge(monsters: list[dict], mode: str, bundle: bool = False) -> dict:
     if not ranked:
         return {"verdict": "unranked"}
     order = {"Mythic": 0, "Legendary": 1, "Super Epic": 2, "Epic": 3}
-    m, tier = min(ranked, key=lambda x: (VERDICTS.index(_verdict_of(*x)), order.get(x[0].get("rarity"), 9), TIERS.index(x[1])))
+    m, tier = min(ranked, key=lambda x: (VERDICTS.index(_verdict_of(*x)), order.get(_rarity(x[0]), 9), TIERS.index(x[1])))
     verdict = _verdict_of(m, tier)
-    good = sum(1 for x, t in ranked if TIERS.index(t) <= TIERS.index(GOOD.get(x.get("rarity"), "S+")))
+    good = sum(1 for x, t in ranked if TIERS.index(t) <= TIERS.index(GOOD.get(_rarity(x), "S+")))
     if bundle and verdict == "consider" and good >= 3:
         verdict = "buy"
     return {"verdict": verdict, "best": m["name"], "tier": tier, "good": good}

@@ -558,8 +558,9 @@ const NEO = (() => {
 
   function verdictOf(m, tier) {
     const rank = TIERS.indexOf(tier);
-    if (m.rarity === "Mythic") return rank <= TIERS.indexOf("S-") ? "buy" : rank <= TIERS.indexOf("B") ? "consider" : "skip";
-    if (m.rarity === "Legendary" && rank <= TIERS.indexOf("S")) return "consider";
+    const rarity = m.tier_group || m.rarity; // the group the tier list ranks it in
+    if (rarity === "Mythic") return rank <= TIERS.indexOf("S-") ? "buy" : rank <= TIERS.indexOf("B") ? "consider" : "skip";
+    if (rarity === "Legendary" && rank <= TIERS.indexOf("S")) return "consider";
     return "skip";
   }
 
@@ -567,11 +568,11 @@ const NEO = (() => {
   function judgeHere(monsters, mode, bundle) {
     const ranked = monsters.filter(Boolean).map((m) => [m, bestTier(m, mode)]).filter(([, t]) => t);
     if (!ranked.length) return { verdict: "unranked" };
-    const order = (m) => RARITY_ORDER[m.rarity] ?? 9;
+    const order = (m) => RARITY_ORDER[m.tier_group || m.rarity] ?? 9;
     ranked.sort((a, b) => VERDICT_ORDER.indexOf(verdictOf(...a)) - VERDICT_ORDER.indexOf(verdictOf(...b)) || order(a[0]) - order(b[0]) || TIERS.indexOf(a[1]) - TIERS.indexOf(b[1]));
     const [m, tier] = ranked[0];
     let verdict = verdictOf(m, tier);
-    const good = ranked.filter(([x, t]) => TIERS.indexOf(t) <= TIERS.indexOf(GOOD[x.rarity] || "S+")).length;
+    const good = ranked.filter(([x, t]) => TIERS.indexOf(t) <= TIERS.indexOf(GOOD[x.tier_group || x.rarity] || "S+")).length;
     if (bundle && verdict === "consider" && good >= 3) verdict = "buy";
     return { verdict, best: m.name, tier, good };
   }

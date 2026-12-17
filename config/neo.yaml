@@ -23,15 +23,16 @@ neo:
   # Bảng xếp hạng nằm ở các bài đầu của chủ đề (của người lập chủ đề).
   tier_posts: 12
 
-  # Gói trong shop (không trang nào đăng nên nhập tay): trang "Nên mua gì" chấm
-  # từng gói theo tier list. `until` là giờ UTC gói hết bán (bỏ trống nếu không rõ);
-  # gói tự ẩn sau giờ đó. Tên monster viết như trên trang tra cứu (mythic không cần
-  # ghi số sao). Trứng đặc biệt (300 gem/50 trứng) đã tự lấy từ WarRoom, không cần nhập.
+  # Gói mua thẳng bằng gem trong shop. Không trang nào đăng danh sách (chỉ hiện
+  # trong game) nên nhập tay; trang "Nên mua gì" chấm từng gói theo tier list.
+  # price: số gem; until: giờ UTC gói hết bán (bỏ trống nếu không rõ), gói tự ẩn
+  # sau giờ đó; monsters: tên như trên trang tra cứu (mythic không cần số sao).
+  # Banner trứng (roll) tự lấy từ WarRoom, không cần nhập.
   packs: []
   # Ví dụ:
   # packs:
   #   - name: Gói Hotaru
-  #     price: 120 gem
+  #     price: 120
   #     until: 2026-12-24 03:00
   #     monsters: [Hotaru, V.D. Omega, G.D. Coffee]
-  #     note: Có kèm 300 vàng
+  #     note: Kèm 3 Youth Fruit

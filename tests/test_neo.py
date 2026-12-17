@@ -255,9 +255,9 @@ def test_offers_are_judged_by_the_tier_list():
     legend = {"name": "Doomhoof", "rarity": "Legendary", "tier": {"pve": "E", "pvp": "S"}, "line": "Hoof", "final": True}
     new = {"name": "Hotaru (7 Star)", "rarity": "Mythic", "line": "Fly", "final": True}
     monsters = [mythic, early, legend, new]
-    assert judge([mythic, legend], "pve") == {"verdict": "buy", "best": "Selene (7 Star)", "tier": "S+"}
+    assert judge([mythic, legend], "pve") == {"verdict": "buy", "best": "Selene (7 Star)", "tier": "S+", "good": 1}
     # In PvP the mythic is a C: the S legendary only makes the egg worth a look.
-    assert judge([mythic, legend], "pvp") == {"verdict": "skip", "best": "Selene (7 Star)", "tier": "C"}
+    assert judge([mythic, legend], "pvp") == {"verdict": "skip", "best": "Selene (7 Star)", "tier": "C", "good": 1}
     assert judge([legend], "pvp")["verdict"] == "consider"
     assert judge([new], "pvp") == {"verdict": "unranked"}
 

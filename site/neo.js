@@ -556,7 +556,8 @@ const NEO = (() => {
   function offerCard(o) {
     const j = o[state.mode] || { verdict: "unranked" };
     const [label, why] = VERDICTS[j.verdict] || VERDICTS.unranked;
-    const meta = [o.kind === "egg" ? "Trứng đặc biệt" : "Gói shop", o.price, o.until && timeLeft(o.until)].filter(Boolean).join(" · ");
+    const price = typeof o.price === "number" ? `${o.price.toLocaleString("vi-VN")} gem` : o.price;
+    const meta = [o.kind === "egg" ? "Banner trứng (roll)" : "Gói mua thẳng", price, o.until && timeLeft(o.until)].filter(Boolean).join(" · ");
     return el(
       "article",
       { class: "panel neo-offer", "data-verdict": j.verdict },
@@ -566,7 +567,12 @@ const NEO = (() => {
         el("div", {}, el("small", {}, meta), el("h3", {}, o.title)),
         el("span", { class: "neo-verdict", title: why }, label),
       ),
-      el("p", { class: "neo-offer-why" }, j.best ? `${why}: ${j.best} hạng ${j.tier} ${MODES[state.mode]}.` : `${why}.`),
+      el(
+        "p",
+        { class: "neo-offer-why" },
+        j.best ? `${why}: ${j.best} hạng ${j.tier} ${MODES[state.mode]}.` : `${why}.`,
+        o.kind === "pack" && j.good != null ? ` ${j.good}/${o.monsters.length} monster dùng tốt trong ${MODES[state.mode]}.` : "",
+      ),
       o.note && el("p", { class: "neo-offer-why" }, o.note),
       el(
         "ul",
@@ -604,12 +610,19 @@ const NEO = (() => {
         .filter((o) => !o.until || Date.parse(o.until) > now)
         .sort((a, b) => rank(a)[0] - rank(b)[0] || rank(a)[1] - rank(b)[1] || String(a.until || "").localeCompare(String(b.until || "")));
       const packs = offers.filter((o) => o.kind === "pack");
+      const eggs = offers.filter((o) => o.kind === "egg");
       fill(
         body,
-        offers.length ? el("div", { class: "neo-offers" }, offers.map(offerCard)) : el("p", { class: "empty" }, "Hiện chưa có trứng đặc biệt hay gói nào."),
+        el("h2", { class: "neo-offer-sec" }, "Gói mua thẳng bằng gem"),
         packs.length
-          ? null
-          : el("p", { class: "note" }, "Gói trong shop (từ 120 gem) không có trang nào đăng nên chưa có ở đây; thêm tay vào mục packs của config/neo.yaml để trang chấm điểm."),
+          ? el("div", { class: "neo-offers" }, packs.map(offerCard))
+          : el(
+              "p",
+              { class: "note" },
+              "Chưa có gói nào. Gói trong shop chỉ hiện trong game (không trang nào đăng danh sách), nên được nhập tay vào mục packs của config/neo.yaml: tên gói, giá gem, giờ hết bán và các monster trong gói.",
+            ),
+        el("h2", { class: "neo-offer-sec" }, "Banner trứng đang chạy (roll)"),
+        eggs.length ? el("div", { class: "neo-offers" }, eggs.map(offerCard)) : el("p", { class: "empty" }, "Hiện không có banner trứng nào."),
       );
     };
     const set = (change) => {
@@ -620,16 +633,16 @@ const NEO = (() => {
       view,
       viewSwitch("buy"),
       head(
-        "Neo Monsters · Trứng & gói đang bán",
+        "Neo Monsters · Gói & banner đang bán",
         "Nên mua gói nào?",
-        "Trứng đặc biệt đang chạy (mỗi trứng có 1 Mythic và vài monster kèm theo) và các gói shop, xếp theo tier list cộng đồng cho chế độ bạn chơi. Bấm vào monster để xem chi tiết.",
+        "Các gói mua thẳng bằng gem trong shop và các banner trứng đang chạy (mỗi banner có 1 Mythic và vài monster kèm theo), xếp theo tier list cộng đồng cho chế độ bạn chơi. Bấm vào monster để xem chi tiết.",
       ),
       el("div", { class: "tft-tools" }, controls),
       body,
       el(
         "p",
         { class: "fineprint" },
-        "Cách chấm: theo monster tốt nhất trong gói. Nên mua = Mythic hạng S- trở lên; Cân nhắc = Mythic hạng A–B hoặc Legendary hạng S trở lên; còn lại là Bỏ qua. Tier list xếp mỗi độ hiếm riêng (A mythic ≈ S+ legendary). Trang không biết tỉ lệ ra Mythic của trứng nên không tính đến; hãy xem thêm đội bạn đang thiếu gì. Danh sách trứng từ ",
+        "Cách chấm: theo monster tốt nhất trong gói. Nên mua = Mythic hạng S- trở lên; Cân nhắc = Mythic hạng A–B hoặc Legendary hạng S trở lên; còn lại là Bỏ qua. Với gói mua thẳng, trang đếm thêm số monster “dùng tốt” (Mythic từ B, Legendary từ S-, Super Epic từ S, Epic S+ trở lên) vì mua là nhận đủ cả gói. Tier list xếp mỗi độ hiếm riêng (A mythic ≈ S+ legendary). Banner trứng là roll: trang không biết tỉ lệ ra Mythic nên không tính đến. Hãy xem thêm đội bạn đang thiếu gì. Danh sách banner từ ",
         el("a", { href: "https://neo-monsters-warroom.pages.dev/database/", target: "_blank", rel: "noopener" }, "Neo Monsters WarRoom"),
         ".",
       ),

@@ -68,11 +68,12 @@ cũ vẫn còn khi Riot không liệt kê nữa.
   (Lửa, Nước, Đất, Bão, Bóng tối, Thánh), loài (Rồng, Thú…), vai trò (Combo, Phá rối…) và độ hiếm, xếp theo máu/tấn công/phòng thủ/tốc độ hoặc tier.
   Bấm vào một monster để xem chỉ số cấp 1 và cấp tối đa, kỹ năng (thời gian, mô tả, mạnh với/bị khắc
   chế bởi), kỹ năng bị động và bí mật, chuỗi tiến hoá và cách lấy.
-- **Nên mua gì** ([`…/#/neo/nen-mua`](https://phanquochuyiuh.github.io/GiftCode-Finder/#/neo/nen-mua)): các
-  trứng đặc biệt đang chạy (lấy từ WarRoom, kèm giờ kết thúc) và gói shop, chấm theo tier list cho PvE hoặc PvP:
-  **Nên mua** (Mythic hạng S- trở lên), **Cân nhắc** (Mythic A–B hoặc Legendary S trở lên), **Bỏ qua**. Gói shop
-  không trang nào đăng nên nhập tay ở mục `packs` của [`config/neo.yaml`](config/neo.yaml); trang không biết tỉ lệ
-  ra Mythic của trứng nên không tính đến.
+- **Nên mua gì** ([`…/#/neo/nen-mua`](https://phanquochuyiuh.github.io/GiftCode-Finder/#/neo/nen-mua)): chấm
+  theo tier list cho PvE hoặc PvP: **Nên mua** (Mythic hạng S- trở lên), **Cân nhắc** (Mythic A–B hoặc Legendary
+  S trở lên), **Bỏ qua**.
+  - **Gói mua thẳng bằng gem:** chỉ hiện trong game (không trang nào đăng) nên nhập tay ở mục `packs` của
+    [`config/neo.yaml`](config/neo.yaml); trang đếm thêm số monster dùng tốt trong gói.
+  - **Banner trứng (roll):** tự lấy từ WarRoom, kèm giờ kết thúc; trang không biết tỉ lệ ra Mythic nên không tính đến.
 - **Tier list** ([`…/#/neo/tier-list`](https://phanquochuyiuh.github.io/GiftCode-Finder/#/neo/tier-list)):
   PvE và PvP cho Mythic, Legendary, Super Epic, Epic, theo tier list cộng đồng trên diễn đàn ZigZaGame.
 

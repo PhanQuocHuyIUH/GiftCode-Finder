@@ -899,3 +899,4 @@ dialog.sheet::backdrop { background: var(--veil); -webkit-backdrop-filter: blur(
 .neo-offer-mon .av { width: 36px; height: 36px; }
 .neo-offer-mon span { display: flex; flex-direction: column; min-width: 0; }
 .neo-offer-mon small { color: var(--faint); font-size: .74rem; }
+.neo-offer-sec { margin: 6px 0 0; font-size: 1.05rem; }

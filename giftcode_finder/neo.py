@@ -850,7 +850,13 @@ def judge(monsters: list[dict], mode: str) -> dict:
         verdict = "consider"
     else:
         verdict = "skip"
-    return {"verdict": verdict, "best": m["name"], "tier": tier}
+    # A pack bought outright gives every monster in it: how many are worth playing.
+    good = sum(1 for x, t in ranked if TIERS.index(t) <= TIERS.index(GOOD.get(x.get("rarity"), "S+")))
+    return {"verdict": verdict, "best": m["name"], "tier": tier, "good": good}
+
+
+# The lowest rank still worth a team slot, by rarity (the list ranks each rarity on its own).
+GOOD = {"Mythic": "B", "Legendary": "S-", "Super Epic": "S", "Epic": "S+"}
 
 
 def _rank(offer: dict, mode: str = "pvp") -> tuple:

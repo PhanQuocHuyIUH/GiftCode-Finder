@@ -80,10 +80,16 @@ cũ vẫn còn khi Riot không liệt kê nữa.
     [`config/neo.yaml`](config/neo.yaml) (đã có 4 Team Bundle và 4 Assorted Egg đang bán). Gói đáng cân nhắc mà có
     từ 3 monster dùng tốt thì thành Nên mua, vì mua là nhận đủ cả gói.
   - **Special Egg (roll):** tự lấy từ WarRoom, kèm giờ kết thúc; trang không biết tỉ lệ ra Mythic nên không tính đến.
+- **Đội người chơi dùng:** đội thật người chơi đăng trên diễn đàn ZigZaGame (chủ đề "Team building help" và PvP
+  stories), nhận diện từ ảnh chụp màn hình đội bằng cách so từng ô với icon game của WarRoom, có kiểm tra bằng mắt;
+  hiện ở trang chi tiết monster và đầu trang Dựng đội, kèm người đăng, ngày và link bài gốc. Lưu ở
+  [`data/neo_teams.json`](data/neo_teams.json), cập nhật bằng tay với `python -m giftcode_finder.neo_teams`
+  (skill `neo-teams` của Claude Code: `/neo-teams`).
 - **Dựng đội** ([`…/#/neo/doi-hinh`](https://phanquochuyiuh.github.io/GiftCode-Finder/#/neo/doi-hinh)): gợi ý đội
   16 monster cho PvP (tổng cost ≤ 206, giới hạn Limited/Semi-Limited của mùa) hoặc PvE. Mỗi con có giá trị theo hạng
   tier list (quy đổi giữa các độ hiếm theo bảng của WarRoom) và có **đồng đội** đọc từ mô tả kỹ năng trong dữ liệu
-  game: con nào thiếu đồng đội bắt buộc ("Usable only if … Vanillawhelp …") chỉ tính 30% sức mạnh. Đội hiện thành
+  game: con nào thiếu đồng đội bắt buộc ("Usable only if … Vanillawhelp …") chỉ tính 30% sức mạnh, trừ khi trong đội
+  có con tự tạo ra được đồng đội đó ("adds 1 Vanillawhelp…"). Gợi ý tự động chỉ để tham khảo, đứng sau đội người chơi. Đội hiện thành
   lưới 16 ô như trong game; bấm một ô để xem lý do, đổi bằng con khác hợp luật, khoá con muốn giữ (rồi điền lại phần
   còn lại) hoặc loại con không muốn dùng. Có đội đề xuất (nút xem thêm, lọc theo hệ hoặc phe), ô dựng đội quanh 1–3
   con chủ lực, chế độ "chỉ con tôi có" (đánh dấu ở trang chi tiết, gõ từng con hoặc dán cả danh sách; chép danh sách

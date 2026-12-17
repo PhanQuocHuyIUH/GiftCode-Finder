@@ -169,7 +169,7 @@ const NEO = (() => {
   }
 
   // replaceChildren() would print a skipped (null) part as the word "null".
-  const fill = (node, ...parts) => node.replaceChildren(...parts.flat().filter((p) => p !== null && p !== undefined && p !== false && p !== ""));
+  const fill = (node, ...parts) => node.replaceChildren(...parts.flat(Infinity).filter((p) => p !== null && p !== undefined && p !== false && p !== ""));
 
   const fmt = (n) => (typeof n === "number" ? n.toLocaleString("vi-VN") : "—");
   const maxStat = (m, key) => ((m.stats || {})[key] || [])[1] ?? ((m.stats || {})[key] || [])[0] ?? -1;
@@ -374,6 +374,8 @@ const NEO = (() => {
     }
     const team = partnersSection(m);
     if (team) parts.push(team);
+    const used = teamsSection(m);
+    if (used) parts.push(used);
     const own = (data.archetypes || {})[m.arch];
     if (own && own.length) {
       const group = (kind, title) => {
@@ -1045,8 +1047,10 @@ const NEO = (() => {
         }
       }
     }
-    return [...((data.synergy || {})[m.arch] || []), ...(comboNeeds.get(m.line) || [])];
+    return [...((data.synergy || {})[m.arch] || []).filter((n) => n[0] !== "makes"), ...(comboNeeds.get(m.line) || [])];
   }
+  // The monsters its skills bring in themselves ("leaving 1 Vanillawhelp in its place").
+  const makesOf = (m) => ((data.synergy || {})[m.arch] || []).filter((n) => n[0] === "makes").map((n) => n[1]);
 
   function needText(need, m) {
     const [kind, target] = need;
@@ -1060,7 +1064,7 @@ const NEO = (() => {
   // What a team holds, counted: lines, factions, types, elements. Kept up to
   // date while the builder tries monsters, so a try costs no pass over the team.
   function teamStats(team) {
-    const stats = { line: new Map(), faction: new Map(), type: new Map(), element: new Map() };
+    const stats = { line: new Map(), faction: new Map(), type: new Map(), element: new Map(), makes: new Map() };
     for (const m of team) countIn(stats, m, 1);
     return stats;
   }
@@ -1070,6 +1074,7 @@ const NEO = (() => {
     bump(stats.element, m.element);
     for (const f of m.faction || []) bump(stats.faction, f);
     for (const t of m.type || []) bump(stats.type, t);
+    for (const line of makesOf(m)) bump(stats.makes, line);
   }
   const has = (m, kind, key) => (kind === "line" ? m.line === key : kind === "element" ? m.element === key : (m[kind] || []).includes(key));
 
@@ -1079,7 +1084,9 @@ const NEO = (() => {
     const [kind, target] = need;
     const key = kind === "element" && target === "same" ? m.element : target;
     const count = (stats[kind] ? stats[kind].get(key) || 0 : 2) - (stats[kind] && has(m, kind, key) ? 1 : 0); // the others
-    if (kind === "line" || kind === "type" || (kind === "element" && target !== "same")) return count > 0 ? 1 : 0;
+    // A partner some member (itself included) brings in by a skill is there too.
+    if (kind === "line") return count > 0 || (stats.makes.get(target) || 0) > 0 ? 1 : 0;
+    if (kind === "type" || (kind === "element" && target !== "same")) return count > 0 ? 1 : 0;
     return count >= 2 ? 1 : count === 1 ? 0.6 : 0;
   }
   const needMet = (need, m, stats) => needLevel(need, m, stats) >= 1;
@@ -1202,12 +1209,64 @@ const NEO = (() => {
     return Object.entries(count).every(([list, n]) => n <= ((data.season || {})[list] ?? 99));
   }
 
+  // --- Squads players use (kept by hand from the ZigZaGame forum) ---
+
+  const MODE_LABEL = { pvp: "PvP", pve: "PvE" };
+  // The squads, their names as monsters; a squad "has" a monster when it holds any form of its line.
+  function playerTeams() {
+    return (data.teams || [])
+      .map((t) => ({ ...t, members: t.monsters.map((n) => byName.get(n.toLowerCase())).filter(Boolean) }))
+      .filter((t) => t.members.length >= 8);
+  }
+  const teamHas = (t, m) => t.members.some((x) => lineKeyOf(x) === lineKeyOf(m));
+  const dayFmt = (iso) => (iso ? dateFmt.format(new Date(iso)) : "");
+
+  function sourceLine(t) {
+    return el(
+      "p",
+      { class: "neo-team-src" },
+      t.mode ? el("span", { class: "neo-tier" }, MODE_LABEL[t.mode] || t.mode) : null,
+      ` ${t.author || "?"} · ${dayFmt(t.date)} · `,
+      el("a", { href: t.url, target: "_blank", rel: "noopener" }, "bài gốc ↗"),
+      t.note ? el("span", { class: "neo-team-note", title: t.note }, ` “${t.note.length > 120 ? `${t.note.slice(0, 120)}…` : t.note}”`) : null,
+    );
+  }
+
+  // On the monster page: the squads with it, as small grids.
+  function teamsSection(m) {
+    const teams = playerTeams().filter((t) => teamHas(t, m));
+    if (!teams.length) return null;
+    const box = el("section", { class: "sheet-sec" });
+    let shown = 3;
+    const paint = () =>
+      fill(
+        box,
+        el("h3", {}, `Đội người chơi dùng (${teams.length})`),
+        el("p", { class: "neo-offer-why" }, "Đội có con này mà người chơi đăng trên diễn đàn ZigZaGame (đã nhận diện từ ảnh chụp màn hình đội)."),
+        teams.slice(0, shown).map((t) =>
+          el(
+            "div",
+            { class: "neo-team-mini" },
+            sourceLine(t),
+            el(
+              "div",
+              { class: "neo-mini-slots" },
+              t.members.map((x) => el("a", { class: `neo-mini-slot${lineKeyOf(x) === lineKeyOf(m) ? " is-on" : ""}`, href: monsterHash(x), title: x.name, onclick: () => (cameFromList = true) }, avatar(x.name, x.img))),
+            ),
+          ),
+        ),
+        teams.length > shown ? el("button", { type: "button", class: "btn", onclick: () => ((shown += 5), paint()) }, `Xem thêm ${teams.length - shown} đội`) : null,
+      );
+    paint();
+    return box;
+  }
+
   // A squad as a grid of 16 slots, as the game shows it. A tap on a slot opens
   // its details: why it is there, what it lacks, and the monsters that could
   // take its place within the rules. Locked slots stay when the rest is refilled.
   // more: monsters you do not have yet that would complete this squad best.
   function teamCard(initial, opts) {
-    const { title, mode, cores = [], more = [] } = opts;
+    const { title, mode, cores = [], more = [], source = null } = opts;
     let team = [...initial];
     const locked = new Set(cores.map(lineKeyOf));
     let selected = null;
@@ -1337,9 +1396,21 @@ const NEO = (() => {
         el(
           "header",
           { class: "neo-offer-head" },
-          el("div", {}, el("small", {}, `${team.length}/${SQUAD_SIZE} monster · cost ${cost}${mode === "pvp" ? ` / ${COST_CAP}` : ""} · ${Math.round(teamScore(team, stats, mode))} điểm`), el("h3", {}, title)),
+          el(
+            "div",
+            {},
+            el(
+              "small",
+              {},
+              source
+                ? `${team.length} monster · cost gốc ${cost} (trong game thấp hơn khi tắt Secret Skill)`
+                : `${team.length}/${SQUAD_SIZE} monster · cost ${cost}${mode === "pvp" ? ` / ${COST_CAP}` : ""} · ${Math.round(teamScore(team, stats, mode))} điểm`,
+            ),
+            el("h3", {}, title),
+          ),
         ),
-        missing.length ? el("p", { class: "neo-squad-warn" }, `Chưa đủ đồng đội bắt buộc: ${missing.slice(0, 4).join("; ")}.`) : el("p", { class: "neo-offer-why" }, "Mọi đồng đội bắt buộc đều có trong đội. Bấm vào một ô để xem lý do, đổi con khác hoặc khoá."),
+        source ? sourceLine(source) : null,
+        source ? null : missing.length ? el("p", { class: "neo-squad-warn" }, `Chưa đủ đồng đội bắt buộc: ${missing.slice(0, 4).join("; ")}.`) : el("p", { class: "neo-offer-why" }, "Mọi đồng đội bắt buộc đều có trong đội. Bấm vào một ô để xem lý do, đổi con khác hoặc khoá."),
         el("div", { class: "neo-slots" }, team.map(slot), empty),
         detail,
         more.length
@@ -1353,7 +1424,7 @@ const NEO = (() => {
         el(
           "div",
           { class: "neo-squad-actions" },
-          el("button", { type: "button", class: "btn", onclick: refill }, locked.size ? "Điền lại phần chưa khoá" : "Dựng lại"),
+          source && !locked.size ? null : el("button", { type: "button", class: "btn", onclick: refill }, locked.size ? "Điền lại phần chưa khoá" : "Dựng lại"),
           el("a", { class: "btn", href: warroomLink(title, team), target: "_blank", rel: "noopener" }, "Mở trong WarRoom ↗"),
           el("button", { type: "button", class: "btn", onclick: () => navigator.clipboard.writeText(text).then(() => toast("Đã chép danh sách đội.")).catch(() => toast("Không chép được.")) }, "Chép danh sách"),
         ),
@@ -1392,6 +1463,9 @@ const NEO = (() => {
     const body = el("div", { class: "neo-body" });
     let coreCard = null;
     let coreKey = "";
+    let realCards = null;
+    let realKey = "";
+    let realShown = 3;
     const paint = () => {
       const owned = readOwned();
       const excluded = readSet(EXCLUDED);
@@ -1495,6 +1569,22 @@ const NEO = (() => {
         return buildSquad(team, squad.mode, all.filter((m) => !team.includes(m))).slice(team.length, team.length + 6);
       };
       const parts = [];
+      // Squads players use first: those with the chosen monsters, in the chosen mode.
+      const real = playerTeams().filter((t) => (!t.mode || t.mode === squad.mode) && squad.cores.every((c) => teamHas(t, c)));
+      if (!realCards || realKey !== `${squad.mode}|${squad.cores.map(lineKeyOf).join("+")}`) {
+        realKey = `${squad.mode}|${squad.cores.map(lineKeyOf).join("+")}`;
+        realCards = real.map((t) =>
+          teamCard(t.members, { title: `Đội của ${t.author || "người chơi"}`, mode: squad.mode, cores: squad.cores.filter((c) => t.members.includes(c)), source: t }),
+        );
+        realShown = 3;
+      }
+      parts.push(
+        el("h2", { class: "neo-offer-sec" }, `Đội người chơi dùng${squad.cores.length ? ` có ${squad.cores.map((m) => m.name).join(" + ")}` : ""} (${real.length})`),
+        real.length
+          ? [el("p", { class: "neo-offer-why" }, "Đội thật người chơi đăng trên diễn đàn ZigZaGame, nhận diện từ ảnh chụp màn hình đội. Bấm vào ô để xem từng con hoặc đổi thử."), el("div", { class: "neo-squads" }, realCards.slice(0, realShown))]
+          : el("p", { class: "empty" }, squad.cores.length ? "Chưa có đội người chơi nào có các con này; xem gợi ý tự động bên dưới." : "Chưa có đội người chơi nào cho chế độ này."),
+        realCards.length > realShown ? el("button", { type: "button", class: "btn neo-more", onclick: () => ((realShown += 3), paint()) }, `Xem thêm ${realCards.length - realShown} đội người chơi`) : null,
+      );
       const key = [squad.mode, squad.pool, squad.cores.map(lineKeyOf).join("+"), owned.size, excluded.size].join("|");
       if (squad.cores.length) {
         if (!coreCard || coreKey !== key) {
@@ -1502,7 +1592,7 @@ const NEO = (() => {
           coreCard = teamCard(team, { title: `Đội ${squad.cores.map((m) => m.name).join(" + ")}`, mode: squad.mode, cores: squad.cores, more: moreFor(team), onExclude: () => ((suggestions = null), paint()) });
           coreKey = key;
         }
-        parts.push(el("h2", { class: "neo-offer-sec" }, "Đội dựng từ con chủ lực"), coreCard);
+        parts.push(el("h2", { class: "neo-offer-sec" }, "Gợi ý tự động quanh con chủ lực (tham khảo)"), coreCard);
       }
       // Suggested squads: around the strongest monsters (of different elements
       // when no filter is set), each squad unlike the ones before.
@@ -1523,7 +1613,8 @@ const NEO = (() => {
       }
       const filterNote = [squad.element !== "all" ? `hệ ${squad.element}` : "", squad.faction !== "all" ? `phe ${squad.faction}` : ""].filter(Boolean).join(", ");
       parts.push(
-        el("h2", { class: "neo-offer-sec" }, `${squad.pool === "mine" ? "Đội đề xuất từ monster của bạn" : "Đội đề xuất"}${filterNote ? ` · ${filterNote}` : ""}`),
+        el("h2", { class: "neo-offer-sec" }, `${squad.pool === "mine" ? "Gợi ý tự động từ monster của bạn" : "Gợi ý tự động"} (tham khảo)${filterNote ? ` · ${filterNote}` : ""}`),
+        el("p", { class: "neo-offer-why" }, "Trang tự dựng theo tier list và mô tả kỹ năng, chưa có kinh nghiệm thực chiến: dùng để tham khảo."),
         suggestions.cards.length ? el("div", { class: "neo-squads" }, suggestions.cards) : el("p", { class: "empty" }, "Không có con nào hợp bộ lọc để dựng đội."),
         suggestions.next < leads.length ? el("button", { type: "button", class: "btn neo-more", onclick: () => set({ count: squad.count + 3 }) }, "Xem thêm 3 đội") : null,
       );
@@ -1560,7 +1651,8 @@ const NEO = (() => {
   function partnersSection(m) {
     if (!data.synergy) return null;
     const needs = distinct(needsOf(m));
-    const required = needs.filter((n) => n[2] === "required");
+    const own = new Set(makesOf(m)); // partners it brings in itself
+    const required = needs.filter((n) => n[2] === "required" && !(n[0] === "line" && own.has(n[1])));
     const boosts = needs.filter((n) => n[2] !== "required" && !required.some((r) => r[0] === n[0] && r[1] === n[1]));
     const skillsOf = (n) => [...new Set(needsOf(m).filter((x) => x[0] === n[0] && x[1] === n[1]).map((x) => x[3]))].join(", ");
     const item = (n) => {
@@ -1579,12 +1671,20 @@ const NEO = (() => {
           .sort((a, b) => rankValue(b, "pvp") - rankValue(a, "pvp"))
           .slice(0, 8)
       : [];
-    if (!required.length && !boosts.length && !helps.length) return null;
+    const made = [...own].map((line) => groups.find((g) => g.key === `l:${line}`)).filter(Boolean);
+    const madeBy = (line) => [...new Set(((data.synergy || {})[m.arch] || []).filter((n) => n[0] === "makes" && n[1] === line).map((n) => n[3]))].join(", ");
+    if (!required.length && !boosts.length && !helps.length && !made.length) return null;
     return el(
       "section",
       { class: "sheet-sec" },
       el("h3", {}, "Đồng đội"),
       required.length ? [el("p", { class: "neo-squad-warn" }, "Bắt buộc có trong đội (thiếu là kỹ năng không dùng được):"), el("ul", { class: "neo-from" }, required.map(item))] : null,
+      made.length
+        ? [
+            el("p", { class: "neo-offer-why" }, "Tự tạo ra trong trận (không cần mang theo):"),
+            el("ul", { class: "neo-from" }, made.map((g) => el("li", {}, el("a", { href: monsterHash(g.rep), onclick: () => (cameFromList = true) }, g.rep.name), el("small", {}, ` — ${madeBy(g.key.slice(2))}`)))),
+          ]
+        : null,
       boosts.length ? [el("p", { class: "neo-offer-why" }, "Mạnh hơn khi có:"), el("ul", { class: "neo-from" }, boosts.slice(0, 8).map(item))] : null,
       helps.length
         ? [el("p", { class: "neo-offer-why" }, "Là đồng đội mà các con này cần:"), el("div", { class: "neo-evo" }, helps.map((x) => el("a", { class: "mini", href: monsterHash(x), onclick: () => (cameFromList = true) }, avatar(x.name, x.img), el("span", {}, x.name))))]

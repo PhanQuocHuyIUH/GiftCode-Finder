@@ -997,3 +997,12 @@ small.neo-squad-warn { font-size: .72rem; }
   .neo-slot small { flex-direction: column; gap: 2px; font-size: .58rem; }
   .neo-slot.is-empty { min-height: 88px; }
 }
+/* Squads players use */
+.neo-team-src { margin: 0; color: var(--muted); font-size: .8rem; }
+.neo-team-src .neo-tier { margin-right: 2px; }
+.neo-team-note { color: var(--faint); font-style: italic; }
+.neo-team-mini { display: flex; flex-direction: column; gap: 6px; padding: 10px 0; border-top: 1px solid var(--line); }
+.neo-mini-slots { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; max-width: 520px; }
+.neo-mini-slot { display: block; border-radius: 8px; }
+.neo-mini-slot .av { width: 100%; height: auto; aspect-ratio: 1; }
+.neo-mini-slot.is-on .av { outline: 2px solid var(--accent); outline-offset: 1px; }

@@ -1,2 +1,4 @@
 -r requirements.txt
 pytest>=8
+# Reads team screenshots (giftcode_finder/neo_teams.py, run by hand).
+numpy>=1.26

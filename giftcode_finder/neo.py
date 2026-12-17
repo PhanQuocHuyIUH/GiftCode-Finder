@@ -621,20 +621,22 @@ _REQUIRED = re.compile(r"usable only|only usable|can only be used|cannot be used
 # A sentence about the team at all.
 _TEAMISH = re.compile(r"field|in your team|\bally\b|allies|allied|teammate|your team|reinforcement|team has|team contains", re.I)
 # The skill makes the monster itself ("Summons 2 Rockoids", "leaving 1 Rockoid"): no partner needed.
-_MAKES = r"(?:summons?|summoning|leaving|leaves|transforms? into|turns? into|becomes?|replaced by|revives? as)\s+(?:\d+\s+|an?\s+|one\s+|two\s+|three\s+)?"
+_MAKES = r"(?:summons?|summoning|adds?|creates?|spawns?|leaving|leaves|transforms? into|turns? into|becomes?|replaced by|revives? as)\s+(?:\d+\s+|an?\s+|one\s+|two\s+|three\s+)?"
 
 
 def skill_needs(records: list[dict], texts: dict, factions: dict) -> dict[str, list]:
     """{archetype: [[kind, target, need, skill], ...]} read from the game's skill texts.
     kind: "line" (a monster, by its line), "faction", "element" ("same" for the
     user's own element, LINK skills), "type". need: "required" (the skill cannot
-    be used without it) or "boost" (it gets stronger)."""
+    be used without it) or "boost" (it gets stronger). And ["makes", line, "", skill]
+    for a monster a skill brings in itself ("leaving 1 Vanillawhelp in its place"):
+    a squad with it needs no such partner."""
     lines: dict[str, str] = {}
     for r in records:
         if not _variant(r) and r.get("name") and r.get("lineKey"):
             lines.setdefault(r["name"], r["lineKey"])
     names = sorted((n for n in lines if len(n) >= 4), key=len, reverse=True)
-    name_re = re.compile(r"(?<![A-Za-z.])(" + "|".join(re.escape(n) for n in names) + r")(?![a-z])") if names else None
+    name_re = re.compile(r"(?<![A-Za-z.])(" + "|".join(re.escape(n) for n in names) + r")(?:s\b|(?![a-z]))") if names else None  # "Rockoids" too
     # A faction by its label, its spaced form ("Gummy Dragon") or the game's initials ("G.D.").
     faction_re = {}
     for key, label in (factions or {}).items():
@@ -661,6 +663,10 @@ def skill_needs(records: list[dict], texts: dict, factions: dict) -> dict[str, l
             if skill["name"].upper().startswith("LINK"):
                 found.append(["element", "same", "required", skill["name"]])
             for sentence in re.split(r"(?<=\.)\s+", text):
+                if name_re:  # what the skill brings in, whatever the sentence is about
+                    for name in set(name_re.findall(sentence)):
+                        if re.search(_MAKES + re.escape(name), sentence, re.I):
+                            found.append(["makes", lines[name], "", skill["name"]])
                 if not _TEAMISH.search(sentence):
                     continue
                 need = "required" if _REQUIRED.search(sentence) else "boost"
@@ -1219,6 +1225,10 @@ def update(config: NeoConfig, path: str | Path, fetch, log=print) -> NeoResult:
         result.errors.append("không đọc được monster nào từ wiki")
         result.data = old
         return result
+    # Squads players use, kept by hand from the forum (giftcode_finder/neo_teams.py).
+    from .neo_teams import for_site
+
+    data["teams"] = for_site(data["monsters"], Path(path).parent / "neo_teams.json")
     same = old is not None and {k: v for k, v in old.items() if k != "updated_at"} == data
     data["updated_at"] = old.get("updated_at") if same else result.checked_at
     if not same:

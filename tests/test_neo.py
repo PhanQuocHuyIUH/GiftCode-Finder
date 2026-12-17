@@ -372,6 +372,7 @@ def test_skill_needs_reads_partners_from_the_game_texts():
         "Gummy.1": [
             {"kind": "active", "name": "G.D. Potent Sleep", "text": "Sleeps 1 enemy. Usable only if 1+ allied Vanillawhelp is on the field."},
             {"kind": "active", "name": "Gummy Siege", "text": "Sacrifices the user. Usable only if the total number of Gummy Dragon and Vanillawhelp on your field is 3 or more."},
+            {"kind": "passive", "name": "Summon Prototype 3.0", "text": "When this monster enters, it adds 1 Vanillawhelp next in line of your reinforcements."},
         ],
         "Rocky.0": [{"kind": "active", "name": "Stone Reinforcements", "text": "Summons 2 Rockoids to the end of the team. Usable only if at least 1 Earth monster is on the field."}],
         "Toad.1": [{"kind": "active", "name": "LINK 250 Megabomb", "text": "Deals 250 damage to all enemies."}],
@@ -379,8 +380,9 @@ def test_skill_needs_reads_partners_from_the_game_texts():
     needs = skill_needs(records, texts, {"Gummydragon": "Gummydragon"})
     assert ["line", "Vanilla", "required", "G.D. Potent Sleep"] in needs["Gummy.1"]
     assert ["faction", "Gummydragon", "required", "Gummy Siege"] in needs["Gummy.1"]
+    assert ["makes", "Vanilla", "", "Summon Prototype 3.0"] in needs["Gummy.1"]  # it brings its own
     # Its own summons are no partner; the Earth monster it asks for is.
-    assert needs["Rocky.0"] == [["element", "Earth", "required", "Stone Reinforcements"]]
+    assert needs["Rocky.0"] == [["element", "Earth", "required", "Stone Reinforcements"], ["makes", "Rockoid", "", "Stone Reinforcements"]]
     assert needs["Toad.1"] == [["element", "same", "required", "LINK 250 Megabomb"]]
 
 

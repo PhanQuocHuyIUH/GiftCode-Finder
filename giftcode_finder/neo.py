@@ -64,6 +64,8 @@ class NeoConfig:
     # Neo Monsters WarRoom, a community site built from the game's own data:
     # icon, element, cost and stats of every monster, the wiki's gaps included.
     warroom: str | None = "https://neo-monsters-warroom.pages.dev"
+    # Shop packs typed in by hand (no site lists them): [{name, price, until, monsters, note}].
+    packs: list = field(default_factory=list)
 
 
 @dataclass
@@ -88,6 +90,8 @@ def load_neo_config(path: str | Path) -> NeoConfig | None:
             setattr(config, key, raw[key] or None)
     if isinstance(raw.get("tier_posts"), int):
         config.tier_posts = raw["tier_posts"]
+    if isinstance(raw.get("packs"), list):
+        config.packs = [p for p in raw["packs"] if isinstance(p, dict) and p.get("name") and p.get("monsters")]
     return config
 
 
@@ -601,6 +605,10 @@ def _attach_warroom(monsters: list[dict], base: str, fetch, log=print, archetype
         if limits.get(r.get("lineKey")):
             m["pvp_limit"] = limits[r["lineKey"]]
         m["_rarity"] = rarity_of(r.get("stars"))
+        if r.get("lineKey") and not _variant(r):
+            m["line"] = r["lineKey"]
+            if isinstance(r.get("stars"), (int, float)) and r["stars"] >= line_top.get(r["lineKey"], 0) - 1e-6:
+                m["final"] = True
         rating = ratings.get(r.get("lineKey")) or {}
         if isinstance(rating, dict) and (rating.get("roles") or rating.get("hpBoost")):
             # The list rates a line by its final form; build() keeps these for that form and the ranked ones.
@@ -791,6 +799,14 @@ def build(config: NeoConfig, fetch, log=print) -> dict:
     log(f"  kỹ năng: {len(skills)}/{len(wanted)} có mô tả")
 
     monsters.sort(key=lambda m: (m.get("no") or 0, m["name"]), reverse=True)
+    offers = []
+    if config.warroom:
+        try:
+            offers += fetch_eggs(config.warroom, fetch, monsters)
+        except Exception as exc:  # the lookup is still worth publishing
+            log(f"  trứng đặc biệt: lỗi {exc}")
+    offers += manual_packs(config.packs, monsters)
+    log(f"  gói đang bán: {len(offers)} ({sum(o['kind'] == 'egg' for o in offers)} trứng đặc biệt)")
     return {
         "version": NEO_VERSION,
         "wiki": config.wiki,
@@ -799,7 +815,102 @@ def build(config: NeoConfig, fetch, log=print) -> dict:
         "monsters": monsters,
         "skills": skills,
         "tiers": tiers,
+        "offers": offers,  # Special Eggs and shop packs, each with a verdict from the tier list
     }
+
+
+# --- What to buy -----------------------------------------------------------------------
+
+VERDICTS = ("buy", "consider", "skip", "unranked")
+
+
+def _best_tier(m: dict | None, mode: str) -> str | None:
+    """The monster's rank in one mode ("pve" or "pvp"), its secret-skill version's if better."""
+    tier = (m or {}).get("tier") or {}
+    ranks = [t for t in (tier.get(mode), tier.get(f"{mode}_secret")) if t in TIERS]
+    return min(ranks, key=TIERS.index) if ranks else None
+
+
+def judge(monsters: list[dict], mode: str) -> dict:
+    """What an offer is worth in one mode, by its best monster. Tiers rank a
+    monster against its own rarity: a Mythic's A is about a Legendary's S+.
+    - buy: a Mythic ranked S- or better
+    - consider: a Mythic ranked A or B, or a Legendary ranked S or better
+    - skip: ranked, but lower
+    - unranked: nothing in it is on the list yet (often a brand-new Mythic)."""
+    ranked = [(m, _best_tier(m, mode)) for m in monsters if m and _best_tier(m, mode)]
+    if not ranked:
+        return {"verdict": "unranked"}
+    order = {"Mythic": 0, "Legendary": 1, "Super Epic": 2, "Epic": 3}
+    m, tier = min(ranked, key=lambda x: (order.get(x[0].get("rarity"), 9), TIERS.index(x[1])))
+    rank = TIERS.index(tier)
+    if m.get("rarity") == "Mythic":
+        verdict = "buy" if rank <= TIERS.index("S-") else "consider" if rank <= TIERS.index("B") else "skip"
+    elif m.get("rarity") == "Legendary" and rank <= TIERS.index("S"):
+        verdict = "consider"
+    else:
+        verdict = "skip"
+    return {"verdict": verdict, "best": m["name"], "tier": tier}
+
+
+def _rank(offer: dict, mode: str = "pvp") -> tuple:
+    j = offer[mode]
+    return (VERDICTS.index(j["verdict"]), TIERS.index(j["tier"]) if j.get("tier") else 99, offer.get("until") or "")
+
+
+def _offer(kind: str, title: str, names: list[str], monsters: list[dict], **extra) -> dict:
+    by_key = {}
+    for m in monsters:
+        if not m.get("skin"):
+            by_key.setdefault(squash(m["name"]), m)
+            by_key.setdefault(squash(_base_name(m["name"])), m)
+    found = []
+    for name in names:
+        m = by_key.get(squash(name)) or by_key.get(squash(_base_name(name)))
+        # A mythic is named without its star form: its 7-star (final) form.
+        if m is None or not m.get("final"):
+            finals = [x for x in monsters if x.get("final") and squash(_base_name(x["name"])) == squash(_base_name(name))]
+            m = finals[0] if finals else m
+        found.append(m)
+    return {
+        "kind": kind,
+        "title": title,
+        "monsters": [m["name"] if m else name for m, name in zip(found, names)],
+        **{k: v for k, v in extra.items() if v not in (None, "", [])},
+        "pve": judge(found, "pve"),
+        "pvp": judge(found, "pvp"),
+    }
+
+
+def fetch_eggs(base: str, fetch, monsters: list[dict]) -> list[dict]:
+    """The Special Eggs running now (WarRoom's data/featured.json): one Mythic
+    and the others of the egg, by line; each line's final form."""
+    eggs = json.loads(fetch(f"{base.rstrip('/')}/data/featured.json")).get("eggs") or []
+    final = {m["line"]: m for m in monsters if m.get("final") and m.get("line")}
+    now = _now()
+    out = []
+    for egg in eggs:
+        if not isinstance(egg, dict) or not egg.get("mythic") or str(egg.get("end") or "") <= now:
+            continue
+        lines = [egg["mythic"], *[x for x in egg.get("others") or [] if isinstance(x, str)]]
+        names = [final[x]["name"] for x in lines if x in final]
+        if not names or egg["mythic"] not in final:
+            continue
+        out.append(_offer("egg", f"Trứng đặc biệt {final[egg['mythic']]['name']}", names, monsters, until=egg.get("end")))
+    return sorted(out, key=_rank)
+
+
+def manual_packs(packs: list[dict], monsters: list[dict]) -> list[dict]:
+    """Shop packs typed into config/neo.yaml; one past its `until` (UTC) is left out."""
+    now = _now()
+    out = []
+    for p in packs:
+        until = str(p.get("until") or "").strip() or None
+        if until and until.replace(" ", "T") <= now:
+            continue
+        names = [str(n) for n in p.get("monsters") or [] if n]
+        out.append(_offer("pack", str(p["name"]), names, monsters, price=p.get("price"), until=until, note=p.get("note")))
+    return sorted(out, key=_rank)
 
 
 def _skill_titles(key: str) -> list[str]:

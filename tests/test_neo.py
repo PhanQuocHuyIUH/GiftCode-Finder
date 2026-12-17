@@ -245,3 +245,36 @@ def test_warroom_matches_by_name_when_the_wiki_number_slips():
     # The newest monster, not in the wiki yet, is added from the game's data.
     assert [(m["name"], m["no"], m["arch"]) for m in added] == [("Hotaru", 3101, "New01.0")]
     assert icons[id(added[0])] == "https://wr.test/assets/icons/game/New01.png"
+
+
+def test_offers_are_judged_by_the_tier_list():
+    from giftcode_finder.neo import fetch_eggs, judge, manual_packs
+
+    mythic = {"name": "Selene (7 Star)", "rarity": "Mythic", "tier": {"pve": "S+", "pvp": "C"}, "line": "Moon", "final": True}
+    early = {"name": "Selene (5 Star)", "rarity": "Mythic", "tier": {"pve": "S+", "pvp": "C"}, "line": "Moon"}
+    legend = {"name": "Doomhoof", "rarity": "Legendary", "tier": {"pve": "E", "pvp": "S"}, "line": "Hoof", "final": True}
+    new = {"name": "Hotaru (7 Star)", "rarity": "Mythic", "line": "Fly", "final": True}
+    monsters = [mythic, early, legend, new]
+    assert judge([mythic, legend], "pve") == {"verdict": "buy", "best": "Selene (7 Star)", "tier": "S+"}
+    # In PvP the mythic is a C: the S legendary only makes the egg worth a look.
+    assert judge([mythic, legend], "pvp") == {"verdict": "skip", "best": "Selene (7 Star)", "tier": "C"}
+    assert judge([legend], "pvp")["verdict"] == "consider"
+    assert judge([new], "pvp") == {"verdict": "unranked"}
+
+    featured = {"eggs": [
+        {"end": "2999-01-01T03:00:00Z", "mythic": "Moon", "others": ["Hoof"]},
+        {"end": "2000-01-01T03:00:00Z", "mythic": "Fly", "others": []},  # over
+        {"end": "2999-01-01T03:00:00Z", "mythic": "Gone", "others": []},  # not in the data
+    ]}
+    eggs = fetch_eggs("https://wr.test/", lambda url: json.dumps(featured), monsters)
+    assert [(e["kind"], e["monsters"], e["until"], e["pve"]["verdict"]) for e in eggs] == [("egg", ["Selene (7 Star)", "Doomhoof"], "2999-01-01T03:00:00Z", "buy")]
+
+    packs = manual_packs(
+        [
+            {"name": "Gói Hotaru", "price": "120 gem", "monsters": ["Hotaru", "Doomhoof"], "note": "kèm vàng"},
+            {"name": "Gói cũ", "until": "2000-01-01 03:00", "monsters": ["Selene"]},
+        ],
+        monsters,
+    )
+    # "Hotaru" is the mythic's final form; the old pack is gone.
+    assert [(p["title"], p["monsters"], p["price"], p["note"], p["pvp"]["verdict"]) for p in packs] == [("Gói Hotaru", ["Hotaru (7 Star)", "Doomhoof"], "120 gem", "kèm vàng", "consider")]

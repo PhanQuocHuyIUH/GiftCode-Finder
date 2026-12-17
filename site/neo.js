@@ -199,6 +199,7 @@ const NEO = (() => {
       { class: "vswitch", "aria-label": "Chế độ xem" },
       el("a", { class: active === "dex" ? "is-on" : "", href: "#/neo", "aria-current": active === "dex" ? "page" : null }, "Tra cứu monster"),
       el("a", { class: active === "tier" ? "is-on" : "", href: "#/neo/tier-list", "aria-current": active === "tier" ? "page" : null }, "Tier list"),
+      el("a", { class: active === "buy" ? "is-on" : "", href: "#/neo/nen-mua", "aria-current": active === "buy" ? "page" : null }, "Nên mua gì"),
     );
   }
 
@@ -535,6 +536,108 @@ const NEO = (() => {
     paint();
   }
 
+  // --- What to buy ------------------------------------------------------------------
+
+  const VERDICTS = {
+    buy: ["Nên mua", "Mythic hạng S- trở lên"],
+    consider: ["Cân nhắc", "Mythic hạng A–B, hoặc Legendary hạng S trở lên"],
+    skip: ["Bỏ qua", "Các monster trong gói đều xếp thấp hơn"],
+    unranked: ["Chưa có hạng", "Tier list chưa xếp monster nào trong gói (thường là Mythic mới ra)"],
+  };
+  const VERDICT_ORDER = Object.keys(VERDICTS);
+
+  function timeLeft(iso) {
+    const ms = Date.parse(iso) - Date.now();
+    if (!(ms > 0)) return "đã kết thúc";
+    const h = Math.floor(ms / 3600000);
+    return h >= 24 ? `còn ${Math.floor(h / 24)} ngày ${h % 24} giờ` : `còn ${h} giờ ${Math.floor((ms % 3600000) / 60000)} phút`;
+  }
+
+  function offerCard(o) {
+    const j = o[state.mode] || { verdict: "unranked" };
+    const [label, why] = VERDICTS[j.verdict] || VERDICTS.unranked;
+    const meta = [o.kind === "egg" ? "Trứng đặc biệt" : "Gói shop", o.price, o.until && timeLeft(o.until)].filter(Boolean).join(" · ");
+    return el(
+      "article",
+      { class: "panel neo-offer", "data-verdict": j.verdict },
+      el(
+        "header",
+        { class: "neo-offer-head" },
+        el("div", {}, el("small", {}, meta), el("h3", {}, o.title)),
+        el("span", { class: "neo-verdict", title: why }, label),
+      ),
+      el("p", { class: "neo-offer-why" }, j.best ? `${why}: ${j.best} hạng ${j.tier} ${MODES[state.mode]}.` : `${why}.`),
+      o.note && el("p", { class: "neo-offer-why" }, o.note),
+      el(
+        "ul",
+        { class: "neo-offer-mons" },
+        o.monsters.map((name) => {
+          const m = findMonster(name);
+          return el(
+            "li",
+            {},
+            el(
+              "button",
+              { type: "button", class: "neo-offer-mon", onclick: () => (m ? open(m) : toast(`Chưa có thông tin về ${name}`)) },
+              avatar(name, m && m.img),
+              el("span", {}, el("b", {}, name), el("small", {}, [m && m.rarity, m && m.pvp_limit && `PvP giới hạn ${m.pvp_limit}/đội`].filter(Boolean).join(" · "))),
+              tierBadges(m && m.tier),
+            ),
+          );
+        }),
+      ),
+    );
+  }
+
+  function renderBuy(view, summary) {
+    document.title = "Neo Monsters – nên mua gói nào – GiftCode Finder";
+    const body = el("div", { class: "neo-body" });
+    const controls = el("div", { class: "db-filters" });
+    const paint = () => {
+      controls.replaceChildren(filterRow("Chơi chủ yếu", Object.entries(MODES).map(([k, label]) => chip(label, state.mode === k, () => set({ mode: k })))));
+      const now = Date.now();
+      const rank = (o) => {
+        const j = o[state.mode] || {};
+        return [VERDICT_ORDER.indexOf(j.verdict || "unranked"), j.tier ? TIERS.indexOf(j.tier) : 99];
+      };
+      const offers = (data.offers || [])
+        .filter((o) => !o.until || Date.parse(o.until) > now)
+        .sort((a, b) => rank(a)[0] - rank(b)[0] || rank(a)[1] - rank(b)[1] || String(a.until || "").localeCompare(String(b.until || "")));
+      const packs = offers.filter((o) => o.kind === "pack");
+      fill(
+        body,
+        offers.length ? el("div", { class: "neo-offers" }, offers.map(offerCard)) : el("p", { class: "empty" }, "Hiện chưa có trứng đặc biệt hay gói nào."),
+        packs.length
+          ? null
+          : el("p", { class: "note" }, "Gói trong shop (từ 120 gem) không có trang nào đăng nên chưa có ở đây; thêm tay vào mục packs của config/neo.yaml để trang chấm điểm."),
+      );
+    };
+    const set = (change) => {
+      Object.assign(state, change);
+      paint();
+    };
+    fill(
+      view,
+      viewSwitch("buy"),
+      head(
+        "Neo Monsters · Trứng & gói đang bán",
+        "Nên mua gói nào?",
+        "Trứng đặc biệt đang chạy (mỗi trứng có 1 Mythic và vài monster kèm theo) và các gói shop, xếp theo tier list cộng đồng cho chế độ bạn chơi. Bấm vào monster để xem chi tiết.",
+      ),
+      el("div", { class: "tft-tools" }, controls),
+      body,
+      el(
+        "p",
+        { class: "fineprint" },
+        "Cách chấm: theo monster tốt nhất trong gói. Nên mua = Mythic hạng S- trở lên; Cân nhắc = Mythic hạng A–B hoặc Legendary hạng S trở lên; còn lại là Bỏ qua. Tier list xếp mỗi độ hiếm riêng (A mythic ≈ S+ legendary). Trang không biết tỉ lệ ra Mythic của trứng nên không tính đến; hãy xem thêm đội bạn đang thiếu gì. Danh sách trứng từ ",
+        el("a", { href: "https://neo-monsters-warroom.pages.dev/database/", target: "_blank", rel: "noopener" }, "Neo Monsters WarRoom"),
+        ".",
+      ),
+      footer(summary),
+    );
+    paint();
+  }
+
   function footer(summary) {
     return el(
       "p",
@@ -570,6 +673,7 @@ const NEO = (() => {
       return;
     }
     if (sub === "tier-list") renderTier(view, summary);
+    else if (sub === "nen-mua") renderBuy(view, summary);
     else renderDex(view, summary);
     if (!options.keepScroll) window.scrollTo(0, 0);
   }

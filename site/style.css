@@ -882,3 +882,20 @@ dialog.sheet::backdrop { background: var(--veil); -webkit-backdrop-filter: blur(
   .nav-long { display: none; }
   .neo-tier-mons { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }
 }
+.neo-offers { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+.neo-offer { display: flex; flex-direction: column; gap: 8px; padding: 14px; border-left: 3px solid var(--line-2); }
+.neo-offer[data-verdict="buy"] { border-left-color: var(--buff); }
+.neo-offer[data-verdict="consider"] { border-left-color: var(--warn); }
+.neo-offer-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.neo-offer-head small { color: var(--faint); font-size: .75rem; }
+.neo-offer-head h3 { margin: 2px 0 0; font-size: 1.02rem; }
+.neo-verdict { flex: none; padding: 2px 10px; border-radius: 99px; background: var(--surface-2); color: var(--muted); font-size: .78rem; font-weight: 700; }
+.neo-offer[data-verdict="buy"] .neo-verdict { background: var(--buff-soft); color: var(--buff); }
+.neo-offer[data-verdict="consider"] .neo-verdict { background: rgba(219, 167, 63, .14); color: var(--warn); }
+.neo-offer-why { margin: 0; color: var(--muted); font-size: .85rem; }
+.neo-offer-mons { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.neo-offer-mon { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; padding: 4px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.neo-offer-mon:hover { background: var(--surface-2); }
+.neo-offer-mon .av { width: 36px; height: 36px; }
+.neo-offer-mon span { display: flex; flex-direction: column; min-width: 0; }
+.neo-offer-mon small { color: var(--faint); font-size: .74rem; }

@@ -734,6 +734,7 @@ a.tile:hover .mpic { transform: translateY(-2px); }
 
 .neo-body { display: flex; flex-direction: column; gap: 14px; }
 .neo-count { color: var(--faint); font-size: .82rem; }
+.neo-facts { margin-top: 2px; color: var(--muted); font-size: .82rem; }
 .neo-grid .champ { gap: 4px; }
 .neo-grid .av { border-radius: 10px; }
 .neo-more { align-self: center; }

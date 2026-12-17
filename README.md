@@ -65,15 +65,17 @@ cũ vẫn còn khi Riot không liệt kê nữa.
 [`…/#/neo`](https://phanquochuyiuh.github.io/GiftCode-Finder/#/neo):
 
 - **Tra cứu monster:** hơn 3.000 monster theo MonsterDex, tìm theo tên hoặc tên kỹ năng, lọc theo hệ
-  (Lửa, Nước, Đất, Bão, Bóng tối, Thánh) và độ hiếm, xếp theo máu/tấn công/phòng thủ/tốc độ hoặc tier.
+  (Lửa, Nước, Đất, Bão, Bóng tối, Thánh), loài (Rồng, Thú…) và độ hiếm, xếp theo máu/tấn công/phòng thủ/tốc độ hoặc tier.
   Bấm vào một monster để xem chỉ số cấp 1 và cấp tối đa, kỹ năng (thời gian, mô tả, mạnh với/bị khắc
   chế bởi), kỹ năng bị động và bí mật, chuỗi tiến hoá và cách lấy.
 - **Tier list** ([`…/#/neo/tier-list`](https://phanquochuyiuh.github.io/GiftCode-Finder/#/neo/tier-list)):
   PvE và PvP cho Mythic, Legendary, Super Epic, Epic, theo tier list cộng đồng trên diễn đàn ZigZaGame.
 
-Dữ liệu từ [wiki Neo Monsters trên Fandom](https://neomonsters.fandom.com/) (do cộng đồng viết, mô tả
-kỹ năng bằng tiếng Anh), ảnh, hệ và chỉ số các monster wiki còn thiếu từ
-[Neo Monsters WarRoom](https://neo-monsters-warroom.pages.dev/) (trang cộng đồng dựng từ dữ liệu game) và [chủ đề tier list](https://www.neomonstersforum.com/t/26946) trên diễn đàn ZigZaGame,
+Dữ liệu từ [wiki Neo Monsters trên Fandom](https://neomonsters.fandom.com/) (do cộng đồng viết: chỉ số cấp 1/tối đa,
+tiến hoá, cách lấy) và [Neo Monsters WarRoom](https://neo-monsters-warroom.pages.dev/) (trang cộng đồng dựng từ dữ liệu
+game: kỹ năng, hệ, cost, loài, phe, cost khi bật kỹ năng bí mật, giới hạn PvP mùa hiện tại, ảnh, và các monster mới
+wiki chưa có). Hệ, cost và số thứ tự theo dữ liệu game khi hai nguồn khác nhau. Tier list từ
+[chủ đề tier list](https://www.neomonstersforum.com/t/26946) trên diễn đàn ZigZaGame,
 dựng lại mỗi lần chạy và lưu ở [`data/neo.json`](data/neo.json). Cấu hình ở
 [`config/neo.yaml`](config/neo.yaml). Neo Monsters **không có hệ thống giftcode** (Facebook chính thức
 và diễn đàn của ZigZaGame không đăng code; các trang "code Neo Monsters" khác không rõ nguồn), nên game

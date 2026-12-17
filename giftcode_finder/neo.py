@@ -406,17 +406,118 @@ def _attach_tiers(monsters: list[dict], lists: dict, images: dict) -> dict:
 
 
 WARROOM_SPEED = 12  # WarRoom's speed is the game's raw number, 12 times the wiki's
+# WarRoom's levels by number; its own names are one step off the wiki's ("Basic", "Common"...).
+WARROOM_RARITY = {0: "Common", 1: "Uncommon", 2: "Rare", 3: "Super Rare", 4: "Epic", 5: "Super Epic", 6: "Legendary", 7: "Mythic"}
 
 
-def _attach_warroom(monsters: list[dict], base: str, fetch, log=print, archetypes: dict | None = None) -> dict[int, str]:
-    """Fill what the wiki lacks from Neo Monsters WarRoom (data/game/*.json):
-    element, cost, rarity and, for monsters without a wiki page, stats.
-    Records are matched by MonsterDex index, the same name preferred.
-    Returns {id(monster): icon url} for the pictures."""
+def _plain_name(name: str) -> str:
+    """The name without the wiki's variant marks: "Loch/Shiny", "Elemphox (Shadow)",
+    "Pupupa (Gold)", "Momo (6 star)" -> "Loch", "Elemphox", "Pupupa", "Momo"."""
+    name = re.sub(r"/Shiny$", "", str(name), flags=re.I)
+    return re.sub(r"(\s*\([^)]*\))+$", "", name).strip()
+
+
+def _names_agree(ours: str, theirs: str, fuzzy: bool = True) -> bool:
+    """The wiki's name and the game's name for one monster: "Gummydragon Lemon" is
+    "G.D. Lemon"; small spelling slips ("Viridiwyvern"/"Viridwyvern") pass when fuzzy."""
+    from difflib import SequenceMatcher
+
+    a, b = squash(_plain_name(ours)), squash(theirs)
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    short = re.match(r"^(?:[A-Z]\.){2,}\s*(.+)$", theirs or "")
+    if short and a.endswith(squash(short[1])) and len(squash(short[1])) >= 3:
+        return True
+    return fuzzy and SequenceMatcher(None, a, b).ratio() >= 0.85
+
+
+def _variant(record: dict) -> str:
+    return "skin" if record.get("skinOf") else "revived" if record.get("revivedOf") else "shiny" if record.get("shiny") else ""
+
+
+def _wanted_variant(m: dict) -> str:
+    name = m["name"]
+    if m.get("skin") or re.search(r"\(Skin\)", name, re.I):
+        return "skin"
+    if re.search(r"/Shiny$|\(Shiny\)", name, re.I):
+        return "shiny"
+    if re.search(r"\((?:mythic|revived)\)", name, re.I):
+        return "revived"
+    return ""
+
+
+def _match_warroom(monsters: list[dict], records: list[dict]) -> dict[int, dict]:
+    """{id(monster): its game record}. The wiki's MonsterDex numbers slip in places
+    (its "Mrs. Bun" is #2046, the game's #2046 is Vinegazer), so a record is taken
+    by number only when the names agree, else by name, the same variant and the
+    nearest number first; a monster still alone takes its number's record when no
+    other monster has claimed that one."""
+    by_index: dict[int, list[dict]] = {}
+    by_name: dict[str, list[dict]] = {}
+    for r in records:
+        by_index.setdefault(r["index"], []).append(r)
+        by_name.setdefault(squash(r.get("name", "")), []).append(r)
+        short = re.match(r"^(?:[A-Z]\.){2,}\s*(.+)$", r.get("name") or "")
+        if short:
+            by_name.setdefault(squash(short[1]), []).append(r)
+    used: set[str] = set()
+    found: dict[int, dict] = {}
+
+    def pick(m: dict, pool: list[dict]) -> dict | None:
+        want = _wanted_variant(m)
+        pool = [r for r in pool if r["id"] not in used]
+        pool.sort(key=lambda r: (_variant(r) != want, abs(r["index"] - (m.get("no") or 0)), r["id"]))
+        return pool[0] if pool else None
+
+    def take(m: dict, r: dict | None) -> None:
+        if r is not None:
+            found[id(m)] = r
+            used.add(r["id"])
+
+    # 1. Same number, names agree.
+    for m in monsters:
+        take(m, pick(m, [r for r in by_index.get(m.get("no"), []) if _names_agree(m["name"], r.get("name", ""))]))
+    # 2. Same name at another number: the exact name first, then a close spelling.
+    left = [m for m in monsters if id(m) not in found]
+    for m in left:
+        key = squash(_plain_name(m["name"]))
+        take(m, pick(m, by_name.get(key, [])) if key else None)
+    for m in [m for m in left if id(m) not in found]:
+        near = [r for r in records if abs(r["index"] - (m.get("no") or 0)) <= 20 and _names_agree(m["name"], r.get("name", ""))]
+        take(m, pick(m, near))
+    # 3. Whatever is still alone takes its own number's record.
+    for m in [m for m in monsters if id(m) not in found]:
+        take(m, pick(m, by_index.get(m.get("no"), [])))
+    # 4. The wiki shows some monsters twice under one number ("Stormoth" and
+    # "Stormoth (7 star)", "Penguini" and "Penguini Classic"): the second shares the record.
+    for m in [m for m in monsters if id(m) not in found]:
+        a = squash(_plain_name(m["name"]))
+        for r in by_index.get(m.get("no"), []):
+            b = squash(r.get("name", ""))
+            if a and b and (_names_agree(m["name"], r.get("name", "")) or a.startswith(b) or b.startswith(a)):
+                found[id(m)] = r
+                break
+    return found
+
+
+def _warroom_entry(r: dict) -> dict:
+    """A monster the wiki does not list yet (the newest ones): the game's record alone."""
+    mark = {"skin": " (Skin)", "shiny": " (Shiny)", "revived": " (Revived)"}.get(_variant(r), "")
+    return {"name": f"{r['name']}{mark}", "no": r["index"], "page": False, "skills": {}, "stats": {}, "evo": [], "from": [], "skin": bool(r.get("skinOf"))}
+
+
+def _attach_warroom(monsters: list[dict], base: str, fetch, log=print, archetypes: dict | None = None) -> tuple[dict[int, str], list[dict]]:
+    """Fill the monsters from Neo Monsters WarRoom (data/game/*.json, read from
+    the game itself): element, cost, type, faction, skills and, for monsters
+    without a wiki page, stats. Monsters the wiki lacks are added.
+    Returns ({id(monster): icon url}, the added monsters)."""
     from urllib.parse import quote
 
     base = base.rstrip("/")
-    records = json.loads(fetch(f"{base}/data/game/monsters.json"))
+    raw = json.loads(fetch(f"{base}/data/game/monsters.json"))
+    records = [r for r in (raw.values() if isinstance(raw, dict) else raw) if isinstance(r, dict) and isinstance(r.get("index"), int) and r.get("id")]
     # Skills by archetype, from the game itself: newer than the wiki's lists
     # ("Birdshot" where the wiki still has "Gigablight"), and for every monster.
     try:
@@ -424,43 +525,74 @@ def _attach_warroom(monsters: list[dict], base: str, fetch, log=print, archetype
     except Exception as exc:
         log(f"  WarRoom: không đọc được kỹ năng ({exc})")
         texts = {}
+
+    def optional(name: str, default):
+        try:
+            return json.loads(fetch(f"{base}/data/{name}.json"))
+        except Exception:
+            return default
+
     archetypes = archetypes if archetypes is not None else {}
     elements = json.loads(fetch(f"{base}/data/game/elements.json"))
     rarities = sorted(json.loads(fetch(f"{base}/data/game/rarities.json")), key=lambda r: -(r.get("min") or 0))
-    by_index: dict[int, list[dict]] = {}
-    for record in (records.values() if isinstance(records, dict) else records):
-        if isinstance(record, dict) and isinstance(record.get("index"), int):
-            by_index.setdefault(record["index"], []).append(record)
-
-    # WarRoom names its levels one step off the wiki ("Basic", "Common"...): by level instead.
-    names = {0: "Common", 1: "Uncommon", 2: "Rare", 3: "Super Rare", 4: "Epic", 5: "Super Epic", 6: "Legendary", 7: "Mythic"}
+    types = optional("game/types", {})
+    factions = optional("game/factions", {})
+    season = optional("pvp_season", {})
+    limits: dict[str, int] = {}
+    for group in ((season or {}).get("lists") or {}).values():
+        if isinstance(group, dict) and isinstance(group.get("max"), int):
+            for line in group.get("lines") or []:
+                limits.setdefault(line, group["max"])
 
     def rarity_of(stars):
         for r in rarities:
             if r.get("min") is not None and isinstance(stars, (int, float)) and stars >= r["min"]:
-                return names.get(r.get("level"), r.get("name"))
-        return names[0] if isinstance(stars, (int, float)) else None
+                return WARROOM_RARITY.get(r.get("level"), r.get("name"))
+        return WARROOM_RARITY[0] if isinstance(stars, (int, float)) else None
 
-    icons, filled, stats, with_skills = {}, 0, 0, 0
-    for m in monsters:
-        found = by_index.get(m.get("no")) or []
-        same = [r for r in found if squash(r.get("name", "")) == squash(_base_name(m["name"])) or squash(r.get("name", "")) == squash(m["name"])]
-        if m.get("skin"):
-            pool = [r for r in same + found if r.get("skinOf")] or same
-        else:
-            pool = [r for r in same + found if not r.get("shiny") and not r.get("skinOf") and not r.get("revivedOf")] or same
-        if not pool:
+    found = _match_warroom(monsters, records)
+    taken = {r["id"] for r in found.values()}
+    added = []
+    for r in sorted(records, key=lambda r: (r["index"], r["id"])):
+        if r["id"] not in taken:
+            added.append(_warroom_entry(r))
+            found[id(added[-1])] = r
+    # A new mythic's three forms share one name: "Hotaru (5 Star)", "(6 Star)", "(7 Star)", as the wiki writes them.
+    same: dict[str, list[dict]] = {}
+    for m in added:
+        same.setdefault(m["name"], []).append(m)
+    for forms in same.values():
+        if len(forms) == 3:
+            for star, m in zip((5, 6, 7), sorted(forms, key=lambda m: found[id(m)].get("stars") or 0)):
+                m["name"] = f"{m['name']} ({star} Star)"
+
+    icons, renumbered, changed, stats, with_skills = {}, 0, 0, 0, 0
+    for m in [*monsters, *added]:
+        r = found.get(id(m))
+        if r is None:
             continue
-        r = pool[0]
         icons[id(m)] = f"{base}/assets/icons/game/{quote(r['id'])}.png"
-        if not m.get("element") and r.get("element"):
-            m["element"] = elements.get(r["element"], r["element"])
-            filled += 1
-        if m.get("cost") is None and isinstance(r.get("cost"), int):
-            m["cost"] = r["cost"]
-        if not m.get("rarity"):
-            m["rarity"] = rarity_of(r.get("stars"))
-        st = r.get("stats") or {}
+        if m.get("no") != r["index"]:
+            m["no"] = r["index"]  # the game's number; the wiki's dex slips in places
+            renumbered += 1
+        # The game's own element and cost over the wiki's hand-written ones.
+        element = elements.get(r.get("element"), r.get("element"))
+        cost = r.get("cost") if isinstance(r.get("cost"), int) else None
+        if (element and m.get("element") not in (None, element)) or (cost is not None and m.get("cost") not in (None, cost)):
+            changed += 1
+        m["element"] = element or m.get("element")
+        m["cost"] = cost if cost is not None else m.get("cost")
+        if isinstance(r.get("toggleCost"), int):
+            m["secret_cost"] = r["toggleCost"]
+        kinds = [types.get(t, t) for t in [r.get("type"), *(r.get("extraTypes") or [])] if t]
+        if kinds:
+            m["type"] = list(dict.fromkeys(kinds))
+        groups = [factions.get(f, f) for f in r.get("factions") or [] if f != "Shiny"]
+        if groups:
+            m["faction"] = groups
+        if limits.get(r.get("lineKey")):
+            m["pvp_limit"] = limits[r["lineKey"]]
+        m["_rarity"] = rarity_of(r.get("stars"))
         arch = r.get("archetype")
         skills = texts.get(arch) if isinstance(texts, dict) else None
         if isinstance(skills, list) and skills:
@@ -471,11 +603,13 @@ def _attach_warroom(monsters: list[dict], base: str, fetch, log=print, archetype
                     if isinstance(x, dict) and x.get("name")
                 ]
             m["arch"] = arch
+
             def of_kind(kind, arch=arch):
                 return [x["name"] for x in archetypes[arch] if x.get("kind") == kind]
 
             m["skills"] = {"active": of_kind("active"), "passive": of_kind("passive"), "secret": (of_kind("secret") or [None])[0]}
             with_skills += 1
+        st = r.get("stats") or {}
         if not m.get("stats") and st:
             speed = st.get("Speed")
             m["stats"] = {
@@ -486,8 +620,11 @@ def _attach_warroom(monsters: list[dict], base: str, fetch, log=print, archetype
             }
             m["stats_from"] = "WarRoom"
             stats += 1
-    log(f"  WarRoom: {len(icons)} monster khớp, thêm hệ cho {filled}, chỉ số cho {stats}, kỹ năng cho {with_skills}")
-    return icons
+    log(
+        f"  WarRoom: {len(found)} monster khớp ({len(added)} chỉ có trong dữ liệu game, {renumbered} sửa số thứ tự), "
+        f"{changed} sửa hệ/cost theo game, chỉ số cho {stats}, kỹ năng cho {with_skills}"
+    )
+    return icons, added
 
 
 def _base_name(name: str) -> str:
@@ -502,7 +639,7 @@ def build(config: NeoConfig, fetch, log=print) -> dict:
     by_name: dict[str, dict] = {}
     for title, text in pages.items():
         monster = parse_monster(title, text)
-        if monster:
+        if monster and not title.lower().startswith("sandbox/") and title.lower() != "monster":  # drafts and the template's example
             by_name[title.lower()] = monster
     log(f"  wiki: {len(titles)} trang monster, đọc được {len(by_name)}")
 
@@ -532,9 +669,39 @@ def build(config: NeoConfig, fetch, log=print) -> dict:
         entry["page"] = bool(page)
         monsters.append(entry)
         seen.add(name.lower())
+    # A page the dex names another way ("Loch/Shiny" for "Loch (Shiny)",
+    # "Stormoth" for "Stormoth (7 star)") fills that dex entry instead of
+    # showing the monster twice.
+    by_no: dict = {}
+    for m in monsters:
+        by_no.setdefault(m["no"], []).append(m)
     for key, page in by_name.items():
-        if key not in seen:
+        if key in seen:
+            continue
+        twin = next((m for m in by_no.get(page.get("no"), []) if not m["page"] and _names_agree(page["name"], _plain_name(m["name"])) and _wanted_variant(page) == _wanted_variant(m)), None)
+        if twin is not None:
+            twin.update({**page, "no": twin["no"], "page": True})
+        else:
             monsters.append({**page, "page": True})
+
+    for m in monsters:
+        m["skin"] = bool(re.search(r"\(Skin\)", m["name"], re.I))
+
+    warroom_icons: dict[int, str] = {}
+    archetypes: dict[str, list] = {}
+    if config.warroom:
+        try:
+            warroom_icons, added = _attach_warroom(monsters, config.warroom, fetch, log, archetypes)
+            monsters += added
+            # A dex row at a wrong number ("Romanoid" #2097, the game's is #1338)
+            # repeats a monster that is listed, and found in the game, elsewhere.
+            known = {squash(_plain_name(m["name"])) for m in monsters if m.get("arch")}
+            stray = [m for m in monsters if not m.get("arch") and squash(_plain_name(m["name"])) in known]
+            monsters[:] = [m for m in monsters if not any(m is x for x in stray)]
+            if stray:
+                log(f"  bỏ {len(stray)} mục MonsterDex lặp ở sai số: {', '.join(m['name'] for m in stray)}")
+        except Exception as exc:  # the wiki's data is still worth publishing
+            log(f"  WarRoom: lỗi {exc}")
 
     rarity_from_tiers: dict[str, str] = {}
     for mode in (tiers.get("lists") or {}).values():
@@ -544,22 +711,15 @@ def build(config: NeoConfig, fetch, log=print) -> dict:
                     rarity_from_tiers.setdefault(tier_name(name)[0], group)
     for m in monsters:
         name = m["name"]
-        m["skin"] = bool(re.search(r"\(Skin\)", name, re.I))
+        line = m.pop("_rarity", None)  # the game's, by this form's stars
         if not m.get("rarity"):
             m["rarity"] = rarity_from_tiers.get(name.lower()) or rarity_from_tiers.get(_base_name(name))
-            if not m["rarity"] and re.search(r"\([567] Star\)", name):
+            if not m["rarity"] and re.search(r"\([567] Star\)", name, re.I):
                 m["rarity"] = "Mythic"  # mythics come in 5, 6 and 7-star forms
+            m["rarity"] = m["rarity"] or line
 
     if tiers.get("lists"):
         tiers["images"] = _attach_tiers(monsters, tiers["lists"], tier_images)
-
-    warroom_icons: dict[int, str] = {}
-    archetypes: dict[str, list] = {}
-    if config.warroom:
-        try:
-            warroom_icons = _attach_warroom(monsters, config.warroom, fetch, log, archetypes)
-        except Exception as exc:  # the wiki's data is still worth publishing
-            log(f"  WarRoom: lỗi {exc}")
 
     # Pictures: the wiki's thumbnail; else its other names for the same picture
     # (the page's own image, "<name>.png", the base form's for star forms and

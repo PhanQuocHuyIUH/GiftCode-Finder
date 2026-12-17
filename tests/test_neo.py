@@ -194,11 +194,51 @@ def test_warroom_fills_what_the_wiki_lacks():
     voltariel = {"name": "Voltariel", "no": 3093, "skills": {}, "stats": {}, "evo": [], "from": []}
     nightlord = {"name": "Nightlord", "no": 833, "element": "Shadow", "rarity": "Legendary", "cost": 13, "stats": {"hp": [1155, 3868]}}
     archetypes = {}
-    icons = _attach_warroom([voltariel, nightlord], "https://wr.test/", lambda url: json.dumps(files[url]), log=lambda *_: None, archetypes=archetypes)
+    icons, added = _attach_warroom([voltariel, nightlord], "https://wr.test/", lambda url: json.dumps(files[url]), log=lambda *_: None, archetypes=archetypes)
+    assert [m["name"] for m in added] == ["Voltariel (Shiny)"]  # a game record no wiki entry claims
     assert voltariel["arch"] == "FastAngelDude.2" and voltariel["skills"] == {"active": ["Vigor Countershock"], "passive": ["Stun Converter"], "secret": "Big One"}
     assert archetypes["FastAngelDude.2"][2] == {"kind": "secret", "name": "Big One", "text": "Once.", "time": 50, "uses": 1}
     assert icons[id(voltariel)] == "https://wr.test/assets/icons/game/Airangel02.png"
-    assert (voltariel["element"], voltariel["cost"], voltariel["rarity"]) == ("Storm", 8, "Epic")
+    assert (voltariel["element"], voltariel["cost"], voltariel["_rarity"]) == ("Storm", 8, "Epic")
     assert voltariel["stats"] == {"hp": [None, 2463], "atk": [None, 3990], "def": [None, 2315], "spd": [None, 97]} and voltariel["stats_from"] == "WarRoom"
-    # The wiki's own data stays.
-    assert nightlord["cost"] == 13 and nightlord["stats"] == {"hp": [1155, 3868]} and "stats_from" not in nightlord
+    # The wiki's stats stay; element and cost are the game's.
+    assert nightlord["cost"] == 15 and nightlord["stats"] == {"hp": [1155, 3868]} and "stats_from" not in nightlord
+
+
+def test_warroom_matches_by_name_when_the_wiki_number_slips():
+    from giftcode_finder.neo import _attach_warroom
+
+    def rec(id_, index, name, **extra):
+        return {"id": id_, "archetype": f"{id_}.0", "index": index, "name": name, "element": "Earth", "cost": 5, "stars": 5.0, "stats": {"HP": 1, "Attack": 1, "Defense": 1, "Speed": 12}, "shiny": False, "skinOf": None, "revivedOf": None, "lineKey": id_, "type": "Plant", **extra}
+
+    records = [
+        rec("Vine01", 2044, "Vineye"),
+        rec("Vine02", 2045, "Vineglare"),
+        rec("Loch01", 710, "Loch"),
+        rec("Lochur01", 1249, "Loch", shiny=True, element="Death"),
+        rec("Gummy03", 3058, "G.D. Lemon", factions=["Gummydragon", "Shiny"], toggleCost=13),
+        rec("New01", 3101, "Hotaru"),
+    ]
+    files = {
+        "https://wr.test/data/game/monsters.json": {r["id"]: r for r in records},
+        "https://wr.test/data/game/elements.json": {"Earth": "Earth", "Death": "Shadow"},
+        "https://wr.test/data/game/skill_texts.en.json": {f"{r['id']}.0": [{"kind": "active", "name": f"{r['id']} hit", "text": "Hits.", "tu": 100}] for r in records},
+        "https://wr.test/data/game/rarities.json": [{"level": 4, "min": 4, "name": "Epic"}],
+        "https://wr.test/data/game/types.json": {"Plant": "Plant"},
+        "https://wr.test/data/game/factions.json": {"Gummydragon": "Gummydragon"},
+        "https://wr.test/data/pvp_season.json": {"lists": {"limited": {"lines": ["Gummy03"], "max": 1}}},
+    }
+    # The wiki's dex has Vineye at Vineglare's number and Vineglare one before.
+    vineye = {"name": "Vineye", "no": 2045, "element": "Fire", "stats": {}}
+    vineglare = {"name": "Vineglare", "no": 2044, "stats": {}}
+    shiny = {"name": "Loch/Shiny", "no": 1249, "element": "Water", "stats": {}}
+    loch = {"name": "Loch", "no": 710, "stats": {}}
+    lemon = {"name": "Gummydragon Lemon", "no": 3058, "stats": {}}
+    icons, added = _attach_warroom([vineye, vineglare, shiny, loch, lemon], "https://wr.test", lambda url: json.dumps(files[url]), log=lambda *_: None)
+    assert (vineye["no"], vineye["arch"], vineye["element"]) == (2044, "Vine01.0", "Earth")
+    assert (vineglare["no"], vineglare["arch"]) == (2045, "Vine02.0")
+    assert (shiny["arch"], shiny["element"], loch["arch"]) == ("Lochur01.0", "Shadow", "Loch01.0")
+    assert (lemon["arch"], lemon["faction"], lemon["secret_cost"], lemon["pvp_limit"], lemon["type"]) == ("Gummy03.0", ["Gummydragon"], 13, 1, ["Plant"])
+    # The newest monster, not in the wiki yet, is added from the game's data.
+    assert [(m["name"], m["no"], m["arch"]) for m in added] == [("Hotaru", 3101, "New01.0")]
+    assert icons[id(added[0])] == "https://wr.test/assets/icons/game/New01.png"

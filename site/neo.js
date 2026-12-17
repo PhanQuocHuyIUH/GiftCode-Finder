@@ -31,6 +31,23 @@ const NEO = (() => {
     Rock: "Đá",
   };
   const typeName = (t) => TYPES[t] || t;
+  // Notable roles, under the forum tier list's headings (as WarRoom reads them).
+  const ROLES = {
+    Combo: "Combo",
+    Countering: "Khắc chế",
+    Disruption: "Phá rối",
+    "General support": "Hỗ trợ chung",
+    "Sleep/Stun control": "Khống chế ngủ/choáng",
+    "Stun burst": "Choáng dồn",
+    "Versus super buffed enemies": "Đấu kẻ địch được buff mạnh",
+    "Win conditions": "Điều kiện thắng",
+    "Cheap throw / end-game options": "Ném rẻ / chốt trận",
+    "The best epics": "Epic tốt nhất",
+    "Special rocks": "Đá đặc biệt",
+    Others: "Đáng chú ý khác",
+  };
+  const roleName = (heading) => ROLES[heading] || heading;
+  const roleOf = (role) => role.split(/:(.*)/).slice(0, 2); // "pve:Combo" -> ["pve", "Combo"]
   const RARITIES = ["Mythic", "Legendary", "Super Epic", "Epic", "Super Rare", "Rare", "Uncommon", "Common"];
   const TIER_GROUPS = ["Mythic", "Legendary", "Super Epic", "Epic"];
   const TIERS = ["S+", "S", "S-", "A", "B", "C", "D", "E", "F"];
@@ -67,7 +84,7 @@ const NEO = (() => {
   let byName = new Map();
   let byKey = new Map();
   let byBase = new Map(); // "bastia" -> Bastia (7 Star): the tier list names a mythic without its star form
-  const state = { q: "", element: "all", type: "all", rarity: "all", sort: "new", skins: false, limit: PAGE, mode: "pve", group: "Mythic" };
+  const state = { q: "", element: "all", type: "all", role: "all", rarity: "all", sort: "new", skins: false, limit: PAGE, mode: "pve", group: "Mythic" };
 
   const fold = (text) =>
     String(text || "")
@@ -241,6 +258,11 @@ const NEO = (() => {
       (m.faction || []).length && `Phe: ${m.faction.join(", ")}`,
       m.secret_cost != null && `Cost khi bật kỹ năng bí mật: ${m.secret_cost}`,
       m.pvp_limit && `PvP mùa này: tối đa ${m.pvp_limit} con mỗi đội`,
+      ...Object.entries(MODES).map(([mode, label]) => {
+        const list = (m.roles || []).filter((r) => roleOf(r)[0] === mode).map((r) => roleName(roleOf(r)[1]));
+        return list.length > 0 && `Nổi bật ${label}: ${list.join(", ")}`;
+      }),
+      m.hp_boost && `Tăng HP: ${m.hp_boost === "worthy" ? "đáng cân nhắc" : `hạng ${m.hp_boost}`}`,
     ].filter(Boolean);
     return facts.length ? el("p", { class: "neo-facts" }, facts.join(" · ")) : null;
   }
@@ -350,6 +372,7 @@ const NEO = (() => {
       if (!state.skins && m.skin) return false;
       if (state.element !== "all" && m.element !== state.element) return false;
       if (state.type !== "all" && !(m.type || []).includes(state.type)) return false;
+      if (state.role !== "all" && !(m.roles || []).some((r) => roleOf(r)[1] === state.role)) return false;
       if (state.rarity === "none" ? m.rarity : state.rarity !== "all" && m.rarity !== state.rarity) return false;
       if (!q) return true;
       const sk = m.skills || {};
@@ -396,6 +419,12 @@ const NEO = (() => {
       filters.replaceChildren(
         filterRow("Hệ", [chip("Tất cả", state.element === "all", () => set({ element: "all" })), ...Object.entries(ELEMENTS).map(([k, [label, color]]) => chip(label, state.element === k, () => set({ element: k }), el("i", { class: "tier-dot", style: `background:${color}` })))]),
         filterRow("Loài", [chip("Tất cả", state.type === "all", () => set({ type: "all" })), ...Object.keys(TYPES).map((k) => chip(typeName(k), state.type === k, () => set({ type: k })))]),
+        filterRow("Vai trò", [
+          chip("Tất cả", state.role === "all", () => set({ role: "all" })),
+          ...Object.keys(ROLES)
+            .filter((k) => data.monsters.some((m) => (m.roles || []).some((r) => roleOf(r)[1] === k)))
+            .map((k) => chip(roleName(k), state.role === k, () => set({ role: k }))),
+        ]),
         filterRow("Độ hiếm", [
           chip("Tất cả", state.rarity === "all", () => set({ rarity: "all" })),
           ...RARITIES.filter((r) => counts.get(r)).map((r) => chip(r, state.rarity === r, () => set({ rarity: r }), null)),

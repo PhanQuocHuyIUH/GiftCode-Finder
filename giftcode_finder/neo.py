@@ -538,6 +538,14 @@ def _attach_warroom(monsters: list[dict], base: str, fetch, log=print, archetype
     types = optional("game/types", {})
     factions = optional("game/factions", {})
     season = optional("pvp_season", {})
+    # The forum tier list as WarRoom reads it, by line: notable roles under the
+    # list's headings ("pve:Combo") and how much an HP boost is worth (S A B D, "worthy").
+    ratings = optional("tiers", {})
+    ratings = ratings if isinstance(ratings, dict) else {}
+    line_top: dict[str, float] = {}
+    for r in records:
+        if r.get("lineKey") and isinstance(r.get("stars"), (int, float)):
+            line_top[r["lineKey"]] = max(line_top.get(r["lineKey"], 0), r["stars"])
     limits: dict[str, int] = {}
     for group in ((season or {}).get("lists") or {}).values():
         if isinstance(group, dict) and isinstance(group.get("max"), int):
@@ -593,6 +601,14 @@ def _attach_warroom(monsters: list[dict], base: str, fetch, log=print, archetype
         if limits.get(r.get("lineKey")):
             m["pvp_limit"] = limits[r["lineKey"]]
         m["_rarity"] = rarity_of(r.get("stars"))
+        rating = ratings.get(r.get("lineKey")) or {}
+        if isinstance(rating, dict) and (rating.get("roles") or rating.get("hpBoost")):
+            # The list rates a line by its final form; build() keeps these for that form and the ranked ones.
+            m["_extras"] = {
+                "final": isinstance(r.get("stars"), (int, float)) and r["stars"] >= line_top.get(r.get("lineKey"), 0) - 1e-6,
+                "roles": [x for x in rating.get("roles") or [] if isinstance(x, str) and ":" in x],
+                "hp_boost": rating.get("hpBoost") if isinstance(rating.get("hpBoost"), str) else None,
+            }
         arch = r.get("archetype")
         skills = texts.get(arch) if isinstance(texts, dict) else None
         if isinstance(skills, list) and skills:
@@ -720,6 +736,13 @@ def build(config: NeoConfig, fetch, log=print) -> dict:
 
     if tiers.get("lists"):
         tiers["images"] = _attach_tiers(monsters, tiers["lists"], tier_images)
+    for m in monsters:
+        extras = m.pop("_extras", None)
+        if extras and (extras["final"] or m.get("tier")):
+            if extras["roles"]:
+                m["roles"] = extras["roles"]
+            if extras["hp_boost"]:
+                m["hp_boost"] = extras["hp_boost"]
 
     # Pictures: the wiki's thumbnail; else its other names for the same picture
     # (the page's own image, "<name>.png", the base form's for star forms and

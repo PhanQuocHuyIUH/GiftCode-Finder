@@ -227,6 +227,7 @@ def test_warroom_matches_by_name_when_the_wiki_number_slips():
         "https://wr.test/data/game/types.json": {"Plant": "Plant"},
         "https://wr.test/data/game/factions.json": {"Gummydragon": "Gummydragon"},
         "https://wr.test/data/pvp_season.json": {"lists": {"limited": {"lines": ["Gummy03"], "max": 1}}},
+        "https://wr.test/data/tiers.json": {"Gummy03": {"roles": ["pve:Combo", "pvp:Others"], "hpBoost": "A"}},
     }
     # The wiki's dex has Vineye at Vineglare's number and Vineglare one before.
     vineye = {"name": "Vineye", "no": 2045, "element": "Fire", "stats": {}}
@@ -239,6 +240,8 @@ def test_warroom_matches_by_name_when_the_wiki_number_slips():
     assert (vineglare["no"], vineglare["arch"]) == (2045, "Vine02.0")
     assert (shiny["arch"], shiny["element"], loch["arch"]) == ("Lochur01.0", "Shadow", "Loch01.0")
     assert (lemon["arch"], lemon["faction"], lemon["secret_cost"], lemon["pvp_limit"], lemon["type"]) == ("Gummy03.0", ["Gummydragon"], 13, 1, ["Plant"])
+    assert lemon["_extras"] == {"final": True, "roles": ["pve:Combo", "pvp:Others"], "hp_boost": "A"}
+    assert "_extras" not in vineye
     # The newest monster, not in the wiki yet, is added from the game's data.
     assert [(m["name"], m["no"], m["arch"]) for m in added] == [("Hotaru", 3101, "New01.0")]
     assert icons[id(added[0])] == "https://wr.test/assets/icons/game/New01.png"

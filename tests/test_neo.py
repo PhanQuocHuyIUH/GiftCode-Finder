@@ -294,7 +294,9 @@ def test_tier_names_the_list_writes_its_own_way():
     names = ["Celestial Novadrake", "Gummy Dragon Coffee", "Elfin Dragon Gronn", "Lilithia", "Rhinoel", "Nobody Here"]
     lists = {"pvp": {"Legendary": {"S": names}}}
     monsters = [{"name": n} for n in ("Novadrake", "G.D. Coffee", "E.D. Grønn", "Lilitha (7 star)", "Lilitha (6 star)", "Rhinoël", "Celestial")]
-    images = _attach_tiers(monsters, lists, {"nobody here": "https://img/x.png"})
+    links = {}
+    images = _attach_tiers(monsters, lists, {"nobody here": "https://img/x.png"}, links)
+    assert links["celestial novadrake"] == "Novadrake" and links["lilithia"] == "Lilitha (7 star)" and "nobody here" not in links
     assert all(m.get("tier") == {"pvp": "S"} for m in monsters[:6])
     assert "tier" not in monsters[6]  # a faction name alone is no monster
     assert images == {"nobody here": "https://img/x.png"}
@@ -333,3 +335,19 @@ def test_tier_list_quirks():
     assert shark["tier"] == {"pvp": "A", "pvp_secret": "C"} and holy["tier"] == {"pvp": "S-"}
     # The list ranks the moth among Legendaries: an A there is worth a look, not a Mythic's A.
     assert moth["tier_group"] == "Legendary" and judge([moth], "pvp")["verdict"] == "skip"
+
+
+def test_one_monster_spelled_two_ways_and_faction_versions():
+    from giftcode_finder.neo import _attach_tiers
+
+    lists = {
+        "pve": {"Legendary": {"A": ["Magmamund"], "S-": ["Celestial Utopion"]}},
+        "pvp": {"Legendary": {"S-": ["Magmagund"], "A": ["Utopion (s)"], "B": ["Celestial Utopion"]}},
+    }
+    magma = {"name": "Magmagund", "rarity": "Legendary"}
+    utopion = {"name": "Utopion", "rarity": "Legendary"}
+    celestial = {"name": "Utopion (Shiny)", "rarity": "Legendary", "faction": ["Celestial"]}
+    _attach_tiers([magma, utopion, celestial], lists, {})
+    assert magma["tier"] == {"pvp": "S-", "pve": "A"}
+    assert utopion["tier"] == {"pvp_secret": "A"}
+    assert celestial["tier"] == {"pvp_secret": "A", "pve": "S-", "pvp": "B"}

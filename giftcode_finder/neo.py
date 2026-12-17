@@ -388,7 +388,7 @@ def squash(name: str) -> str:
     return re.sub(r"[^a-z0-9]", "", text)
 
 
-def _attach_tiers(monsters: list[dict], lists: dict, images: dict) -> dict:
+def _attach_tiers(monsters: list[dict], lists: dict, images: dict, links: dict | None = None) -> dict:
     """Each monster gets its ranks: {"pve": "S", "pvp": "A", "pve_secret": ...};
     every star form of a mythic gets the mythic's. Names the dex lacks keep
     their forum picture for the tier list page.
@@ -396,7 +396,9 @@ def _attach_tiers(monsters: list[dict], lists: dict, images: dict) -> dict:
     The list names some monsters its own way: with their faction ("Celestial
     Novadrake"), spelled out where the game abbreviates ("Gummy Dragon Coffee"
     for "G.D. Coffee"), or with a slip ("Lilithia" for "Lilitha"). A name no
-    monster has is tried by its last word, then by a close spelling."""
+    monster has is tried by its last word, then by a close spelling.
+    `links` gets {the list's name, lowercased: the monster's name} for the tier
+    list page to open the right monster."""
     from difflib import SequenceMatcher
 
     ranks: dict[str, dict] = {}
@@ -424,12 +426,14 @@ def _attach_tiers(monsters: list[dict], lists: dict, images: dict) -> dict:
                         if have is None or TIERS.index(tier) > TIERS.index(have):
                             ranks[key][slot] = tier
     matched = set()
+    holders: dict[str, list[dict]] = {}  # key -> the monsters that took its ranks
     for m in monsters:
         for key in (squash(m["name"]), squash(_base_name(m["name"]))):
             if key in ranks:
                 m["tier"] = ranks[key]
                 m["tier_group"] = groups_of[key]
                 matched.add(key)
+                holders.setdefault(key, []).append(m)
                 break
 
     def short(name: str) -> str:
@@ -437,24 +441,41 @@ def _attach_tiers(monsters: list[dict], lists: dict, images: dict) -> dict:
         found = re.match(r"^(?:[A-Z]\.){2,}\s*(.+)$", name)
         return squash(found[1]) if found else ""
 
-    left = [m for m in monsters if not m.get("tier") and not m.get("skin")]
+    plain = [m for m in monsters if not m.get("skin")]
     for name, keys in keys_of.items():
         if any(k in matched for k in keys):
             continue
         base = tier_name(name.strip(" ,."))[0].split("/")[-1]
         key = keys[-1]
-        last = squash(base.split()[-1]) if len(base.split()) > 1 else ""
-        found = [m for m in left if last and len(last) >= 3 and last in (squash(m["name"]), squash(_base_name(m["name"])), short(m["name"]))]
+        slots = set(ranks[key])
+        # Only monsters that lack these ranks: "Magmamund" (PvE) is the "Magmagund"
+        # the PvP list ranks, so it gets its PvE rank too.
+        free = [m for m in plain if not slots & set(m.get("tier") or {})]
+        words = base.split()
+        last = squash(words[-1]) if len(words) > 1 else ""
+        found = [m for m in free if last and len(last) >= 3 and last in (squash(m["name"]), squash(_base_name(m["name"])), short(m["name"]))]
+        # "Celestial Utopion" is the Utopion of the Celestial faction.
+        own = [m for m in found if squash(" ".join(words[:-1])) in {squash(f) for f in m.get("faction") or []}]
+        found = own or found
         if not found:
-            scored = sorted(((SequenceMatcher(None, key, squash(_base_name(m["name"]))).ratio(), squash(_base_name(m["name"]))) for m in left), reverse=True)
+            scored = sorted(((SequenceMatcher(None, key, squash(_base_name(m["name"]))).ratio(), squash(_base_name(m["name"]))) for m in free), reverse=True)
             if scored and scored[0][0] >= 0.88 and (len(scored) == 1 or scored[1][0] < scored[0][0] or scored[1][1] == scored[0][1]):
-                found = [m for m in left if squash(_base_name(m["name"])) == scored[0][1]]
+                found = [m for m in free if squash(_base_name(m["name"])) == scored[0][1]]
         for m in found:
-            m["tier"] = ranks[key]
-            m["tier_group"] = groups_of[key]
+            m["tier"] = {**(m.get("tier") or {}), **ranks[key]}
+            m.setdefault("tier_group", groups_of[key])
+            holders.setdefault(key, []).append(m)
         if found:
             matched.update(keys)
-            left = [m for m in left if not m.get("tier")]
+    if links is not None:
+        def star(m: dict) -> int:
+            found = re.search(r"\((\d) Star\)", m["name"], re.I)
+            return int(found[1]) if found else 0
+
+        for name, keys in keys_of.items():
+            took = [m for k in keys for m in holders.get(k, []) if not m.get("skin")]
+            if took:  # the final form, else the highest star form
+                links[name.lower()] = max(took, key=lambda m: (bool(m.get("final")), star(m), not m["name"].endswith("(Shiny)")))["name"]
     by_key = {}
     for picture, url in images.items():
         by_key.setdefault(squash(tier_name(picture)[0]), url)
@@ -801,7 +822,8 @@ def build(config: NeoConfig, fetch, log=print) -> dict:
             m["rarity"] = m["rarity"] or line
 
     if tiers.get("lists"):
-        tiers["images"] = _attach_tiers(monsters, tiers["lists"], tier_images)
+        tiers["links"] = {}
+        tiers["images"] = _attach_tiers(monsters, tiers["lists"], tier_images, tiers["links"])
     for m in monsters:
         extras = m.pop("_extras", None)
         if extras and (extras["final"] or m.get("tier")):

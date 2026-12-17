@@ -129,6 +129,9 @@ const NEO = (() => {
 
   // "Kamiwyrm (s)" in the tier list is Kamiwyrm with its secret skill.
   function findMonster(name) {
+    // The tier list's own names ("Celestial Novadrake") were matched when the data was built.
+    const linked = ((data && data.tiers && data.tiers.links) || {})[String(name).toLowerCase()];
+    if (linked && byName.get(linked.toLowerCase())) return byName.get(linked.toLowerCase());
     const base = String(name).replace(/\s*\(s\)\s*$/i, "").replace(/[,.]+$/, "");
     const last = base.split("/").pop();
     const viaBase = byBase.get(squash(base)) || byBase.get(squash(last));

@@ -1101,12 +1101,50 @@ const NEO = (() => {
     }
     return needCache.get(m);
   }
+  // --- Learning from the squads players use ---
+  // How often each line is in a real squad of the mode, and how often two lines
+  // are in one together. A monster players use gets a little more value; one that
+  // sits in a squad with the monsters players put it with gets more again.
+  const LEARN = { use: 0.6, pair: 0.12, pairCap: 0.6 };
+  let learned = null;
+  function learnFrom(skip = null) {
+    learned = { pvp: { use: new Map(), pair: new Map(), most: 1 }, pve: { use: new Map(), pair: new Map(), most: 1 } };
+    for (const t of playerTeams()) {
+      if (t === skip || (skip && t.url === skip.url && t.note === skip.note && t.monsters.join() === skip.monsters.join())) continue;
+      const lines = [...new Set(t.members.map((m) => m.line).filter(Boolean))];
+      for (const mode of t.mode ? [t.mode] : ["pvp", "pve"]) {
+        const L = learned[mode];
+        for (const a of lines) {
+          L.use.set(a, (L.use.get(a) || 0) + 1);
+          L.most = Math.max(L.most, L.use.get(a));
+          for (const b of lines) if (a !== b) {
+            if (!L.pair.has(a)) L.pair.set(a, new Map());
+            L.pair.get(a).set(b, (L.pair.get(a).get(b) || 0) + 1);
+          }
+        }
+      }
+    }
+  }
+  function learnedFactor(m, stats, mode) {
+    if (!learned) learnFrom();
+    const L = learned[mode];
+    if (!L || !m.line) return 1;
+    let factor = 1 + LEARN.use * ((L.use.get(m.line) || 0) / L.most);
+    const partners = L.pair.get(m.line);
+    if (partners) {
+      let together = 0;
+      for (const [line, n] of partners) if (stats.line.get(line)) together += n;
+      factor *= 1 + Math.min(LEARN.pairCap, LEARN.pair * together);
+    }
+    return factor;
+  }
+
   function strength(m, stats, mode) {
     const { required, boosts } = splitNeeds(m);
     let factor = 1;
     if (required.length) factor = 0.3 + 0.7 * (required.reduce((sum, n) => sum + needLevel(n, m, stats), 0) / required.length);
     if (boosts.length) factor *= 1 + Math.min(0.3, 0.1 * boosts.reduce((sum, n) => sum + needLevel(n, m, stats), 0));
-    return rankValue(m, mode) * factor;
+    return rankValue(m, mode) * factor * learnedFactor(m, stats, mode);
   }
   const teamScore = (team, stats, mode) => team.reduce((sum, m) => sum + strength(m, stats, mode), 0);
 
@@ -1640,7 +1678,7 @@ const NEO = (() => {
       el(
         "p",
         { class: "fineprint" },
-        "Cách tính: giá trị mỗi con theo hạng tier list của chế độ, quy đổi giữa các độ hiếm theo bảng của WarRoom (Mythic A ≈ Legendary S+). Con thiếu đồng đội bắt buộc chỉ tính 30% giá trị; mỗi đồng đội giúp tăng sức mạnh cộng thêm 10% (tối đa 30%). Đồng đội lấy từ mô tả kỹ năng trong dữ liệu game và các combo người soạn tier list ghi. Lọc theo hệ hoặc phe thì đội ưu tiên con của hệ, phe đó. Đây là gợi ý để bắt đầu, nên chỉnh theo lối chơi của bạn.",
+        "Cách tính: giá trị mỗi con theo hạng tier list của chế độ, quy đổi giữa các độ hiếm theo bảng của WarRoom (Mythic A ≈ Legendary S+). Con thiếu đồng đội bắt buộc chỉ tính 30% giá trị; mỗi đồng đội giúp tăng sức mạnh cộng thêm 10% (tối đa 30%). Học từ đội người chơi dùng: con hay có trong đội thật được ưu tiên hơn, và con đi cùng những con mà người chơi hay xếp chung với nó được cộng thêm; càng nhiều đội thật, gợi ý càng sát. Đồng đội lấy từ mô tả kỹ năng trong dữ liệu game và các combo người soạn tier list ghi. Lọc theo hệ hoặc phe thì đội ưu tiên con của hệ, phe đó. Đây là gợi ý để bắt đầu, nên chỉnh theo lối chơi của bạn.",
       ),
       footer(summary),
     );
@@ -1763,5 +1801,23 @@ const NEO = (() => {
     );
   }
 
-  return { render, promo, load, open };
+  // Measuring the builder: for each real squad, learn from the others, build around
+  // one of its monsters and count how many of its members the build also picks.
+  function measure(settings = {}) {
+    Object.assign(LEARN, settings);
+    needCache.clear();
+    const out = [];
+    for (const t of playerTeams().filter((x) => x.mode !== "pve")) {
+      learnFrom(t);
+      const core = t.members.find((m) => (m.tier_group || m.rarity) === "Mythic") || t.members[0];
+      const pool = squadPool("pvp").filter((m) => m !== core);
+      const built = buildSquad([core], "pvp", pool);
+      const real = new Set(t.members.map(lineKeyOf));
+      out.push({ author: t.author, core: core.name, hit: built.filter((m) => m !== core && real.has(lineKeyOf(m))).length, of: t.members.length - 1 });
+    }
+    learnFrom();
+    return { average: out.reduce((s, x) => s + x.hit, 0) / (out.length || 1), cases: out };
+  }
+
+  return { render, promo, load, open, measure };
 })();

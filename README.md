@@ -89,7 +89,8 @@ cũ vẫn còn khi Riot không liệt kê nữa.
   16 monster cho PvP (tổng cost ≤ 206, giới hạn Limited/Semi-Limited của mùa) hoặc PvE. Mỗi con có giá trị theo hạng
   tier list (quy đổi giữa các độ hiếm theo bảng của WarRoom) và có **đồng đội** đọc từ mô tả kỹ năng trong dữ liệu
   game: con nào thiếu đồng đội bắt buộc ("Usable only if … Vanillawhelp …") chỉ tính 30% sức mạnh, trừ khi trong đội
-  có con tự tạo ra được đồng đội đó ("adds 1 Vanillawhelp…"). Gợi ý tự động chỉ để tham khảo, đứng sau đội người chơi. Đội hiện thành
+  có con tự tạo ra được đồng đội đó ("adds 1 Vanillawhelp…"). Gợi ý tự động học từ đội người chơi dùng (con hay
+  được dùng, cặp hay đi cùng nhau) và chỉ để tham khảo, đứng sau đội người chơi. Đội hiện thành
   lưới 16 ô như trong game; bấm một ô để xem lý do, đổi bằng con khác hợp luật, khoá con muốn giữ (rồi điền lại phần
   còn lại) hoặc loại con không muốn dùng. Có đội đề xuất (nút xem thêm, lọc theo hệ hoặc phe), ô dựng đội quanh 1–3
   con chủ lực, chế độ "chỉ con tôi có" (đánh dấu ở trang chi tiết, gõ từng con hoặc dán cả danh sách; chép danh sách

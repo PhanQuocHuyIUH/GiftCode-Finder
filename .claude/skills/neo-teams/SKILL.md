@@ -77,6 +77,19 @@ EOF
 python -m pytest -q
 ```
 
+Measure the automatic suggestions against the kept squads (each squad hidden in turn
+while the builder learns from the others) and report the average to the user, before
+and after the new squads:
+
+```js
+// in Playwright, on the built site at #/neo once it has loaded
+await page.evaluate(() => NEO.measure())  // { average, cases: [{ author, core, hit, of }] }
+```
+
+`NEO.measure({ use, pair, pairCap })` tries other learning weights (defaults in
+`LEARN`, site/neo.js); change the defaults only when the user agrees, and say that with
+few squads a difference of about 0.3 is within chance.
+
 Check the page: build the site (`giftcode_finder.publish.build_site`) into the
 scratchpad, serve it, and with Playwright open `#/neo/doi-hinh` and a monster of a new
 squad (`#/neo/m/<name>`): the squads show, no JavaScript errors, no sideways scroll on a

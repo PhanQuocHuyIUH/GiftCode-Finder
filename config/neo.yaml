@@ -33,8 +33,8 @@ neo:
     # tên monster đối chiếu ảnh với dữ liệu game và các bài trên diễn đàn ZigZaGame).
     - name: Flutterdrake Bundle (Court of the Flutterdrake)
       price: 120
-      monsters: [Flutterdrake Maeve, Flutterdrake Iris, Flutterdrake Clover, Flutterdrake Salvia]
-      note: Team Bundle, mua 1 lần. Gói có thêm 1 con F.D. 5★ nữa bị che trong ảnh nên chưa tính.
+      monsters: [Flutterdrake Maeve, Flutterdrake Iris, Flutterdrake Clover, Flutterdrake Salvia, Flutterdrake Daffodil]
+      note: Team Bundle, mua 1 lần. Mythic chỉ 1 bản (cần 4 bản để thức tỉnh).
     - name: Rose Bundle (Protectors of Cainsville)
       price: 160
       monsters: [Arachnodrake, Dracorosa, Sanctistag, Sanguinymph, Blossomight]

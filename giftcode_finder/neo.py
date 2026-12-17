@@ -375,21 +375,35 @@ class Wiki:
 
 
 def squash(name: str) -> str:
-    """"Garden Fairy Lily" and "Gardenfairy Lily" are one name."""
-    return re.sub(r"[^a-z0-9]", "", str(name).lower())
+    """"Garden Fairy Lily" and "Gardenfairy Lily" are one name, and so are
+    "Rhinoël"/"Rhinoel" and "E.D. Grønn"/"E.D. Gronn"."""
+    import unicodedata
+
+    text = str(name).lower().translate(str.maketrans({"ø": "o", "æ": "ae", "œ": "oe", "ß": "ss", "đ": "d", "ł": "l"}))
+    text = unicodedata.normalize("NFKD", text)
+    return re.sub(r"[^a-z0-9]", "", text)
 
 
 def _attach_tiers(monsters: list[dict], lists: dict, images: dict) -> dict:
     """Each monster gets its ranks: {"pve": "S", "pvp": "A", "pve_secret": ...};
     every star form of a mythic gets the mythic's. Names the dex lacks keep
-    their forum picture for the tier list page."""
+    their forum picture for the tier list page.
+
+    The list names some monsters its own way: with their faction ("Celestial
+    Novadrake"), spelled out where the game abbreviates ("Gummy Dragon Coffee"
+    for "G.D. Coffee"), or with a slip ("Lilithia" for "Lilitha"). A name no
+    monster has is tried by its last word, then by a close spelling."""
+    from difflib import SequenceMatcher
+
     ranks: dict[str, dict] = {}
+    keys_of: dict[str, list[str]] = {}  # the list's name -> its keys
     for mode, groups in lists.items():
         for group, by_tier in groups.items():
             for tier, names in by_tier.items():
                 for name in names:
                     base, secret = tier_name(name.strip(" ,."))
-                    keys = {squash(base)} | ({squash(base.split("/")[-1])} if "/" in base else set())
+                    keys = [squash(base)] + ([squash(base.split("/")[-1])] if "/" in base else [])
+                    keys_of.setdefault(name, keys)
                     for key in keys:
                         ranks.setdefault(key, {}).setdefault(f"{mode}_secret" if secret else mode, tier)
     matched = set()
@@ -399,13 +413,38 @@ def _attach_tiers(monsters: list[dict], lists: dict, images: dict) -> dict:
                 m["tier"] = ranks[key]
                 matched.add(key)
                 break
+
+    def short(name: str) -> str:
+        """"G.D. Coffee" -> "coffee": the name without the game's initials."""
+        found = re.match(r"^(?:[A-Z]\.){2,}\s*(.+)$", name)
+        return squash(found[1]) if found else ""
+
+    left = [m for m in monsters if not m.get("tier") and not m.get("skin")]
+    for name, keys in keys_of.items():
+        if any(k in matched for k in keys):
+            continue
+        base = tier_name(name.strip(" ,."))[0].split("/")[-1]
+        key = keys[-1]
+        last = squash(base.split()[-1]) if len(base.split()) > 1 else ""
+        found = [m for m in left if last and len(last) >= 3 and last in (squash(m["name"]), squash(_base_name(m["name"])), short(m["name"]))]
+        if not found:
+            scored = sorted(((SequenceMatcher(None, key, squash(_base_name(m["name"]))).ratio(), squash(_base_name(m["name"]))) for m in left), reverse=True)
+            if scored and scored[0][0] >= 0.88 and (len(scored) == 1 or scored[1][0] < scored[0][0] or scored[1][1] == scored[0][1]):
+                found = [m for m in left if squash(_base_name(m["name"])) == scored[0][1]]
+        for m in found:
+            m["tier"] = ranks[key]
+        if found:
+            matched.update(keys)
+            left = [m for m in left if not m.get("tier")]
+    by_key = {}
+    for picture, url in images.items():
+        by_key.setdefault(squash(tier_name(picture)[0]), url)
+        by_key.setdefault(squash(tier_name(picture)[0].split("/")[-1]), url)
     lists_images = {}
-    for key in ranks:
-        if key not in matched:
-            for name, url in images.items():
-                if squash(tier_name(name)[0]) == key or squash(tier_name(name)[0].split("/")[-1]) == key:
-                    lists_images[name] = url
-                    break
+    for name, keys in keys_of.items():
+        url = next((by_key[k] for k in keys if k in by_key), None)
+        if url and not any(k in matched for k in keys):
+            lists_images[name.lower()] = url
     return lists_images
 
 
@@ -546,9 +585,9 @@ def _attach_warroom(monsters: list[dict], base: str, fetch, log=print, archetype
     # list's headings ("pve:Combo") and how much an HP boost is worth (S A B D, "worthy").
     ratings = optional("tiers", {})
     ratings = ratings if isinstance(ratings, dict) else {}
-    line_top: dict[str, float] = {}
+    line_top: dict[str, float] = {}  # the final form's stars, shiny/skin/revived copies aside
     for r in records:
-        if r.get("lineKey") and isinstance(r.get("stars"), (int, float)):
+        if r.get("lineKey") and isinstance(r.get("stars"), (int, float)) and not _variant(r):
             line_top[r["lineKey"]] = max(line_top.get(r["lineKey"], 0), r["stars"])
     limits: dict[str, int] = {}
     for group in ((season or {}).get("lists") or {}).values():
@@ -831,27 +870,33 @@ def _best_tier(m: dict | None, mode: str) -> str | None:
     return min(ranks, key=TIERS.index) if ranks else None
 
 
-def judge(monsters: list[dict], mode: str) -> dict:
+def _verdict_of(m: dict, tier: str) -> str:
+    rank = TIERS.index(tier)
+    if m.get("rarity") == "Mythic":
+        return "buy" if rank <= TIERS.index("S-") else "consider" if rank <= TIERS.index("B") else "skip"
+    if m.get("rarity") == "Legendary" and rank <= TIERS.index("S"):
+        return "consider"
+    return "skip"
+
+
+def judge(monsters: list[dict], mode: str, bundle: bool = False) -> dict:
     """What an offer is worth in one mode, by its best monster. Tiers rank a
     monster against its own rarity: a Mythic's A is about a Legendary's S+.
     - buy: a Mythic ranked S- or better
     - consider: a Mythic ranked A or B, or a Legendary ranked S or better
     - skip: ranked, but lower
-    - unranked: nothing in it is on the list yet (often a brand-new Mythic)."""
+    - unranked: nothing in it is on the list yet (often a brand-new Mythic).
+    A bundle gives every monster in it: one worth considering that holds 3 or
+    more monsters worth a team slot (GOOD) is worth buying."""
     ranked = [(m, _best_tier(m, mode)) for m in monsters if m and _best_tier(m, mode)]
     if not ranked:
         return {"verdict": "unranked"}
     order = {"Mythic": 0, "Legendary": 1, "Super Epic": 2, "Epic": 3}
-    m, tier = min(ranked, key=lambda x: (order.get(x[0].get("rarity"), 9), TIERS.index(x[1])))
-    rank = TIERS.index(tier)
-    if m.get("rarity") == "Mythic":
-        verdict = "buy" if rank <= TIERS.index("S-") else "consider" if rank <= TIERS.index("B") else "skip"
-    elif m.get("rarity") == "Legendary" and rank <= TIERS.index("S"):
-        verdict = "consider"
-    else:
-        verdict = "skip"
-    # A pack bought outright gives every monster in it: how many are worth playing.
+    m, tier = min(ranked, key=lambda x: (VERDICTS.index(_verdict_of(*x)), order.get(x[0].get("rarity"), 9), TIERS.index(x[1])))
+    verdict = _verdict_of(m, tier)
     good = sum(1 for x, t in ranked if TIERS.index(t) <= TIERS.index(GOOD.get(x.get("rarity"), "S+")))
+    if bundle and verdict == "consider" and good >= 3:
+        verdict = "buy"
     return {"verdict": verdict, "best": m["name"], "tier": tier, "good": good}
 
 
@@ -866,10 +911,11 @@ def _rank(offer: dict, mode: str = "pvp") -> tuple:
 
 def _offer(kind: str, title: str, names: list[str], monsters: list[dict], **extra) -> dict:
     by_key = {}
-    for m in monsters:
-        if not m.get("skin"):
-            by_key.setdefault(squash(m["name"]), m)
-            by_key.setdefault(squash(_base_name(m["name"])), m)
+    plain = [m for m in monsters if not m.get("skin")]
+    for m in plain:  # the exact name first: "Searguard" is not "Searguard (Shiny)"
+        by_key.setdefault(squash(m["name"]), m)
+    for m in plain:
+        by_key.setdefault(squash(_base_name(m["name"])), m)
     found = []
     for name in names:
         m = by_key.get(squash(name)) or by_key.get(squash(_base_name(name)))
@@ -883,8 +929,8 @@ def _offer(kind: str, title: str, names: list[str], monsters: list[dict], **extr
         "title": title,
         "monsters": [m["name"] if m else name for m, name in zip(found, names)],
         **{k: v for k, v in extra.items() if v not in (None, "", [])},
-        "pve": judge(found, "pve"),
-        "pvp": judge(found, "pvp"),
+        "pve": judge(found, "pve", bundle=kind == "pack"),
+        "pvp": judge(found, "pvp", bundle=kind == "pack"),
     }
 
 

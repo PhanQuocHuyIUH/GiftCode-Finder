@@ -257,7 +257,11 @@ def test_offers_are_judged_by_the_tier_list():
     monsters = [mythic, early, legend, new]
     assert judge([mythic, legend], "pve") == {"verdict": "buy", "best": "Selene (7 Star)", "tier": "S+", "good": 1}
     # In PvP the mythic is a C: the S legendary only makes the egg worth a look.
-    assert judge([mythic, legend], "pvp") == {"verdict": "skip", "best": "Selene (7 Star)", "tier": "C", "good": 1}
+    assert judge([mythic, legend], "pvp") == {"verdict": "consider", "best": "Doomhoof", "tier": "S", "good": 1}
+    # A bundle gives all of its monsters: 3 worth a team slot make it worth buying.
+    se = [{"name": f"SE {i}", "rarity": "Super Epic", "tier": {"pvp": "S+"}} for i in range(2)]
+    assert judge([legend, *se], "pvp")["verdict"] == "consider"
+    assert judge([legend, *se], "pvp", bundle=True) == {"verdict": "buy", "best": "Doomhoof", "tier": "S", "good": 3}
     assert judge([legend], "pvp")["verdict"] == "consider"
     assert judge([new], "pvp") == {"verdict": "unranked"}
 
@@ -278,3 +282,19 @@ def test_offers_are_judged_by_the_tier_list():
     )
     # "Hotaru" is the mythic's final form; the old pack is gone.
     assert [(p["title"], p["monsters"], p["price"], p["note"], p["pvp"]["verdict"]) for p in packs] == [("Gói Hotaru", ["Hotaru (7 Star)", "Doomhoof"], "120 gem", "kèm vàng", "consider")]
+    # "Searguard" is Searguard, not its shiny copy listed first.
+    shiny = {"name": "Searguard (Shiny)", "rarity": "Super Epic"}
+    plain = {"name": "Searguard", "rarity": "Super Epic", "final": True}
+    assert manual_packs([{"name": "x", "monsters": ["Searguard"]}], [shiny, plain])[0]["monsters"] == ["Searguard"]
+
+
+def test_tier_names_the_list_writes_its_own_way():
+    from giftcode_finder.neo import _attach_tiers
+
+    names = ["Celestial Novadrake", "Gummy Dragon Coffee", "Elfin Dragon Gronn", "Lilithia", "Rhinoel", "Nobody Here"]
+    lists = {"pvp": {"Legendary": {"S": names}}}
+    monsters = [{"name": n} for n in ("Novadrake", "G.D. Coffee", "E.D. Grønn", "Lilitha (7 star)", "Lilitha (6 star)", "Rhinoël", "Celestial")]
+    images = _attach_tiers(monsters, lists, {"nobody here": "https://img/x.png"})
+    assert all(m.get("tier") == {"pvp": "S"} for m in monsters[:6])
+    assert "tier" not in monsters[6]  # a faction name alone is no monster
+    assert images == {"nobody here": "https://img/x.png"}

@@ -539,7 +539,7 @@ const NEO = (() => {
   // --- What to buy ------------------------------------------------------------------
 
   const VERDICTS = {
-    buy: ["Nên mua", "Mythic hạng S- trở lên"],
+    buy: ["Nên mua", "Mythic hạng S- trở lên, hoặc gói mua thẳng có từ 3 monster dùng tốt"],
     consider: ["Cân nhắc", "Mythic hạng A–B, hoặc Legendary hạng S trở lên"],
     skip: ["Bỏ qua", "Các monster trong gói đều xếp thấp hơn"],
     unranked: ["Chưa có hạng", "Tier list chưa xếp monster nào trong gói (thường là Mythic mới ra)"],
@@ -556,16 +556,23 @@ const NEO = (() => {
     return ranks.length ? ranks.sort((a, b) => TIERS.indexOf(a) - TIERS.indexOf(b))[0] : null;
   }
 
-  function judgeHere(monsters, mode) {
+  function verdictOf(m, tier) {
+    const rank = TIERS.indexOf(tier);
+    if (m.rarity === "Mythic") return rank <= TIERS.indexOf("S-") ? "buy" : rank <= TIERS.indexOf("B") ? "consider" : "skip";
+    if (m.rarity === "Legendary" && rank <= TIERS.indexOf("S")) return "consider";
+    return "skip";
+  }
+
+  // By the best monster; a bundle (every monster is yours) with 3+ worth a team slot goes from Cân nhắc to Nên mua.
+  function judgeHere(monsters, mode, bundle) {
     const ranked = monsters.filter(Boolean).map((m) => [m, bestTier(m, mode)]).filter(([, t]) => t);
     if (!ranked.length) return { verdict: "unranked" };
-    ranked.sort((a, b) => (RARITY_ORDER[a[0].rarity] ?? 9) - (RARITY_ORDER[b[0].rarity] ?? 9) || TIERS.indexOf(a[1]) - TIERS.indexOf(b[1]));
+    const order = (m) => RARITY_ORDER[m.rarity] ?? 9;
+    ranked.sort((a, b) => VERDICT_ORDER.indexOf(verdictOf(...a)) - VERDICT_ORDER.indexOf(verdictOf(...b)) || order(a[0]) - order(b[0]) || TIERS.indexOf(a[1]) - TIERS.indexOf(b[1]));
     const [m, tier] = ranked[0];
-    const rank = TIERS.indexOf(tier);
-    let verdict = "skip";
-    if (m.rarity === "Mythic") verdict = rank <= TIERS.indexOf("S-") ? "buy" : rank <= TIERS.indexOf("B") ? "consider" : "skip";
-    else if (m.rarity === "Legendary" && rank <= TIERS.indexOf("S")) verdict = "consider";
+    let verdict = verdictOf(m, tier);
     const good = ranked.filter(([x, t]) => TIERS.indexOf(t) <= TIERS.indexOf(GOOD[x.rarity] || "S+")).length;
+    if (bundle && verdict === "consider" && good >= 3) verdict = "buy";
     return { verdict, best: m.name, tier, good };
   }
 
@@ -600,8 +607,8 @@ const NEO = (() => {
       title: pack.name || "Gói chưa đặt tên",
       price: pack.price || null,
       monsters: found.map((m, i) => (m ? m.name : pack.monsters[i])),
-      pve: judgeHere(found, "pve"),
-      pvp: judgeHere(found, "pvp"),
+      pve: judgeHere(found, "pve", true),
+      pvp: judgeHere(found, "pvp", true),
     };
   }
 
@@ -762,14 +769,14 @@ const NEO = (() => {
           : null,
         el("h2", { class: "neo-offer-sec" }, "Gói mua thẳng bằng gem"),
         packs.length
-          ? el("div", { class: "neo-offers" }, packs.map(offerCard))
+          ? el("div", { class: "neo-offers" }, packs.map((o) => offerCard(o)))
           : el(
               "p",
               { class: "note" },
               "Chưa có gói chung nào. Gói trong shop chỉ hiện trong game (không trang nào đăng danh sách): dùng ô Tự chấm gói ở trên, hoặc nhập vào mục packs của config/neo.yaml để mọi người cùng thấy.",
             ),
         el("h2", { class: "neo-offer-sec" }, "Banner trứng đang chạy (roll)"),
-        eggs.length ? el("div", { class: "neo-offers" }, eggs.map(offerCard)) : el("p", { class: "empty" }, "Hiện không có banner trứng nào."),
+        eggs.length ? el("div", { class: "neo-offers" }, eggs.map((o) => offerCard(o))) : el("p", { class: "empty" }, "Hiện không có banner trứng nào."),
       );
     };
     const set = (change) => {
@@ -789,7 +796,7 @@ const NEO = (() => {
       el(
         "p",
         { class: "fineprint" },
-        "Cách chấm: theo monster tốt nhất trong gói. Nên mua = Mythic hạng S- trở lên; Cân nhắc = Mythic hạng A–B hoặc Legendary hạng S trở lên; còn lại là Bỏ qua. Với gói mua thẳng, trang đếm thêm số monster “dùng tốt” (Mythic từ B, Legendary từ S-, Super Epic từ S, Epic S+ trở lên) vì mua là nhận đủ cả gói. Tier list xếp mỗi độ hiếm riêng (A mythic ≈ S+ legendary). Banner trứng là roll: trang không biết tỉ lệ ra Mythic nên không tính đến. Hãy xem thêm đội bạn đang thiếu gì. Danh sách banner từ ",
+        "Cách chấm: theo monster tốt nhất trong gói. Nên mua = Mythic hạng S- trở lên; Cân nhắc = Mythic hạng A–B hoặc Legendary hạng S trở lên; còn lại là Bỏ qua. Với gói mua thẳng, trang đếm thêm số monster “dùng tốt” (Mythic từ B, Legendary từ S-, Super Epic từ S, Epic S+ trở lên) vì mua là nhận đủ cả gói: gói đáng cân nhắc mà có từ 3 con dùng tốt thì thành Nên mua. Tier list xếp mỗi độ hiếm riêng (A mythic ≈ S+ legendary). Banner trứng là roll: trang không biết tỉ lệ ra Mythic nên không tính đến. Hãy xem thêm đội bạn đang thiếu gì. Danh sách banner từ ",
         el("a", { href: "https://neo-monsters-warroom.pages.dev/database/", target: "_blank", rel: "noopener" }, "Neo Monsters WarRoom"),
         ".",
       ),

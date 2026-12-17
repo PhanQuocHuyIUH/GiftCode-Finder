@@ -28,11 +28,42 @@ neo:
   # price: số gem; until: giờ UTC gói hết bán (bỏ trống nếu không rõ), gói tự ẩn
   # sau giờ đó; monsters: tên như trên trang tra cứu (mythic không cần số sao).
   # Banner trứng (roll) tự lấy từ WarRoom, không cần nhập.
-  packs: []
-  # Ví dụ:
-  # packs:
-  #   - name: Gói Hotaru
-  #     price: 120
-  #     until: 2026-12-24 03:00
-  #     monsters: [Hotaru, V.D. Omega, G.D. Coffee]
-  #     note: Kèm 3 Youth Fruit
+  packs:
+    # Team Bundle: bán cố định trong shop, mỗi gói mua 1 lần (ảnh shop ngày 17/12/2026;
+    # tên monster đối chiếu ảnh với dữ liệu game và các bài trên diễn đàn ZigZaGame).
+    - name: Flutterdrake Bundle (Court of the Flutterdrake)
+      price: 120
+      monsters: [Flutterdrake Maeve, Flutterdrake Iris, Flutterdrake Clover, Flutterdrake Salvia]
+      note: Team Bundle, mua 1 lần. Gói có thêm 1 con F.D. 5★ nữa bị che trong ảnh nên chưa tính.
+    - name: Rose Bundle (Protectors of Cainsville)
+      price: 160
+      monsters: [Arachnodrake, Dracorosa, Sanctistag, Sanguinymph, Blossomight]
+      note: Team Bundle, mua 1 lần. Mythic chỉ 1 bản (cần 4 bản để thức tỉnh).
+    - name: Shadow Bundle (Devastate All Enemies)
+      price: 160
+      monsters: [Lucifelle, Novadrake, Nightlord, Demontoad]
+      note: Team Bundle, mua 1 lần. Mythic chỉ 1 bản (cần 4 bản để thức tỉnh).
+    - name: 5★ Abyssoldier Bundle (Unleash the Abyss)
+      price: 60
+      monsters: [Abyssoldier Feryvast, Abyssoldier Breaker, Abyssoldier Des, Abyssoldier Antistan]
+      note: Team Bundle, mua 1 lần. Hợp khi đã có A.S. Poseidon / A.S. Livyatan.
+    # Assorted Egg: ưu đãi 1 lần, 50 trứng chắc chắn ra Mythic, Legendary và Super Epic
+    # nổi bật của trứng (47 trứng còn lại ngẫu nhiên); 300 gem hoặc 60 gem trả phí.
+    - name: Assorted Egg Novemdomina
+      price: 300
+      monsters: [Novemdomina, Doomengine, Searguard]
+      note: 50 trứng, chắc chắn có 3 con này (47 trứng còn lại ngẫu nhiên). Ưu đãi 1 lần; hoặc 60 gem trả phí.
+    - name: Assorted Egg Kuraokami
+      price: 300
+      monsters: [Kuraokami, Mechaviathan, Frozmaw]
+      note: 50 trứng, chắc chắn có 3 con này (47 trứng còn lại ngẫu nhiên). Ưu đãi 1 lần; hoặc 60 gem trả phí.
+    - name: Assorted Egg Deviladus
+      price: 300
+      monsters: [Deviladus, Oniblade, Jackalhotep]
+      note: 50 trứng, chắc chắn có 3 con này (47 trứng còn lại ngẫu nhiên). Ưu đãi 1 lần; hoặc 60 gem trả phí.
+    - name: Assorted Egg Mistletorment
+      price: 300
+      monsters: [Mistletorment, Dragaia, Dreadmoth]
+      note: 50 trứng, chắc chắn có 3 con này (47 trứng còn lại ngẫu nhiên). Ưu đãi 1 lần; hoặc 60 gem trả phí.
+  # Thêm gói: name, price (số gem), until (giờ UTC hết bán, bỏ trống nếu bán cố định),
+  # monsters (tên như trên trang tra cứu; mythic không cần số sao), note.

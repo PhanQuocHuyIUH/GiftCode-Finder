@@ -546,6 +546,138 @@ const NEO = (() => {
   };
   const VERDICT_ORDER = Object.keys(VERDICTS);
 
+  // The same rules as judge() in giftcode_finder/neo.py, for the packs typed in here.
+  const GOOD = { Mythic: "B", Legendary: "S-", "Super Epic": "S", Epic: "S+" };
+  const RARITY_ORDER = { Mythic: 0, Legendary: 1, "Super Epic": 2, Epic: 3 };
+
+  function bestTier(m, mode) {
+    const t = (m && m.tier) || {};
+    const ranks = [t[mode], t[`${mode}_secret`]].filter((x) => TIERS.includes(x));
+    return ranks.length ? ranks.sort((a, b) => TIERS.indexOf(a) - TIERS.indexOf(b))[0] : null;
+  }
+
+  function judgeHere(monsters, mode) {
+    const ranked = monsters.filter(Boolean).map((m) => [m, bestTier(m, mode)]).filter(([, t]) => t);
+    if (!ranked.length) return { verdict: "unranked" };
+    ranked.sort((a, b) => (RARITY_ORDER[a[0].rarity] ?? 9) - (RARITY_ORDER[b[0].rarity] ?? 9) || TIERS.indexOf(a[1]) - TIERS.indexOf(b[1]));
+    const [m, tier] = ranked[0];
+    const rank = TIERS.indexOf(tier);
+    let verdict = "skip";
+    if (m.rarity === "Mythic") verdict = rank <= TIERS.indexOf("S-") ? "buy" : rank <= TIERS.indexOf("B") ? "consider" : "skip";
+    else if (m.rarity === "Legendary" && rank <= TIERS.indexOf("S")) verdict = "consider";
+    const good = ranked.filter(([x, t]) => TIERS.indexOf(t) <= TIERS.indexOf(GOOD[x.rarity] || "S+")).length;
+    return { verdict, best: m.name, tier, good };
+  }
+
+  // A pack names a monster as the shop does ("Hotaru"): its final form, which the tier list ranks.
+  function packMonster(name) {
+    const m = findMonster(name);
+    if (!m || m.final || !m.line) return m;
+    return data.monsters.find((x) => x.final && x.line === m.line) || m;
+  }
+
+  const MY_PACKS = "neo-my-packs";
+  const readPacks = () => {
+    try {
+      const list = JSON.parse(localStorage.getItem(MY_PACKS) || "[]");
+      return Array.isArray(list) ? list : [];
+    } catch {
+      return [];
+    }
+  };
+  const savePacks = (list) => {
+    try {
+      localStorage.setItem(MY_PACKS, JSON.stringify(list));
+    } catch {
+      toast("Trình duyệt không cho lưu gói này.");
+    }
+  };
+
+  function myOffer(pack) {
+    const found = pack.monsters.map(packMonster);
+    return {
+      kind: "mine",
+      title: pack.name || "Gói chưa đặt tên",
+      price: pack.price || null,
+      monsters: found.map((m, i) => (m ? m.name : pack.monsters[i])),
+      pve: judgeHere(found, "pve"),
+      pvp: judgeHere(found, "pvp"),
+    };
+  }
+
+  // Type a pack seen in the shop: its monsters (suggested as you type) and its price; it is judged at once and kept in this browser.
+  function packForm(onChange) {
+    const draft = { name: "", price: "", monsters: [] };
+    const list = el("datalist", { id: "neo-names" }, [...new Set(data.monsters.filter((m) => !m.skin).map((m) => m.name.replace(/\s*\(\d Star\)$/i, "")))].sort().map((n) => el("option", { value: n })));
+    const name = el("input", { class: "search", placeholder: "Tên gói (tuỳ chọn)", "aria-label": "Tên gói", oninput: (e) => (draft.name = e.target.value.trim()) });
+    const price = el("input", { class: "search neo-price", type: "number", min: "0", inputmode: "numeric", placeholder: "Giá (gem)", "aria-label": "Giá gói (gem)", oninput: (e) => {
+      draft.price = e.target.value;
+      paintDraft();
+    } });
+    const who = el("input", { class: "search", list: "neo-names", placeholder: "Gõ tên monster trong gói rồi Enter…", "aria-label": "Thêm monster vào gói", autocomplete: "off" });
+    const chips = el("div", { class: "neo-pack-chips" });
+    const preview = el("div", {});
+    const add = () => {
+      const text = who.value.trim();
+      if (!text) return;
+      const m = packMonster(text);
+      if (!m) {
+        toast(`Không tìm thấy monster “${text}”.`);
+        return;
+      }
+      if (!draft.monsters.includes(m.name)) draft.monsters.push(m.name);
+      who.value = "";
+      paintDraft();
+    };
+    who.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        add();
+      }
+    });
+    who.addEventListener("change", () => findMonster(who.value.trim()) && add());
+    const pack = () => ({ id: Date.now(), name: draft.name, price: Number(draft.price) || null, monsters: [...draft.monsters] });
+    function paintDraft() {
+      fill(
+        chips,
+        draft.monsters.map((n) =>
+          el("button", { type: "button", class: "chipbtn", title: "Bỏ khỏi gói", onclick: () => {
+            draft.monsters = draft.monsters.filter((x) => x !== n);
+            paintDraft();
+          } }, n, " ×"),
+        ),
+      );
+      fill(preview, draft.monsters.length ? offerCard(myOffer(pack())) : null);
+    }
+    const save = el("button", { type: "button", class: "btn", onclick: () => {
+      if (!draft.monsters.length) {
+        toast("Thêm ít nhất 1 monster vào gói.");
+        return;
+      }
+      savePacks([pack(), ...readPacks()].slice(0, 30));
+      draft.monsters = [];
+      draft.name = "";
+      draft.price = "";
+      name.value = price.value = "";
+      paintDraft();
+      onChange();
+    } }, "Lưu gói");
+    const form = el(
+      "section",
+      { class: "panel neo-pack-form" },
+      el("h2", { class: "neo-offer-sec" }, "Tự chấm gói"),
+      el("p", { class: "neo-offer-why" }, "Thấy gói nào trong shop thì gõ tên các monster trong gói (có gợi ý) và giá gem: trang chấm ngay theo tier list. Gói lưu trên máy này, không gửi đi đâu."),
+      el("div", { class: "tools-row" }, name, price),
+      el("div", { class: "tools-row" }, who, el("button", { type: "button", class: "btn", onclick: add }, "Thêm")),
+      chips,
+      preview,
+      el("div", {}, save),
+      list,
+    );
+    form.repaint = paintDraft;
+    return form;
+  }
+
   function timeLeft(iso) {
     const ms = Date.parse(iso) - Date.now();
     if (!(ms > 0)) return "đã kết thúc";
@@ -553,11 +685,12 @@ const NEO = (() => {
     return h >= 24 ? `còn ${Math.floor(h / 24)} ngày ${h % 24} giờ` : `còn ${h} giờ ${Math.floor((ms % 3600000) / 60000)} phút`;
   }
 
-  function offerCard(o) {
+  function offerCard(o, action) {
     const j = o[state.mode] || { verdict: "unranked" };
     const [label, why] = VERDICTS[j.verdict] || VERDICTS.unranked;
     const price = typeof o.price === "number" ? `${o.price.toLocaleString("vi-VN")} gem` : o.price;
-    const meta = [o.kind === "egg" ? "Banner trứng (roll)" : "Gói mua thẳng", price, o.until && timeLeft(o.until)].filter(Boolean).join(" · ");
+    const kind = { egg: "Banner trứng (roll)", pack: "Gói mua thẳng", mine: "Gói bạn tự chấm" }[o.kind];
+    const meta = [kind, price, o.until && timeLeft(o.until)].filter(Boolean).join(" · ");
     return el(
       "article",
       { class: "panel neo-offer", "data-verdict": j.verdict },
@@ -567,11 +700,13 @@ const NEO = (() => {
         el("div", {}, el("small", {}, meta), el("h3", {}, o.title)),
         el("span", { class: "neo-verdict", title: why }, label),
       ),
+      action || null,
       el(
         "p",
         { class: "neo-offer-why" },
         j.best ? `${why}: ${j.best} hạng ${j.tier} ${MODES[state.mode]}.` : `${why}.`,
-        o.kind === "pack" && j.good != null ? ` ${j.good}/${o.monsters.length} monster dùng tốt trong ${MODES[state.mode]}.` : "",
+        o.kind !== "egg" && j.good != null ? ` ${j.good}/${o.monsters.length} monster dùng tốt trong ${MODES[state.mode]}.` : "",
+        o.kind !== "egg" && j.good && typeof o.price === "number" ? ` Khoảng ${Math.round(o.price / j.good).toLocaleString("vi-VN")} gem cho mỗi monster dùng tốt.` : "",
       ),
       o.note && el("p", { class: "neo-offer-why" }, o.note),
       el(
@@ -599,7 +734,9 @@ const NEO = (() => {
     document.title = "Neo Monsters – nên mua gói nào – GiftCode Finder";
     const body = el("div", { class: "neo-body" });
     const controls = el("div", { class: "db-filters" });
+    const form = packForm(() => paint());
     const paint = () => {
+      form.repaint();
       controls.replaceChildren(filterRow("Chơi chủ yếu", Object.entries(MODES).map(([k, label]) => chip(label, state.mode === k, () => set({ mode: k })))));
       const now = Date.now();
       const rank = (o) => {
@@ -611,15 +748,25 @@ const NEO = (() => {
         .sort((a, b) => rank(a)[0] - rank(b)[0] || rank(a)[1] - rank(b)[1] || String(a.until || "").localeCompare(String(b.until || "")));
       const packs = offers.filter((o) => o.kind === "pack");
       const eggs = offers.filter((o) => o.kind === "egg");
+      const mine = readPacks();
+      const remove = (id) => {
+        savePacks(readPacks().filter((p) => p.id !== id));
+        paint();
+      };
       fill(
         body,
+        form,
+        mine.length ? el("h2", { class: "neo-offer-sec" }, "Gói bạn đã chấm") : null,
+        mine.length
+          ? el("div", { class: "neo-offers" }, mine.map((p) => offerCard(myOffer(p), el("button", { type: "button", class: "chipbtn neo-pack-del", onclick: () => remove(p.id) }, "Xoá gói"))))
+          : null,
         el("h2", { class: "neo-offer-sec" }, "Gói mua thẳng bằng gem"),
         packs.length
           ? el("div", { class: "neo-offers" }, packs.map(offerCard))
           : el(
               "p",
               { class: "note" },
-              "Chưa có gói nào. Gói trong shop chỉ hiện trong game (không trang nào đăng danh sách), nên được nhập tay vào mục packs của config/neo.yaml: tên gói, giá gem, giờ hết bán và các monster trong gói.",
+              "Chưa có gói chung nào. Gói trong shop chỉ hiện trong game (không trang nào đăng danh sách): dùng ô Tự chấm gói ở trên, hoặc nhập vào mục packs của config/neo.yaml để mọi người cùng thấy.",
             ),
         el("h2", { class: "neo-offer-sec" }, "Banner trứng đang chạy (roll)"),
         eggs.length ? el("div", { class: "neo-offers" }, eggs.map(offerCard)) : el("p", { class: "empty" }, "Hiện không có banner trứng nào."),

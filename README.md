@@ -71,8 +71,10 @@ cũ vẫn còn khi Riot không liệt kê nữa.
 - **Nên mua gì** ([`…/#/neo/nen-mua`](https://phanquochuyiuh.github.io/GiftCode-Finder/#/neo/nen-mua)): chấm
   theo tier list cho PvE hoặc PvP: **Nên mua** (Mythic hạng S- trở lên), **Cân nhắc** (Mythic A–B hoặc Legendary
   S trở lên), **Bỏ qua**.
-  - **Gói mua thẳng bằng gem:** chỉ hiện trong game (không trang nào đăng) nên nhập tay ở mục `packs` của
-    [`config/neo.yaml`](config/neo.yaml); trang đếm thêm số monster dùng tốt trong gói.
+  - **Tự chấm gói:** thấy gói nào trong shop thì gõ các monster trong gói (có gợi ý tên) và giá gem, trang chấm
+    ngay và đếm số monster dùng tốt, số gem cho mỗi con dùng tốt; gói lưu trên máy người xem.
+  - **Gói mua thẳng bằng gem:** chỉ hiện trong game (không trang nào đăng); gói muốn mọi người cùng thấy thì nhập
+    ở mục `packs` của [`config/neo.yaml`](config/neo.yaml).
   - **Banner trứng (roll):** tự lấy từ WarRoom, kèm giờ kết thúc; trang không biết tỉ lệ ra Mythic nên không tính đến.
 - **Tier list** ([`…/#/neo/tier-list`](https://phanquochuyiuh.github.io/GiftCode-Finder/#/neo/tier-list)):
   PvE và PvP cho Mythic, Legendary, Super Epic, Epic, theo tier list cộng đồng trên diễn đàn ZigZaGame.

@@ -900,3 +900,9 @@ dialog.sheet::backdrop { background: var(--veil); -webkit-backdrop-filter: blur(
 .neo-offer-mon span { display: flex; flex-direction: column; min-width: 0; }
 .neo-offer-mon small { color: var(--faint); font-size: .74rem; }
 .neo-offer-sec { margin: 6px 0 0; font-size: 1.05rem; }
+.neo-pack-form { display: flex; flex-direction: column; gap: 10px; padding: 16px; }
+.neo-pack-form .neo-price { flex: 0 0 auto; width: 140px; }
+@media (max-width: 640px) { .neo-pack-form .neo-price { width: auto; } }
+.neo-pack-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.neo-pack-chips:empty { display: none; }
+.neo-pack-del { align-self: flex-start; }

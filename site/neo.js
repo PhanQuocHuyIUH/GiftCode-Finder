@@ -955,7 +955,23 @@ const NEO = (() => {
   const SQUAD_SIZE = 16;
   const COST_CAP = 206;
   const OWNED = "neo-owned";
-  const squad = { mode: "pvp", pool: "all", cores: [] };
+  const squad = { mode: "pvp", pool: "all", cores: [], element: "all", faction: "all", count: 3 };
+  const EXCLUDED = "neo-excluded"; // monsters left out of every suggestion
+  const readSet = (key) => {
+    try {
+      const list = JSON.parse(localStorage.getItem(key) || "[]");
+      return new Set(Array.isArray(list) ? list : []);
+    } catch {
+      return new Set();
+    }
+  };
+  const saveSet = (key, set) => {
+    try {
+      localStorage.setItem(key, JSON.stringify([...set]));
+    } catch {
+      toast("Trình duyệt không cho lưu danh sách này.");
+    }
+  };
 
   const readOwned = () => {
     try {
@@ -1090,19 +1106,22 @@ const NEO = (() => {
   // The monsters to pick from: each line's final form, ranked or of a ranked rarity.
   function squadPool(mode) {
     const owned = readOwned();
+    const excluded = readSet(EXCLUDED);
     const out = [];
     for (const g of groups) {
       const m = g.forms.find((f) => f.final) || g.rep;
       if (!m || m.cost == null || kindOf(m)) continue;
       if (!m.tier && !TIER_GROUPS.includes(m.tier_group || m.rarity)) continue;
       if (squad.pool === "mine" && !owned.has(g.key)) continue;
+      if (excluded.has(g.key)) continue;
       out.push(m);
     }
     return out.sort((a, b) => rankValue(b, mode) - rankValue(a, mode));
   }
 
   // avoid: monsters an earlier suggestion used, worth a little less here so the suggestions differ.
-  function buildSquad(cores, mode, pool, avoid = new Set()) {
+  // prefer: a weight per monster (the faction or element the suggestions are filtered by).
+  function buildSquad(cores, mode, pool, avoid = new Set(), prefer = () => 1) {
     const team = [...new Set(cores)];
     const used = new Set(team.map(lineKeyOf));
     const stats = teamStats(team);
@@ -1151,6 +1170,7 @@ const NEO = (() => {
           let g = (teamScore(team, stats, mode) + teamScore(add, stats, mode) - base) / add.length;
           if (per > share) g *= share / per;
           if (add.some((m) => avoid.has(lineKeyOf(m)))) g *= 0.8;
+          g *= add.reduce((sum, m) => sum + prefer(m), 0) / add.length;
           if (g > gain) {
             gain = g;
             pick = add;
@@ -1173,70 +1193,174 @@ const NEO = (() => {
     return `https://neo-monsters-warroom.pages.dev/#squad=${btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")}`;
   }
 
+  // Whether a squad keeps the rules: cost and, in PvP, the season's lists.
+  function squadFits(team, mode) {
+    if (mode !== "pvp") return true;
+    if (team.reduce((sum, m) => sum + (m.cost || 0), 0) > COST_CAP) return false;
+    const count = {};
+    for (const m of team) if (m.pvp_list) count[m.pvp_list] = (count[m.pvp_list] || 0) + 1;
+    return Object.entries(count).every(([list, n]) => n <= ((data.season || {})[list] ?? 99));
+  }
+
+  // A squad as a grid of 16 slots, as the game shows it. A tap on a slot opens
+  // its details: why it is there, what it lacks, and the monsters that could
+  // take its place within the rules. Locked slots stay when the rest is refilled.
   // more: monsters you do not have yet that would complete this squad best.
-  function teamCard(team, title, mode, cores, more = []) {
-    const cost = team.reduce((sum, m) => sum + (m.cost || 0), 0);
-    const stats = teamStats(team);
-    const missing = [];
-    const roleOfMember = new Map();
-    for (const m of team) {
-      for (const n of splitNeeds(m).required) {
-        if (!needMet(n, m, stats)) missing.push(`${m.name} thiếu ${needText(n, m)}`);
-        else if (n[0] === "line") for (const x of team) if (x.line === n[1] && !roleOfMember.has(x)) roleOfMember.set(x, `đi kèm ${m.name}`);
+  function teamCard(initial, opts) {
+    const { title, mode, cores = [], more = [] } = opts;
+    let team = [...initial];
+    const locked = new Set(cores.map(lineKeyOf));
+    let selected = null;
+    const box = el("article", { class: "panel neo-squad" });
+    const rolesOf = (stats) => {
+      const role = new Map();
+      for (const m of team)
+        for (const n of splitNeeds(m).required)
+          if (n[0] === "line" && needMet(n, m, stats)) for (const x of team) if (x.line === n[1] && !role.has(x)) role.set(x, `đi kèm ${m.name}`);
+      return role;
+    };
+    const alternatives = (m) => {
+      const pool = squadPool(mode);
+      const stats = teamStats(team);
+      const base = teamScore(team, stats, mode);
+      const out = [];
+      for (const c of pool.slice(0, 260)) {
+        if (team.some((x) => lineKeyOf(x) === lineKeyOf(c))) continue;
+        const next = team.map((x) => (x === m ? c : x));
+        if (!squadFits(next, mode)) continue;
+        const s2 = teamStats(next);
+        out.push({ c, gain: teamScore(next, s2, mode) - base });
       }
-    }
-    const rows = team.map((m) => {
-      const notes = [];
-      if (cores.includes(m)) notes.push("chủ lực");
-      if (roleOfMember.has(m)) notes.push(roleOfMember.get(m));
-      const unmet = splitNeeds(m).required.filter((n) => !needMet(n, m, stats));
-      const met = distinct(needsOf(m)).filter((n) => needMet(n, m, stats));
-      if (met.length) notes.push(`hợp với ${met.slice(0, 2).map((n) => needText(n, m)).join(", ")}`);
-      return el(
-        "li",
-        {},
-        el(
+      return out.sort((a, b) => b.gain - a.gain).slice(0, 6);
+    };
+    const refill = () => {
+      const keep = team.filter((m) => locked.has(lineKeyOf(m)));
+      team = buildSquad(keep, mode, squadPool(mode).filter((m) => !keep.includes(m)));
+      selected = null;
+      paint();
+    };
+    const paint = () => {
+      const stats = teamStats(team);
+      const cost = team.reduce((sum, m) => sum + (m.cost || 0), 0);
+      const role = rolesOf(stats);
+      const missing = [];
+      for (const m of team) for (const n of splitNeeds(m).required) if (!needMet(n, m, stats)) missing.push(`${m.name} thiếu ${needText(n, m)}`);
+      const slot = (m) => {
+        const unmet = splitNeeds(m).required.some((n) => !needMet(n, m, stats));
+        const tier = m.tier && (m.tier[mode] || m.tier[`${mode}_secret`]);
+        return el(
           "button",
-          { type: "button", class: "neo-offer-mon", onclick: () => open(m) },
+          {
+            type: "button",
+            class: `neo-slot${unmet ? " is-warn" : ""}${selected === m ? " is-on" : ""}${locked.has(lineKeyOf(m)) ? " is-locked" : ""}`,
+            title: unmet ? `${m.name}: thiếu đồng đội bắt buộc` : m.name,
+            "aria-pressed": String(selected === m),
+            onclick: () => {
+              selected = selected === m ? null : m;
+              paint();
+            },
+          },
           avatar(m.name, m.img),
+          el("b", {}, m.name),
+          el("small", {}, `Cost ${m.cost ?? "?"}`, tier ? el("span", { class: "neo-tier", "data-tier": tier.replace("+", "p").replace("-", "m") }, tier) : null),
+          locked.has(lineKeyOf(m)) ? el("i", { class: "neo-slot-mark", "aria-label": "Đã khoá" }, "🔒") : role.has(m) ? el("i", { class: "neo-slot-mark is-link", title: role.get(m) }, "🔗") : null,
+        );
+      };
+      const empty = Array.from({ length: Math.max(0, SQUAD_SIZE - team.length) }, () => el("div", { class: "neo-slot is-empty" }, "Trống"));
+      let detail = null;
+      if (selected && team.includes(selected)) {
+        const m = selected;
+        const notes = [];
+        if (cores.includes(m)) notes.push("Chủ lực.");
+        if (role.has(m)) notes.push(`${role.get(m)[0].toUpperCase()}${role.get(m).slice(1)}.`);
+        const met = distinct(needsOf(m)).filter((n) => needMet(n, m, stats));
+        const unmet = splitNeeds(m).required.filter((n) => !needMet(n, m, stats));
+        if (met.length) notes.push(`Hợp với ${met.slice(0, 4).map((n) => needText(n, m)).join(", ")}.`);
+        const key = lineKeyOf(m);
+        detail = el(
+          "div",
+          { class: "neo-slot-detail" },
+          el("div", { class: "neo-slot-head" }, avatar(m.name, m.img), el("div", {}, el("b", {}, m.name), el("small", {}, [m.rarity, m.element, `Cost ${m.cost}`, m.pvp_list && mode === "pvp" ? (m.pvp_list === "limited" ? "Limited" : "Semi-Limited") : ""].filter(Boolean).join(" · ")), tierBadges(m.tier))),
+          notes.length ? el("p", { class: "neo-offer-why" }, notes.join(" ")) : null,
+          unmet.length ? el("p", { class: "neo-squad-warn" }, `Thiếu ${unmet.map((n) => needText(n, m)).join(", ")}: kỹ năng cần chúng không dùng được.`) : null,
           el(
-            "span",
-            {},
-            el("b", {}, m.name),
-            el("small", {}, [m.rarity, m.element, `Cost ${m.cost}`, m.pvp_list && mode === "pvp" ? (m.pvp_list === "limited" ? "Limited" : "Semi-Limited") : ""].filter(Boolean).join(" · ")),
-            notes.length ? el("small", { class: "neo-squad-note" }, notes.join(" · ")) : null,
-            unmet.length ? el("small", { class: "neo-squad-warn" }, `Thiếu ${unmet.map((n) => needText(n, m)).join(", ")}`) : null,
+            "div",
+            { class: "neo-squad-actions" },
+            el("button", { type: "button", class: "chipbtn", onclick: () => open(m) }, "Xem trang"),
+            el("button", { type: "button", class: `chipbtn${locked.has(key) ? " is-on" : ""}`, onclick: () => (locked.has(key) ? locked.delete(key) : locked.add(key), paint()) }, locked.has(key) ? "🔒 Bỏ khoá" : "Khoá con này"),
+            el("button", { type: "button", class: "chipbtn", onclick: () => ((team = team.filter((x) => x !== m)), (selected = null), paint()) }, "Bỏ khỏi đội"),
+            el(
+              "button",
+              {
+                type: "button",
+                class: "chipbtn",
+                title: "Không gợi ý con này nữa (bỏ loại ở phần Đang loại)",
+                onclick: () => {
+                  const excluded = readSet(EXCLUDED);
+                  excluded.add(key);
+                  saveSet(EXCLUDED, excluded);
+                  locked.delete(key);
+                  team = team.filter((x) => x !== m);
+                  refill();
+                  if (opts.onExclude) opts.onExclude();
+                },
+              },
+              "Loại khỏi gợi ý",
+            ),
           ),
-          tierBadges(m.tier && { [mode]: m.tier[mode], [`${mode}_secret`]: m.tier[`${mode}_secret`] }),
+          el("p", { class: "neo-offer-why" }, "Đổi bằng con khác (hợp luật, xếp theo mức đội mạnh lên):"),
+          el(
+            "div",
+            { class: "neo-alts" },
+            alternatives(m).map(({ c, gain }) =>
+              el(
+                "button",
+                {
+                  type: "button",
+                  class: "mini neo-alt",
+                  onclick: () => {
+                    team = team.map((x) => (x === m ? c : x));
+                    selected = c;
+                    paint();
+                  },
+                },
+                avatar(c.name, c.img),
+                el("span", {}, el("b", {}, c.name), el("small", {}, `${gain >= 0 ? "+" : ""}${gain.toFixed(1)} điểm · Cost ${c.cost}`)),
+              ),
+            ),
+          ),
+        );
+      }
+      const text = [`${title} (${MODES[mode]}, cost ${cost}${mode === "pvp" ? `/${COST_CAP}` : ""})`, ...team.map((m, i) => `${i + 1}. ${m.name} (${m.cost})`)].join("\n");
+      fill(
+        box,
+        el(
+          "header",
+          { class: "neo-offer-head" },
+          el("div", {}, el("small", {}, `${team.length}/${SQUAD_SIZE} monster · cost ${cost}${mode === "pvp" ? ` / ${COST_CAP}` : ""} · ${Math.round(teamScore(team, stats, mode))} điểm`), el("h3", {}, title)),
+        ),
+        missing.length ? el("p", { class: "neo-squad-warn" }, `Chưa đủ đồng đội bắt buộc: ${missing.slice(0, 4).join("; ")}.`) : el("p", { class: "neo-offer-why" }, "Mọi đồng đội bắt buộc đều có trong đội. Bấm vào một ô để xem lý do, đổi con khác hoặc khoá."),
+        el("div", { class: "neo-slots" }, team.map(slot), empty),
+        detail,
+        more.length
+          ? el(
+              "div",
+              { class: "neo-squad-more" },
+              el("p", { class: "neo-offer-why" }, `Nên kiếm thêm (đội đủ ${SQUAD_SIZE} con mạnh nhất từ những con bạn có):`),
+              el("div", { class: "neo-evo" }, more.map((x) => el("a", { class: "mini", href: monsterHash(x), onclick: () => (cameFromList = true) }, avatar(x.name, x.img), el("span", {}, x.name)))),
+            )
+          : null,
+        el(
+          "div",
+          { class: "neo-squad-actions" },
+          el("button", { type: "button", class: "btn", onclick: refill }, locked.size ? "Điền lại phần chưa khoá" : "Dựng lại"),
+          el("a", { class: "btn", href: warroomLink(title, team), target: "_blank", rel: "noopener" }, "Mở trong WarRoom ↗"),
+          el("button", { type: "button", class: "btn", onclick: () => navigator.clipboard.writeText(text).then(() => toast("Đã chép danh sách đội.")).catch(() => toast("Không chép được.")) }, "Chép danh sách"),
         ),
       );
-    });
-    const text = [`${title} (${MODES[mode]}, cost ${cost}${mode === "pvp" ? `/${COST_CAP}` : ""})`, ...team.map((m, i) => `${i + 1}. ${m.name} (${m.cost})`)].join("\n");
-    return el(
-      "article",
-      { class: "panel neo-squad" },
-      el(
-        "header",
-        { class: "neo-offer-head" },
-        el("div", {}, el("small", {}, `${team.length}/${SQUAD_SIZE} monster · cost ${cost}${mode === "pvp" ? ` / ${COST_CAP}` : ""}`), el("h3", {}, title)),
-      ),
-      missing.length ? el("p", { class: "neo-squad-warn" }, `Chưa đủ đồng đội bắt buộc: ${missing.slice(0, 4).join("; ")}.`) : el("p", { class: "neo-offer-why" }, "Mọi đồng đội bắt buộc đều có trong đội."),
-      el("ol", { class: "neo-offer-mons neo-squad-list" }, rows),
-      more.length
-        ? el(
-            "div",
-            { class: "neo-squad-more" },
-            el("p", { class: "neo-offer-why" }, `Nên kiếm thêm (đội đủ ${SQUAD_SIZE} con mạnh nhất từ những con bạn có):`),
-            el("div", { class: "neo-evo" }, more.map((x) => el("a", { class: "mini", href: monsterHash(x), onclick: () => (cameFromList = true) }, avatar(x.name, x.img), el("span", {}, x.name)))),
-          )
-        : null,
-      el(
-        "div",
-        { class: "neo-squad-actions" },
-        el("a", { class: "btn", href: warroomLink(title, team), target: "_blank", rel: "noopener" }, "Mở trong WarRoom Squad Builder ↗"),
-        el("button", { type: "button", class: "btn", onclick: () => navigator.clipboard.writeText(text).then(() => toast("Đã chép danh sách đội.")).catch(() => toast("Không chép được.")) }, "Chép danh sách"),
-      ),
-    );
+    };
+    paint();
+    return box;
   }
 
   // A box to pick monsters by name (suggested as you type).
@@ -1257,29 +1381,72 @@ const NEO = (() => {
     return el("div", { class: "tools-row" }, input, el("button", { type: "button", class: "btn", onclick: pick }, "Thêm"), list);
   }
 
+  // Suggested squads are built once per setting; "more" adds to them, and edits made in a card stay.
+  let suggestions = null;
+
   function renderSquad(view, summary) {
     document.title = "Neo Monsters – dựng đội hình – GiftCode Finder";
     const controls = el("div", { class: "db-filters" });
     const ownedBox = el("details", { class: "panel neo-owned" });
     const coreBox = el("section", { class: "panel neo-pack-form" });
     const body = el("div", { class: "neo-body" });
+    let coreCard = null;
+    let coreKey = "";
     const paint = () => {
       const owned = readOwned();
+      const excluded = readSet(EXCLUDED);
       if (squad.pool === "mine" && !owned.size) squad.pool = "all";
+      const pool = squadPool(squad.mode);
+      // The factions with a few monsters in the pool can lead suggestions.
+      const factionCount = new Map();
+      for (const m of pool) for (const f of m.faction || []) factionCount.set(f, (factionCount.get(f) || 0) + 1);
+      const factions = [...factionCount].filter(([, n]) => n >= 3).map(([f]) => f).sort();
+      if (squad.faction !== "all" && !factions.includes(squad.faction)) squad.faction = "all";
       controls.replaceChildren(
         filterRow("Chế độ", Object.entries(MODES).reverse().map(([k, label]) => chip(label, squad.mode === k, () => set({ mode: k })))),
         filterRow("Monster", [chip("Toàn bộ game", squad.pool === "all", () => set({ pool: "all" })), chip(`Chỉ con tôi có (${owned.size})`, squad.pool === "mine", () => (owned.size ? set({ pool: "mine" }) : toast("Đánh dấu vài monster đã có trước đã.")))]),
+        filterRow("Hệ", [chip("Tất cả", squad.element === "all", () => set({ element: "all" })), ...Object.entries(ELEMENTS).map(([k, [label, color]]) => chip(label, squad.element === k, () => set({ element: k }), el("i", { class: "tier-dot", style: `background:${color}` })))]),
+        factions.length ? filterRow("Phe", [chip("Tất cả", squad.faction === "all", () => set({ faction: "all" })), ...factions.map((f) => chip(f, squad.faction === f, () => set({ faction: f })))]) : null,
       );
       const ownedMonsters = groups.filter((g) => owned.has(g.key)).map((g) => g.rep);
+      const bulk = el("textarea", { class: "search neo-bulk", rows: 3, placeholder: "Dán cả danh sách: mỗi dòng hoặc mỗi dấu phẩy một con (vd. Thalazaar, Abyssoldier Myst, Vanillawhelp)", "aria-label": "Dán danh sách monster đã có" });
       fill(
         ownedBox,
         el("summary", {}, `Monster của tôi (${owned.size})`),
-        el("p", { class: "neo-offer-why" }, "Đánh dấu các con bạn có (cả dòng tiến hoá tính là một). Lưu trên máy này; cũng đánh dấu được ở trang chi tiết monster."),
+        el("p", { class: "neo-offer-why" }, "Đánh dấu các con bạn có (cả dòng tiến hoá tính là một, tên dạng nào cũng được). Lưu trên máy này; cũng đánh dấu được ở trang chi tiết monster."),
         namePicker("Gõ tên monster bạn có rồi Enter…", (m) => {
           owned.add(lineKeyOf(m));
           saveOwned(owned);
           paint();
         }),
+        bulk,
+        el(
+          "div",
+          { class: "neo-squad-actions" },
+          el(
+            "button",
+            {
+              type: "button",
+              class: "btn",
+              onclick: () => {
+                const names = bulk.value.split(/[\n,;]+/).map((x) => x.replace(/^\s*\d+[.)]\s*/, "").replace(/\(\d+\)\s*$/, "").trim()).filter(Boolean);
+                const lost = [];
+                let added = 0;
+                for (const name of names) {
+                  const m = findMonster(name);
+                  if (!m) lost.push(name);
+                  else if (!owned.has(lineKeyOf(m))) (owned.add(lineKeyOf(m)), added++);
+                }
+                saveOwned(owned);
+                toast(`Đã thêm ${added} con.${lost.length ? ` Không tìm thấy: ${lost.slice(0, 5).join(", ")}${lost.length > 5 ? "…" : ""}` : ""}`);
+                paint();
+              },
+            },
+            "Thêm cả danh sách",
+          ),
+          el("button", { type: "button", class: "btn", onclick: () => navigator.clipboard.writeText(ownedMonsters.map((m) => m.name).join(", ")).then(() => toast("Đã chép danh sách: dán vào ô này ở máy khác để chuyển.")).catch(() => toast("Không chép được.")) }, "Chép danh sách của tôi"),
+          owned.size ? el("button", { type: "button", class: "btn", onclick: () => confirm("Xoá hết danh sách monster đã có?") && (saveOwned(new Set()), paint()) }, "Xoá hết") : null,
+        ),
         el(
           "div",
           { class: "neo-pack-chips" },
@@ -1301,9 +1468,23 @@ const NEO = (() => {
           paint();
         }),
         el("div", { class: "neo-pack-chips" }, squad.cores.map((m) => el("button", { type: "button", class: "chipbtn", onclick: () => set({ cores: squad.cores.filter((x) => x !== m) }) }, m.name, " ×"))),
+        excluded.size
+          ? el(
+              "div",
+              { class: "neo-pack-chips" },
+              el("small", { class: "neo-offer-why" }, "Đang loại khỏi gợi ý:"),
+              [...excluded].map((key) => {
+                const g = groups.find((x) => x.key === key);
+                return el("button", { type: "button", class: "chipbtn", title: "Bỏ loại", onclick: () => {
+                  excluded.delete(key);
+                  saveSet(EXCLUDED, excluded);
+                  suggestions = null;
+                  paint();
+                } }, g ? g.rep.name : key, " ×");
+              }),
+            )
+          : null,
       );
-      const pool = squadPool(squad.mode);
-      const parts = [];
       // With your own monsters, what the whole game would add to the squad.
       const moreFor = (team) => {
         if (squad.pool !== "mine" || team.length >= SQUAD_SIZE) return [];
@@ -1313,29 +1494,43 @@ const NEO = (() => {
         squad.pool = keep;
         return buildSquad(team, squad.mode, all.filter((m) => !team.includes(m))).slice(team.length, team.length + 6);
       };
+      const parts = [];
+      const key = [squad.mode, squad.pool, squad.cores.map(lineKeyOf).join("+"), owned.size, excluded.size].join("|");
       if (squad.cores.length) {
-        const team = buildSquad(squad.cores, squad.mode, pool.filter((m) => !squad.cores.includes(m)));
-        parts.push(el("h2", { class: "neo-offer-sec" }, "Đội dựng từ con chủ lực"), el("div", { class: "neo-offers" }, teamCard(team, `Đội ${squad.cores.map((m) => m.name).join(" + ")}`, squad.mode, squad.cores, moreFor(team))));
+        if (!coreCard || coreKey !== key) {
+          const team = buildSquad(squad.cores, squad.mode, pool.filter((m) => !squad.cores.includes(m)));
+          coreCard = teamCard(team, { title: `Đội ${squad.cores.map((m) => m.name).join(" + ")}`, mode: squad.mode, cores: squad.cores, more: moreFor(team), onExclude: () => ((suggestions = null), paint()) });
+          coreKey = key;
+        }
+        parts.push(el("h2", { class: "neo-offer-sec" }, "Đội dựng từ con chủ lực"), coreCard);
       }
-      // Suggested squads: around the strongest monsters of different elements, each squad unlike the last.
-      const suggested = [];
-      const avoid = new Set();
-      const elements = new Set();
-      for (const core of pool) {
-        if (suggested.length >= 3) break;
-        if (avoid.has(lineKeyOf(core)) || elements.has(core.element)) continue;
-        const team = buildSquad([core], squad.mode, pool.filter((m) => m !== core), avoid);
-        team.forEach((m) => avoid.add(lineKeyOf(m)));
-        elements.add(core.element);
-        suggested.push(teamCard(team, `Đội quanh ${core.name}`, squad.mode, [core], moreFor(team)));
+      // Suggested squads: around the strongest monsters (of different elements
+      // when no filter is set), each squad unlike the ones before.
+      const filterKey = [squad.mode, squad.pool, squad.element, squad.faction, owned.size, excluded.size].join("|");
+      if (!suggestions || suggestions.key !== filterKey) suggestions = { key: filterKey, cards: [], avoid: new Set(), elements: new Set(), next: 0 };
+      const leads = pool.filter((m) => (squad.element === "all" || m.element === squad.element) && (squad.faction === "all" || (m.faction || []).includes(squad.faction)));
+      const prefer = (m) => ((squad.element !== "all" && m.element === squad.element) || (squad.faction !== "all" && (m.faction || []).includes(squad.faction)) ? 1.25 : 1);
+      const spread = squad.element === "all" && squad.faction === "all";
+      while (suggestions.cards.length < squad.count && suggestions.next < leads.length) {
+        const core = leads[suggestions.next++];
+        if (suggestions.avoid.has(lineKeyOf(core))) continue;
+        if (spread && suggestions.elements.has(core.element) && suggestions.elements.size < 6) continue;
+        const team = buildSquad([core], squad.mode, pool.filter((m) => m !== core), suggestions.avoid, prefer);
+        team.forEach((m) => suggestions.avoid.add(lineKeyOf(m)));
+        suggestions.elements.add(core.element);
+        suggestions.cards.push(teamCard(team, { title: `Đội quanh ${core.name}`, mode: squad.mode, cores: [core], more: moreFor(team), onExclude: () => ((suggestions = null), paint()) }));
+        if (spread && suggestions.elements.size >= 6) suggestions.elements = new Set(); // every element once: start over
       }
+      const filterNote = [squad.element !== "all" ? `hệ ${squad.element}` : "", squad.faction !== "all" ? `phe ${squad.faction}` : ""].filter(Boolean).join(", ");
       parts.push(
-        el("h2", { class: "neo-offer-sec" }, squad.pool === "mine" ? "Đội đề xuất từ monster của bạn" : "Đội đề xuất"),
-        suggested.length ? el("div", { class: "neo-offers" }, suggested) : el("p", { class: "empty" }, "Chưa đủ monster để dựng đội."),
+        el("h2", { class: "neo-offer-sec" }, `${squad.pool === "mine" ? "Đội đề xuất từ monster của bạn" : "Đội đề xuất"}${filterNote ? ` · ${filterNote}` : ""}`),
+        suggestions.cards.length ? el("div", { class: "neo-squads" }, suggestions.cards) : el("p", { class: "empty" }, "Không có con nào hợp bộ lọc để dựng đội."),
+        suggestions.next < leads.length ? el("button", { type: "button", class: "btn neo-more", onclick: () => set({ count: squad.count + 3 }) }, "Xem thêm 3 đội") : null,
       );
       fill(body, parts);
     };
     const set = (change) => {
+      if (!("count" in change)) squad.count = 3;
       Object.assign(squad, change);
       paint();
     };
@@ -1345,7 +1540,7 @@ const NEO = (() => {
       head(
         "Neo Monsters · Dựng đội hình",
         "Dựng đội 16 monster",
-        "Gợi ý đội theo tier list cộng đồng và theo đồng đội mà kỹ năng của mỗi con cần (đọc từ dữ liệu game). PvP giữ luật cost tối đa 206 và giới hạn Limited/Semi-Limited của mùa hiện tại.",
+        "Gợi ý đội theo tier list cộng đồng và theo đồng đội mà kỹ năng của mỗi con cần (đọc từ dữ liệu game). PvP giữ luật cost tối đa 206 và giới hạn Limited/Semi-Limited của mùa hiện tại. Bấm vào một ô trong đội để đổi con khác, khoá hoặc loại.",
       ),
       el("div", { class: "tft-tools" }, controls),
       ownedBox,
@@ -1354,7 +1549,7 @@ const NEO = (() => {
       el(
         "p",
         { class: "fineprint" },
-        "Cách tính: giá trị mỗi con theo hạng tier list của chế độ, quy đổi giữa các độ hiếm theo bảng của WarRoom (Mythic A ≈ Legendary S+). Con thiếu đồng đội bắt buộc chỉ tính 30% giá trị; mỗi đồng đội giúp tăng sức mạnh cộng thêm 10% (tối đa 30%). Đồng đội lấy từ mô tả kỹ năng trong dữ liệu game và các combo người soạn tier list ghi. Đây là gợi ý để bắt đầu, nên chỉnh theo lối chơi của bạn.",
+        "Cách tính: giá trị mỗi con theo hạng tier list của chế độ, quy đổi giữa các độ hiếm theo bảng của WarRoom (Mythic A ≈ Legendary S+). Con thiếu đồng đội bắt buộc chỉ tính 30% giá trị; mỗi đồng đội giúp tăng sức mạnh cộng thêm 10% (tối đa 30%). Đồng đội lấy từ mô tả kỹ năng trong dữ liệu game và các combo người soạn tier list ghi. Lọc theo hệ hoặc phe thì đội ưu tiên con của hệ, phe đó. Đây là gợi ý để bắt đầu, nên chỉnh theo lối chơi của bạn.",
       ),
       footer(summary),
     );

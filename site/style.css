@@ -964,3 +964,36 @@ small.neo-squad-warn { font-size: .72rem; }
 .neo-mtop { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .neo-own.is-on { border-color: var(--buff); background: var(--buff-soft); color: var(--buff); }
 .neo-squad-more { display: flex; flex-direction: column; gap: 6px; padding-top: 8px; border-top: 1px dashed var(--line); }
+/* Squads as a grid of slots */
+.neo-squads { display: flex; flex-direction: column; gap: 14px; }
+.neo-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 8px; }
+.neo-slot { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; padding: 10px 6px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; text-align: center; cursor: pointer; }
+.neo-slot:hover { border-color: var(--line-2); background: var(--surface-2); }
+.neo-slot .av { width: 44px; height: 44px; }
+.neo-slot b { max-width: 100%; font-size: .78rem; line-height: 1.2; overflow-wrap: break-word; }
+.neo-slot small { display: flex; align-items: center; gap: 4px; color: var(--faint); font-size: .68rem; }
+.neo-slot .neo-tier { padding: 0 5px; font-size: .62rem; }
+.neo-slot.is-on { border-color: var(--accent); background: var(--accent-soft); }
+.neo-slot.is-warn { border-color: var(--nerf); box-shadow: inset 0 0 0 1px var(--nerf); }
+.neo-slot.is-empty { justify-content: center; min-height: 104px; border-style: dashed; color: var(--faint); font-size: .74rem; cursor: default; }
+.neo-slot-mark { position: absolute; top: 5px; right: 6px; font-size: .72rem; font-style: normal; }
+.neo-slot-detail { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid var(--accent); border-radius: 10px; background: color-mix(in srgb, var(--accent-soft) 60%, var(--surface)); }
+.neo-slot-head { display: flex; align-items: center; gap: 10px; }
+.neo-slot-head .av { width: 44px; height: 44px; }
+.neo-slot-head div { display: flex; flex-direction: column; gap: 2px; }
+.neo-slot-head small { color: var(--muted); font-size: .76rem; }
+.neo-alts { display: flex; flex-wrap: wrap; gap: 6px; }
+.neo-alt { display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px 5px 5px; text-align: left; }
+.neo-alt .av { width: 32px; height: 32px; }
+.neo-alt span { display: flex; flex-direction: column; line-height: 1.2; }
+.neo-alt b { font-size: .78rem; }
+.neo-alt small { color: var(--faint); font-size: .68rem; }
+.neo-bulk { min-height: 64px; resize: vertical; font: inherit; }
+@media (max-width: 640px) {
+  .neo-slots { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+  .neo-slot { padding: 7px 2px 5px; border-radius: 8px; }
+  .neo-slot .av { width: 36px; height: 36px; }
+  .neo-slot b { font-size: .62rem; letter-spacing: -.01em; }
+  .neo-slot small { flex-direction: column; gap: 2px; font-size: .58rem; }
+  .neo-slot.is-empty { min-height: 88px; }
+}

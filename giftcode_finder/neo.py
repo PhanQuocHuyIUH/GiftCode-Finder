@@ -994,7 +994,7 @@ def fetch_eggs(base: str, fetch, monsters: list[dict]) -> list[dict]:
         names = [final[x]["name"] for x in lines if x in final]
         if not names or egg["mythic"] not in final:
             continue
-        out.append(_offer("egg", f"Trứng đặc biệt {final[egg['mythic']]['name']}", names, monsters, until=egg.get("end")))
+        out.append(_offer("egg", f"Special Egg {final[egg['mythic']]['name']}", names, monsters, until=egg.get("end")))
     return sorted(out, key=_rank)
 
 

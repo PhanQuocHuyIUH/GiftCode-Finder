@@ -7,46 +7,31 @@
 // the page runs).
 const NEO = (() => {
   const ELEMENTS = {
-    Fire: ["Lửa", "#e4572e"],
-    Water: ["Nước", "#3a86ff"],
-    Earth: ["Đất", "#a47148"],
-    Storm: ["Bão", "#2ec4b6"],
-    Shadow: ["Bóng tối", "#8e6cc9"],
-    Holy: ["Thánh", "#e9c46a"],
+    Fire: ["Fire", "#e4572e"],
+    Water: ["Water", "#3a86ff"],
+    Earth: ["Earth", "#a47148"],
+    Storm: ["Storm", "#2ec4b6"],
+    Shadow: ["Shadow", "#8e6cc9"],
+    Holy: ["Holy", "#e9c46a"],
   };
-  // Monster types from the game (WarRoom); a skill may hit or boost one type.
-  const TYPES = {
-    Angelic: "Thiên thần",
-    Aquatic: "Thuỷ sinh",
-    Beast: "Thú",
-    Bird: "Chim",
-    Bug: "Côn trùng",
-    Demon: "Ác quỷ",
-    Dragon: "Rồng",
-    Humanoid: "Nhân hình",
-    Phantom: "Bóng ma",
-    Plant: "Thực vật",
-    Reptile: "Bò sát",
-    Robotic: "Robot",
-    Rock: "Đá",
-  };
-  const typeName = (t) => TYPES[t] || t;
-  // Notable roles, under the forum tier list's headings (as WarRoom reads them).
-  const ROLES = {
-    Combo: "Combo",
-    Countering: "Khắc chế",
-    Disruption: "Phá rối",
-    "General support": "Hỗ trợ chung",
-    "Sleep/Stun control": "Khống chế ngủ/choáng",
-    "Stun burst": "Choáng dồn",
-    "Versus super buffed enemies": "Đấu kẻ địch được buff mạnh",
-    "Win conditions": "Điều kiện thắng",
-    "Cheap throw / end-game options": "Ném rẻ / chốt trận",
-    "The best epics": "Epic tốt nhất",
-    "Special rocks": "Đá đặc biệt",
-    Others: "Đáng chú ý khác",
-  };
-  const roleName = (heading) => ROLES[heading] || heading;
+  // Game terms stay as the game writes them (types, the tier list's role headings).
+  const TYPES = ["Angelic", "Aquatic", "Beast", "Bird", "Bug", "Demon", "Dragon", "Humanoid", "Phantom", "Plant", "Reptile", "Robotic", "Rock"];
+  const typeName = (t) => t;
+  const ROLES = [
+    "Combo",
+    "Countering",
+    "Disruption",
+    "General support",
+    "Sleep/Stun control",
+    "Stun burst",
+    "Versus super buffed enemies",
+    "Win conditions",
+    "Cheap throw / end-game options",
+    "The best epics",
+    "Special rocks",
+    "Others",
+  ];
+  const roleName = (heading) => heading;
   const roleOf = (role) => role.split(/:(.*)/).slice(0, 2); // "pve:Combo" -> ["pve", "Combo"]
   const RARITIES = ["Mythic", "Legendary", "Super Epic", "Epic", "Super Rare", "Rare", "Uncommon", "Common"];
   const TIER_GROUPS = ["Mythic", "Legendary", "Super Epic", "Epic"];
@@ -54,26 +39,26 @@ const NEO = (() => {
   const MODES = { pve: "PvE", pvp: "PvP" };
   const SORTS = [
     ["new", "Mới nhất"],
-    ["hp", "Máu"],
-    ["atk", "Tấn công"],
-    ["def", "Phòng thủ"],
-    ["spd", "Tốc độ"],
+    ["hp", "HP"],
+    ["atk", "ATK"],
+    ["def", "DEF"],
+    ["spd", "SPD"],
     ["tier", "Tier PvP"],
   ];
   const FROM = {
-    Evolve: "Tiến hoá từ",
-    "Ultra-Evolve": "Siêu tiến hoá từ",
-    EGG: "Trứng vàng",
-    Island: "Bắt trên đảo",
-    Event: "Sự kiện",
-    Missions: "Nhiệm vụ online",
-    Ingredient: "Nhiệm vụ nguyên liệu",
-    Fruit: "Hầm Youth Fruit",
-    Summon: "Triệu hồi",
-    Login: "Quà đăng nhập",
-    Starter: "Monster khởi đầu",
-    Awaken: "Thức tỉnh",
-    Tutorial: "Hướng dẫn chơi",
+    Evolve: "Evolve",
+    "Ultra-Evolve": "Ultra-Evolve",
+    EGG: "Gold Egg",
+    Island: "Island",
+    Event: "Event",
+    Missions: "Online Missions",
+    Ingredient: "Ingredient Missions",
+    Fruit: "Youth Fruit",
+    Summon: "Summon",
+    Login: "Login Bonus",
+    Starter: "Starter",
+    Awaken: "Awaken",
+    Tutorial: "Tutorial",
     Unknown: "Chưa rõ",
   };
   const PAGE = 120;
@@ -173,7 +158,7 @@ const NEO = (() => {
     const out = [];
     for (const mode of Object.keys(MODES)) {
       if (tier[mode]) out.push(el("span", { class: "neo-tier", "data-tier": tier[mode].replace("+", "p").replace("-", "m") }, `${MODES[mode]} ${tier[mode]}`));
-      if (tier[`${mode}_secret`]) out.push(el("span", { class: "neo-tier", title: "Khi có kỹ năng bí mật" }, `${MODES[mode]} ${tier[`${mode}_secret`]} (bí mật)`));
+      if (tier[`${mode}_secret`]) out.push(el("span", { class: "neo-tier", title: "Khi bật Secret Skill" }, `${MODES[mode]} ${tier[`${mode}_secret`]} (Secret)`));
     }
     return out.length ? el("span", { class: "neo-tiers" }, out) : null;
   }
@@ -239,7 +224,7 @@ const NEO = (() => {
     const wiki = data.skills[skillKey(name)];
     const s = own ? { ...(wiki || {}), desc: own.text || (wiki && wiki.desc), time: own.time != null ? String(own.time) : null, passive: kind === "passive", uses: own.uses } : wiki;
     const time = [
-      s && s.time ? (s.passive ? "Bị động" : /^\d+(\/\d+)*$/.test(s.time) ? `${s.time} giây` : s.time === "Sacrifice Self" ? "Hy sinh bản thân" : s.time) : kind === "passive" ? "Bị động" : "",
+      s && s.time ? (s.passive ? "Passive" : /^\d+(\/\d+)*$/.test(s.time) ? `${s.time} secs` : s.time) : kind === "passive" ? "Passive" : "",
       s && s.uses ? `dùng ${s.uses} lần/trận` : "",
     ]
       .filter(Boolean)
@@ -258,15 +243,15 @@ const NEO = (() => {
   // Type, faction, the secret skill's cost and this PvP season's limit: from the game's data (WarRoom).
   function gameFacts(m) {
     const facts = [
-      (m.type || []).length && `Loài: ${m.type.map(typeName).join(", ")}`,
-      (m.faction || []).length && `Phe: ${m.faction.join(", ")}`,
-      m.secret_cost != null && `Cost khi bật kỹ năng bí mật: ${m.secret_cost}`,
+      (m.type || []).length && `Type: ${m.type.map(typeName).join(", ")}`,
+      (m.faction || []).length && `Faction: ${m.faction.join(", ")}`,
+      m.secret_cost != null && `Cost khi bật Secret Skill: ${m.secret_cost}`,
       m.pvp_limit && `PvP mùa này: tối đa ${m.pvp_limit} con mỗi đội`,
       ...Object.entries(MODES).map(([mode, label]) => {
         const list = (m.roles || []).filter((r) => roleOf(r)[0] === mode).map((r) => roleName(roleOf(r)[1]));
-        return list.length > 0 && `Nổi bật ${label}: ${list.join(", ")}`;
+        return list.length > 0 && `Vai trò ${label}: ${list.join(", ")}`;
       }),
-      m.hp_boost && `Tăng HP: ${m.hp_boost === "worthy" ? "đáng cân nhắc" : `hạng ${m.hp_boost}`}`,
+      m.hp_boost && `HP Boost: ${m.hp_boost === "worthy" ? "đáng cân nhắc" : m.hp_boost}`,
     ].filter(Boolean);
     return facts.length ? el("p", { class: "neo-facts" }, facts.join(" · ")) : null;
   }
@@ -297,7 +282,7 @@ const NEO = (() => {
         const list = own.filter((x) => x.kind === kind);
         return list.length > 0 && [el("h3", {}, title), el("ul", { class: "neo-skills" }, list.map((x) => skillBlock(x.name, kind, x)))];
       };
-      parts.push(el("section", { class: "sheet-sec" }, group("active", "Kỹ năng"), group("passive", "Kỹ năng bị động"), group("secret", "Kỹ năng bí mật")));
+      parts.push(el("section", { class: "sheet-sec" }, group("active", "Skills"), group("passive", "Passive Skills"), group("secret", "Secret Skill")));
     }
     const sk = m.skills || {};
     if (!(own && own.length) && ((sk.active || []).length || (sk.passive || []).length || sk.secret)) {
@@ -305,9 +290,9 @@ const NEO = (() => {
         el(
           "section",
           { class: "sheet-sec" },
-          (sk.active || []).length > 0 && [el("h3", {}, "Kỹ năng"), el("ul", { class: "neo-skills" }, sk.active.map((s) => skillBlock(s, "active")))],
-          (sk.passive || []).length > 0 && [el("h3", {}, "Kỹ năng bị động"), el("ul", { class: "neo-skills" }, sk.passive.map((s) => skillBlock(s, "passive")))],
-          sk.secret && [el("h3", {}, "Kỹ năng bí mật"), el("ul", { class: "neo-skills" }, skillBlock(sk.secret, "secret"))],
+          (sk.active || []).length > 0 && [el("h3", {}, "Skills"), el("ul", { class: "neo-skills" }, sk.active.map((s) => skillBlock(s, "active")))],
+          (sk.passive || []).length > 0 && [el("h3", {}, "Passive Skills"), el("ul", { class: "neo-skills" }, sk.passive.map((s) => skillBlock(s, "passive")))],
+          sk.secret && [el("h3", {}, "Secret Skill"), el("ul", { class: "neo-skills" }, skillBlock(sk.secret, "secret"))],
         ),
       );
     }
@@ -317,7 +302,7 @@ const NEO = (() => {
         const [a, b] = st[key] || [];
         return el("div", { class: "stile" }, el("small", {}, label), el("b", {}, fmt(b ?? a)), a != null && b != null && el("small", {}, `cấp 1: ${fmt(a)}`));
       };
-      parts.push(el("section", { class: "sheet-sec" }, el("h3", {}, m.stats_from === "WarRoom" ? "Chỉ số (theo Neo Monsters WarRoom)" : "Chỉ số (cấp tối đa)"), el("div", { class: "stiles neo-stiles" }, tile("Máu (HP)", "hp"), tile("Tấn công (ATK)", "atk"), tile("Phòng thủ (DEF)", "def"), tile("Tốc độ (SPD)", "spd"))));
+      parts.push(el("section", { class: "sheet-sec" }, el("h3", {}, m.stats_from === "WarRoom" ? "Chỉ số (theo Neo Monsters WarRoom)" : "Chỉ số (cấp tối đa)"), el("div", { class: "stiles neo-stiles" }, tile("HP", "hp"), tile("ATK", "atk"), tile("DEF", "def"), tile("SPD", "spd"))));
     }
     if ((m.evo || []).length > 1) {
       parts.push(
@@ -422,10 +407,10 @@ const NEO = (() => {
       for (const m of data.monsters) if (state.skins || !m.skin) counts.set(m.rarity || "none", (counts.get(m.rarity || "none") || 0) + 1);
       filters.replaceChildren(
         filterRow("Hệ", [chip("Tất cả", state.element === "all", () => set({ element: "all" })), ...Object.entries(ELEMENTS).map(([k, [label, color]]) => chip(label, state.element === k, () => set({ element: k }), el("i", { class: "tier-dot", style: `background:${color}` })))]),
-        filterRow("Loài", [chip("Tất cả", state.type === "all", () => set({ type: "all" })), ...Object.keys(TYPES).map((k) => chip(typeName(k), state.type === k, () => set({ type: k })))]),
+        filterRow("Loài", [chip("Tất cả", state.type === "all", () => set({ type: "all" })), ...TYPES.map((k) => chip(typeName(k), state.type === k, () => set({ type: k })))]),
         filterRow("Vai trò", [
           chip("Tất cả", state.role === "all", () => set({ role: "all" })),
-          ...Object.keys(ROLES)
+          ...ROLES
             .filter((k) => data.monsters.some((m) => (m.roles || []).some((r) => roleOf(r)[1] === k)))
             .map((k) => chip(roleName(k), state.role === k, () => set({ role: k }))),
         ]),
@@ -501,9 +486,9 @@ const NEO = (() => {
               const img = (m && m.img) || ((tiers.images || {})[name.toLowerCase()]) || null;
               return el(
                 "button",
-                { type: "button", class: "neo-tmon", title: secret ? `${label} (có kỹ năng bí mật)` : label, onclick: () => (m ? open(m) : toast(`Wiki chưa có thông tin về ${label}`)) },
+                { type: "button", class: "neo-tmon", title: secret ? `${label} (khi bật Secret Skill)` : label, onclick: () => (m ? open(m) : toast(`Wiki chưa có thông tin về ${label}`)) },
                 avatar(label, img),
-                el("span", {}, label, secret ? el("sup", {}, "BM") : ""),
+                el("span", {}, label.replace(/\//g, "/\u200b"), secret ? el("sup", {}, "Secret") : ""),
               );
             }),
           ),
@@ -527,7 +512,7 @@ const NEO = (() => {
           tiers.author || "người lập chủ đề",
           " soạn trên diễn đàn ZigZaGame",
           when ? `, ${when}` : "",
-          ". BM = bản có kỹ năng bí mật.",
+          ". Secret = hạng khi bật Secret Skill.",
         ].join(""),
       ),
       tiers.error ? el("p", { class: "note" }, `Lần kiểm tra gần nhất không đọc được tier list: ${tiers.error}`) : null,
@@ -700,7 +685,7 @@ const NEO = (() => {
     const j = o[state.mode] || { verdict: "unranked" };
     const [label, why] = VERDICTS[j.verdict] || VERDICTS.unranked;
     const price = typeof o.price === "number" ? `${o.price.toLocaleString("vi-VN")} gem` : o.price;
-    const kind = { egg: "Banner trứng (roll)", pack: "Gói mua thẳng", mine: "Gói bạn tự chấm" }[o.kind];
+    const kind = { egg: "Special Egg (roll)", pack: "Gói mua thẳng", mine: "Gói bạn tự chấm" }[o.kind];
     const meta = [kind, price, o.until && timeLeft(o.until)].filter(Boolean).join(" · ");
     return el(
       "article",
@@ -779,8 +764,8 @@ const NEO = (() => {
               { class: "note" },
               "Chưa có gói chung nào. Gói trong shop chỉ hiện trong game (không trang nào đăng danh sách): dùng ô Tự chấm gói ở trên, hoặc nhập vào mục packs của config/neo.yaml để mọi người cùng thấy.",
             ),
-        el("h2", { class: "neo-offer-sec" }, "Banner trứng đang chạy (roll)"),
-        eggs.length ? el("div", { class: "neo-offers" }, eggs.map((o) => offerCard(o))) : el("p", { class: "empty" }, "Hiện không có banner trứng nào."),
+        el("h2", { class: "neo-offer-sec" }, "Special Egg đang chạy (roll)"),
+        eggs.length ? el("div", { class: "neo-offers" }, eggs.map((o) => offerCard(o))) : el("p", { class: "empty" }, "Hiện không có Special Egg nào."),
       );
     };
     const set = (change) => {
@@ -791,16 +776,16 @@ const NEO = (() => {
       view,
       viewSwitch("buy"),
       head(
-        "Neo Monsters · Gói & banner đang bán",
+        "Neo Monsters · Gói & Special Egg đang bán",
         "Nên mua gói nào?",
-        "Các gói mua thẳng bằng gem trong shop và các banner trứng đang chạy (mỗi banner có 1 Mythic và vài monster kèm theo), xếp theo tier list cộng đồng cho chế độ bạn chơi. Bấm vào monster để xem chi tiết.",
+        "Các gói mua thẳng bằng gem trong shop và các Special Egg đang chạy (mỗi trứng có 1 Mythic và vài monster kèm theo), xếp theo tier list cộng đồng cho chế độ bạn chơi. Bấm vào monster để xem chi tiết.",
       ),
       el("div", { class: "tft-tools" }, controls),
       body,
       el(
         "p",
         { class: "fineprint" },
-        "Cách chấm: theo monster tốt nhất trong gói. Nên mua = Mythic hạng S- trở lên; Cân nhắc = Mythic hạng A–B hoặc Legendary hạng S trở lên; còn lại là Bỏ qua. Với gói mua thẳng, trang đếm thêm số monster “dùng tốt” (Mythic từ B, Legendary từ S-, Super Epic từ S, Epic S+ trở lên) vì mua là nhận đủ cả gói: gói đáng cân nhắc mà có từ 3 con dùng tốt thì thành Nên mua. Tier list xếp mỗi độ hiếm riêng (A mythic ≈ S+ legendary). Banner trứng là roll: trang không biết tỉ lệ ra Mythic nên không tính đến. Hãy xem thêm đội bạn đang thiếu gì. Danh sách banner từ ",
+        "Cách chấm: theo monster tốt nhất trong gói. Nên mua = Mythic hạng S- trở lên; Cân nhắc = Mythic hạng A–B hoặc Legendary hạng S trở lên; còn lại là Bỏ qua. Với gói mua thẳng, trang đếm thêm số monster “dùng tốt” (Mythic từ B, Legendary từ S-, Super Epic từ S, Epic S+ trở lên) vì mua là nhận đủ cả gói: gói đáng cân nhắc mà có từ 3 con dùng tốt thì thành Nên mua. Tier list xếp mỗi độ hiếm riêng (A mythic ≈ S+ legendary). Special Egg là roll: trang không biết tỉ lệ ra Mythic nên không tính đến. Hãy xem thêm đội bạn đang thiếu gì. Danh sách Special Egg từ ",
         el("a", { href: "https://neo-monsters-warroom.pages.dev/database/", target: "_blank", rel: "noopener" }, "Neo Monsters WarRoom"),
         ".",
       ),

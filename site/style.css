@@ -768,7 +768,9 @@ img.av-traits { padding: 3px; background: #1c2840; border-color: #2b3b58; }
 .neo-tmon { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--text); font-size: .72rem; line-height: 1.25; text-align: center; cursor: pointer; }
 .neo-tmon:hover { border-color: var(--line-2); background: var(--surface-2); }
 .neo-tmon .av { width: 44px; height: 44px; border-radius: 9px; }
-.neo-tmon sup { margin-left: 2px; color: var(--accent); font-size: .6rem; font-weight: 700; }
+.neo-tmon > span { max-width: 100%; min-width: 0; overflow-wrap: break-word; }
+@media (max-width: 640px) { .neo-tmon { padding: 6px 2px; font-size: .68rem; } }
+.neo-tmon sup { display: block; position: static; margin-top: 1px; color: var(--accent); font-size: .6rem; font-weight: 700; line-height: 1.2; }
 
 /* --- Motion ------------------------------------------------------------------------- */
 
@@ -880,7 +882,7 @@ dialog.sheet::backdrop { background: var(--veil); -webkit-backdrop-filter: blur(
   .neo-stiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tft-stiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nav-long { display: none; }
-  .neo-tier-mons { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }
+  .neo-tier-mons { grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); }
 }
 .neo-offers { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
 .neo-offer { display: flex; flex-direction: column; gap: 8px; padding: 14px; border-left: 3px solid var(--line-2); }

@@ -65,9 +65,9 @@ cũ vẫn còn khi Riot không liệt kê nữa.
 [`…/#/neo`](https://phanquochuyiuh.github.io/GiftCode-Finder/#/neo):
 
 - **Tra cứu monster:** hơn 3.000 monster theo MonsterDex, tìm theo tên hoặc tên kỹ năng, lọc theo hệ
-  (Lửa, Nước, Đất, Bão, Bóng tối, Thánh), loài (Rồng, Thú…), vai trò (Combo, Phá rối…) và độ hiếm, xếp theo máu/tấn công/phòng thủ/tốc độ hoặc tier.
+  (Fire, Water, Earth, Storm, Shadow, Holy), loài (Dragon, Beast…), vai trò (Combo, Disruption…) và độ hiếm, xếp theo HP/ATK/DEF/SPD hoặc tier. Thuật ngữ game giữ nguyên tiếng Anh như trong game.
   Bấm vào một monster để xem chỉ số cấp 1 và cấp tối đa, kỹ năng (thời gian, mô tả, mạnh với/bị khắc
-  chế bởi), kỹ năng bị động và bí mật, chuỗi tiến hoá và cách lấy.
+  chế bởi), kỹ năng bị động và Secret Skill, chuỗi tiến hoá và cách lấy.
 - **Nên mua gì** ([`…/#/neo/nen-mua`](https://phanquochuyiuh.github.io/GiftCode-Finder/#/neo/nen-mua)): chấm
   theo tier list cho PvE hoặc PvP: **Nên mua** (Mythic hạng S- trở lên), **Cân nhắc** (Mythic A–B hoặc Legendary
   S trở lên), **Bỏ qua**.
@@ -76,14 +76,14 @@ cũ vẫn còn khi Riot không liệt kê nữa.
   - **Gói mua thẳng bằng gem:** chỉ hiện trong game (không trang nào đăng); nhập ở mục `packs` của
     [`config/neo.yaml`](config/neo.yaml) (đã có 4 Team Bundle và 4 Assorted Egg đang bán). Gói đáng cân nhắc mà có
     từ 3 monster dùng tốt thì thành Nên mua, vì mua là nhận đủ cả gói.
-  - **Banner trứng (roll):** tự lấy từ WarRoom, kèm giờ kết thúc; trang không biết tỉ lệ ra Mythic nên không tính đến.
+  - **Special Egg (roll):** tự lấy từ WarRoom, kèm giờ kết thúc; trang không biết tỉ lệ ra Mythic nên không tính đến.
 - **Tier list** ([`…/#/neo/tier-list`](https://phanquochuyiuh.github.io/GiftCode-Finder/#/neo/tier-list)):
   PvE và PvP cho Mythic, Legendary, Super Epic, Epic, theo tier list cộng đồng trên diễn đàn ZigZaGame.
 
 Dữ liệu từ [wiki Neo Monsters trên Fandom](https://neomonsters.fandom.com/) (do cộng đồng viết: chỉ số cấp 1/tối đa,
 tiến hoá, cách lấy) và [Neo Monsters WarRoom](https://neo-monsters-warroom.pages.dev/) (trang cộng đồng dựng từ dữ liệu
-game: kỹ năng, hệ, cost, loài, phe, cost khi bật kỹ năng bí mật, giới hạn PvP mùa hiện tại, ảnh, các monster mới
-wiki chưa có, và vai trò nổi bật / mức nên tăng HP theo tier list diễn đàn). Hệ, cost và số thứ tự theo dữ liệu game khi hai nguồn khác nhau. Tier list từ
+game: kỹ năng, hệ, cost, loài, phe, cost khi bật Secret Skill, giới hạn PvP mùa hiện tại, ảnh, các monster mới
+wiki chưa có, và vai trò (Combo, Disruption…) / HP Boost theo tier list diễn đàn). Hệ, cost và số thứ tự theo dữ liệu game khi hai nguồn khác nhau. Tier list từ
 [chủ đề tier list](https://www.neomonstersforum.com/t/26946) trên diễn đàn ZigZaGame,
 dựng lại mỗi lần chạy và lưu ở [`data/neo.json`](data/neo.json). Cấu hình ở
 [`config/neo.yaml`](config/neo.yaml). Neo Monsters **không có hệ thống giftcode** (Facebook chính thức

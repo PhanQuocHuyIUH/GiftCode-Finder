@@ -239,6 +239,9 @@ def test_warroom_matches_by_name_when_the_wiki_number_slips():
     assert (vineye["no"], vineye["arch"], vineye["element"]) == (2044, "Vine01.0", "Earth")
     assert (vineglare["no"], vineglare["arch"]) == (2045, "Vine02.0")
     assert (shiny["arch"], shiny["element"], loch["arch"]) == ("Lochur01.0", "Shadow", "Loch01.0")
+    # One line: the shiny copy is marked as such, the plain Loch is its final form.
+    assert (loch["line"], loch.get("final"), loch["stage"]) == ("Loch01", True, 1)
+    assert (shiny["line"], shiny["variant"], shiny.get("final")) == ("Lochur01", "shiny", None)
     assert (lemon["arch"], lemon["faction"], lemon["secret_cost"], lemon["pvp_limit"], lemon["type"]) == ("Gummy03.0", ["Gummydragon"], 13, 1, ["Plant"])
     assert lemon["_extras"] == {"final": True, "roles": ["pve:Combo", "pvp:Others"], "hp_boost": "A"}
     assert "_extras" not in vineye

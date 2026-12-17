@@ -64,10 +64,13 @@ cũ vẫn còn khi Riot không liệt kê nữa.
 
 [`…/#/neo`](https://phanquochuyiuh.github.io/GiftCode-Finder/#/neo):
 
-- **Tra cứu monster:** hơn 3.000 monster theo MonsterDex, tìm theo tên hoặc tên kỹ năng, lọc theo hệ
-  (Fire, Water, Earth, Storm, Shadow, Holy), loài (Dragon, Beast…), vai trò (Combo, Disruption…) và độ hiếm, xếp theo HP/ATK/DEF/SPD hoặc tier. Thuật ngữ game giữ nguyên tiếng Anh như trong game.
-  Bấm vào một monster để xem chỉ số cấp 1 và cấp tối đa, kỹ năng (thời gian, mô tả, mạnh với/bị khắc
-  chế bởi), kỹ năng bị động và Secret Skill, chuỗi tiến hoá và cách lấy.
+- **Tra cứu monster:** mỗi dòng tiến hoá là một thẻ (dạng cuối, dạng được tier list xếp hạng), chỉ số hiện thành
+  thanh HP/ATK/DEF/SPD như trong game; tìm theo tên hoặc tên kỹ năng (tìm tên dạng 1, dạng 2… vẫn ra đúng dạng đó),
+  lọc theo hệ (Fire, Water, Earth, Storm, Shadow, Holy), loài (Dragon, Beast…), vai trò (Combo, Disruption…) và độ
+  hiếm, xếp theo HP/ATK/DEF/SPD hoặc tier; nút "Hiện mọi dạng, Shiny, Skin" để xem từng dạng riêng. Bấm vào một
+  monster để mở **trang chi tiết** ([`…/#/neo/m/Stormloch`](https://phanquochuyiuh.github.io/GiftCode-Finder/#/neo/m/Stormloch)):
+  chọn qua lại các dạng tiến hoá và bản Shiny/Skin/Revived, mỗi dạng có thanh chỉ số (kèm mức cấp 1), Skills,
+  Passive Skills, Secret Skill, cách lấy. Thuật ngữ game giữ nguyên tiếng Anh như trong game.
 - **Nên mua gì** ([`…/#/neo/nen-mua`](https://phanquochuyiuh.github.io/GiftCode-Finder/#/neo/nen-mua)): chấm
   theo tier list cho PvE hoặc PvP: **Nên mua** (Mythic hạng S- trở lên), **Cân nhắc** (Mythic A–B hoặc Legendary
   S trở lên), **Bỏ qua**.

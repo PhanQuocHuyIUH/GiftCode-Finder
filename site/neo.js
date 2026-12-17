@@ -69,7 +69,11 @@ const NEO = (() => {
   let byName = new Map();
   let byKey = new Map();
   let byBase = new Map(); // "bastia" -> Bastia (7 Star): the tier list names a mythic without its star form
-  const state = { q: "", element: "all", type: "all", role: "all", rarity: "all", sort: "new", skins: false, limit: PAGE, mode: "pve", group: "Mythic" };
+  let groups = []; // one per evolution line: { forms, variants, rep }
+  let groupOf = new Map(); // monster -> its line
+  let statCap = {}; // the bar's full length per stat
+  let cameFromList = false; // the monster page's back link goes back when the lookup opened it
+  const state = { q: "", element: "all", type: "all", role: "all", rarity: "all", sort: "new", allForms: false, limit: PAGE, mode: "pve", group: "Mythic" };
 
   const fold = (text) =>
     String(text || "")
@@ -102,6 +106,7 @@ const NEO = (() => {
             const have = byBase.get(key);
             if (!have || star > have.star) byBase.set(key, { m, star });
           }
+          buildGroups(json.monsters);
           return json;
         })
         .catch((error) => {
@@ -195,27 +200,104 @@ const NEO = (() => {
     return el("section", { class: "phead" }, el("div", { class: "phead-main" }, el("p", { class: "kicker" }, kicker), el("h1", {}, title), meta && el("p", { class: "phead-meta" }, meta)));
   }
 
+  // --- Evolution lines ----------------------------------------------------------
+
+  const SHINY = /\/Shiny$|\(Shiny\)/i;
+  const kindOf = (m) => m.variant || (m.skin ? "skin" : SHINY.test(m.name) ? "shiny" : "");
+  const VARIANTS = { shiny: "Shiny", skin: "Skin", revived: "Revived" };
+
+  // One card per line (its final form); the monster page shows every form and copy.
+  function buildGroups(monsters) {
+    const byKey = new Map();
+    for (const m of monsters) {
+      const evo = m.evo || [];
+      const key = m.line ? `l:${m.line}` : evo.length > 1 ? `e:${squash(evo[evo.length - 1])}` : `n:${m.name}`;
+      if (!byKey.has(key)) byKey.set(key, []);
+      byKey.get(key).push(m);
+    }
+    const richer = (m) => (m.final ? 8 : 0) + (m.tier ? 4 : 0) + (m.page ? 2 : 0) + (m.img ? 1 : 0);
+    const order = (m) => m.stage ?? ((m.evo || []).indexOf(m.name) + 1 || 99);
+    groups = [];
+    groupOf = new Map();
+    for (const members of byKey.values()) {
+      // The wiki lists a few monsters twice under one number ("Stormoth", "Stormoth (7 star)"): one form each.
+      const seen = new Map();
+      for (const m of [...members].sort((a, b) => richer(b) - richer(a))) {
+        const k = `${kindOf(m)}:${m.no ?? m.name}`;
+        if (!seen.has(k)) seen.set(k, m);
+      }
+      const kept = [...seen.values()];
+      const forms = kept.filter((m) => !kindOf(m)).sort((a, b) => order(a) - order(b) || (a.no || 0) - (b.no || 0));
+      const variants = {};
+      for (const m of kept.filter((m) => kindOf(m))) (variants[kindOf(m)] ||= []).push(m);
+      for (const list of Object.values(variants)) list.sort((a, b) => order(a) - order(b) || (a.no || 0) - (b.no || 0));
+      const rep = [...(forms.length ? forms : kept)].sort((a, b) => richer(b) - richer(a) || order(b) - order(a))[0];
+      const g = { forms, variants, rep, members };
+      groups.push(g);
+      for (const m of members) groupOf.set(m, g);
+    }
+    // A bar is full at the 99th percentile of final forms: one odd value (a wiki typo) does not shrink the rest.
+    statCap = {};
+    for (const key of ["hp", "atk", "def", "spd"]) {
+      const values = monsters.filter((m) => m.final && maxStat(m, key) > 0).map((m) => maxStat(m, key)).sort((a, b) => a - b);
+      statCap[key] = values.length ? values[Math.floor(values.length * 0.99)] : 1;
+    }
+  }
+
+  // "Dạng 2/3", "Shiny", ...: where a monster sits in its line.
+  function formLabel(m) {
+    const g = groupOf.get(m);
+    if (!g) return "";
+    const kind = kindOf(m);
+    if (kind) return VARIANTS[kind];
+    const i = g.forms.indexOf(m);
+    return g.forms.length > 1 && i >= 0 ? `Dạng ${i + 1}/${g.forms.length}` : "";
+  }
+
+  const STATS = [
+    ["hp", "HP"],
+    ["atk", "ATK"],
+    ["def", "DEF"],
+    ["spd", "SPD"],
+  ];
+
+  // The stats as bars, as the game shows them; the full page also marks level 1.
+  function statBars(m, compact) {
+    const st = m.stats || {};
+    const pct = (v, key) => Math.max(2, Math.min(100, (v / (statCap[key] || 1)) * 100)).toFixed(1);
+    const rows = STATS.map(([key, label]) => {
+      const [a, b] = st[key] || [];
+      const v = b ?? a;
+      if (v == null) return null;
+      return el(
+        "div",
+        { class: `neo-bar${state.sort === key ? " is-sort" : ""}`, "data-stat": key },
+        el("span", { class: "neo-bar-label" }, label),
+        el(
+          "span",
+          { class: "neo-bar-track", role: "img", "aria-label": `${label} ${fmt(v)}` },
+          el("i", { class: "neo-bar-fill", style: `width:${pct(v, key)}%` }),
+          !compact && a != null && b != null ? el("i", { class: "neo-bar-lv1", style: `width:${pct(a, key)}%`, title: `Cấp 1: ${fmt(a)}` }) : null,
+        ),
+        el("b", {}, fmt(v)),
+      );
+    }).filter(Boolean);
+    return rows.length ? el("div", { class: `neo-bars${compact ? " is-compact" : ""}` }, rows) : null;
+  }
+
+  const monsterHash = (m) => `#/neo/m/${encodeURIComponent(m.name)}`;
+
   // --- The monster sheet --------------------------------------------------------
 
-  let sheet = null;
   function open(name) {
     const m = typeof name === "string" ? findMonster(name) : name;
     if (!m) {
       toast(`Chưa có thông tin về ${name}`);
       return;
     }
-    if (!sheet) {
-      sheet = el("dialog", { class: "sheet", "aria-label": "Thông tin monster" });
-      sheet.addEventListener("click", (event) => event.target === sheet && sheet.close());
-      document.body.append(sheet);
-    }
-    fill(
-      sheet,
-      el("form", { method: "dialog", class: "sheet-close" }, el("button", { type: "submit", "aria-label": "Đóng" }, "✕")),
-      el("div", { class: "sheet-in" }, sheetBody(m)),
-    );
-    if (!sheet.open) sheet.showModal();
-    sheet.scrollTop = 0;
+    cameFromList = true;
+    if (lastSub !== null && !lastSub.startsWith("m/")) scrolls.set(lastSub, window.scrollY); // for the way back
+    location.hash = monsterHash(m);
   }
 
   // own: the monster's own skill from the game data (WarRoom), when there is one;
@@ -268,7 +350,7 @@ const NEO = (() => {
         el(
           "div",
           { class: "sheet-title" },
-          el("small", {}, `Monster #${m.no ?? "?"}`, m.skin ? " · Skin" : "", m.shiny ? " · Có bản Shiny" : ""),
+          el("small", {}, [`Monster #${m.no ?? "?"}`, formLabel(m)].filter(Boolean).join(" · ")),
           el("h2", {}, m.name),
           el("p", {}, elementTag(m.element), sub.length ? ` · ${sub.join(" · ")}` : ""),
           gameFacts(m),
@@ -276,6 +358,19 @@ const NEO = (() => {
         ),
       ),
     );
+    const bars = statBars(m, false);
+    if (bars) {
+      const lv1 = STATS.some(([key]) => ((m.stats || {})[key] || [])[0] != null);
+      parts.push(
+        el(
+          "section",
+          { class: "sheet-sec" },
+          el("h3", {}, m.stats_from === "WarRoom" ? "Chỉ số (theo Neo Monsters WarRoom)" : "Chỉ số (cấp tối đa)"),
+          bars,
+          el("p", { class: "neo-bars-note" }, lv1 ? "Vạch mờ là chỉ số ở cấp 1. " : "", "Thanh đầy = mức của monster mạnh nhất về chỉ số đó."),
+        ),
+      );
+    }
     const own = (data.archetypes || {})[m.arch];
     if (own && own.length) {
       const group = (kind, title) => {
@@ -293,34 +388,6 @@ const NEO = (() => {
           (sk.active || []).length > 0 && [el("h3", {}, "Skills"), el("ul", { class: "neo-skills" }, sk.active.map((s) => skillBlock(s, "active")))],
           (sk.passive || []).length > 0 && [el("h3", {}, "Passive Skills"), el("ul", { class: "neo-skills" }, sk.passive.map((s) => skillBlock(s, "passive")))],
           sk.secret && [el("h3", {}, "Secret Skill"), el("ul", { class: "neo-skills" }, skillBlock(sk.secret, "secret"))],
-        ),
-      );
-    }
-    const st = m.stats || {};
-    if (Object.keys(st).length) {
-      const tile = (label, key) => {
-        const [a, b] = st[key] || [];
-        return el("div", { class: "stile" }, el("small", {}, label), el("b", {}, fmt(b ?? a)), a != null && b != null && el("small", {}, `cấp 1: ${fmt(a)}`));
-      };
-      parts.push(el("section", { class: "sheet-sec" }, el("h3", {}, m.stats_from === "WarRoom" ? "Chỉ số (theo Neo Monsters WarRoom)" : "Chỉ số (cấp tối đa)"), el("div", { class: "stiles neo-stiles" }, tile("HP", "hp"), tile("ATK", "atk"), tile("DEF", "def"), tile("SPD", "spd"))));
-    }
-    if ((m.evo || []).length > 1) {
-      parts.push(
-        el(
-          "section",
-          { class: "sheet-sec" },
-          el("h3", {}, "Tiến hoá"),
-          el(
-            "div",
-            { class: "neo-evo" },
-            m.evo.map((form, i) => {
-              const other = findMonster(form);
-              return [
-                i > 0 && el("span", { class: "neo-arrow", "aria-hidden": "true" }, "→"),
-                el("button", { type: "button", class: `mini${form === m.name ? " is-on" : ""}`, onclick: () => other && other !== m && open(other), disabled: !other || other === m }, avatar(form, other && other.img), el("span", {}, form)),
-              ];
-            }),
-          ),
         ),
       );
     }
@@ -353,20 +420,96 @@ const NEO = (() => {
     return parts;
   }
 
+  // --- The monster page ---------------------------------------------------------
+
+  // Every form of the line, then its Shiny/Skin/Revived copies; a tap swaps the page in place.
+  function formSwitch(cur, pick) {
+    const g = groupOf.get(cur);
+    if (!g || g.members.length < 2) return null;
+    const button = (m) =>
+      el(
+        "button",
+        { type: "button", class: `mini neo-form${m === cur ? " is-on" : ""}`, "aria-pressed": String(m === cur), onclick: () => m !== cur && pick(m) },
+        avatar(m.name, m.img),
+        el("span", {}, el("b", {}, m.name), el("small", {}, formLabel(m) || (m.rarity || ""))),
+      );
+    const rows = [];
+    if (g.forms.length)
+      rows.push(
+        el(
+          "div",
+          { class: "neo-forms-row" },
+          el("span", { class: "filter-label" }, "Tiến hoá"),
+          el("div", { class: "neo-evo" }, g.forms.map((m, i) => [i > 0 && el("span", { class: "neo-arrow", "aria-hidden": "true" }, "→"), button(m)])),
+        ),
+      );
+    for (const [kind, label] of Object.entries(VARIANTS))
+      if ((g.variants[kind] || []).length) rows.push(el("div", { class: "neo-forms-row" }, el("span", { class: "filter-label" }, label), el("div", { class: "neo-evo" }, g.variants[kind].map(button))));
+    return el("section", { class: "panel neo-forms" }, rows);
+  }
+
+  function renderMonster(view, summary, name) {
+    const m = byName.get(String(name).toLowerCase()) || findMonster(name);
+    const back = el(
+      "a",
+      {
+        class: "neo-back",
+        href: "#/neo",
+        onclick: (e) => {
+          if (cameFromList) {
+            e.preventDefault();
+            history.back();
+          }
+        },
+      },
+      "← Quay lại",
+    );
+    if (!m) {
+      document.title = "Neo Monsters – GiftCode Finder";
+      fill(view, viewSwitch("dex"), back, head("Neo Monsters", "Không tìm thấy monster", `Không có monster nào tên “${name}”.`), footer(summary));
+      return;
+    }
+    const body = el("div", { class: "neo-mpage" });
+    const paint = (cur) => {
+      document.title = `${cur.name} – Neo Monsters – GiftCode Finder`;
+      fill(body, formSwitch(cur, (next) => {
+        history.replaceState(null, "", monsterHash(next));
+        paint(next);
+      }), el("article", { class: "panel neo-sheet" }, sheetBody(cur)));
+    };
+    fill(view, viewSwitch("dex"), back, body, footer(summary));
+    paint(m);
+  }
+
   // --- Monster lookup -----------------------------------------------------------
 
+  // The cards: one per line (its final form). A search also finds the earlier
+  // forms and copies by name ("Loch" shows Loch, the first form of Stormloch).
   function filtered() {
     const q = fold(state.q.trim());
-    const list = data.monsters.filter((m) => {
-      if (!state.skins && m.skin) return false;
-      if (state.element !== "all" && m.element !== state.element) return false;
-      if (state.type !== "all" && !(m.type || []).includes(state.type)) return false;
-      if (state.role !== "all" && !(m.roles || []).some((r) => roleOf(r)[1] === state.role)) return false;
-      if (state.rarity === "none" ? m.rarity : state.rarity !== "all" && m.rarity !== state.rarity) return false;
-      if (!q) return true;
+    const fits = (m) =>
+      (state.element === "all" || m.element === state.element) &&
+      (state.type === "all" || (m.type || []).includes(state.type)) &&
+      (state.role === "all" || (m.roles || []).some((r) => roleOf(r)[1] === state.role)) &&
+      (state.rarity === "none" ? !m.rarity : state.rarity === "all" || m.rarity === state.rarity);
+    const named = (m) => fold([m.name, ...(m.faction || [])].join(" ")).includes(q);
+    const skilled = (m) => {
       const sk = m.skills || {};
-      return fold([m.name, ...(sk.active || []), ...(sk.passive || []), sk.secret || "", ...(m.faction || [])].join(" ")).includes(q);
-    });
+      return fold([...(sk.active || []), ...(sk.passive || []), sk.secret || ""].join(" ")).includes(q);
+    };
+    let list = [];
+    if (state.allForms) list = data.monsters.filter((m) => fits(m) && (!q || named(m) || skilled(m)));
+    else
+      for (const g of groups) {
+        if (!fits(g.rep)) continue;
+        if (!q) {
+          list.push(g.rep);
+          continue;
+        }
+        const others = g.members.filter((m) => m !== g.rep && named(m) && (g.forms.includes(m) || Object.values(g.variants).some((v) => v.includes(m))));
+        if (named(g.rep) || skilled(g.rep)) list.push(g.rep);
+        list.push(...others);
+      }
     // Tiers rank monsters against their own rarity: a mythic's A is not a super epic's.
     const rarityRank = (m) => (RARITIES.includes(m.rarity) ? RARITIES.indexOf(m.rarity) : 99);
     if (state.sort === "tier") list.sort((a, b) => rarityRank(a) - rarityRank(b) || tierRank(a) - tierRank(b) || (b.no || 0) - (a.no || 0));
@@ -383,15 +526,19 @@ const NEO = (() => {
 
   function card(m) {
     const color = (ELEMENTS[m.element] || [, "var(--line)"])[1];
-    const st = m.stats || {};
-    const stat = state.sort !== "new" && state.sort !== "tier" && st[state.sort] ? `${SORTS.find(([k]) => k === state.sort)[1]} ${fmt(maxStat(m, state.sort))}` : st.hp ? `HP ${fmt(maxStat(m, "hp"))} · ATK ${fmt(maxStat(m, "atk"))}` : "";
+    const g = groupOf.get(m);
+    const isRep = g && g.rep === m;
+    const count = g ? g.forms.length + Object.values(g.variants).reduce((n, v) => n + v.length, 0) : 1;
+    // A form found by a search says where it leads; a line's card says how many forms it holds.
+    const where = !isRep && g && g.rep ? `${formLabel(m) || "Dạng khác"} · của ${g.rep.name}` : !state.allForms && count > 1 ? `${count} dạng` : "";
     return el(
       "button",
       { type: "button", class: "champ", style: `--tone:${color}`, onclick: () => open(m) },
       avatar(m.name, m.img),
       el("b", {}, m.name),
       el("small", {}, [m.rarity || "Chưa rõ độ hiếm", starText(m.stars)].filter(Boolean).join(" · ")),
-      stat && el("span", { class: "champ-stats" }, stat),
+      where && el("small", { class: "neo-card-forms" }, where),
+      statBars(m, true),
       skillLine(m),
       tierBadges(m.tier),
     );
@@ -404,7 +551,7 @@ const NEO = (() => {
     const filters = el("div", { class: "db-filters" });
     const paint = () => {
       const counts = new Map();
-      for (const m of data.monsters) if (state.skins || !m.skin) counts.set(m.rarity || "none", (counts.get(m.rarity || "none") || 0) + 1);
+      for (const m of state.allForms ? data.monsters : groups.map((g) => g.rep)) counts.set(m.rarity || "none", (counts.get(m.rarity || "none") || 0) + 1);
       filters.replaceChildren(
         filterRow("Hệ", [chip("Tất cả", state.element === "all", () => set({ element: "all" })), ...Object.entries(ELEMENTS).map(([k, [label, color]]) => chip(label, state.element === k, () => set({ element: k }), el("i", { class: "tier-dot", style: `background:${color}` })))]),
         filterRow("Loài", [chip("Tất cả", state.type === "all", () => set({ type: "all" })), ...TYPES.map((k) => chip(typeName(k), state.type === k, () => set({ type: k })))]),
@@ -439,14 +586,14 @@ const NEO = (() => {
       clearTimeout(timer);
       timer = setTimeout(() => set({ q: search.value }), 150);
     });
-    const skins = el("label", { class: "toggle" }, el("input", { type: "checkbox", checked: state.skins, onchange: (e) => set({ skins: e.target.checked }) }), " Hiện cả skin");
+    const skins = el("label", { class: "toggle" }, el("input", { type: "checkbox", checked: state.allForms, onchange: (e) => set({ allForms: e.target.checked }) }), " Hiện mọi dạng, Shiny, Skin");
     fill(
       view,
       viewSwitch("dex"),
       head(
         "Neo Monsters · ZigZaGame",
         "Tra cứu monster",
-        `${data.monsters.length.toLocaleString("vi-VN")} monster theo MonsterDex: chỉ số, kỹ năng, tiến hoá, cách lấy và hạng tier list. Bấm vào một monster để xem chi tiết.`,
+        `${groups.length.toLocaleString("vi-VN")} dòng monster (${data.monsters.length.toLocaleString("vi-VN")} dạng và bản Shiny/Skin) theo MonsterDex. Mỗi thẻ là dạng cuối của một dòng tiến hoá, dạng được tier list xếp hạng; tìm theo tên vẫn ra các dạng trước. Bấm vào một monster để xem mọi dạng, chỉ số, kỹ năng, cách lấy.`,
       ),
       el("div", { class: "tft-tools" }, el("div", { class: "tools-row" }, search, skins), filters),
       body,
@@ -809,6 +956,9 @@ const NEO = (() => {
 
   // --- The page -----------------------------------------------------------------
 
+  let lastSub = null;
+  const scrolls = new Map();
+
   function render(view, appData, sub, options = {}) {
     document.title = "Neo Monsters – GiftCode Finder";
     view.className = "wrap tftpage neopage";
@@ -828,10 +978,23 @@ const NEO = (() => {
         });
       return;
     }
-    if (sub === "tier-list") renderTier(view, summary);
-    else if (sub === "nen-mua") renderBuy(view, summary);
-    else renderDex(view, summary);
-    if (!options.keepScroll) window.scrollTo(0, 0);
+    // Back from a monster page, a list returns where it was (open() noted it).
+    const returning = lastSub !== null && lastSub.startsWith("m/") && scrolls.has(sub);
+    lastSub = sub;
+    if (sub.startsWith("m/")) renderMonster(view, summary, sub.slice(2));
+    else {
+      cameFromList = false;
+      if (sub === "tier-list") renderTier(view, summary);
+      else if (sub === "nen-mua") renderBuy(view, summary);
+      else renderDex(view, summary);
+    }
+    if (returning) {
+      // Again once the page's fade-in has laid it out.
+      const y = scrolls.get(sub);
+      requestAnimationFrame(() => window.scrollTo(0, y));
+      setTimeout(() => window.scrollTo(0, y), 350);
+    }
+    else if (!options.keepScroll) window.scrollTo(0, 0);
   }
 
   // The home page card that leads here.

@@ -641,6 +641,17 @@ def _attach_warroom(monsters: list[dict], base: str, fetch, log=print, archetype
                 return WARROOM_RARITY.get(r.get("level"), r.get("name"))
         return WARROOM_RARITY[0] if isinstance(stars, (int, float)) else None
 
+    # A form's place in its line: 1 for the first form; shiny, skin and revived
+    # copies are numbered among their own kind.
+    stage_of: dict[str, int] = {}
+    by_line: dict[tuple, list[dict]] = {}
+    for r in records:
+        if r.get("lineKey"):
+            by_line.setdefault((r["lineKey"], _variant(r)), []).append(r)
+    for rs in by_line.values():
+        for n, r in enumerate(sorted(rs, key=lambda r: (r.get("stars") or 0, r["index"])), 1):
+            stage_of[r["id"]] = n
+
     found = _match_warroom(monsters, records)
     taken = {r["id"] for r in found.values()}
     added = []
@@ -684,9 +695,14 @@ def _attach_warroom(monsters: list[dict], base: str, fetch, log=print, archetype
         if limits.get(r.get("lineKey")):
             m["pvp_limit"] = limits[r["lineKey"]]
         m["_rarity"] = rarity_of(r.get("stars"))
-        if r.get("lineKey") and not _variant(r):
-            m["line"] = r["lineKey"]
-            if isinstance(r.get("stars"), (int, float)) and r["stars"] >= line_top.get(r["lineKey"], 0) - 1e-6:
+        if r.get("lineKey"):
+            # Every form and copy of a line shares it; the lookup shows a line as one card.
+            m["line"] = r.get("skinOf") or r.get("revivedOf") or r["lineKey"]  # a skin's line is its original's
+            m["stage"] = stage_of.get(r["id"])
+            if _variant(r):
+                m["variant"] = _variant(r)
+                m["skin"] = m.get("skin") or _variant(r) == "skin"  # "Momo (7 star)" #3001 is a skin in the game
+            elif isinstance(r.get("stars"), (int, float)) and r["stars"] >= line_top.get(r["lineKey"], 0) - 1e-6:
                 m["final"] = True
         rating = ratings.get(r.get("lineKey")) or {}
         if isinstance(rating, dict) and (rating.get("roles") or rating.get("hpBoost")):

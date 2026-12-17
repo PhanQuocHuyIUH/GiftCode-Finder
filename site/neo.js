@@ -193,6 +193,7 @@ const NEO = (() => {
       el("a", { class: active === "dex" ? "is-on" : "", href: "#/neo", "aria-current": active === "dex" ? "page" : null }, "Tra cứu monster"),
       el("a", { class: active === "tier" ? "is-on" : "", href: "#/neo/tier-list", "aria-current": active === "tier" ? "page" : null }, "Tier list"),
       el("a", { class: active === "buy" ? "is-on" : "", href: "#/neo/nen-mua", "aria-current": active === "buy" ? "page" : null }, "Nên mua gì"),
+      el("a", { class: active === "squad" ? "is-on" : "", href: "#/neo/doi-hinh", "aria-current": active === "squad" ? "page" : null }, "Dựng đội"),
     );
   }
 
@@ -219,7 +220,7 @@ const NEO = (() => {
     const order = (m) => m.stage ?? ((m.evo || []).indexOf(m.name) + 1 || 99);
     groups = [];
     groupOf = new Map();
-    for (const members of byKey.values()) {
+    for (const [key, members] of byKey) {
       // The wiki lists a few monsters twice under one number ("Stormoth", "Stormoth (7 star)"): one form each.
       const seen = new Map();
       for (const m of [...members].sort((a, b) => richer(b) - richer(a))) {
@@ -232,7 +233,7 @@ const NEO = (() => {
       for (const m of kept.filter((m) => kindOf(m))) (variants[kindOf(m)] ||= []).push(m);
       for (const list of Object.values(variants)) list.sort((a, b) => order(a) - order(b) || (a.no || 0) - (b.no || 0));
       const rep = [...(forms.length ? forms : kept)].sort((a, b) => richer(b) - richer(a) || order(b) - order(a))[0];
-      const g = { forms, variants, rep, members };
+      const g = { key, forms, variants, rep, members };
       groups.push(g);
       for (const m of members) groupOf.set(m, g);
     }
@@ -327,7 +328,7 @@ const NEO = (() => {
     const facts = [
       (m.type || []).length && `Type: ${m.type.map(typeName).join(", ")}`,
       (m.faction || []).length && `Faction: ${m.faction.join(", ")}`,
-      m.secret_cost != null && `Cost khi bật Secret Skill: ${m.secret_cost}`,
+      m.secret_cost != null && `Cost khi tắt Secret Skill: ${m.secret_cost}`,
       m.pvp_limit && `PvP mùa này: tối đa ${m.pvp_limit} con mỗi đội`,
       ...Object.entries(MODES).map(([mode, label]) => {
         const list = (m.roles || []).filter((r) => roleOf(r)[0] === mode).map((r) => roleName(roleOf(r)[1]));
@@ -371,6 +372,8 @@ const NEO = (() => {
         ),
       );
     }
+    const team = partnersSection(m);
+    if (team) parts.push(team);
     const own = (data.archetypes || {})[m.arch];
     if (own && own.length) {
       const group = (kind, title) => {
@@ -477,7 +480,7 @@ const NEO = (() => {
         paint(next);
       }), el("article", { class: "panel neo-sheet" }, sheetBody(cur)));
     };
-    fill(view, viewSwitch("dex"), back, body, footer(summary));
+    fill(view, viewSwitch("dex"), el("div", { class: "neo-mtop" }, back, ownedToggle(m)), body, footer(summary));
     paint(m);
   }
 
@@ -941,6 +944,460 @@ const NEO = (() => {
     paint();
   }
 
+  // --- Squad builder ------------------------------------------------------------
+  // A squad is 16 monsters; in PvP their cost adds up to 206 at most, and the
+  // season's Limited / Semi-Limited lists allow 1 / 2 of theirs. A monster's
+  // value is its tier-list rank in the mode, across rarities (WarRoom's ladder:
+  // a Mythic A is about a Legendary S+). Its skills name the partners it needs
+  // (read from the game's skill texts): missing a required one leaves it 30% of
+  // its value, as the players say such a monster loses 60-80% of its power.
+
+  const SQUAD_SIZE = 16;
+  const COST_CAP = 206;
+  const OWNED = "neo-owned";
+  const squad = { mode: "pvp", pool: "all", cores: [] };
+
+  const readOwned = () => {
+    try {
+      const list = JSON.parse(localStorage.getItem(OWNED) || "[]");
+      return new Set(Array.isArray(list) ? list : []);
+    } catch {
+      return new Set();
+    }
+  };
+  const saveOwned = (set) => {
+    try {
+      localStorage.setItem(OWNED, JSON.stringify([...set]));
+    } catch {
+      toast("Trình duyệt không cho lưu danh sách này.");
+    }
+  };
+  const lineKeyOf = (m) => (groupOf.get(m) || { key: m.name }).key;
+
+  // "I have it" on the monster page: a line counts as owned whatever its form.
+  function ownedToggle(m) {
+    const key = lineKeyOf(m);
+    const button = el("button", { type: "button", class: "chipbtn neo-own" });
+    const paint = () => {
+      const on = readOwned().has(key);
+      button.textContent = on ? "✓ Đã có" : "+ Đánh dấu đã có";
+      button.classList.toggle("is-on", on);
+      button.setAttribute("aria-pressed", String(on));
+    };
+    button.addEventListener("click", () => {
+      const owned = readOwned();
+      if (owned.has(key)) owned.delete(key);
+      else owned.add(key);
+      saveOwned(owned);
+      paint();
+    });
+    paint();
+    return button;
+  }
+
+  let ladderIndex = null;
+  function rankValue(m, mode) {
+    if (!ladderIndex) {
+      ladderIndex = new Map();
+      (data.ladder || []).forEach((labels, i) => labels.forEach((label) => ladderIndex.set(label, i)));
+    }
+    const tier = bestTier(m, mode);
+    const rarity = m.tier_group || m.rarity;
+    if (!tier) return rarity === "Mythic" ? 8 : rarity === "Legendary" ? 5 : 1; // not ranked yet
+    const i = ladderIndex.get(`${rarity} ${tier}`);
+    return i == null ? 2 : ((data.ladder || []).length - i) * 2 + 4;
+  }
+
+  const lineName = (line) => {
+    const g = groups.find((x) => x.key === `l:${line}`);
+    return g ? g.rep.name : line;
+  };
+  // The tier list's combos ("Demontoad - with Novadrake") as needs too.
+  let comboNeeds = null;
+  function needsOf(m) {
+    if (!comboNeeds) {
+      comboNeeds = new Map();
+      for (const c of (data.tiers && data.tiers.combos) || []) {
+        const who = findMonster(c.monster);
+        if (!who || !who.line) continue;
+        for (const partner of c.with) {
+          const p = findMonster(partner);
+          if (p && p.line) {
+            if (!comboNeeds.has(who.line)) comboNeeds.set(who.line, []);
+            comboNeeds.get(who.line).push(["line", p.line, "boost", "Combo theo tier list"]);
+          }
+        }
+      }
+    }
+    return [...((data.synergy || {})[m.arch] || []), ...(comboNeeds.get(m.line) || [])];
+  }
+
+  function needText(need, m) {
+    const [kind, target] = need;
+    if (kind === "line") return lineName(target);
+    if (kind === "faction") return `phe ${target}`;
+    if (kind === "type") return `loài ${target}`;
+    if (kind === "element") return target === "same" ? `đồng minh cùng hệ ${m.element || ""}`.trim() : `monster hệ ${target}`;
+    return target;
+  }
+
+  // What a team holds, counted: lines, factions, types, elements. Kept up to
+  // date while the builder tries monsters, so a try costs no pass over the team.
+  function teamStats(team) {
+    const stats = { line: new Map(), faction: new Map(), type: new Map(), element: new Map() };
+    for (const m of team) countIn(stats, m, 1);
+    return stats;
+  }
+  function countIn(stats, m, by) {
+    const bump = (map, key) => key && map.set(key, (map.get(key) || 0) + by);
+    bump(stats.line, m.line);
+    bump(stats.element, m.element);
+    for (const f of m.faction || []) bump(stats.faction, f);
+    for (const t of m.type || []) bump(stats.type, t);
+  }
+  const has = (m, kind, key) => (kind === "line" ? m.line === key : kind === "element" ? m.element === key : (m[kind] || []).includes(key));
+
+  // How far the team meets a need, 0 to 1: a faction or a LINK skill wants a few
+  // allies (1 of the faction is 0.6, 2 or more is all of it).
+  function needLevel(need, m, stats) {
+    const [kind, target] = need;
+    const key = kind === "element" && target === "same" ? m.element : target;
+    const count = (stats[kind] ? stats[kind].get(key) || 0 : 2) - (stats[kind] && has(m, kind, key) ? 1 : 0); // the others
+    if (kind === "line" || kind === "type" || (kind === "element" && target !== "same")) return count > 0 ? 1 : 0;
+    return count >= 2 ? 1 : count === 1 ? 0.6 : 0;
+  }
+  const needMet = (need, m, stats) => needLevel(need, m, stats) >= 1;
+
+  const distinct = (needs) => [...new Map(needs.map((n) => [`${n[0]}:${n[1]}`, n])).values()];
+  const needCache = new Map();
+  function splitNeeds(m) {
+    if (!needCache.has(m)) {
+      const needs = needsOf(m);
+      const required = distinct(needs.filter((n) => n[2] === "required"));
+      needCache.set(m, { required, boosts: distinct(needs.filter((n) => n[2] !== "required" && !required.some((r) => r[0] === n[0] && r[1] === n[1]))) });
+    }
+    return needCache.get(m);
+  }
+  function strength(m, stats, mode) {
+    const { required, boosts } = splitNeeds(m);
+    let factor = 1;
+    if (required.length) factor = 0.3 + 0.7 * (required.reduce((sum, n) => sum + needLevel(n, m, stats), 0) / required.length);
+    if (boosts.length) factor *= 1 + Math.min(0.3, 0.1 * boosts.reduce((sum, n) => sum + needLevel(n, m, stats), 0));
+    return rankValue(m, mode) * factor;
+  }
+  const teamScore = (team, stats, mode) => team.reduce((sum, m) => sum + strength(m, stats, mode), 0);
+
+  // The monsters to pick from: each line's final form, ranked or of a ranked rarity.
+  function squadPool(mode) {
+    const owned = readOwned();
+    const out = [];
+    for (const g of groups) {
+      const m = g.forms.find((f) => f.final) || g.rep;
+      if (!m || m.cost == null || kindOf(m)) continue;
+      if (!m.tier && !TIER_GROUPS.includes(m.tier_group || m.rarity)) continue;
+      if (squad.pool === "mine" && !owned.has(g.key)) continue;
+      out.push(m);
+    }
+    return out.sort((a, b) => rankValue(b, mode) - rankValue(a, mode));
+  }
+
+  // avoid: monsters an earlier suggestion used, worth a little less here so the suggestions differ.
+  function buildSquad(cores, mode, pool, avoid = new Set()) {
+    const team = [...new Set(cores)];
+    const used = new Set(team.map(lineKeyOf));
+    const stats = teamStats(team);
+    const cap = mode === "pvp" ? COST_CAP : Infinity;
+    const byLine = new Map(pool.filter((m) => m.line).map((m) => [m.line, m]));
+    const costOf = (list) => list.reduce((sum, m) => sum + (m.cost || 0), 0);
+    let cost = costOf(team);
+    const lists = {};
+    for (const m of team) if (m.pvp_list) lists[m.pvp_list] = (lists[m.pvp_list] || 0) + 1;
+    const fits = (extra) => {
+      if (cost + costOf(extra) > cap) return false;
+      if (mode !== "pvp") return true;
+      const count = { ...lists };
+      for (const m of extra) if (m.pvp_list) count[m.pvp_list] = (count[m.pvp_list] || 0) + 1;
+      return Object.entries(count).every(([list, n]) => n <= ((data.season || {})[list] ?? 99));
+    };
+    const join = (m) => {
+      team.push(m);
+      used.add(lineKeyOf(m));
+      countIn(stats, m, 1);
+      cost += m.cost || 0;
+      if (m.pvp_list) lists[m.pvp_list] = (lists[m.pvp_list] || 0) + 1;
+    };
+    // What a monster needs to work: the monster a skill names, the best of a faction.
+    const partnersFor = (m) =>
+      splitNeeds(m)
+        .required.filter((n) => needLevel(n, m, stats) === 0)
+        .map((n) => (n[0] === "line" ? byLine.get(n[1]) : n[0] === "faction" ? pool.find((x) => x !== m && (x.faction || []).includes(n[1]) && !used.has(lineKeyOf(x))) : null))
+        .filter((x) => x && x !== m && !used.has(lineKeyOf(x)));
+    // The cores' partners first, then the strongest additions.
+    for (const core of [...team]) for (const p of partnersFor(core)) if (team.length < SQUAD_SIZE && fits([p])) join(p);
+    const shortlist = pool.slice(0, 220);
+    while (team.length < SQUAD_SIZE) {
+      const base = teamScore(team, stats, mode);
+      // The cost left is shared by the slots left: a monster dearer than its share must be worth it.
+      const share = mode === "pvp" ? (cap - cost) / (SQUAD_SIZE - team.length) : Infinity;
+      let pick = null;
+      let gain = 0;
+      for (const c of shortlist) {
+        if (used.has(lineKeyOf(c))) continue;
+        countIn(stats, c, 1);
+        const add = [c, ...new Set(partnersFor(c))].slice(0, SQUAD_SIZE - team.length);
+        for (const p of add.slice(1)) countIn(stats, p, 1);
+        if (fits(add)) {
+          const per = costOf(add) / add.length;
+          let g = (teamScore(team, stats, mode) + teamScore(add, stats, mode) - base) / add.length;
+          if (per > share) g *= share / per;
+          if (add.some((m) => avoid.has(lineKeyOf(m)))) g *= 0.8;
+          if (g > gain) {
+            gain = g;
+            pick = add;
+          }
+        }
+        for (const m of add) countIn(stats, m, -1);
+      }
+      if (!pick) break;
+      pick.forEach(join);
+    }
+    return team;
+  }
+
+  // WarRoom's Squad Builder opens a squad from its link: {"v":1,"n":name,"s":[[game ID, 0], ...]}.
+  function warroomLink(name, team) {
+    const json = JSON.stringify({ v: 1, n: name.slice(0, 60), s: team.filter((m) => m.gid).map((m) => [m.gid, 0]) });
+    const bytes = new TextEncoder().encode(json);
+    let binary = "";
+    for (const b of bytes) binary += String.fromCharCode(b);
+    return `https://neo-monsters-warroom.pages.dev/#squad=${btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")}`;
+  }
+
+  // more: monsters you do not have yet that would complete this squad best.
+  function teamCard(team, title, mode, cores, more = []) {
+    const cost = team.reduce((sum, m) => sum + (m.cost || 0), 0);
+    const stats = teamStats(team);
+    const missing = [];
+    const roleOfMember = new Map();
+    for (const m of team) {
+      for (const n of splitNeeds(m).required) {
+        if (!needMet(n, m, stats)) missing.push(`${m.name} thiếu ${needText(n, m)}`);
+        else if (n[0] === "line") for (const x of team) if (x.line === n[1] && !roleOfMember.has(x)) roleOfMember.set(x, `đi kèm ${m.name}`);
+      }
+    }
+    const rows = team.map((m) => {
+      const notes = [];
+      if (cores.includes(m)) notes.push("chủ lực");
+      if (roleOfMember.has(m)) notes.push(roleOfMember.get(m));
+      const unmet = splitNeeds(m).required.filter((n) => !needMet(n, m, stats));
+      const met = distinct(needsOf(m)).filter((n) => needMet(n, m, stats));
+      if (met.length) notes.push(`hợp với ${met.slice(0, 2).map((n) => needText(n, m)).join(", ")}`);
+      return el(
+        "li",
+        {},
+        el(
+          "button",
+          { type: "button", class: "neo-offer-mon", onclick: () => open(m) },
+          avatar(m.name, m.img),
+          el(
+            "span",
+            {},
+            el("b", {}, m.name),
+            el("small", {}, [m.rarity, m.element, `Cost ${m.cost}`, m.pvp_list && mode === "pvp" ? (m.pvp_list === "limited" ? "Limited" : "Semi-Limited") : ""].filter(Boolean).join(" · ")),
+            notes.length ? el("small", { class: "neo-squad-note" }, notes.join(" · ")) : null,
+            unmet.length ? el("small", { class: "neo-squad-warn" }, `Thiếu ${unmet.map((n) => needText(n, m)).join(", ")}`) : null,
+          ),
+          tierBadges(m.tier && { [mode]: m.tier[mode], [`${mode}_secret`]: m.tier[`${mode}_secret`] }),
+        ),
+      );
+    });
+    const text = [`${title} (${MODES[mode]}, cost ${cost}${mode === "pvp" ? `/${COST_CAP}` : ""})`, ...team.map((m, i) => `${i + 1}. ${m.name} (${m.cost})`)].join("\n");
+    return el(
+      "article",
+      { class: "panel neo-squad" },
+      el(
+        "header",
+        { class: "neo-offer-head" },
+        el("div", {}, el("small", {}, `${team.length}/${SQUAD_SIZE} monster · cost ${cost}${mode === "pvp" ? ` / ${COST_CAP}` : ""}`), el("h3", {}, title)),
+      ),
+      missing.length ? el("p", { class: "neo-squad-warn" }, `Chưa đủ đồng đội bắt buộc: ${missing.slice(0, 4).join("; ")}.`) : el("p", { class: "neo-offer-why" }, "Mọi đồng đội bắt buộc đều có trong đội."),
+      el("ol", { class: "neo-offer-mons neo-squad-list" }, rows),
+      more.length
+        ? el(
+            "div",
+            { class: "neo-squad-more" },
+            el("p", { class: "neo-offer-why" }, `Nên kiếm thêm (đội đủ ${SQUAD_SIZE} con mạnh nhất từ những con bạn có):`),
+            el("div", { class: "neo-evo" }, more.map((x) => el("a", { class: "mini", href: monsterHash(x), onclick: () => (cameFromList = true) }, avatar(x.name, x.img), el("span", {}, x.name)))),
+          )
+        : null,
+      el(
+        "div",
+        { class: "neo-squad-actions" },
+        el("a", { class: "btn", href: warroomLink(title, team), target: "_blank", rel: "noopener" }, "Mở trong WarRoom Squad Builder ↗"),
+        el("button", { type: "button", class: "btn", onclick: () => navigator.clipboard.writeText(text).then(() => toast("Đã chép danh sách đội.")).catch(() => toast("Không chép được.")) }, "Chép danh sách"),
+      ),
+    );
+  }
+
+  // A box to pick monsters by name (suggested as you type).
+  function namePicker(placeholder, onPick) {
+    const id = `neo-pick-${Math.random().toString(36).slice(2, 8)}`;
+    const list = el("datalist", { id }, groups.filter((g) => !kindOf(g.rep)).map((g) => el("option", { value: g.rep.name })));
+    const input = el("input", { class: "search", list: id, placeholder, "aria-label": placeholder, autocomplete: "off" });
+    const pick = () => {
+      const m = findMonster(input.value.trim());
+      if (!input.value.trim()) return;
+      if (!m) return toast(`Không tìm thấy monster “${input.value.trim()}”.`);
+      const g = groupOf.get(m);
+      onPick((g && (g.forms.find((f) => f.final) || g.rep)) || m);
+      input.value = "";
+    };
+    input.addEventListener("keydown", (e) => e.key === "Enter" && (e.preventDefault(), pick()));
+    input.addEventListener("change", () => findMonster(input.value.trim()) && pick());
+    return el("div", { class: "tools-row" }, input, el("button", { type: "button", class: "btn", onclick: pick }, "Thêm"), list);
+  }
+
+  function renderSquad(view, summary) {
+    document.title = "Neo Monsters – dựng đội hình – GiftCode Finder";
+    const controls = el("div", { class: "db-filters" });
+    const ownedBox = el("details", { class: "panel neo-owned" });
+    const coreBox = el("section", { class: "panel neo-pack-form" });
+    const body = el("div", { class: "neo-body" });
+    const paint = () => {
+      const owned = readOwned();
+      if (squad.pool === "mine" && !owned.size) squad.pool = "all";
+      controls.replaceChildren(
+        filterRow("Chế độ", Object.entries(MODES).reverse().map(([k, label]) => chip(label, squad.mode === k, () => set({ mode: k })))),
+        filterRow("Monster", [chip("Toàn bộ game", squad.pool === "all", () => set({ pool: "all" })), chip(`Chỉ con tôi có (${owned.size})`, squad.pool === "mine", () => (owned.size ? set({ pool: "mine" }) : toast("Đánh dấu vài monster đã có trước đã.")))]),
+      );
+      const ownedMonsters = groups.filter((g) => owned.has(g.key)).map((g) => g.rep);
+      fill(
+        ownedBox,
+        el("summary", {}, `Monster của tôi (${owned.size})`),
+        el("p", { class: "neo-offer-why" }, "Đánh dấu các con bạn có (cả dòng tiến hoá tính là một). Lưu trên máy này; cũng đánh dấu được ở trang chi tiết monster."),
+        namePicker("Gõ tên monster bạn có rồi Enter…", (m) => {
+          owned.add(lineKeyOf(m));
+          saveOwned(owned);
+          paint();
+        }),
+        el(
+          "div",
+          { class: "neo-pack-chips" },
+          ownedMonsters.map((m) =>
+            el("button", { type: "button", class: "chipbtn", title: "Bỏ khỏi danh sách", onclick: () => {
+              owned.delete(lineKeyOf(m));
+              saveOwned(owned);
+              paint();
+            } }, m.name, " ×"),
+          ),
+        ),
+      );
+      fill(
+        coreBox,
+        el("h2", { class: "neo-offer-sec" }, "Tự dựng từ con chủ lực"),
+        el("p", { class: "neo-offer-why" }, "Chọn 1–3 con bạn muốn dùng: trang thêm đồng đội bắt buộc của chúng (con mà kỹ năng cần, thiếu là mất phần lớn sức mạnh), rồi điền đủ 16 con theo tier, cost và độ hợp nhau."),
+        namePicker("Gõ tên con chủ lực rồi Enter…", (m) => {
+          if (!squad.cores.includes(m)) squad.cores = [...squad.cores, m].slice(-3);
+          paint();
+        }),
+        el("div", { class: "neo-pack-chips" }, squad.cores.map((m) => el("button", { type: "button", class: "chipbtn", onclick: () => set({ cores: squad.cores.filter((x) => x !== m) }) }, m.name, " ×"))),
+      );
+      const pool = squadPool(squad.mode);
+      const parts = [];
+      // With your own monsters, what the whole game would add to the squad.
+      const moreFor = (team) => {
+        if (squad.pool !== "mine" || team.length >= SQUAD_SIZE) return [];
+        const keep = squad.pool;
+        squad.pool = "all";
+        const all = squadPool(squad.mode);
+        squad.pool = keep;
+        return buildSquad(team, squad.mode, all.filter((m) => !team.includes(m))).slice(team.length, team.length + 6);
+      };
+      if (squad.cores.length) {
+        const team = buildSquad(squad.cores, squad.mode, pool.filter((m) => !squad.cores.includes(m)));
+        parts.push(el("h2", { class: "neo-offer-sec" }, "Đội dựng từ con chủ lực"), el("div", { class: "neo-offers" }, teamCard(team, `Đội ${squad.cores.map((m) => m.name).join(" + ")}`, squad.mode, squad.cores, moreFor(team))));
+      }
+      // Suggested squads: around the strongest monsters of different elements, each squad unlike the last.
+      const suggested = [];
+      const avoid = new Set();
+      const elements = new Set();
+      for (const core of pool) {
+        if (suggested.length >= 3) break;
+        if (avoid.has(lineKeyOf(core)) || elements.has(core.element)) continue;
+        const team = buildSquad([core], squad.mode, pool.filter((m) => m !== core), avoid);
+        team.forEach((m) => avoid.add(lineKeyOf(m)));
+        elements.add(core.element);
+        suggested.push(teamCard(team, `Đội quanh ${core.name}`, squad.mode, [core], moreFor(team)));
+      }
+      parts.push(
+        el("h2", { class: "neo-offer-sec" }, squad.pool === "mine" ? "Đội đề xuất từ monster của bạn" : "Đội đề xuất"),
+        suggested.length ? el("div", { class: "neo-offers" }, suggested) : el("p", { class: "empty" }, "Chưa đủ monster để dựng đội."),
+      );
+      fill(body, parts);
+    };
+    const set = (change) => {
+      Object.assign(squad, change);
+      paint();
+    };
+    fill(
+      view,
+      viewSwitch("squad"),
+      head(
+        "Neo Monsters · Dựng đội hình",
+        "Dựng đội 16 monster",
+        "Gợi ý đội theo tier list cộng đồng và theo đồng đội mà kỹ năng của mỗi con cần (đọc từ dữ liệu game). PvP giữ luật cost tối đa 206 và giới hạn Limited/Semi-Limited của mùa hiện tại.",
+      ),
+      el("div", { class: "tft-tools" }, controls),
+      ownedBox,
+      coreBox,
+      body,
+      el(
+        "p",
+        { class: "fineprint" },
+        "Cách tính: giá trị mỗi con theo hạng tier list của chế độ, quy đổi giữa các độ hiếm theo bảng của WarRoom (Mythic A ≈ Legendary S+). Con thiếu đồng đội bắt buộc chỉ tính 30% giá trị; mỗi đồng đội giúp tăng sức mạnh cộng thêm 10% (tối đa 30%). Đồng đội lấy từ mô tả kỹ năng trong dữ liệu game và các combo người soạn tier list ghi. Đây là gợi ý để bắt đầu, nên chỉnh theo lối chơi của bạn.",
+      ),
+      footer(summary),
+    );
+    paint();
+  }
+
+  // On the monster page: who it needs, and who it helps.
+  function partnersSection(m) {
+    if (!data.synergy) return null;
+    const needs = distinct(needsOf(m));
+    const required = needs.filter((n) => n[2] === "required");
+    const boosts = needs.filter((n) => n[2] !== "required" && !required.some((r) => r[0] === n[0] && r[1] === n[1]));
+    const skillsOf = (n) => [...new Set(needsOf(m).filter((x) => x[0] === n[0] && x[1] === n[1]).map((x) => x[3]))].join(", ");
+    const item = (n) => {
+      const target = n[0] === "line" ? groups.find((g) => g.key === `l:${n[1]}`) : null;
+      return el(
+        "li",
+        {},
+        target ? el("a", { href: monsterHash(target.rep), onclick: () => (cameFromList = true) }, target.rep.name) : el("b", {}, needText(n, m)),
+        el("small", {}, ` — ${skillsOf(n)}`),
+      );
+    };
+    const helps = m.line
+      ? groups
+          .map((g) => g.forms.find((f) => f.final) || g.rep)
+          .filter((x) => x && x !== m && x.line !== m.line && needsOf(x).some((n) => n[0] === "line" && n[1] === m.line))
+          .sort((a, b) => rankValue(b, "pvp") - rankValue(a, "pvp"))
+          .slice(0, 8)
+      : [];
+    if (!required.length && !boosts.length && !helps.length) return null;
+    return el(
+      "section",
+      { class: "sheet-sec" },
+      el("h3", {}, "Đồng đội"),
+      required.length ? [el("p", { class: "neo-squad-warn" }, "Bắt buộc có trong đội (thiếu là kỹ năng không dùng được):"), el("ul", { class: "neo-from" }, required.map(item))] : null,
+      boosts.length ? [el("p", { class: "neo-offer-why" }, "Mạnh hơn khi có:"), el("ul", { class: "neo-from" }, boosts.slice(0, 8).map(item))] : null,
+      helps.length
+        ? [el("p", { class: "neo-offer-why" }, "Là đồng đội mà các con này cần:"), el("div", { class: "neo-evo" }, helps.map((x) => el("a", { class: "mini", href: monsterHash(x), onclick: () => (cameFromList = true) }, avatar(x.name, x.img), el("span", {}, x.name))))]
+        : null,
+      el("p", { class: "neo-bars-note" }, el("a", { href: "#/neo/doi-hinh", onclick: () => (squad.cores = [m]) }, "Dựng đội quanh con này →")),
+    );
+  }
+
   function footer(summary) {
     return el(
       "p",
@@ -986,6 +1443,7 @@ const NEO = (() => {
       cameFromList = false;
       if (sub === "tier-list") renderTier(view, summary);
       else if (sub === "nen-mua") renderBuy(view, summary);
+      else if (sub === "doi-hinh") renderSquad(view, summary);
       else renderDex(view, summary);
     }
     if (returning) {

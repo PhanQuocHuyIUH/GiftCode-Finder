@@ -312,6 +312,33 @@ def parse_tiers(posts: list[dict]) -> tuple[dict, dict]:
     return tiers, images
 
 
+def parse_combos(posts: list[dict]) -> list[dict]:
+    """The tier list's "Combo explanation": "Demontoad - with Novadrake" ->
+    [{"monster": "Demontoad", "with": ["Novadrake"], "note": ""}]."""
+    author = posts[0].get("username") if posts else None
+    out = []
+    for post in posts:
+        if post.get("username") != author:
+            continue
+        soup = BeautifulSoup(post.get("cooked") or "", "html.parser")
+        for box in soup.find_all("details"):
+            summary = box.find("summary")
+            if not summary or "combo" not in summary.get_text(" ", strip=True).lower():
+                continue
+            summary.extract()
+            for line in box.get_text("\n").splitlines():
+                found = re.match(r"^\s*(.+?)\s+-\s+with\s+(.+?)\s*(?:\((.+)\))?\s*$", line)
+                if found:
+                    # "Ammityrant to remove after kills" -> "Ammityrant"; "exile" (no name) is left out.
+                    partners = []
+                    for part in re.split(r"\+|/|,| and ", found[2]):
+                        name = re.match(r"^\s*((?:[A-Z][\w.'-]*)(?:\s+[A-Z][\w.'-]*)*)", part)
+                        if name:
+                            partners.append(name[1])
+                    out.append({"monster": found[1].strip(), "with": partners, "note": (found[3] or "").strip()})
+    return out
+
+
 def tier_name(name: str) -> tuple[str, bool]:
     """"Kamiwyrm (s)" -> ("kamiwyrm", True): the secret-skill version."""
     secret = bool(re.search(r"\(s\)\s*$", name, re.I))
@@ -585,13 +612,95 @@ def _match_warroom(monsters: list[dict], records: list[dict]) -> dict[int, dict]
     return found
 
 
+# --- Who needs whom ------------------------------------------------------------------
+
+ELEMENT_NAMES = ("Fire", "Water", "Earth", "Storm", "Shadow", "Holy")
+TYPE_NAMES = ("Angelic", "Aquatic", "Beast", "Bird", "Bug", "Demon", "Dragon", "Humanoid", "Phantom", "Plant", "Reptile", "Robotic", "Rock")
+# A sentence that conditions the skill: without the partner, the skill cannot be used.
+_REQUIRED = re.compile(r"usable only|only usable|can only be used|cannot be used unless|requires|only if", re.I)
+# A sentence about the team at all.
+_TEAMISH = re.compile(r"field|in your team|\bally\b|allies|allied|teammate|your team|reinforcement|team has|team contains", re.I)
+# The skill makes the monster itself ("Summons 2 Rockoids", "leaving 1 Rockoid"): no partner needed.
+_MAKES = r"(?:summons?|summoning|leaving|leaves|transforms? into|turns? into|becomes?|replaced by|revives? as)\s+(?:\d+\s+|an?\s+|one\s+|two\s+|three\s+)?"
+
+
+def skill_needs(records: list[dict], texts: dict, factions: dict) -> dict[str, list]:
+    """{archetype: [[kind, target, need, skill], ...]} read from the game's skill texts.
+    kind: "line" (a monster, by its line), "faction", "element" ("same" for the
+    user's own element, LINK skills), "type". need: "required" (the skill cannot
+    be used without it) or "boost" (it gets stronger)."""
+    lines: dict[str, str] = {}
+    for r in records:
+        if not _variant(r) and r.get("name") and r.get("lineKey"):
+            lines.setdefault(r["name"], r["lineKey"])
+    names = sorted((n for n in lines if len(n) >= 4), key=len, reverse=True)
+    name_re = re.compile(r"(?<![A-Za-z.])(" + "|".join(re.escape(n) for n in names) + r")(?![a-z])") if names else None
+    # A faction by its label, its spaced form ("Gummy Dragon") or the game's initials ("G.D.").
+    faction_re = {}
+    for key, label in (factions or {}).items():
+        pats = {re.escape(label), re.escape(re.sub(r"(?<=[a-z])(dragon|fairy|soldier|terminator|golem|worm|drake)$", lambda m: " " + m[1].capitalize(), label))}
+        for r in records:
+            if key in (r.get("factions") or []):
+                short = re.match(r"^((?:[A-Z]\.){2,})\s", r.get("name") or "")
+                if short:
+                    pats.add(re.escape(short[1]))
+        faction_re[label] = re.compile(r"(?<![A-Za-z])(?:" + "|".join(sorted(pats, key=len, reverse=True)) + r")(?:s\b|\b|(?=[\s,)]))")
+    own_lines: dict[str, set] = {}  # archetype -> the lines that use it: a skill naming its own line asks for nothing
+    for r in records:
+        if r.get("archetype"):
+            own_lines.setdefault(r["archetype"], set()).update(x for x in (r.get("lineKey"), r.get("skinOf"), r.get("revivedOf")) if x)
+    out: dict[str, list] = {}
+    for arch, skills in (texts or {}).items():
+        if not isinstance(skills, list):
+            continue
+        found = []
+        for skill in skills:
+            if not isinstance(skill, dict) or not skill.get("name"):
+                continue
+            text = skill.get("text") or ""
+            if skill["name"].upper().startswith("LINK"):
+                found.append(["element", "same", "required", skill["name"]])
+            for sentence in re.split(r"(?<=\.)\s+", text):
+                if not _TEAMISH.search(sentence):
+                    continue
+                need = "required" if _REQUIRED.search(sentence) else "boost"
+                made = sentence
+                if name_re:
+                    for name in set(name_re.findall(sentence)):
+                        if re.search(_MAKES + re.escape(name), sentence, re.I):
+                            made = made.replace(name, "")  # its own summons are no partner
+                            continue
+                        if lines[name] not in own_lines.get(arch, ()):
+                            found.append(["line", lines[name], need, skill["name"]])
+                for label, pattern in faction_re.items():
+                    if pattern.search(made) and not re.search(_MAKES + pattern.pattern, made, re.I):
+                        found.append(["faction", label, need, skill["name"]])
+                for element in ELEMENT_NAMES:
+                    if re.search(rf"\b{element}\b(?: element)? (?:monsters?|ally|allies)", sentence):
+                        found.append(["element", element, need, skill["name"]])
+                if re.search(r"same[- ]element", sentence, re.I):
+                    found.append(["element", "same", need, skill["name"]])
+                for kind in TYPE_NAMES:
+                    if re.search(rf"\b{kind}(?:-| )type\b|\b{kind} (?:ally|allies|monsters?)\b", sentence) and not re.search(rf"this monster is also {kind}", sentence, re.I):
+                        found.append(["type", kind, need, skill["name"]])
+        # One line per partner and skill, "required" over "boost".
+        best: dict[tuple, list] = {}
+        for item in found:
+            key = (item[0], item[1], item[3])
+            if key not in best or (item[2] == "required" and best[key][2] != "required"):
+                best[key] = item
+        if best:
+            out[arch] = sorted(best.values())
+    return out
+
+
 def _warroom_entry(r: dict) -> dict:
     """A monster the wiki does not list yet (the newest ones): the game's record alone."""
     mark = {"skin": " (Skin)", "shiny": " (Shiny)", "revived": " (Revived)"}.get(_variant(r), "")
     return {"name": f"{r['name']}{mark}", "no": r["index"], "page": False, "skills": {}, "stats": {}, "evo": [], "from": [], "skin": bool(r.get("skinOf"))}
 
 
-def _attach_warroom(monsters: list[dict], base: str, fetch, log=print, archetypes: dict | None = None) -> tuple[dict[int, str], list[dict]]:
+def _attach_warroom(monsters: list[dict], base: str, fetch, log=print, archetypes: dict | None = None, game: dict | None = None) -> tuple[dict[int, str], list[dict]]:
     """Fill the monsters from Neo Monsters WarRoom (data/game/*.json, read from
     the game itself): element, cost, type, faction, skills and, for monsters
     without a wiki page, stats. Monsters the wiki lacks are added.
@@ -630,10 +739,18 @@ def _attach_warroom(monsters: list[dict], base: str, fetch, log=print, archetype
         if r.get("lineKey") and isinstance(r.get("stars"), (int, float)) and not _variant(r):
             line_top[r["lineKey"]] = max(line_top.get(r["lineKey"], 0), r["stars"])
     limits: dict[str, int] = {}
-    for group in ((season or {}).get("lists") or {}).values():
+    list_of: dict[str, str] = {}  # line -> "limited" / "semiLimited": a squad takes at most `max` from each list
+    for kind, group in ((season or {}).get("lists") or {}).items():
         if isinstance(group, dict) and isinstance(group.get("max"), int):
             for line in group.get("lines") or []:
                 limits.setdefault(line, group["max"])
+                list_of.setdefault(line, kind)
+    if game is not None:
+        lists = (season or {}).get("lists") or {}
+        game["season"] = {k: v["max"] for k, v in lists.items() if isinstance(v, dict) and isinstance(v.get("max"), int)}
+        ladder = optional("ladder", {})
+        game["ladder"] = ladder.get("groups") if isinstance(ladder, dict) else None  # ranks across rarities
+        game["synergy"] = skill_needs(records, texts if isinstance(texts, dict) else {}, factions)
 
     def rarity_of(stars):
         for r in rarities:
@@ -694,6 +811,8 @@ def _attach_warroom(monsters: list[dict], base: str, fetch, log=print, archetype
             m["faction"] = groups
         if limits.get(r.get("lineKey")):
             m["pvp_limit"] = limits[r["lineKey"]]
+            m["pvp_list"] = list_of[r["lineKey"]]
+        m["gid"] = r["id"]  # the game's ID: WarRoom's squad links use it
         m["_rarity"] = rarity_of(r.get("stars"))
         if r.get("lineKey"):
             # Every form and copy of a line shares it; the lookup shows a line as one card.
@@ -808,9 +927,10 @@ def build(config: NeoConfig, fetch, log=print) -> dict:
 
     warroom_icons: dict[int, str] = {}
     archetypes: dict[str, list] = {}
+    game: dict = {}  # squad rules and who needs whom, from WarRoom
     if config.warroom:
         try:
-            warroom_icons, added = _attach_warroom(monsters, config.warroom, fetch, log, archetypes)
+            warroom_icons, added = _attach_warroom(monsters, config.warroom, fetch, log, archetypes, game)
             monsters += added
             # A dex row at a wrong number ("Romanoid" #2097, the game's is #1338)
             # repeats a monster that is listed, and found in the game, elsewhere.
@@ -908,6 +1028,9 @@ def build(config: NeoConfig, fetch, log=print) -> dict:
         "wiki": config.wiki,
         "tier_topic": config.tier_topic,
         "archetypes": archetypes,  # skills by WarRoom archetype; a monster's "arch" names its own
+        "synergy": game.get("synergy") or {},  # partners each archetype's skills ask for
+        "ladder": game.get("ladder"),  # tier ranks across rarities ("Mythic A" ~ "Legendary S+")
+        "season": game.get("season") or {},  # PvP: at most this many from each limited list
         "monsters": monsters,
         "skills": skills,
         "tiers": tiers,
@@ -1051,6 +1174,7 @@ def fetch_tiers(config: NeoConfig, fetch) -> tuple[dict, dict]:
         posts += more.get("post_stream", {}).get("posts", [])
     posts = sorted(posts, key=lambda p: p.get("post_number", 0))[: config.tier_posts]
     lists, images = parse_tiers(posts)
+    combos = parse_combos(posts)
     if not lists:
         raise ValueError("không tìm thấy bảng xếp hạng trong bài đầu của chủ đề")
     return {
@@ -1059,6 +1183,7 @@ def fetch_tiers(config: NeoConfig, fetch) -> tuple[dict, dict]:
         "url": base,
         "title": topic.get("title"),
         "author": (posts[0] if posts else {}).get("username"),
+        "combos": combos,
     }, images
 
 

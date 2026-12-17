@@ -80,6 +80,13 @@ cũ vẫn còn khi Riot không liệt kê nữa.
     [`config/neo.yaml`](config/neo.yaml) (đã có 4 Team Bundle và 4 Assorted Egg đang bán). Gói đáng cân nhắc mà có
     từ 3 monster dùng tốt thì thành Nên mua, vì mua là nhận đủ cả gói.
   - **Special Egg (roll):** tự lấy từ WarRoom, kèm giờ kết thúc; trang không biết tỉ lệ ra Mythic nên không tính đến.
+- **Dựng đội** ([`…/#/neo/doi-hinh`](https://phanquochuyiuh.github.io/GiftCode-Finder/#/neo/doi-hinh)): gợi ý đội
+  16 monster cho PvP (tổng cost ≤ 206, giới hạn Limited/Semi-Limited của mùa) hoặc PvE. Mỗi con có giá trị theo hạng
+  tier list (quy đổi giữa các độ hiếm theo bảng của WarRoom) và có **đồng đội** đọc từ mô tả kỹ năng trong dữ liệu
+  game: con nào thiếu đồng đội bắt buộc ("Usable only if … Vanillawhelp …") chỉ tính 30% sức mạnh. Có 3 đội đề xuất
+  sẵn, ô dựng đội quanh 1–3 con chủ lực, chế độ "chỉ con tôi có" (đánh dấu ở trang chi tiết hoặc trong trang, lưu
+  trên máy) kèm gợi ý con nên kiếm thêm, và nút mở đội trong WarRoom Squad Builder. Trang chi tiết monster có mục
+  "Đồng đội": con bắt buộc, con giúp mạnh hơn và những con cần nó.
 - **Tier list** ([`…/#/neo/tier-list`](https://phanquochuyiuh.github.io/GiftCode-Finder/#/neo/tier-list)):
   PvE và PvP cho Mythic, Legendary, Super Epic, Epic, theo tier list cộng đồng trên diễn đàn ZigZaGame.
 

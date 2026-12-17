@@ -949,3 +949,18 @@ dialog.sheet::backdrop { background: var(--veil); -webkit-backdrop-filter: blur(
 }
 .neo-sheet .neo-bars { max-width: 620px; }
 @media (max-width: 640px) { .neo-grid.champ-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .neo-bars.is-compact .neo-bar { grid-template-columns: 24px minmax(0, 1fr) 36px; } }
+/* Squad builder */
+.neo-squad { display: flex; flex-direction: column; gap: 8px; padding: 14px; }
+.neo-squad-list { counter-reset: slot; }
+.neo-squad-list li { position: relative; }
+.neo-squad-note { color: var(--accent); }
+.neo-squad-warn { color: var(--nerf); font-size: .82rem; }
+small.neo-squad-warn { font-size: .72rem; }
+.neo-squad-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.neo-owned { padding: 12px 14px; }
+.neo-owned summary { cursor: pointer; font-weight: 700; }
+.neo-owned[open] summary { margin-bottom: 8px; }
+.neo-owned > * + * { margin-top: 8px; }
+.neo-mtop { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.neo-own.is-on { border-color: var(--buff); background: var(--buff-soft); color: var(--buff); }
+.neo-squad-more { display: flex; flex-direction: column; gap: 6px; padding-top: 8px; border-top: 1px dashed var(--line); }

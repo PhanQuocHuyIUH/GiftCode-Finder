@@ -354,3 +354,42 @@ def test_one_monster_spelled_two_ways_and_faction_versions():
     assert magma["tier"] == {"pvp": "S-", "pve": "A"}
     assert utopion["tier"] == {"pvp_secret": "A"}
     assert celestial["tier"] == {"pvp_secret": "A", "pve": "S-", "pvp": "B"}
+
+
+def test_skill_needs_reads_partners_from_the_game_texts():
+    from giftcode_finder.neo import skill_needs
+
+    def rec(id_, name, line, **extra):
+        return {"id": id_, "name": name, "lineKey": line, "factions": [], "shiny": False, "skinOf": None, "revivedOf": None, **extra}
+
+    records = [
+        rec("Gd1", "G.D. Lemon", "Gummy", factions=["Gummydragon"]),
+        rec("Van1", "Vanillawhelp", "Vanilla"),
+        rec("Rock1", "Rockoid", "Rockoid"),
+        rec("Toad1", "Demontoad", "Toad"),
+    ]
+    texts = {
+        "Gummy.1": [
+            {"kind": "active", "name": "G.D. Potent Sleep", "text": "Sleeps 1 enemy. Usable only if 1+ allied Vanillawhelp is on the field."},
+            {"kind": "active", "name": "Gummy Siege", "text": "Sacrifices the user. Usable only if the total number of Gummy Dragon and Vanillawhelp on your field is 3 or more."},
+        ],
+        "Rocky.0": [{"kind": "active", "name": "Stone Reinforcements", "text": "Summons 2 Rockoids to the end of the team. Usable only if at least 1 Earth monster is on the field."}],
+        "Toad.1": [{"kind": "active", "name": "LINK 250 Megabomb", "text": "Deals 250 damage to all enemies."}],
+    }
+    needs = skill_needs(records, texts, {"Gummydragon": "Gummydragon"})
+    assert ["line", "Vanilla", "required", "G.D. Potent Sleep"] in needs["Gummy.1"]
+    assert ["faction", "Gummydragon", "required", "Gummy Siege"] in needs["Gummy.1"]
+    # Its own summons are no partner; the Earth monster it asks for is.
+    assert needs["Rocky.0"] == [["element", "Earth", "required", "Stone Reinforcements"]]
+    assert needs["Toad.1"] == [["element", "same", "required", "LINK 250 Megabomb"]]
+
+
+def test_tier_list_combos():
+    from giftcode_finder.neo import parse_combos
+
+    html = "<details><summary>Combo explanation</summary><p>Demontoad - with Novadrake<br>Armadiator - with Botanic+Gryphking (good for auto-play)<br>Oberon - with exile/Ammityrant to remove after kills<br>Fluffydra &amp; Snowhulk - sacrifice to kill enemy</p></details>"
+    assert parse_combos([{"username": "kd", "cooked": html}]) == [
+        {"monster": "Demontoad", "with": ["Novadrake"], "note": ""},
+        {"monster": "Armadiator", "with": ["Botanic", "Gryphking"], "note": "good for auto-play"},
+        {"monster": "Oberon", "with": ["Ammityrant"], "note": ""},
+    ]

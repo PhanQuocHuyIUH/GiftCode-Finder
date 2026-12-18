@@ -481,11 +481,11 @@ def test_special_eggs_typed_in_until_warroom_lists_them():
     ]
     listed = [{"kind": "egg", "monsters": ["Selene (7 Star)", "Doomhoof"]}]  # WarRoom's
     eggs = [
-        {"monsters": ["Noelith", "Doomhoof"], "until": "2999-12-25 03:00", "note": "x"},
+        {"name": "Festival Egg Noelith", "monsters": ["Noelith", "Doomhoof"], "until": "2999-12-25 03:00", "note": "x"},
         {"monsters": ["Selene"], "until": "2999-12-25 03:00"},  # WarRoom has it
         {"monsters": ["Doomhoof"], "until": "2000-01-01 03:00"},  # over
     ]
     out = manual_eggs(eggs, monsters, listed)
     assert [(o["kind"], o["title"], o["monsters"], o["until"], o["note"], o["pvp"]["verdict"]) for o in out] == [
-        ("egg", "Special Egg Noelith", ["Noelith", "Doomhoof"], "2999-12-25T03:00:00Z", "x", "consider")
+        ("egg", "Festival Egg Noelith", ["Noelith", "Doomhoof"], "2999-12-25T03:00:00Z", "x", "unranked")  # its Mythic is new
     ]

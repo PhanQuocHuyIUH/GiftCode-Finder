@@ -716,7 +716,7 @@ const NEO = (() => {
     buy: ["Nên mua", "Mythic hạng S- trở lên ngay với 1 bản, hoặc gói mua thẳng có từ 3 monster dùng tốt"],
     consider: ["Cân nhắc", "Mythic hạng A–B với 1 bản, Mythic chỉ mạnh khi thức tỉnh, hoặc Legendary hạng S trở lên"],
     skip: ["Bỏ qua", "Các monster trong gói đều xếp thấp hơn"],
-    unranked: ["Chưa có hạng", "Tier list chưa xếp monster nào trong gói (thường là Mythic mới ra)"],
+    unranked: ["Chưa có hạng", "Tier list chưa xếp hạng Mythic của trứng hay monster nào của gói (thường là Mythic mới ra)"],
   };
   const VERDICT_ORDER = Object.keys(VERDICTS);
 

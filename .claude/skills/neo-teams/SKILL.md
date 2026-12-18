@@ -25,15 +25,20 @@ looks most like; you check what the tool is unsure of. Talk to the user in Vietn
 ```bash
 python -m giftcode_finder.neo_teams list          # what is kept; the newest date
 python -m giftcode_finder.neo_teams scan --since YYYY-MM-DD [--until YYYY-MM-DD] [--topic 34552]
+python -m giftcode_finder.neo_teams scan --since YYYY-MM-DD --search   # "my team" posts in any other topic
 ```
 
 For an update, use as `--since` a week before the newest kept squad's date. To go back
 in time, scan one older period with `--until` (posts before that day only), e.g.
 `--since 2025-01-01 --until 2026-01-01`, so the pictures already read are not
-downloaded again. Done so far: 2026-01-01 on for 3682 and 42883, 2025 for all three
-topics, 2026 for 34552 (see `data/neo_teams.json` for the kept squads' dates). The
+downloaded again. Done so far (up to 2026-12-17): 2025 and 2026 for the three topics,
+and `--search` from 2025-01-01. 2025 gave nothing worth keeping (mostly box screens of
+beginners); the PvE stories topic gives the best PvE squads (experienced players'
+bond quest, SBC, event teams). See `data/neo_teams.json` for the kept squads' dates. The
 scan reads the topics in `TOPICS` ("Team building help" 3682, "PvP stories" 42883,
-"PvE stories" 34552 — its squads are PvE), downloads every picture, keeps those with a
+"PvE stories" 34552 — its squads are PvE), or with `--search` the posts the forum's
+search finds for the phrases in `SEARCHES` anywhere else (monster discussions, help
+topics; a reply quoting a squad repeats its picture: keep it once), downloads every picture, keeps those with a
 team grid (two rows of eight portraits found from their star rows) and writes:
 
 - `.cache/neo-teams/scan.json`: one entry per squad found (`id`, post `url`, `author`,
@@ -46,9 +51,12 @@ The icons (3,048 files) are cached in `.cache/neo-teams/` (git-ignored) after th
 first run. Run the scan in the background (`run_in_background`): about 2 seconds per
 picture, so a year of the PvP stories topic takes most of an hour. Each scan replaces
 `scan.json` and adds to `sheets/`: copy `scan.json` aside (e.g. `scan-2025.json`)
-before the next scan if you have not finished choosing. The user's usage limit can run
+before the next scan if you have not finished choosing, and keep squads from it with
+`add <id> --scan .cache/neo-teams/scan-2025.json`. The user's usage limit can run
 out during a long scan: when you come back, read the scan log and `scan.json` and go on
-from where you were rather than scanning again.
+from where you were rather than scanning again. When a background scan reports that it
+finished, go straight on with the next steps (choose, check, keep, rebuild, test,
+publish) in the same turn: do not end the turn with nothing done.
 
 ## 3. Choose and check
 
@@ -78,7 +86,10 @@ unless a portrait is visible. Then:
 python -m giftcode_finder.neo_teams add <id> [--fix 15=Cyclopgirl04] [--fix 16=-] [--mode pvp|pve] [--note "short quote"]
 ```
 
-`--fix N=GameId` replaces slot N (1-16, row by row), `N=-` drops it. Keep `--note` a
+`--fix N=GameId` replaces slot N (1-16, row by row), `N=-` drops it; a slot marked
+`<- empty?` that shows a portrait (a "NEW!" badge lowers the match) is kept with
+`--fix N=<its first candidate>`. Skip a squad when several slots stay ambiguous (forms
+of one line that look alike, such as the pyramid golems). Keep `--note` a
 short quote of the post (English as written), and the mode the post says (PvP stories
 are PvP). Never guess a monster you cannot see: drop the slot instead.
 

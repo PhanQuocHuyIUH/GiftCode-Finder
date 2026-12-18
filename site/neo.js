@@ -335,6 +335,7 @@ const NEO = (() => {
         return list.length > 0 && `Vai trò ${label}: ${list.join(", ")}`;
       }),
       m.hp_boost && `HP Boost: ${m.hp_boost === "worthy" ? "đáng cân nhắc" : m.hp_boost}`,
+      FORM2[m.form2] && `Dạng 2 (1 bản, chưa thức tỉnh): ${FORM2[m.form2]}`,
     ].filter(Boolean);
     return facts.length ? el("p", { class: "neo-facts" }, facts.join(" · ")) : null;
   }
@@ -712,8 +713,8 @@ const NEO = (() => {
   // --- What to buy ------------------------------------------------------------------
 
   const VERDICTS = {
-    buy: ["Nên mua", "Mythic hạng S- trở lên, hoặc gói mua thẳng có từ 3 monster dùng tốt"],
-    consider: ["Cân nhắc", "Mythic hạng A–B, hoặc Legendary hạng S trở lên"],
+    buy: ["Nên mua", "Mythic hạng S- trở lên ngay với 1 bản, hoặc gói mua thẳng có từ 3 monster dùng tốt"],
+    consider: ["Cân nhắc", "Mythic hạng A–B với 1 bản, Mythic chỉ mạnh khi thức tỉnh, hoặc Legendary hạng S trở lên"],
     skip: ["Bỏ qua", "Các monster trong gói đều xếp thấp hơn"],
     unranked: ["Chưa có hạng", "Tier list chưa xếp monster nào trong gói (thường là Mythic mới ra)"],
   };
@@ -729,10 +730,24 @@ const NEO = (() => {
     return ranks.length ? ranks.sort((a, b) => TIERS.indexOf(a) - TIERS.indexOf(b))[0] : null;
   }
 
+  // A Mythic's 2nd form (evolved, not awakened), as the tier list rates it against the awakened one.
+  const FORM2 = { 1: "mạnh gần bằng khi thức tỉnh", 2: "dùng được, yếu hơn khi thức tỉnh một chút", 3: "yếu, phải thức tỉnh (đủ 4 bản) mới mạnh" };
+
+  // An offer gives one copy of a Mythic: its rank as a 2nd form (one lower for form2 2), none for form2 3.
+  function oneCopy(m, tier) {
+    if ((m.tier_group || m.rarity) !== "Mythic" || !m.form2 || m.form2 === 1) return tier;
+    return m.form2 === 2 ? TIERS[Math.min(TIERS.indexOf(tier) + 1, TIERS.length - 1)] : null;
+  }
+
   function verdictOf(m, tier) {
-    const rank = TIERS.indexOf(tier);
+    let rank = TIERS.indexOf(tier);
     const rarity = m.tier_group || m.rarity; // the group the tier list ranks it in
-    if (rarity === "Mythic") return rank <= TIERS.indexOf("S-") ? "buy" : rank <= TIERS.indexOf("B") ? "consider" : "skip";
+    if (rarity === "Mythic") {
+      const one = oneCopy(m, tier);
+      if (one === null) return rank <= TIERS.indexOf("S-") ? "consider" : "skip"; // strong only awakened
+      rank = TIERS.indexOf(one);
+      return rank <= TIERS.indexOf("S-") ? "buy" : rank <= TIERS.indexOf("B") ? "consider" : "skip";
+    }
     if (rarity === "Legendary" && rank <= TIERS.indexOf("S")) return "consider";
     return "skip";
   }
@@ -745,9 +760,13 @@ const NEO = (() => {
     ranked.sort((a, b) => VERDICT_ORDER.indexOf(verdictOf(...a)) - VERDICT_ORDER.indexOf(verdictOf(...b)) || order(a[0]) - order(b[0]) || TIERS.indexOf(a[1]) - TIERS.indexOf(b[1]));
     const [m, tier] = ranked[0];
     let verdict = verdictOf(m, tier);
-    const good = ranked.filter(([x, t]) => TIERS.indexOf(t) <= TIERS.indexOf(GOOD[x.tier_group || x.rarity] || "S+")).length;
+    const good = ranked.filter(([x, t]) => {
+      const one = oneCopy(x, t);
+      return one !== null && TIERS.indexOf(one) <= TIERS.indexOf(GOOD[x.tier_group || x.rarity] || "S+");
+    }).length;
     if (bundle && verdict === "consider" && good >= 3) verdict = "buy";
-    return { verdict, best: m.name, tier, good };
+    const mythic = (m.tier_group || m.rarity) === "Mythic" && m.form2;
+    return { verdict, best: m.name, tier, good, ...(mythic ? { form2: m.form2 } : {}) };
   }
 
   // A pack names a monster as the shop does ("Hotaru"): its final form, which the tier list ranks.
@@ -885,7 +904,7 @@ const NEO = (() => {
       el(
         "p",
         { class: "neo-offer-why" },
-        j.best ? `${why}: ${j.best} hạng ${j.tier} ${MODES[state.mode]}.` : `${why}.`,
+        j.best ? `${why}: ${j.best} hạng ${j.tier} ${MODES[state.mode]}${FORM2[j.form2] ? `, dạng 2 ${FORM2[j.form2]}` : ""}.` : `${why}.`,
         o.kind !== "egg" && j.good != null ? ` ${j.good}/${o.monsters.length} monster dùng tốt trong ${MODES[state.mode]}.` : "",
         o.kind !== "egg" && j.good && typeof o.price === "number" ? ` Khoảng ${Math.round(o.price / j.good).toLocaleString("vi-VN")} gem cho mỗi monster dùng tốt.` : "",
       ),
@@ -902,7 +921,7 @@ const NEO = (() => {
               "button",
               { type: "button", class: "neo-offer-mon", onclick: () => (m ? open(m) : toast(`Chưa có thông tin về ${name}`)) },
               avatar(name, m && m.img),
-              el("span", {}, el("b", {}, name), el("small", {}, [m && m.rarity, m && m.pvp_limit && `PvP giới hạn ${m.pvp_limit}/đội`].filter(Boolean).join(" · "))),
+              el("span", {}, el("b", {}, name), el("small", {}, [m && m.rarity, m && FORM2[m.form2] && `dạng 2 ${FORM2[m.form2]}`, m && m.pvp_limit && `PvP giới hạn ${m.pvp_limit}/đội`].filter(Boolean).join(" · "))),
               tierBadges(m && m.tier),
             ),
           );
@@ -970,7 +989,7 @@ const NEO = (() => {
       el(
         "p",
         { class: "fineprint" },
-        "Cách chấm: theo monster tốt nhất trong gói. Nên mua = Mythic hạng S- trở lên; Cân nhắc = Mythic hạng A–B hoặc Legendary hạng S trở lên; còn lại là Bỏ qua. Với gói mua thẳng, trang đếm thêm số monster “dùng tốt” (Mythic từ B, Legendary từ S-, Super Epic từ S, Epic S+ trở lên) vì mua là nhận đủ cả gói: gói đáng cân nhắc mà có từ 3 con dùng tốt thì thành Nên mua. Tier list xếp mỗi độ hiếm riêng (A mythic ≈ S+ legendary). Special Egg là roll: trang không biết tỉ lệ ra Mythic nên không tính đến. Hãy xem thêm đội bạn đang thiếu gì. Danh sách Special Egg từ ",
+        "Cách chấm: theo monster tốt nhất trong gói. Mỗi lần mua chỉ có 1 bản Mythic (cần 4 bản mới thức tỉnh đủ), nên Mythic được chấm theo dạng 2 như tier list đánh giá. Nên mua = Mythic hạng S- trở lên với 1 bản; Cân nhắc = Mythic hạng A–B với 1 bản, Mythic chỉ mạnh khi thức tỉnh, hoặc Legendary hạng S trở lên; còn lại là Bỏ qua. Gói mua thẳng có từ 3 monster dùng tốt thì thành Nên mua. Tier list xếp mỗi độ hiếm riêng (A mythic ≈ S+ legendary). Special Egg là roll: trang không tính tỉ lệ ra. Danh sách Special Egg từ ",
         el("a", { href: "https://neo-monsters-warroom.pages.dev/database/", target: "_blank", rel: "noopener" }, "Neo Monsters WarRoom"),
         ".",
       ),

@@ -66,6 +66,8 @@ class NeoConfig:
     warroom: str | None = "https://neo-monsters-warroom.pages.dev"
     # Shop packs typed in by hand (no site lists them): [{name, price, until, monsters, note}].
     packs: list = field(default_factory=list)
+    # Special Eggs WarRoom has not listed yet, typed in by hand: [{until, monsters (the Mythic first), note}].
+    eggs: list = field(default_factory=list)
 
 
 @dataclass
@@ -92,6 +94,8 @@ def load_neo_config(path: str | Path) -> NeoConfig | None:
         config.tier_posts = raw["tier_posts"]
     if isinstance(raw.get("packs"), list):
         config.packs = [p for p in raw["packs"] if isinstance(p, dict) and p.get("name") and p.get("monsters")]
+    if isinstance(raw.get("eggs"), list):
+        config.eggs = [e for e in raw["eggs"] if isinstance(e, dict) and e.get("monsters")]
     return config
 
 
@@ -831,12 +835,15 @@ def _attach_warroom(monsters: list[dict], base: str, fetch, log=print, archetype
             elif isinstance(r.get("stars"), (int, float)) and r["stars"] >= line_top.get(r["lineKey"], 0) - 1e-6:
                 m["final"] = True
         rating = ratings.get(r.get("lineKey")) or {}
-        if isinstance(rating, dict) and (rating.get("roles") or rating.get("hpBoost")):
+        if isinstance(rating, dict) and (rating.get("roles") or rating.get("hpBoost") or rating.get("form2")):
             # The list rates a line by its final form; build() keeps these for that form and the ranked ones.
             m["_extras"] = {
                 "final": isinstance(r.get("stars"), (int, float)) and r["stars"] >= line_top.get(r.get("lineKey"), 0) - 1e-6,
                 "roles": [x for x in rating.get("roles") or [] if isinstance(x, str) and ":" in x],
                 "hp_boost": rating.get("hpBoost") if isinstance(rating.get("hpBoost"), str) else None,
+                # A Mythic's 2nd form (evolved, not awakened: one copy) against its awakened one:
+                # 1 about as good, 2 usable but a little lower, 3 weak until awakened.
+                "form2": rating.get("form2") if rating.get("form2") in (1, 2, 3) else None,
             }
         arch = r.get("archetype")
         skills = texts.get(arch) if isinstance(texts, dict) else None
@@ -1043,6 +1050,8 @@ def build(config: NeoConfig, fetch, log=print, manual: list[dict] | None = None)
                 m["roles"] = extras["roles"]
             if extras["hp_boost"]:
                 m["hp_boost"] = extras["hp_boost"]
+            if extras.get("form2"):
+                m["form2"] = extras["form2"]
 
     # Pictures: the wiki's thumbnail; else its other names for the same picture
     # (the page's own image, "<name>.png", the base form's for star forms and
@@ -1098,6 +1107,7 @@ def build(config: NeoConfig, fetch, log=print, manual: list[dict] | None = None)
             offers += fetch_eggs(config.warroom, fetch, monsters)
         except Exception as exc:  # the lookup is still worth publishing
             log(f"  trứng đặc biệt: lỗi {exc}")
+    offers += manual_eggs(config.eggs, monsters, offers)
     offers += manual_packs(config.packs, monsters)
     log(f"  gói đang bán: {len(offers)} ({sum(o['kind'] == 'egg' for o in offers)} trứng đặc biệt)")
     return {
@@ -1132,20 +1142,43 @@ def _rarity(m: dict) -> str | None:
     return m.get("tier_group") or m.get("rarity")
 
 
+def _one_copy(m: dict, tier: str) -> str | None:
+    """A Mythic's rank with the one copy an offer gives (its 2nd form): the tier
+    list's own for a 2nd form about as good as awakened (form2 1), one lower for
+    a usable one (2), none for one weak until awakened (3, 4 copies needed)."""
+    if _rarity(m) != "Mythic" or m.get("form2") in (None, 1):
+        return tier
+    if m["form2"] == 2:
+        return TIERS[min(TIERS.index(tier) + 1, len(TIERS) - 1)]
+    return None
+
+
 def _verdict_of(m: dict, tier: str) -> str:
     rank = TIERS.index(tier)
     if _rarity(m) == "Mythic":
+        one = _one_copy(m, tier)
+        if one is None:  # strong only awakened: worth it to whoever will collect the copies
+            return "consider" if rank <= TIERS.index("S-") else "skip"
+        rank = TIERS.index(one)
         return "buy" if rank <= TIERS.index("S-") else "consider" if rank <= TIERS.index("B") else "skip"
     if _rarity(m) == "Legendary" and rank <= TIERS.index("S"):
         return "consider"
     return "skip"
 
 
+def _good(m: dict, tier: str) -> bool:
+    """Worth a team slot as the offer gives it (a Mythic by its one copy)."""
+    one = _one_copy(m, tier)
+    return one is not None and TIERS.index(one) <= TIERS.index(GOOD.get(_rarity(m), "S+"))
+
+
 def judge(monsters: list[dict], mode: str, bundle: bool = False) -> dict:
     """What an offer is worth in one mode, by its best monster. Tiers rank a
     monster against its own rarity: a Mythic's A is about a Legendary's S+.
-    - buy: a Mythic ranked S- or better
-    - consider: a Mythic ranked A or B, or a Legendary ranked S or better
+    An offer gives one copy of a Mythic: it counts as its 2nd form (_one_copy).
+    - buy: a Mythic ranked S- or better with one copy
+    - consider: a Mythic ranked A or B with one copy, one ranked S- or better
+      only once awakened (4 copies), or a Legendary ranked S or better
     - skip: ranked, but lower
     - unranked: nothing in it is on the list yet (often a brand-new Mythic).
     A bundle gives every monster in it: one worth considering that holds 3 or
@@ -1156,10 +1189,13 @@ def judge(monsters: list[dict], mode: str, bundle: bool = False) -> dict:
     order = {"Mythic": 0, "Legendary": 1, "Super Epic": 2, "Epic": 3}
     m, tier = min(ranked, key=lambda x: (VERDICTS.index(_verdict_of(*x)), order.get(_rarity(x[0]), 9), TIERS.index(x[1])))
     verdict = _verdict_of(m, tier)
-    good = sum(1 for x, t in ranked if TIERS.index(t) <= TIERS.index(GOOD.get(_rarity(x), "S+")))
+    good = sum(1 for x, t in ranked if _good(x, t))
     if bundle and verdict == "consider" and good >= 3:
         verdict = "buy"
-    return {"verdict": verdict, "best": m["name"], "tier": tier, "good": good}
+    out = {"verdict": verdict, "best": m["name"], "tier": tier, "good": good}
+    if _rarity(m) == "Mythic" and m.get("form2"):
+        out["form2"] = m["form2"]
+    return out
 
 
 # The lowest rank still worth a team slot, by rarity (the list ranks each rarity on its own).
@@ -1211,6 +1247,25 @@ def fetch_eggs(base: str, fetch, monsters: list[dict]) -> list[dict]:
         if not names or egg["mythic"] not in final:
             continue
         out.append(_offer("egg", f"Special Egg {final[egg['mythic']]['name']}", names, monsters, until=egg.get("end")))
+    return sorted(out, key=_rank)
+
+
+def manual_eggs(eggs: list[dict], monsters: list[dict], listed: list[dict]) -> list[dict]:
+    """Special Eggs typed into config/neo.yaml while WarRoom has not listed them:
+    one WarRoom lists (the same Mythic) or past its `until` (UTC) is left out."""
+    now = _now()
+    have = {squash(_base_name(o["monsters"][0])) for o in listed if o.get("kind") == "egg" and o.get("monsters")}
+    out = []
+    for e in eggs:
+        names = [str(n) for n in e.get("monsters") or [] if n]
+        until = str(e.get("until") or "").strip().replace(" ", "T") or None
+        if not names or (until and until <= now) or squash(_base_name(names[0])) in have:
+            continue
+        if until and not until.endswith("Z"):
+            until += ":00Z" if until.count(":") == 1 else "Z"
+        offer = _offer("egg", f"Special Egg {names[0]}", names, monsters, until=until, note=e.get("note"))
+        offer["title"] = f"Special Egg {offer['monsters'][0]}"
+        out.append(offer)
     return sorted(out, key=_rank)
 
 

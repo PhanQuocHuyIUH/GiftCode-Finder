@@ -38,7 +38,8 @@ environment tools.
 ## 2. Delete what the sources now have
 
 For each `xoá được` entry: remove it from `data/neo_manual.json` and its picture from
-`site/neo-icons/`. Then rebuild (step 4) and look at the monster's page: the data now
+`site/neo-icons/`; remove its banner from `eggs` in `config/neo.yaml` once WarRoom lists it
+or it has ended. Then rebuild (step 4) and look at the monster's page: the data now
 comes from WarRoom (heading "Chỉ số (theo Neo Monsters WarRoom)", WarRoom icon). If
 the source's numbers differ from what was typed, the source is right: say so to the
 user. If the source spells the name differently, nothing else needs changing.
@@ -68,7 +69,11 @@ user. If the source spells the name differently, nothing else needs changing.
      summaries in Vietnamese of what experienced players wrote in the topic (author,
      post url, text). Quote what they said, including disagreements; no opinion of
      your own, and no review you did not read.
-3. Write nothing the screenshots or posts do not show.
+3. Its Special Egg: WarRoom's banner list (data/featured.json) also lags. Type the
+   banner into `eggs` in `config/neo.yaml` (monsters with the Mythic first, `until` in
+   UTC when known, a short `note`); it gives way when WarRoom lists the same Mythic.
+   Ask the user for a screenshot of the banner if its other monsters or end are unknown.
+4. Write nothing the screenshots or posts do not show.
 
 ## 4. Rebuild, test, publish
 

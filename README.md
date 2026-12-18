@@ -84,7 +84,10 @@ cũ vẫn còn khi Riot không liệt kê nữa.
   - **Gói mua thẳng bằng gem:** chỉ hiện trong game (không trang nào đăng); nhập ở mục `packs` của
     [`config/neo.yaml`](config/neo.yaml) (đã có 4 Team Bundle và 4 Assorted Egg đang bán). Gói đáng cân nhắc mà có
     từ 3 monster dùng tốt thì thành Nên mua, vì mua là nhận đủ cả gói.
-  - **Special Egg (roll):** tự lấy từ WarRoom, kèm giờ kết thúc; trang không biết tỉ lệ ra Mythic nên không tính đến.
+  - **Special Egg (roll):** tự lấy từ WarRoom, kèm giờ kết thúc; banner WarRoom chưa kịp thêm thì nhập tạm ở mục
+    `eggs` của [`config/neo.yaml`](config/neo.yaml). Trang không biết tỉ lệ ra Mythic nên không tính đến.
+  - **Mythic chỉ có 1 bản:** mỗi lần mua/roll chỉ nhận 1 bản (cần 4 bản mới thức tỉnh đủ), nên Mythic được chấm
+    theo dạng 2 như mục "second forms" của tier list (dạng 2 mạnh gần bằng thức tỉnh, dùng được, hoặc yếu).
 - **Đội người chơi dùng:** đội thật người chơi đăng trên diễn đàn ZigZaGame (chủ đề "Team building help" và PvP
   stories), nhận diện từ ảnh chụp màn hình đội bằng cách so từng ô với icon game của WarRoom, có kiểm tra bằng mắt;
   hiện ở trang chi tiết monster và đầu trang Dựng đội, kèm người đăng, ngày và link bài gốc. Lưu ở

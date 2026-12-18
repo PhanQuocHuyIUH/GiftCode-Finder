@@ -243,7 +243,7 @@ def test_warroom_matches_by_name_when_the_wiki_number_slips():
     assert (loch["line"], loch.get("final"), loch["stage"]) == ("Loch01", True, 1)
     assert (shiny["line"], shiny["variant"], shiny.get("final")) == ("Lochur01", "shiny", None)
     assert (lemon["arch"], lemon["faction"], lemon["secret_cost"], lemon["pvp_limit"], lemon["type"]) == ("Gummy03.0", ["Gummydragon"], 13, 1, ["Plant"])
-    assert lemon["_extras"] == {"final": True, "roles": ["pve:Combo", "pvp:Others"], "hp_boost": "A"}
+    assert lemon["_extras"] == {"final": True, "roles": ["pve:Combo", "pvp:Others"], "hp_boost": "A", "form2": None}
     assert "_extras" not in vineye
     # The newest monster, not in the wiki yet, is added from the game's data.
     assert [(m["name"], m["no"], m["arch"]) for m in added] == [("Hotaru", 3101, "New01.0")]
@@ -289,6 +289,28 @@ def test_offers_are_judged_by_the_tier_list():
     shiny = {"name": "Searguard (Shiny)", "rarity": "Super Epic"}
     plain = {"name": "Searguard", "rarity": "Super Epic", "final": True}
     assert manual_packs([{"name": "x", "monsters": ["Searguard"]}], [shiny, plain])[0]["monsters"] == ["Searguard"]
+
+
+def test_an_offer_counts_a_mythic_by_its_one_copy():
+    from giftcode_finder.neo import judge
+
+    def myth(name, tier, form2=None):
+        return {"name": name, "rarity": "Mythic", "tier": {"pvp": tier}, **({"form2": form2} if form2 else {})}
+
+    # 2nd form about as good as awakened: the list's own rank.
+    assert judge([myth("Hotaru", "S", 1)], "pvp") == {"verdict": "buy", "best": "Hotaru", "tier": "S", "good": 1, "form2": 1}
+    # Usable but a little lower: one rank down (S- -> A).
+    assert judge([myth("Maeve", "S-", 2)], "pvp")["verdict"] == "consider"
+    assert judge([myth("Maeve", "S+", 2)], "pvp")["verdict"] == "buy"
+    assert judge([myth("Maeve", "B", 2)], "pvp")["verdict"] == "skip"  # C with one copy
+    # Weak until awakened (4 copies): worth a look only if strong awakened, and never a team slot.
+    assert judge([myth("Emberelle", "S+", 3)], "pvp") == {"verdict": "consider", "best": "Emberelle", "tier": "S+", "good": 0, "form2": 3}
+    assert judge([myth("Daji", "A", 3)], "pvp")["verdict"] == "skip"
+    # A bundle's own good monsters still make it worth buying.
+    legends = [{"name": f"L{i}", "rarity": "Legendary", "tier": {"pvp": "S"}} for i in range(3)]
+    assert judge([myth("Emberelle", "S+", 3), *legends], "pvp", bundle=True)["verdict"] == "buy"
+    # Not rated for its 2nd form: by its rank, as before.
+    assert judge([myth("Noelith", "S")], "pvp") == {"verdict": "buy", "best": "Noelith", "tier": "S", "good": 1}
 
 
 def test_tier_names_the_list_writes_its_own_way():
@@ -447,3 +469,23 @@ def test_hand_typed_monsters_fill_in_until_the_game_data_has_them(tmp_path):
         monsters = [dict(have)]
         assert add_manual(monsters, [entry], {}, {}, log=lambda *_: None) == []
         assert monsters == [have]
+
+
+def test_special_eggs_typed_in_until_warroom_lists_them():
+    from giftcode_finder.neo import manual_eggs
+
+    monsters = [
+        {"name": "Selene (7 Star)", "rarity": "Mythic", "tier": {"pvp": "S"}, "line": "Moon", "final": True},
+        {"name": "Noelith", "rarity": "Mythic", "line": "manual:Noelith", "final": True},
+        {"name": "Doomhoof", "rarity": "Legendary", "tier": {"pvp": "S"}, "final": True},
+    ]
+    listed = [{"kind": "egg", "monsters": ["Selene (7 Star)", "Doomhoof"]}]  # WarRoom's
+    eggs = [
+        {"monsters": ["Noelith", "Doomhoof"], "until": "2999-12-25 03:00", "note": "x"},
+        {"monsters": ["Selene"], "until": "2999-12-25 03:00"},  # WarRoom has it
+        {"monsters": ["Doomhoof"], "until": "2000-01-01 03:00"},  # over
+    ]
+    out = manual_eggs(eggs, monsters, listed)
+    assert [(o["kind"], o["title"], o["monsters"], o["until"], o["note"], o["pvp"]["verdict"]) for o in out] == [
+        ("egg", "Special Egg Noelith", ["Noelith", "Doomhoof"], "2999-12-25T03:00:00Z", "x", "consider")
+    ]

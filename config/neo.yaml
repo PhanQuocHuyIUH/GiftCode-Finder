@@ -30,42 +30,44 @@ neo:
   # Banner trứng (roll) tự lấy từ WarRoom, không cần nhập.
   packs:
     # Team Bundle: bán cố định trong shop (ảnh shop ngày 17/12/2026; tên monster đối chiếu
-    # ảnh với dữ liệu game và các bài trên diễn đàn ZigZaGame). Hướng dẫn trên diễn đàn
-    # (10/2026) ghi mỗi gói mua 1 lần, nhưng sau bản 4.0.1 (17/12/2026) shop vẫn cho mua
-    # tiếp (người dùng thử Rose Bundle ngày 18/12/2026): chưa rõ lần sau nhận gì.
+    # ảnh với dữ liệu game và các bài trên diễn đàn ZigZaGame). Theo bảng hướng dẫn trong
+    # game: mỗi gói chỉ đổi được 1 lần; nhận mỗi monster 1 bản ở dạng đầu; Mythic đã thức
+    # tỉnh đủ thì nhận 7-Star Ticket thay, Legendary +9 nhận 6-Star Ticket, Super Epic +9
+    # nhận Super Epic Potion.
     - name: Flutterdrake Bundle (Court of the Flutterdrake)
       price: 120
       monsters: [Flutterdrake Maeve, Flutterdrake Iris, Flutterdrake Clover, Flutterdrake Salvia, Flutterdrake Daffodil]
-      note: Team Bundle. Trước bản 4.0.1 chỉ mua được 1 lần; sau bản này shop vẫn cho mua tiếp, chưa rõ lần sau nhận gì. Mỗi lần có 1 bản Mythic; từ bản 4.0.1 thức tỉnh sớm được khi có 2 bản (cost cao hơn nhiều, chưa có Secret Skill), đủ 4 bản mới thức tỉnh trọn.
+      note: Team Bundle, chỉ đổi được 1 lần. Mythic chỉ 1 bản (cần 4 bản để thức tỉnh đủ); đã thức tỉnh đủ thì nhận 7-Star Ticket thay.
     - name: Rose Bundle (Protectors of Cainsville)
       price: 160
       monsters: [Arachnodrake, Dracorosa, Sanctistag, Sanguinymph, Blossomight]
-      note: Team Bundle. Trước bản 4.0.1 chỉ mua được 1 lần; sau bản này shop vẫn cho mua tiếp, chưa rõ lần sau nhận gì. Mỗi lần có 1 bản Mythic; từ bản 4.0.1 thức tỉnh sớm được khi có 2 bản (cost cao hơn nhiều, chưa có Secret Skill), đủ 4 bản mới thức tỉnh trọn.
+      note: Team Bundle, chỉ đổi được 1 lần. Mythic chỉ 1 bản (cần 4 bản để thức tỉnh đủ); đã thức tỉnh đủ thì nhận 7-Star Ticket thay.
     - name: Shadow Bundle (Devastate All Enemies)
       price: 160
       monsters: [Lucifelle, Novadrake, Nightlord, Demontoad]
-      note: Team Bundle. Trước bản 4.0.1 chỉ mua được 1 lần; sau bản này shop vẫn cho mua tiếp, chưa rõ lần sau nhận gì. Mỗi lần có 1 bản Mythic; từ bản 4.0.1 thức tỉnh sớm được khi có 2 bản (cost cao hơn nhiều, chưa có Secret Skill), đủ 4 bản mới thức tỉnh trọn.
+      note: Team Bundle, chỉ đổi được 1 lần. Mythic chỉ 1 bản (cần 4 bản để thức tỉnh đủ); đã thức tỉnh đủ thì nhận 7-Star Ticket thay.
     - name: 5★ Abyssoldier Bundle (Unleash the Abyss)
       price: 60
       monsters: [Abyssoldier Feryvast, Abyssoldier Breaker, Abyssoldier Des, Abyssoldier Antistan]
-      note: Team Bundle (trước bản 4.0.1 chỉ mua được 1 lần). Hợp khi đã có A.S. Poseidon / A.S. Livyatan.
-    # Assorted Egg (từ bản 4.0.1 nằm ở mục Special Summons): ưu đãi 1 lần, 50 trứng chắc chắn ra Mythic, Legendary và Super Epic
-    # nổi bật của trứng (47 trứng còn lại ngẫu nhiên); 300 gem hoặc 60 gem trả phí.
+      note: Team Bundle, chỉ đổi được 1 lần. Hợp khi đã có A.S. Poseidon / A.S. Livyatan.
+    # Assorted Egg (mục Special Summons), theo bảng hướng dẫn trong game: 50 trứng (5 gói
+    # 10-in-1), chắc chắn có 1 Mythic, 1 Legendary, 1 Super Epic nổi bật ở 3 trứng cuối gói
+    # thứ 5, nhận ở dạng đầu; mỗi người 1 lần; 300 gem thường hoặc 60 gem trả phí.
     - name: Assorted Egg Novemdomina
       price: 300
       monsters: [Novemdomina, Doomengine, Searguard]
-      note: 50 trứng, chắc chắn có 3 con này (47 trứng còn lại ngẫu nhiên). Ưu đãi 1 lần; hoặc 60 gem trả phí.
+      note: 50 trứng, chắc chắn có 3 con này. Mỗi người 1 lần; hoặc 60 gem trả phí.
     - name: Assorted Egg Kuraokami
       price: 300
       monsters: [Kuraokami, Mechaviathan, Frozmaw]
-      note: 50 trứng, chắc chắn có 3 con này (47 trứng còn lại ngẫu nhiên). Ưu đãi 1 lần; hoặc 60 gem trả phí.
+      note: 50 trứng, chắc chắn có 3 con này. Mỗi người 1 lần; hoặc 60 gem trả phí.
     - name: Assorted Egg Deviladus
       price: 300
       monsters: [Deviladus, Oniblade, Jackalhotep]
-      note: 50 trứng, chắc chắn có 3 con này (47 trứng còn lại ngẫu nhiên). Ưu đãi 1 lần; hoặc 60 gem trả phí.
+      note: 50 trứng, chắc chắn có 3 con này. Mỗi người 1 lần; hoặc 60 gem trả phí.
     - name: Assorted Egg Mistletorment
       price: 300
       monsters: [Mistletorment, Dragaia, Dreadmoth]
-      note: 50 trứng, chắc chắn có 3 con này (47 trứng còn lại ngẫu nhiên). Ưu đãi 1 lần; hoặc 60 gem trả phí.
+      note: 50 trứng, chắc chắn có 3 con này. Mỗi người 1 lần; hoặc 60 gem trả phí.
   # Thêm gói: name, price (số gem), until (giờ UTC hết bán, bỏ trống nếu bán cố định),
   # monsters (tên như trên trang tra cứu; mythic không cần số sao), note.

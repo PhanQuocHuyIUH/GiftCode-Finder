@@ -339,6 +339,38 @@ const NEO = (() => {
     return facts.length ? el("p", { class: "neo-facts" }, facts.join(" · ")) : null;
   }
 
+  // A monster just released, typed in from in-game screenshots on the forum until
+  // WarRoom has it: where it comes from, its line, and what players said of it.
+  function manualParts(m) {
+    const src = m.manual.source || {};
+    const evo = m.evo || [];
+    const reviews = m.manual.reviews || [];
+    return [
+      el(
+        "p",
+        { class: "note" },
+        "Monster mới, chưa có trong dữ liệu game của Neo Monsters WarRoom và wiki: hệ, cost, chỉ số và kỹ năng chép từ ảnh chụp trong game trên ",
+        src.url ? el("a", { href: src.url, target: "_blank", rel: "noopener" }, "diễn đàn ZigZaGame ↗") : "diễn đàn ZigZaGame",
+        src.date ? ` (${src.date})` : "",
+        m.tier ? ". Tier lấy từ tier list trên diễn đàn." : ". Tier list chưa xếp hạng.",
+        " Trang tự chuyển sang dữ liệu game khi WarRoom cập nhật.",
+      ),
+      evo.length > 1 && el("p", { class: "neo-manual-evo" }, el("b", {}, "Tiến hóa: "), evo.join(" → "), " (chỉ số và kỹ năng ở trên là của dạng cuối)."),
+      reviews.length > 0 &&
+        el(
+          "section",
+          { class: "sheet-sec" },
+          el("h3", {}, "Người chơi nhận xét (diễn đàn)"),
+          el(
+            "ul",
+            { class: "neo-reviews" },
+            reviews.map((r) => el("li", {}, el("b", {}, r.author), ": ", r.text, " ", r.url && el("a", { href: r.url, target: "_blank", rel: "noopener" }, "Bài viết ↗"))),
+          ),
+          el("p", { class: "fineprint" }, "Ý kiến cá nhân, viết trong ngày đầu monster ra mắt; có thể khác tier list sau này."),
+        ),
+    ].filter(Boolean);
+  }
+
   function sheetBody(m) {
     const parts = [];
     const color = (ELEMENTS[m.element] || [, "var(--line-2)"])[1];
@@ -366,7 +398,7 @@ const NEO = (() => {
         el(
           "section",
           { class: "sheet-sec" },
-          el("h3", {}, m.stats_from === "WarRoom" ? "Chỉ số (theo Neo Monsters WarRoom)" : "Chỉ số (cấp tối đa)"),
+          el("h3", {}, m.stats_from === "WarRoom" ? "Chỉ số (theo Neo Monsters WarRoom)" : m.manual ? "Chỉ số (cấp tối đa, theo ảnh trong game)" : "Chỉ số (cấp tối đa)"),
           bars,
           el("p", { class: "neo-bars-note" }, lv1 ? "Vạch mờ là chỉ số ở cấp 1. " : "", "Thanh đầy = mức của monster mạnh nhất về chỉ số đó."),
         ),
@@ -406,7 +438,8 @@ const NEO = (() => {
         ),
       );
     }
-    if (!m.page)
+    if (m.manual) parts.push(...manualParts(m));
+    else if (!m.page)
       parts.push(
         el(
           "p",
@@ -417,7 +450,7 @@ const NEO = (() => {
         ),
       );
     const wikiUrl = `${data.wiki}${encodeURIComponent(m.name.replace(/ /g, "_"))}`;
-    parts.push(el("p", { class: "fineprint" }, m.page
+    if (!m.manual) parts.push(el("p", { class: "fineprint" }, m.page
           ? el("a", { href: wikiUrl, target: "_blank", rel: "noopener" }, "Xem trên wiki Neo Monsters ↗")
           : m.stats_from === "WarRoom"
             ? el("a", { href: "https://neo-monsters-warroom.pages.dev/database/", target: "_blank", rel: "noopener" }, "Nguồn: Neo Monsters WarRoom ↗")
@@ -497,7 +530,7 @@ const NEO = (() => {
       (state.type === "all" || (m.type || []).includes(state.type)) &&
       (state.role === "all" || (m.roles || []).some((r) => roleOf(r)[1] === state.role)) &&
       (state.rarity === "none" ? !m.rarity : state.rarity === "all" || m.rarity === state.rarity);
-    const named = (m) => fold([m.name, ...(m.faction || [])].join(" ")).includes(q);
+    const named = (m) => fold([m.name, ...(m.aliases || []), ...(m.faction || [])].join(" ")).includes(q);
     const skilled = (m) => {
       const sk = m.skills || {};
       return fold([...(sk.active || []), ...(sk.passive || []), sk.secret || ""].join(" ")).includes(q);

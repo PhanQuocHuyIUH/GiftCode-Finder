@@ -757,6 +757,7 @@ def _attach_warroom(monsters: list[dict], base: str, fetch, log=print, archetype
         ladder = optional("ladder", {})
         game["ladder"] = ladder.get("groups") if isinstance(ladder, dict) else None  # ranks across rarities
         game["synergy"] = skill_needs(records, texts if isinstance(texts, dict) else {}, factions)
+        game["_records"], game["_factions"] = records, factions  # for monsters typed in by hand (build pops them)
 
     def rarity_of(stars):
         for r in rarities:
@@ -876,7 +877,73 @@ def _base_name(name: str) -> str:
     return re.sub(r"\s*\((?:\d Star|Skin|Secret Skill|Shiny)\)", "", name, flags=re.I).strip().lower()
 
 
-def build(config: NeoConfig, fetch, log=print) -> dict:
+def add_manual(monsters: list[dict], entries: list[dict], archetypes: dict, game: dict, log=print) -> list[dict]:
+    """Monsters the game has released but WarRoom and the wiki do not have yet,
+    typed in from in-game screenshots (data/neo_manual.json). An entry is left
+    out once a monster of its name (or one of its other spellings) or of its
+    number is there: the game's own data takes over. Returns the added ones."""
+    have_nos = {m.get("no") for m in monsters if m.get("arch")}  # numbers the game's data confirms
+    added = []
+    for e in entries or []:
+        if not isinstance(e, dict) or not e.get("name"):
+            continue
+        names = {squash(n) for n in [e["name"], *(e.get("spellings") or [])]}
+        same = [m for m in monsters if squash(_plain_name(m["name"])) in names]
+        # Only a monster with data of its own replaces the entry: a bare MonsterDex row gives way to it.
+        if e.get("no") in have_nos or any(m.get("arch") or m.get("page") for m in same):
+            log(f"  nhập tay: bỏ {e['name']} (dữ liệu game/wiki đã có)")
+            continue
+        monsters[:] = [m for m in monsters if not any(m is x for x in same)]
+        arch = f"manual:{e['name']}"
+        skills = [
+            {k: x[k] for k in ("kind", "name", "text", "time", "uses") if x.get(k) is not None}
+            for x in e.get("skills") or []
+            if isinstance(x, dict) and x.get("name")
+        ]
+        archetypes[arch] = skills
+
+        def of_kind(kind):
+            return [x["name"] for x in skills if x.get("kind") == kind]
+
+        evo = list(e.get("evo") or [e["name"]])
+        m = {
+            "name": e["name"],
+            "no": e.get("no"),
+            "element": e.get("element"),
+            "stars": e.get("stars"),
+            "rarity": e.get("rarity"),
+            "cost": e.get("cost"),
+            "shiny": False,
+            "skills": {"active": of_kind("active"), "passive": of_kind("passive"), "secret": (of_kind("secret") or [None])[0]},
+            "stats": e.get("stats") or {},
+            "evo": evo,
+            "from": [],
+            "page": False,
+            "skin": False,
+            "type": list(e.get("type") or []),
+            "line": arch,
+            "stage": len(evo),
+            "final": True,
+            "arch": arch,
+            "img": e.get("img"),
+            # Other names a search finds it by: other spellings, its earlier forms.
+            "aliases": [n for n in [*(e.get("spellings") or []), *evo] if n != e["name"]],
+            "manual": {k: e[k] for k in ("source", "reviews") if e.get(k)},
+        }
+        if e.get("faction"):
+            m["faction"] = list(e["faction"])
+        needs = skill_needs(game.get("_records") or [], {arch: skills}, game.get("_factions") or {}).get(arch, [])
+        needs += [list(x) for x in e.get("needs") or [] if isinstance(x, list) and len(x) == 4 and list(x) not in needs]
+        if needs:
+            game.setdefault("synergy", {})[arch] = sorted(needs)
+        monsters.append(m)
+        added.append(m)
+    if added:
+        log(f"  nhập tay (chưa có trong dữ liệu game): {', '.join(m['name'] for m in added)}")
+    return added
+
+
+def build(config: NeoConfig, fetch, log=print, manual: list[dict] | None = None) -> dict:
     wiki = Wiki(config, fetch)
     titles = [p["title"] for p in wiki.query_all("embeddedin", "ei", eititle="Template:Monsterbox", einamespace="0", eilimit="500")]
     pages = wiki.contents(titles)
@@ -947,6 +1014,9 @@ def build(config: NeoConfig, fetch, log=print) -> dict:
                 log(f"  bỏ {len(stray)} mục MonsterDex lặp ở sai số: {', '.join(m['name'] for m in stray)}")
         except Exception as exc:  # the wiki's data is still worth publishing
             log(f"  WarRoom: lỗi {exc}")
+    add_manual(monsters, manual or [], archetypes, game, log)
+    game.pop("_records", None)
+    game.pop("_factions", None)
 
     rarity_from_tiers: dict[str, str] = {}
     for mode in (tiers.get("lists") or {}).values():
@@ -1001,7 +1071,8 @@ def build(config: NeoConfig, fetch, log=print) -> dict:
     missing = 0
     for m in monsters:
         found = next((thumbs[f] for f in [*files(m), *m.pop("_files", [])] if f in thumbs), None)
-        m["img"] = found or warroom_icons.get(id(m)) or tier_images.get(m["name"].lower()) or tier_images.get(_base_name(m["name"]))
+        typed = m.get("img") if m.get("manual") is not None else None  # a hand-typed monster's own picture
+        m["img"] = found or warroom_icons.get(id(m)) or typed or tier_images.get(m["name"].lower()) or tier_images.get(_base_name(m["name"]))
         missing += not m["img"]
         m.pop("image", None)
     log(f"  ảnh: {len(monsters) - missing}/{len(monsters)}")
@@ -1207,13 +1278,22 @@ def _now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def load_manual(path: str | Path) -> list[dict]:
+    """The monsters typed in by hand (data/neo_manual.json); none when the file is missing."""
+    path = Path(path)
+    if not path.exists():
+        return []
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    return [m for m in (raw.get("monsters") if isinstance(raw, dict) else raw) or [] if isinstance(m, dict)]
+
+
 def update(config: NeoConfig, path: str | Path, fetch, log=print) -> NeoResult:
     """Rebuild the data; the saved file changes only when its content does.
     Errors are collected, the saved data is kept."""
     result = NeoResult(checked_at=_now())
     old = load_neo(path)
     try:
-        data = build(config, fetch, log)
+        data = build(config, fetch, log, manual=load_manual(Path(path).parent / "neo_manual.json"))
     except Exception as exc:
         result.errors.append(str(exc))
         log(f"✗ neo: {exc}")

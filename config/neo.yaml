@@ -29,25 +29,27 @@ neo:
   # sau giờ đó; monsters: tên như trên trang tra cứu (mythic không cần số sao).
   # Banner trứng (roll) tự lấy từ WarRoom, không cần nhập.
   packs:
-    # Team Bundle: bán cố định trong shop, mỗi gói mua 1 lần (ảnh shop ngày 17/12/2026;
-    # tên monster đối chiếu ảnh với dữ liệu game và các bài trên diễn đàn ZigZaGame).
+    # Team Bundle: bán cố định trong shop (ảnh shop ngày 17/12/2026; tên monster đối chiếu
+    # ảnh với dữ liệu game và các bài trên diễn đàn ZigZaGame). Hướng dẫn trên diễn đàn
+    # (10/2026) ghi mỗi gói mua 1 lần, nhưng sau bản 4.0.1 (17/12/2026) shop vẫn cho mua
+    # tiếp (người dùng thử Rose Bundle ngày 18/12/2026): chưa rõ lần sau nhận gì.
     - name: Flutterdrake Bundle (Court of the Flutterdrake)
       price: 120
       monsters: [Flutterdrake Maeve, Flutterdrake Iris, Flutterdrake Clover, Flutterdrake Salvia, Flutterdrake Daffodil]
-      note: Team Bundle, mua 1 lần. Mythic chỉ 1 bản (cần 4 bản để thức tỉnh).
+      note: Team Bundle. Trước bản 4.0.1 chỉ mua được 1 lần; sau bản này shop vẫn cho mua tiếp, chưa rõ lần sau nhận gì. Mỗi lần có 1 bản Mythic; từ bản 4.0.1 thức tỉnh sớm được khi có 2 bản (cost cao hơn nhiều, chưa có Secret Skill), đủ 4 bản mới thức tỉnh trọn.
     - name: Rose Bundle (Protectors of Cainsville)
       price: 160
       monsters: [Arachnodrake, Dracorosa, Sanctistag, Sanguinymph, Blossomight]
-      note: Team Bundle, mua 1 lần. Mythic chỉ 1 bản (cần 4 bản để thức tỉnh).
+      note: Team Bundle. Trước bản 4.0.1 chỉ mua được 1 lần; sau bản này shop vẫn cho mua tiếp, chưa rõ lần sau nhận gì. Mỗi lần có 1 bản Mythic; từ bản 4.0.1 thức tỉnh sớm được khi có 2 bản (cost cao hơn nhiều, chưa có Secret Skill), đủ 4 bản mới thức tỉnh trọn.
     - name: Shadow Bundle (Devastate All Enemies)
       price: 160
       monsters: [Lucifelle, Novadrake, Nightlord, Demontoad]
-      note: Team Bundle, mua 1 lần. Mythic chỉ 1 bản (cần 4 bản để thức tỉnh).
+      note: Team Bundle. Trước bản 4.0.1 chỉ mua được 1 lần; sau bản này shop vẫn cho mua tiếp, chưa rõ lần sau nhận gì. Mỗi lần có 1 bản Mythic; từ bản 4.0.1 thức tỉnh sớm được khi có 2 bản (cost cao hơn nhiều, chưa có Secret Skill), đủ 4 bản mới thức tỉnh trọn.
     - name: 5★ Abyssoldier Bundle (Unleash the Abyss)
       price: 60
       monsters: [Abyssoldier Feryvast, Abyssoldier Breaker, Abyssoldier Des, Abyssoldier Antistan]
-      note: Team Bundle, mua 1 lần. Hợp khi đã có A.S. Poseidon / A.S. Livyatan.
-    # Assorted Egg: ưu đãi 1 lần, 50 trứng chắc chắn ra Mythic, Legendary và Super Epic
+      note: Team Bundle (trước bản 4.0.1 chỉ mua được 1 lần). Hợp khi đã có A.S. Poseidon / A.S. Livyatan.
+    # Assorted Egg (từ bản 4.0.1 nằm ở mục Special Summons): ưu đãi 1 lần, 50 trứng chắc chắn ra Mythic, Legendary và Super Epic
     # nổi bật của trứng (47 trứng còn lại ngẫu nhiên); 300 gem hoặc 60 gem trả phí.
     - name: Assorted Egg Novemdomina
       price: 300

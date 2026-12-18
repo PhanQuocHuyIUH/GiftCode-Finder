@@ -395,3 +395,55 @@ def test_tier_list_combos():
         {"monster": "Armadiator", "with": ["Botanic", "Gryphking"], "note": "good for auto-play"},
         {"monster": "Oberon", "with": ["Ammityrant"], "note": ""},
     ]
+
+
+def test_hand_typed_monsters_fill_in_until_the_game_data_has_them(tmp_path):
+    from giftcode_finder.neo import add_manual, load_manual
+
+    def rec(id_, name, line):
+        return {"id": id_, "name": name, "lineKey": line, "factions": [], "shiny": False, "skinOf": None, "revivedOf": None}
+
+    game = {"_records": [rec("Box1", "Boxjaw", "Boxjaw"), rec("Box2", "Boxchomp", "Boxchomp")], "_factions": {}}
+    entry = {
+        "name": "Cryoseraph",
+        "spellings": ["Cyroseraph"],
+        "no": 3114,
+        "element": "Water",
+        "rarity": "Legendary",
+        "evo": ["Frostiel", "Glaciel", "Cryoseraph"],
+        "stats": {"hp": [None, 4018]},
+        "img": "neo-icons/cryoseraph.png",
+        "skills": [
+            {"kind": "active", "name": "Gift Exchange", "time": 42, "uses": 3, "text": "Sacrifices a token monster from your team to add 2 Boxjaws at random locations in the enemy team."},
+            {"kind": "secret", "name": "LINK Abyssal Stealth", "time": 30, "text": "Applies permanent Stealth to the user for 300s."},
+            {"kind": "passive", "name": "Frost Armor", "text": "If there is a friendly monster with Water element on the field except the user, this monster's defense is boosted by 100%."},
+        ],
+        "needs": [["element", "Water", "boost", "Frost Armor"]],
+        "source": {"url": "https://www.neomonstersforum.com/t/66032/1", "date": "2026-12-18"},
+    }
+    path = tmp_path / "neo_manual.json"
+    path.write_text(json.dumps({"note": "x", "monsters": [entry]}), encoding="utf-8")
+    assert load_manual(path) == [entry]
+    assert load_manual(tmp_path / "missing.json") == []
+
+    # Not in the game's data yet: added, its bare MonsterDex row gives way.
+    monsters = [{"name": "Cyroseraph", "no": 3114, "page": False, "skills": {}}, {"name": "Hotaru", "no": 3100, "arch": "H.0"}]
+    archetypes = {}
+    added = add_manual(monsters, [entry], archetypes, game, log=lambda *_: None)
+    assert [m["name"] for m in monsters] == ["Hotaru", "Cryoseraph"]
+    m = added[0]
+    assert m["arch"] == "manual:Cryoseraph" and m["final"] and m["stage"] == 3 and m["line"] == m["arch"]
+    assert m["skills"] == {"active": ["Gift Exchange"], "passive": ["Frost Armor"], "secret": "LINK Abyssal Stealth"}
+    assert set(m["aliases"]) == {"Cyroseraph", "Frostiel", "Glaciel"}
+    assert m["manual"]["source"]["url"].endswith("/66032/1") and m["img"] == "neo-icons/cryoseraph.png"
+    assert archetypes["manual:Cryoseraph"][0] == {"kind": "active", "name": "Gift Exchange", "text": entry["skills"][0]["text"], "time": 42, "uses": 3}
+    needs = game["synergy"]["manual:Cryoseraph"]
+    assert ["makes", "Boxjaw", "", "Gift Exchange"] in needs  # read from the text
+    assert ["element", "same", "required", "LINK Abyssal Stealth"] in needs
+    assert ["element", "Water", "boost", "Frost Armor"] in needs  # typed in
+
+    # Once the game's data has it (by any spelling, or by its number), the entry is left out.
+    for have in ({"name": "Cyroseraph", "no": 3114, "arch": "Seraph.2"}, {"name": "Cryo Seraph", "no": 3114, "arch": "Seraph.2"}, {"name": "Cryoseraph", "no": 3114, "page": True}):
+        monsters = [dict(have)]
+        assert add_manual(monsters, [entry], {}, {}, log=lambda *_: None) == []
+        assert monsters == [have]

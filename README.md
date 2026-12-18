@@ -71,6 +71,11 @@ cũ vẫn còn khi Riot không liệt kê nữa.
   monster để mở **trang chi tiết** ([`…/#/neo/m/Stormloch`](https://phanquochuyiuh.github.io/GiftCode-Finder/#/neo/m/Stormloch)):
   chọn qua lại các dạng tiến hoá và bản Shiny/Skin/Revived, mỗi dạng có thanh chỉ số (kèm mức cấp 1), Skills,
   Passive Skills, Secret Skill, cách lấy. Thuật ngữ game giữ nguyên tiếng Anh như trong game.
+- **Monster vừa ra mắt:** vài ngày đầu WarRoom, wiki và tier list chưa có; trong lúc đó nhập tạm từ ảnh chụp trong
+  game trên diễn đàn vào [`data/neo_manual.json`](data/neo_manual.json) (hệ, cost, chỉ số, kỹ năng, vài nhận xét
+  đầu tiên của người chơi, có link bài gốc). Nguồn chính luôn được ưu tiên: khi WarRoom hoặc wiki có monster đó,
+  mục nhập tay tự bị bỏ qua và nên xoá đi. `python -m giftcode_finder.neo_manual check` cho biết mục nào còn cần,
+  mục nào xoá được, monster mới nào trên diễn đàn chưa có (skill `neo-new-monster`: `/neo-new-monster`).
 - **Nên mua gì** ([`…/#/neo/nen-mua`](https://phanquochuyiuh.github.io/GiftCode-Finder/#/neo/nen-mua)): chấm
   theo tier list cho PvE hoặc PvP: **Nên mua** (Mythic hạng S- trở lên), **Cân nhắc** (Mythic A–B hoặc Legendary
   S trở lên), **Bỏ qua**.

@@ -35,7 +35,7 @@ from urllib.parse import unquote, urljoin
 
 FORUM = "https://www.neomonstersforum.com"
 WARROOM = "https://neo-monsters-warroom.pages.dev"
-TOPICS = {3682: "Team building help", 42883: "PvP stories"}
+TOPICS = {3682: "Team building help", 42883: "PvP stories", 34552: "PvE stories"}
 DATA = Path("data/neo_teams.json")
 CACHE = Path(".cache/neo-teams")
 USER_AGENT = "GiftCodeFinder-bot/1.0"
@@ -78,6 +78,39 @@ def fetch_posts(topic: int, since: str, get=_get) -> list[dict]:
     return [p for p in posts if p["created_at"] >= since]
 
 
+SEARCHES = ('"my team"', '"my pvp team"', '"team i use"', '"team i used"', '"used this team"', '"this is my team"', '"current team"', '"ranked team"')
+
+
+def search_posts(queries, since: str, until: str = "9999", get=_get, skip=()) -> dict[int, tuple[str, list[dict]]]:
+    """Posts the forum's search finds for `queries` (phrases like "my team"), by
+    topic: {topic: (title, [posts])}. Topics in `skip` (scanned whole) left out."""
+    from urllib.parse import quote
+
+    wanted: dict[int, set] = {}
+    titles: dict[int, str] = {}
+    for q in queries:
+        for page in range(1, 6):
+            got = get(f"{FORUM}/search.json?q={quote(f'{q} after:{since}')}&page={page}")
+            for t in got.get("topics") or []:
+                titles[t["id"]] = t.get("title", "")
+            hits = got.get("posts") or []
+            for h in hits:
+                if h["topic_id"] not in skip and h["created_at"] < until:
+                    wanted.setdefault(h["topic_id"], set()).add(h["id"])
+            time.sleep(1.2)  # the search allows a few requests a minute
+            if len(hits) < 50:
+                break
+    out = {}
+    for topic, ids in wanted.items():
+        ids = sorted(ids)
+        posts = []
+        for i in range(0, len(ids), 20):
+            query = "&".join(f"post_ids[]={x}" for x in ids[i : i + 20])
+            posts += get(f"{FORUM}/t/{topic}/posts.json?{query}")["post_stream"]["posts"]
+        out[topic] = (titles.get(topic, f"Chủ đề {topic}"), posts)
+    return out
+
+
 def post_text(post: dict) -> str:
     from html import unescape
 
@@ -108,6 +141,8 @@ def post_squads(post: dict) -> list[list[str]]:
 
 
 def guess_mode(text: str, topic: int) -> str:
+    if topic == 34552:
+        return "pve"
     """"pvp", "pve" or "" from what the post says."""
     t = text.lower()
     pve = re.search(r"\bpve\b|bond quest|dungeon|time attack|story|event|farm|auto", t)
@@ -281,16 +316,26 @@ def sheet(img, slots: list[dict], index: IconIndex, cache: Path):
 # --- Scan, keep, list -------------------------------------------------------------------
 
 
-def scan(since: str, topics=TOPICS, cache: Path = CACHE, get=_get, log=print) -> list[dict]:
+def scan(since: str, topics=TOPICS, cache: Path = CACHE, get=_get, log=print, until: str = "9999", search=None) -> list[dict]:
+    """Squads in the posts from `since` up to `until` (YYYY-MM-DD, not included):
+    every post of `topics`, or with `search` (phrases) the posts the forum's
+    search finds anywhere but in those topics."""
     from PIL import Image
 
     records = get(f"{WARROOM}/data/game/monsters.json")
     index = IconIndex(records, cache, get, log)
     (cache / "sheets").mkdir(parents=True, exist_ok=True)
     found = []
-    for topic, title in topics.items():
-        posts = fetch_posts(topic, since, get)
-        log(f"{title}: {len(posts)} bài từ {since}")
+    if search:
+        sources = search_posts(search, since, until, get, skip=set(TOPICS))
+        log(f"Tìm kiếm: {sum(len(p) for _, p in sources.values())} bài ở {len(sources)} chủ đề")
+    else:
+        sources = {}
+        for topic, title in topics.items():
+            posts = [p for p in fetch_posts(topic, since, get) if p["created_at"] < until]
+            log(f"{title}: {len(posts)} bài từ {since}{'' if until == '9999' else f' đến trước {until}'}")
+            sources[topic] = (title, posts)
+    for topic, (title, posts) in sources.items():
         for post in posts:
             text = post_text(post)
             meta = {
@@ -334,11 +379,12 @@ def load(path: Path = DATA) -> dict:
         return {"teams": []}
 
 
-def add(scan_id: str, fixes: dict[int, str], mode: str | None, note: str | None, path: Path = DATA, cache: Path = CACHE) -> dict:
+def add(scan_id: str, fixes: dict[int, str], mode: str | None, note: str | None, path: Path = DATA, cache: Path = CACHE, scan_file: Path | None = None) -> dict:
     """Keep a checked squad: its slots after fixes (slot number -> game ID; "-" drops it)."""
-    found = {f["id"]: f for f in json.loads((cache / "scan.json").read_text(encoding="utf-8"))}
+    scan_file = Path(scan_file) if scan_file else cache / "scan.json"
+    found = {f["id"]: f for f in json.loads(scan_file.read_text(encoding="utf-8"))}
     if scan_id not in found:
-        raise SystemExit(f"Không có {scan_id} trong {cache / 'scan.json'}")
+        raise SystemExit(f"Không có {scan_id} trong {scan_file}")
     item = found[scan_id]
     gids = [("-" if s.get("empty") else s["gid"]) for s in item["slots"]]
     for slot, gid in fixes.items():
@@ -380,23 +426,26 @@ def main(argv=None) -> int:
     sub = parser.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("scan", help="đọc bài, nhận diện đội trong ảnh và link WarRoom")
     p.add_argument("--since", default="2026-01-01")
+    p.add_argument("--until", default="9999", help="chỉ bài trước ngày này (YYYY-MM-DD)")
     p.add_argument("--topic", type=int, action="append", help="chỉ chủ đề này (số), lặp lại được")
+    p.add_argument("--search", action="store_true", help="thay vì các chủ đề: bài khắp diễn đàn có cụm như \"my team\" (SEARCHES)")
     p = sub.add_parser("add", help="giữ một đội đã kiểm tra")
     p.add_argument("id")
     p.add_argument("--fix", action="append", default=[], help="ô=GameId (vd. 3=Happydragonred03), ô=- để bỏ ô")
     p.add_argument("--mode", choices=["pvp", "pve", ""])
     p.add_argument("--note")
+    p.add_argument("--scan", help="file kết quả quét đã lưu riêng (mặc định .cache/neo-teams/scan.json)")
     sub.add_parser("list", help="các đội đang giữ")
     args = parser.parse_args(argv)
     if args.cmd == "scan":
         topics = {t: TOPICS.get(t, f"Chủ đề {t}") for t in args.topic} if args.topic else TOPICS
-        scan(args.since, topics)
+        scan(args.since, topics, until=args.until, search=SEARCHES if args.search else None)
     elif args.cmd == "add":
         fixes = {}
         for f in args.fix:
             slot, _, gid = f.partition("=")
             fixes[int(slot)] = gid.strip()
-        team = add(args.id, fixes, args.mode, args.note)
+        team = add(args.id, fixes, args.mode, args.note, scan_file=args.scan)
         print(f"Đã giữ {team['id']} ({len(team['monsters'])} con, {team['mode'] or '?'})")
     else:
         for t in load().get("teams", []):

@@ -1803,15 +1803,15 @@ const NEO = (() => {
 
   // Measuring the builder: for each real squad, learn from the others, build around
   // one of its monsters and count how many of its members the build also picks.
-  function measure(settings = {}) {
+  function measure(settings = {}, mode = "pvp") {
     Object.assign(LEARN, settings);
     needCache.clear();
     const out = [];
-    for (const t of playerTeams().filter((x) => x.mode !== "pve")) {
+    for (const t of playerTeams().filter((x) => x.mode === mode)) {
       learnFrom(t);
       const core = t.members.find((m) => (m.tier_group || m.rarity) === "Mythic") || t.members[0];
-      const pool = squadPool("pvp").filter((m) => m !== core);
-      const built = buildSquad([core], "pvp", pool);
+      const pool = squadPool(mode).filter((m) => m !== core);
+      const built = buildSquad([core], mode, pool);
       const real = new Set(t.members.map(lineKeyOf));
       out.push({ author: t.author, core: core.name, hit: built.filter((m) => m !== core && real.has(lineKeyOf(m))).length, of: t.members.length - 1 });
     }

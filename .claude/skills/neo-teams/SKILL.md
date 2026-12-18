@@ -24,13 +24,17 @@ looks most like; you check what the tool is unsure of. Talk to the user in Vietn
 
 ```bash
 python -m giftcode_finder.neo_teams list          # what is kept; the newest date
-python -m giftcode_finder.neo_teams scan --since YYYY-MM-DD
+python -m giftcode_finder.neo_teams scan --since YYYY-MM-DD [--until YYYY-MM-DD] [--topic 34552]
 ```
 
-Use as `--since` a week before the newest kept squad's date (the first run used
-2026-01-01). The scan reads the topics in `TOPICS` ("Team building help" 3682, "PvP
-stories" 42883), downloads every picture, keeps those with a team grid (two rows of
-eight portraits found from their star rows) and writes:
+For an update, use as `--since` a week before the newest kept squad's date. To go back
+in time, scan one older period with `--until` (posts before that day only), e.g.
+`--since 2025-01-01 --until 2026-01-01`, so the pictures already read are not
+downloaded again. Done so far: 2026-01-01 on for 3682 and 42883, 2025 for all three
+topics, 2026 for 34552 (see `data/neo_teams.json` for the kept squads' dates). The
+scan reads the topics in `TOPICS` ("Team building help" 3682, "PvP stories" 42883,
+"PvE stories" 34552 — its squads are PvE), downloads every picture, keeps those with a
+team grid (two rows of eight portraits found from their star rows) and writes:
 
 - `.cache/neo-teams/scan.json`: one entry per squad found (`id`, post `url`, `author`,
   `trust` level, `likes`, `date`, `text`, guessed `mode`, `names`, `unsure` slots,
@@ -39,7 +43,12 @@ eight portraits found from their star rows) and writes:
   with the similarity; `<- check` marks a match under 0.8, `<- empty?` an empty slot.
 
 The icons (3,048 files) are cached in `.cache/neo-teams/` (git-ignored) after the
-first run. Run the scan in the background (`run_in_background`), it takes minutes.
+first run. Run the scan in the background (`run_in_background`): about 2 seconds per
+picture, so a year of the PvP stories topic takes most of an hour. Each scan replaces
+`scan.json` and adds to `sheets/`: copy `scan.json` aside (e.g. `scan-2025.json`)
+before the next scan if you have not finished choosing. The user's usage limit can run
+out during a long scan: when you come back, read the scan log and `scan.json` and go on
+from where you were rather than scanning again.
 
 ## 3. Choose and check
 
@@ -49,7 +58,15 @@ Go through `scan.json` (skip ids already in `data/neo_teams.json`). Keep a squad
   squad, an opponent's squad in the PvP stories topic), or an experienced player
   (trust level 2+, or a liked reply) suggests it;
 - not when it is a beginner's "help me / is this good" squad that the replies call weak,
-  a box/collection screen, or the same 16 as a kept squad.
+  a box/collection screen, or the same 16 as a kept squad (or nearly: the same poster
+  posting small changes of one squad counts once, keep the latest);
+- older squads (2025) are worth keeping too, the meta changes slowly, but say in the
+  note when the post says the squad is old or from before a balance change.
+
+A quick pass first: `python -I` over `scan.json` printing for each entry the date,
+author, trust, likes, mode, `unsure`/`empty` and the first 150 characters of `text`
+tells most choices; a squad with many `unsure` slots usually means the grid was read
+from another screen (a box list, a battle) — look at its sheet before dropping it.
 
 For each squad you keep, open its sheet with the Read tool. Every `<- check` slot:
 compare the portrait with the icons; when the best one is wrong, find the right game ID
@@ -83,7 +100,8 @@ and after the new squads:
 
 ```js
 // in Playwright, on the built site at #/neo once it has loaded
-await page.evaluate(() => NEO.measure())  // { average, cases: [{ author, core, hit, of }] }
+await page.evaluate(() => NEO.measure())          // PvP: { average, cases: [{ author, core, hit, of }] }
+await page.evaluate(() => NEO.measure({}, "pve"))  // PvE
 ```
 
 `NEO.measure({ use, pair, pairCap })` tries other learning weights (defaults in
@@ -95,11 +113,11 @@ scratchpad, serve it, and with Playwright open `#/neo/doi-hinh` and a monster of
 squad (`#/neo/m/<name>`): the squads show, no JavaScript errors, no sideways scroll on a
 390px phone. Commit (`data/neo_teams.json`, `data/neo.json`) with a Vietnamese message
 saying how many squads were added and from which dates, push the branch, and ask the
-user before merging to `main`. After a merge, wait for the "Lấy giftcode" workflow and
+user before merging to `main` (unless they already said to merge once tests pass). After a merge, wait for the "Lấy giftcode" workflow and
 check the live site the same way.
 
 ## 5. Tell the user
 
 In Vietnamese: how many posts and pictures were read, how many squads were found, how
-many kept (and why the others were not), which slots you corrected by eye, and what
-remains unsure.
+many kept (and why the others were not), which slots you corrected by eye, what remains
+unsure, and the measure of the automatic suggestions before and after.

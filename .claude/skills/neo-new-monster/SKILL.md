@@ -37,7 +37,8 @@ environment tools.
 
 ### Is typing in worth it?
 
-An hourly workflow (`.github/workflows/neo-watch.yml`) notes in `data/neo_seen.json` when
+`python -m giftcode_finder.neo_manual watch`, run by hand at each check (the user wants
+no extra scheduled workflow: the 12-hour one is enough), notes in `data/neo_seen.json` when
 WarRoom first has each new monster (out when its forum topic opened, or when a typed-in
 banner with it started) and each new banner (`start` in `eggs`, or a guess: when the last
 listed banner ended). `python -m giftcode_finder.neo_manual lag` shows how late WarRoom

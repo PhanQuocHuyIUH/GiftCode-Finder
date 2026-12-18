@@ -102,7 +102,7 @@ def check(get, manual_path: Path = MANUAL, data_path: Path = DATA, days: int = 3
 
 
 # --- How late are the sources? -------------------------------------------------
-# data/neo_seen.json, kept by an hourly workflow (.github/workflows/neo-watch.yml):
+# data/neo_seen.json, kept by `watch` (run by hand at each check, no workflow of its own):
 # when a monster came out (its forum topic) or a banner started, and when
 # WarRoom first had it. It says whether typing new things in by hand is worth
 # it: not if WarRoom catches up within a day and within half of a banner's run.

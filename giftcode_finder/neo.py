@@ -66,7 +66,7 @@ class NeoConfig:
     warroom: str | None = "https://neo-monsters-warroom.pages.dev"
     # Shop packs typed in by hand (no site lists them): [{name, price, until, monsters, note}].
     packs: list = field(default_factory=list)
-    # Special Eggs WarRoom has not listed yet, typed in by hand: [{until, monsters (the Mythic first), note}].
+    # Special Eggs WarRoom has not listed yet, typed in by hand: [{name, until, monsters (the Mythic first), note}].
     eggs: list = field(default_factory=list)
 
 
@@ -1227,8 +1227,8 @@ def _offer(kind: str, title: str, names: list[str], monsters: list[dict], **extr
         "title": title,
         "monsters": [m["name"] if m else name for m, name in zip(found, names)],
         **{k: v for k, v in extra.items() if v not in (None, "", [])},
-        "pve": judge(found, "pve", bundle=kind == "pack"),
-        "pvp": judge(found, "pvp", bundle=kind == "pack"),
+        # An egg is rolled for its Mythic: while the list has not ranked it, the egg is "unranked".
+        **{mode: {"verdict": "unranked"} if kind == "egg" and found and not _best_tier(found[0], mode) else judge(found, mode, bundle=kind == "pack") for mode in ("pve", "pvp")},
     }
 
 
@@ -1263,8 +1263,8 @@ def manual_eggs(eggs: list[dict], monsters: list[dict], listed: list[dict]) -> l
             continue
         if until and not until.endswith("Z"):
             until += ":00Z" if until.count(":") == 1 else "Z"
-        offer = _offer("egg", f"Special Egg {names[0]}", names, monsters, until=until, note=e.get("note"))
-        offer["title"] = f"Special Egg {offer['monsters'][0]}"
+        offer = _offer("egg", "", names, monsters, until=until, note=e.get("note"))
+        offer["title"] = str(e.get("name") or f"Special Egg {offer['monsters'][0]}")  # "Festival Egg Noelith"
         out.append(offer)
     return sorted(out, key=_rank)
 

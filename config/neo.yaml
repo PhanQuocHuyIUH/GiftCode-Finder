@@ -76,8 +76,10 @@ neo:
 
   # Special Egg nhập tay (xem ghi chú ở trên); để trống khi WarRoom đã đủ.
   eggs:
-    # Banner mở 18/12/2026 (người dùng thấy trong game); chưa rõ monster đi kèm và giờ hết.
-    - monsters: [Noelith]
-      note: Banner mới, WarRoom chưa có. Chưa rõ các monster đi kèm và giờ hết banner.
-    - monsters: [Lilybybdia]
-      note: Banner mới, WarRoom chưa có. Chưa rõ các monster đi kèm và giờ hết banner.
+    # Banner mở 18/12/2026, theo ảnh chụp trong game của người dùng (giờ hết tính từ "Ends in").
+    - name: Festival Egg Noelith
+      until: 2026-12-28 03:00
+      monsters: [Noelith, Cryoseraph, Gardenfairy Lotus, Hippotron, Padrinorca, Abyssclaw]
+      note: Festival Egg (tỉ lệ ra 5★ 37,9%, 6★ 6,1%). Noelith và Cryoseraph là monster mới, tier list chưa xếp hạng.
+    - until: 2026-12-25 03:00
+      monsters: [Lilybybdia, Dracolotl, Gardenfairy Barlie, Amalgamon]

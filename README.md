@@ -76,6 +76,9 @@ cũ vẫn còn khi Riot không liệt kê nữa.
   đầu tiên của người chơi, có link bài gốc). Nguồn chính luôn được ưu tiên: khi WarRoom hoặc wiki có monster đó,
   mục nhập tay tự bị bỏ qua và nên xoá đi. `python -m giftcode_finder.neo_manual check` cho biết mục nào còn cần,
   mục nào xoá được, monster mới nào trên diễn đàn chưa có (skill `neo-new-monster`: `/neo-new-monster`).
+  Workflow `neo-watch.yml` mỗi giờ ghi lại lúc WarRoom có monster/banner mới vào
+  [`data/neo_seen.json`](data/neo_seen.json); `python -m giftcode_finder.neo_manual lag` cho biết WarRoom trễ bao
+  lâu so với mốc 1 ngày (và không quá nửa thời gian banner), để quyết định có cần nhập tay nữa không.
 - **Nên mua gì** ([`…/#/neo/nen-mua`](https://phanquochuyiuh.github.io/GiftCode-Finder/#/neo/nen-mua)): chấm
   theo tier list cho PvE hoặc PvP: **Nên mua** (Mythic hạng S- trở lên), **Cân nhắc** (Mythic A–B hoặc Legendary
   S trở lên), **Bỏ qua**.

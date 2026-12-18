@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T05:54:27Z",
+ "updated_at": "2026-12-18T05:12:54Z",
  "patches": [
   {
    "version": "19.2",
@@ -14,13 +14,29 @@
    "description": "Đây là bản cập nhật cân bằng chính đầu tiên của mùa giải và chúng tôi muốn đảm bảo meta cho phép thật nhiều ban nhạc, nghệ sĩ và phong cách âm nhạc có cơ hội tỏa sáng, khuấy động và lọt top 4!",
    "counts": {
     "buff": 59,
-    "nerf": 34,
+    "nerf": 36,
     "adjust": 56,
     "new": 0,
     "removed": 4,
-    "fix": 37
+    "fix": 40
    },
-   "hotfixes": [],
+   "hotfixes": [
+    {
+     "id": "b",
+     "label": "19.2b",
+     "date": "2026-12-18",
+     "count": 5,
+     "counts": {
+      "buff": 0,
+      "nerf": 2,
+      "adjust": 0,
+      "new": 0,
+      "removed": 0,
+      "fix": 3
+     },
+     "locale": "en-us"
+    }
+   ],
    "icons": {
     "Siêu Sao": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Seraphine19_SuperstarTrait.png",
     "Pháp Sư": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Arcanist19.png",
@@ -129,9 +145,149 @@
     "Hyperpop": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_GlitterBomb19.png",
     "Teemo": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Teemo19.png",
     "Vuốt Rồng Ánh Sáng": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_DragonsClawRadiant.png",
-    "Đẩy Nhanh Tiến Độ": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_UpwardMobility.png"
+    "Đẩy Nhanh Tiến Độ": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_UpwardMobility.png",
+    "Annie": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Annie19.png",
+    "Superstar": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Seraphine19_SuperstarTrait.png",
+    "Arcanist": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Arcanist19.png",
+    "Classical": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Virtuosos19.png",
+    "Ionic Spark Prismatic Tour": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_IonicSparkPrismaticTour.png",
+    "K/DA Prismatic Tour+": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_KDAPrismaticTourPlus.png",
+    "Pentakill Prismatic Tour": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_PentakillPrismaticTour.png",
+    "Bite Marks": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Elise19_HeroAugment.png",
+    "Axe Crescendo": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Olaf19_HeroAugment.png",
+    "Aim High": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_AimHigh.png",
+    "Cheat Code": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_CheatCode.png",
+    "Cloning": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Cloning.png",
+    "Cognitive Overload": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_CognitiveOverload.png",
+    "Dig on This": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Jazz19_DigOnThis.png",
+    "Dummify": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Dummify.png",
+    "Epoch": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Epoch.png",
+    "Epoch+": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_EpochPlus.png",
+    "FOURcing": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_18_FOURcing.png",
+    "Mad Science": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_MadScience.png",
+    "Makeshift Armor II": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_MakeshiftArmorII.png",
+    "Management Track+": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Augment19_Manager_ManagementTrackPlus.png",
+    "Pain into Passion": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_TrueDamage19_PainIntoPassion.png",
+    "Promised Protection": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_PromisedProtection.png",
+    "Pyramid Scheme": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_PyramidScheme.png",
+    "Small Squad": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_Augment19_Heartsteel_SmallSquad.png",
+    "Submit to the Pit": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_SubmitToThePit.png",
+    "Star Power": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_KDA19_StarPower.png",
+    "Weight The Worth": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_18_WeightTheWorth.png",
+    "Adaptive Helm": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_AdaptiveHelm.png",
+    "Steadfast Heart": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_SteadfastHeart.png",
+    "Blighting Jewel": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Artifact_BlightingJewel.png",
+    "Forbidden Idol": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Artifact_ForbiddenIdol.png",
+    "Lich Bane": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Artifact_LichBane.png",
+    "Rapid Firecannon": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Artifact_RapidFireCannon.png",
+    "Bonus Gifts": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_BonusGift.png",
+    "Level Up!": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_LevelUp.png",
+    "Lucky Gloves+": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_LuckyGlovesPlus.png",
+    "Strange Duet": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_DangerousDuet.png",
+    "Arcanist Circlet": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_ArcanistCirclet.png",
+    "Arcanist Crown": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_ArcanistCrown.png",
+    "Beach Pop Circlet": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_OceanSongCirclet.png",
+    "Beach Pop Crown": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_OceanSongCrown.png",
+    "Heartsteel Circlet": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_HeartsteelCirclet.png",
+    "Heartsteel Crown": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_HeartsteelCrown.png",
+    "Hitmaker Circlet": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_HitmakerCirclet.png",
+    "Hitmaker Crown": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_HitmakerCrown.png",
+    "Illbeats Crown": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_IllBeatsCrown.png",
+    "Ionic Spark Crown": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_IonicSparkCrown.png",
+    "Jazz Circlet": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_JazzCirclet.png",
+    "Jazz Crown": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_JazzCrown.png",
+    "K/DA Crown": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_KDACrown.png",
+    "Pentakill Circlet": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_PentakillCirclet.png",
+    "Renegade Crown": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_RenegadeCrown.png",
+    "Swiftstriker Circlet": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_SwiftstrikerCirclet.png",
+    "Swiftstriker Crown": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_SwiftstrikerCrown.png",
+    "True Damage Circlet": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_TrueDamageCirclet.png",
+    "Hold the Line": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_HoldTheLine.png",
+    "Partial Ascension": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_PartialAscension.png",
+    "Slightly Magic Roll": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_SlightlyMagicRoll.png",
+    "Pentakill Prismatic Quest": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Pentakill19_PrismaticQuestItem.png",
+    "Radiant Crownguard": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_CrownguardRadiant.png",
+    "Kayn": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kayn19.png",
+    "Taliyah": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Taliyah19.png",
+    "Braum": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Braum19.png",
+    "Locke": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Locke19.png",
+    "Upward Mobility": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_UpwardMobility.png",
+    "Nỏ Sét": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_IonicSpark19.png",
+    "K/DA Nhạc Hội Muôn Màu+": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_19_KDAPrismaticTourPlus.png",
+    "Kiếm Tai Ương": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Artifact_LichBane.png",
+    "Bán Thăng Hoa": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_PartialAscension.png",
+    "Quay Trúng Thưởng": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-augment/DA_SlightlyMagicRoll.png"
    },
    "sections": [
+    {
+     "title": "Cập nhật giữa phiên bản",
+     "kind": "other",
+     "mid": true,
+     "notes": [
+      "Since we won't be patching again until January 6th we wanted to get in one small balance patch to make sure the next couple weeks aren't dominated by our most successful reroll comps.",
+      "While the Jax nerf may not need context with it showing up in most lobbies, the Annie nerf may. Annie is the most over-performing part of the Annie/Ashe/Lulu reroll line, tanking more damage than anyone should tank, especially if they’re a little Ionic Spark evil-girly-pop child.",
+      "When supertanks and drain tanks dominate the meta, they severely limit the viability of many comps, as you have to have very high backline damage or very high single-target damage to have a chance, making it harder for AOE front to back carries, or bursty melee carries to find success.",
+      "These fixes went live before our balance focused nerfs to 2-cost reroll but we are adding them here for posterity."
+     ],
+     "changes": [
+      {
+       "subject": "Annie",
+       "stat": "Lá Chắn",
+       "before": "325/375/525 AP",
+       "after": "300/350/475 AP",
+       "dir": "nerf",
+       "kind": "champions",
+       "group": "Tướng 2 vàng",
+       "date": "18/12",
+       "hotfix": "b"
+      },
+      {
+       "subject": "Jax",
+       "stat": "Ability Empowered Attack Damage",
+       "before": "200/300/480 AP",
+       "after": "190/285/450 AP",
+       "dir": "nerf",
+       "kind": "champions",
+       "group": "Tướng 2 vàng",
+       "date": "18/12",
+       "hotfix": "b"
+      },
+      {
+       "subject": "Smeech",
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Smeech once again counts R&B towards his unlock condition. This was bugged for the first day of 19.2 but was fixed shortly after.",
+       "date": "18/12",
+       "hotfix": "b"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Fixed a server crash observed in some situations where Locke fought against Yuumi and Draven during combat.",
+       "date": "18/12",
+       "hotfix": "b"
+      },
+      {
+       "subject": null,
+       "stat": null,
+       "before": null,
+       "after": null,
+       "dir": "fix",
+       "kind": "fixes",
+       "text": "Double Up - Invisible untargetable Beach Pop instrument prop spawns on player's board after reinforcing",
+       "date": "18/12",
+       "hotfix": "b"
+      }
+     ],
+     "locale": "en-us"
+    },
     {
      "title": "Tổng quan",
      "kind": "other",
@@ -1946,7 +2102,7 @@
      ]
     }
    ],
-   "source_hash": "ae82f9075b92ca60+1c234b6a1915c407"
+   "source_hash": "ae82f9075b92ca60+b98b73714cfa4c00"
   },
   {
    "version": "19.1",

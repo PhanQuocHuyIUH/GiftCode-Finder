@@ -27,9 +27,9 @@ neo:
   # trong game) nên nhập tay; trang "Nên mua gì" chấm từng gói theo tier list.
   # price: số gem; until: giờ UTC gói hết bán (bỏ trống nếu không rõ), gói tự ẩn
   # sau giờ đó; monsters: tên như trên trang tra cứu (mythic không cần số sao).
-  # Banner trứng (roll) tự lấy từ WarRoom. Banner WarRoom chưa kịp thêm thì nhập ở mục
-  # eggs (cuối file): monsters (Mythic đứng đầu), until (giờ UTC hết banner); khi WarRoom
-  # có banner cùng Mythic thì mục nhập tay tự bị bỏ qua.
+  # Banner trứng (roll) tự lấy từ WarRoom. Không nhập tay banner mới nữa (quyết định
+  # 19/12/2026: WarRoom thêm monster và Special Egg mới trong vòng 1 ngày); mục eggs ở
+  # cuối file để trống.
   packs:
     # Team Bundle: bán cố định trong shop (ảnh shop ngày 17/12/2026; tên monster đối chiếu
     # ảnh với dữ liệu game và các bài trên diễn đàn ZigZaGame). Theo bảng hướng dẫn trong
@@ -74,13 +74,5 @@ neo:
   # Thêm gói: name, price (số gem), until (giờ UTC hết bán, bỏ trống nếu bán cố định),
   # monsters (tên như trên trang tra cứu; mythic không cần số sao), note.
 
-  # Special Egg nhập tay (xem ghi chú ở trên); để trống khi WarRoom đã đủ.
-  eggs:
-    # Banner mở 18/12/2026 03:00 UTC (lúc 2 banner trước hết), theo ảnh chụp trong game của
-    # người dùng (giờ hết tính từ "Ends in"). start chỉ dùng để đo WarRoom trễ bao lâu.
-    # Sau 1 ngày WarRoom vẫn chưa có banner này (chưa rõ WarRoom có liệt kê Festival Egg không).
-    - name: Festival Egg Noelith
-      start: 2026-12-18 03:00
-      until: 2026-12-28 03:00
-      monsters: [Noelith, Cryoseraph, Gardenfairy Lotus, Hippotron, Padrinorca, Abyssclaw]
-      note: Festival Egg (tỉ lệ ra 5★ 37,9%, 6★ 6,1%). Noelith và Cryoseraph là monster mới, tier list chưa xếp hạng.
+  # Special Egg nhập tay: không dùng nữa (xem ghi chú ở trên).
+  eggs: []

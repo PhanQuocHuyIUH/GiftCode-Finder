@@ -71,15 +71,10 @@ cũ vẫn còn khi Riot không liệt kê nữa.
   monster để mở **trang chi tiết** ([`…/#/neo/m/Stormloch`](https://phanquochuyiuh.github.io/GiftCode-Finder/#/neo/m/Stormloch)):
   chọn qua lại các dạng tiến hoá và bản Shiny/Skin/Revived, mỗi dạng có thanh chỉ số (kèm mức cấp 1), Skills,
   Passive Skills, Secret Skill, cách lấy. Thuật ngữ game giữ nguyên tiếng Anh như trong game.
-- **Monster vừa ra mắt:** vài ngày đầu WarRoom, wiki và tier list chưa có; trong lúc đó nhập tạm từ ảnh chụp trong
-  game trên diễn đàn vào [`data/neo_manual.json`](data/neo_manual.json) (hệ, cost, chỉ số, kỹ năng, vài nhận xét
-  đầu tiên của người chơi, có link bài gốc). Nguồn chính luôn được ưu tiên: khi WarRoom hoặc wiki có monster đó,
-  mục nhập tay tự bị bỏ qua và nên xoá đi. `python -m giftcode_finder.neo_manual check` cho biết mục nào còn cần,
-  mục nào xoá được, monster mới nào trên diễn đàn chưa có (skill `neo-new-monster`: `/neo-new-monster`).
-  `python -m giftcode_finder.neo_manual watch` ghi lại lúc WarRoom có monster/banner mới vào
-  [`data/neo_seen.json`](data/neo_seen.json) (chạy tay khi kiểm tra, không có workflow riêng);
-  `python -m giftcode_finder.neo_manual lag` cho biết WarRoom trễ bao lâu so với mốc 1 ngày (và không quá nửa thời
-  gian banner), để quyết định có cần nhập tay nữa không.
+- **Monster vừa ra mắt:** lấy từ nguồn như mọi monster khác. Đo lần Noelith ra mắt (18/12/2026, kết quả trong
+  [`data/neo_seen.json`](data/neo_seen.json)): WarRoom có monster mới sau 7–15 giờ, Special Egg mới trong vòng
+  1 ngày, nên không nhập tay nữa. Công cụ nhập tạm (`data/neo_manual.json`, `python -m giftcode_finder.neo_manual`,
+  skill `/neo-new-monster`) vẫn còn nhưng không dùng.
 - **Nên mua gì** ([`…/#/neo/nen-mua`](https://phanquochuyiuh.github.io/GiftCode-Finder/#/neo/nen-mua)): chấm
   theo tier list cho PvE hoặc PvP: **Nên mua** (Mythic hạng S- trở lên), **Cân nhắc** (Mythic A–B hoặc Legendary
   S trở lên), **Bỏ qua**.
@@ -88,8 +83,7 @@ cũ vẫn còn khi Riot không liệt kê nữa.
   - **Gói mua thẳng bằng gem:** chỉ hiện trong game (không trang nào đăng); nhập ở mục `packs` của
     [`config/neo.yaml`](config/neo.yaml) (đã có 4 Team Bundle và 4 Assorted Egg đang bán). Gói đáng cân nhắc mà có
     từ 3 monster dùng tốt thì thành Nên mua, vì mua là nhận đủ cả gói.
-  - **Special Egg (roll):** tự lấy từ WarRoom, kèm giờ kết thúc; banner WarRoom chưa kịp thêm thì nhập tạm ở mục
-    `eggs` của [`config/neo.yaml`](config/neo.yaml). Trang không biết tỉ lệ ra Mythic nên không tính đến.
+  - **Special Egg (roll):** tự lấy từ WarRoom, kèm giờ kết thúc. Trang không biết tỉ lệ ra Mythic nên không tính đến.
   - **Mythic chỉ có 1 bản:** mỗi lần mua/roll chỉ nhận 1 bản (cần 4 bản mới thức tỉnh đủ), nên Mythic được chấm
     theo dạng 2 như mục "second forms" của tier list (dạng 2 mạnh gần bằng thức tỉnh, dùng được, hoặc yếu).
 - **Đội người chơi dùng:** đội thật người chơi đăng trên diễn đàn ZigZaGame (chủ đề "Team building help" và PvP

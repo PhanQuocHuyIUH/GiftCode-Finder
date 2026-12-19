@@ -1,9 +1,17 @@
 ---
 name: neo-new-monster
-description: Put a just-released Neo Monsters monster on the site before WarRoom/the wiki/the tier list have it - type its element, cost, stats, skills and players' first reviews from the in-game screenshots posted on the ZigZaGame forum into data/neo_manual.json, and delete those entries again once the real sources have the monster. Use when the user says a new monster is out, asks to add/update a monster the page lacks (monster mới, nhập tay), or runs /neo-new-monster.
+description: RETIRED by the user's choice (WarRoom catches up within a day) - how new Neo Monsters monsters and banners were typed in by hand from forum screenshots until the sources had them (data/neo_manual.json, config eggs), and how to remove such entries. Use only when the user explicitly asks to type in a new monster or banner again, or runs /neo-new-monster.
 ---
 
 # Hand-typed new monsters (temporary)
+
+**Retired (19/12/2026).** Measured on the Noelith release: WarRoom had the new monsters
+7-15 hours after release and the new Special Egg within a day, within the limit the user
+set. The user decided to stop typing new monsters and banners in: the sources fill the
+page by themselves. `data/neo_manual.json` and `eggs` in `config/neo.yaml` stay empty.
+Use what follows only if the user asks to type something in again; to remove leftovers,
+step 2 still applies. (Shop packs in `packs` are another thing: no source lists them, so
+they are still typed in from the user's screenshots.)
 
 The lookup comes from three sources: **Neo Monsters WarRoom** (the game's own data:
 element, cost, type, faction, skills, stats, icon), the **wiki** and the forum's

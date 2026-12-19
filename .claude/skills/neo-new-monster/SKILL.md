@@ -35,6 +35,17 @@ Needs `www.neomonstersforum.com`, `us1.discourse-cdn.com` (forum pictures) and
 `neo-monsters-warroom.pages.dev`; if a host is refused, propose adding it with the
 environment tools.
 
+### Is typing in worth it?
+
+`python -m giftcode_finder.neo_manual watch`, run by hand at each check (the user wants
+no extra scheduled workflow: the 12-hour one is enough), notes in `data/neo_seen.json` when
+WarRoom first has each new monster (out when its forum topic opened, or when a typed-in
+banner with it started) and each new banner (`start` in `eggs`, or a guess: when the last
+listed banner ended). `python -m giftcode_finder.neo_manual lag` shows how late WarRoom
+was against the limit the user set: **one day, and never more than half of a banner's
+run**. If WarRoom keeps within it, skip typing in and let the sources fill the page; type
+in only what it misses. Report the numbers to the user rather than deciding alone.
+
 ## 2. Delete what the sources now have
 
 For each `xoá được` entry: remove it from `data/neo_manual.json` and its picture from

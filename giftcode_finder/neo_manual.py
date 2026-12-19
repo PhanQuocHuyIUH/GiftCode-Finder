@@ -168,6 +168,8 @@ def watch(get, seen_path: Path = SEEN, config_path: Path = Path("config/neo.yaml
         if has and not entry.get("warroom"):
             entry["warroom"] = _iso(now)
             log(f"  WarRoom đã có {t['name']}")
+        elif not entry.get("warroom"):
+            entry["missing_at"] = _iso(now)  # the last look without it: WarRoom added it after this
 
     # Banners: those typed in by hand (their start known) and any WarRoom newly lists.
     featured = json.loads(get(f"{WARROOM}/data/featured.json")).get("eggs") or []
@@ -188,6 +190,9 @@ def watch(get, seen_path: Path = SEEN, config_path: Path = Path("config/neo.yaml
             entry["warroom"] = _iso(now)
             entry["end"] = entry.get("end") or end
             log(f"  WarRoom đã có banner {key}")
+    for entry in eggs.values():
+        if not entry.get("warroom"):
+            entry["missing_at"] = _iso(now)
     if previous is not None:
         gone = [previous[n] for n in previous if n not in listed and previous[n]]
         seen["ended"] = sorted(set(seen["ended"]) | set(gone))[-20:]
@@ -198,7 +203,9 @@ def watch(get, seen_path: Path = SEEN, config_path: Path = Path("config/neo.yaml
 
 def lag(seen_path: Path = SEEN, now: datetime | None = None, log=print) -> list[dict]:
     """How long WarRoom took (or has taken so far) for each, against the limit:
-    a day, and half of the banner's run."""
+    a day, and half of the banner's run. Looks are hours apart: WarRoom added a
+    monster between the last look without it (missing_at) and the first with it,
+    so its lag is a range; within the limit if the whole range is (to 0.1 h)."""
     now = now or datetime.now(timezone.utc)
     seen = json.loads(seen_path.read_text(encoding="utf-8")) if seen_path.exists() else {}
     rows = []
@@ -209,13 +216,19 @@ def lag(seen_path: Path = SEEN, now: datetime | None = None, log=print) -> list[
                 continue
             end = _utc(e.get("end"))
             limit = MAX_LAG_HOURS if end is None else min(MAX_LAG_HOURS, (end - start).total_seconds() / 7200)
-            got = _utc(e.get("warroom"))
-            hours = ((got or now) - start).total_seconds() / 3600
-            ok = hours <= limit if got else (None if hours <= limit else False)
-            rows.append({"kind": kind, "name": name, "start": _iso(start), "warroom": e.get("warroom"), "hours": round(hours, 1), "limit": round(limit, 1), "ok": ok, "guess": not (e.get("released") or e.get("start"))})
+            got, missing = _utc(e.get("warroom")), _utc(e.get("missing_at"))
+            hours = round(((got or now) - start).total_seconds() / 3600, 1)
+            after = round((missing - start).total_seconds() / 3600, 1) if got and missing and missing < got else None
+            limit = round(limit, 1)
+            if got:
+                ok = True if hours <= limit else False if after is not None and after > limit else None
+            else:
+                ok = False if hours > limit else None
+            rows.append({"kind": kind, "name": name, "start": _iso(start), "warroom": e.get("warroom"), "after": after, "hours": hours, "limit": limit, "ok": ok, "guess": not (e.get("released") or e.get("start"))})
     for r in rows:
-        state = "kịp" if r["ok"] else "QUÁ TRỄ" if r["ok"] is False else "đang chờ"
-        when = f"WarRoom có sau {r['hours']} giờ" if r["warroom"] else f"WarRoom chưa có, đã {r['hours']} giờ"
+        state = "kịp" if r["ok"] else "QUÁ TRỄ" if r["ok"] is False else "chưa rõ" if r["warroom"] else "đang chờ"
+        span = f"{r['after']}–{r['hours']}" if r["after"] is not None else f"{r['hours']}"
+        when = f"WarRoom có sau {span} giờ" if r["warroom"] else f"WarRoom chưa có, đã {r['hours']} giờ"
         log(f"  {r['kind']} {r['name']}: {when} (mốc {r['limit']} giờ{', giờ bắt đầu ước tính' if r['guess'] else ''}): {state}")
     return rows
 

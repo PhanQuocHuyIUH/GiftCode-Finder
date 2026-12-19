@@ -78,12 +78,12 @@ def test_watch_notes_when_warroom_catches_up_and_lag_measures_it(tmp_path):
     data = json.loads(seen.read_text(encoding="utf-8"))
     # Out with the banner at 03:00, before its forum topic; Hotaru was in WarRoom already.
     assert data["monsters"] == {
-        "Noelith": {"released": "2099-12-18T03:00:00Z", "topic": "https://www.neomonstersforum.com/t/1/1", "warroom": None},
-        "Cyroseraph": {"released": "2099-12-18T03:00:00Z", "topic": "https://www.neomonstersforum.com/t/2/1", "warroom": None},
+        "Noelith": {"released": "2099-12-18T03:00:00Z", "topic": "https://www.neomonstersforum.com/t/1/1", "warroom": None, "missing_at": "2099-12-18T10:00:00Z"},
+        "Cyroseraph": {"released": "2099-12-18T03:00:00Z", "topic": "https://www.neomonstersforum.com/t/2/1", "warroom": None, "missing_at": "2099-12-18T10:00:00Z"},
     }
-    assert data["eggs"] == {"Noelith": {"start": "2099-12-18T03:00:00Z", "end": "2099-12-28T03:00:00Z", "warroom": None}}
+    assert data["eggs"] == {"Noelith": {"start": "2099-12-18T03:00:00Z", "end": "2099-12-28T03:00:00Z", "warroom": None, "missing_at": "2099-12-18T10:00:00Z"}}
     assert data["listed"] == {"Thalazaar": "2099-12-21T03:00:00Z"}  # the line by its final form
-    assert not watch(get, seen, config, manual, now=at(18, 11), log=quiet)  # nothing new: no commit
+    watch(get, seen, config, manual, now=at(18, 11), log=quiet)  # still missing: the last look without it moves on
 
     # WarRoom adds both monsters (Cryoseraph under the game's number) and the banner; Thalazaar's ends.
     game["records"] += [{"name": "Noelith", "index": 3111, "lineKey": "Xmas", "stars": 7}, {"name": "Cryo Seraph", "index": 3114, "lineKey": "Seraph", "stars": 6}]
@@ -99,6 +99,8 @@ def test_watch_notes_when_warroom_catches_up_and_lag_measures_it(tmp_path):
     assert json.loads(seen.read_text(encoding="utf-8"))["eggs"]["Hotaru"] == {"start": None, "start_guess": "2099-12-21T03:00:00Z", "end": "2099-12-30T03:00:00Z", "warroom": "2099-12-22T05:00:00Z"}
 
     rows = {(r["kind"], r["name"]): r for r in lag(seen, now=at(23, 0), log=quiet)}
-    assert (rows["monster", "Noelith"]["hours"], rows["monster", "Noelith"]["ok"]) == (22.0, True)
-    assert (rows["banner", "Hotaru"]["hours"], rows["banner", "Hotaru"]["ok"], rows["banner", "Hotaru"]["guess"]) == (26.0, False, True)
+    # Added between the look at 11:00 (8 h after the start) and the one at 01:00 next day (22 h): within a day.
+    assert (rows["monster", "Noelith"]["after"], rows["monster", "Noelith"]["hours"], rows["monster", "Noelith"]["ok"]) == (8.0, 22.0, True)
+    # Seen at the first look that had it, with no look before: 26 h at most, so not surely late.
+    assert (rows["banner", "Hotaru"]["after"], rows["banner", "Hotaru"]["hours"], rows["banner", "Hotaru"]["ok"], rows["banner", "Hotaru"]["guess"]) == (None, 26.0, None, True)
     assert rows["banner", "Noelith"]["limit"] == 24.0  # a 10-day banner: a day is the stricter limit

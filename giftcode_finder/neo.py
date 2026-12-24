@@ -1282,6 +1282,106 @@ def manual_packs(packs: list[dict], monsters: list[dict]) -> list[dict]:
     return sorted(out, key=_rank)
 
 
+# --- Monster Shop (star tickets) ---------------------------------------------------------
+# Read from the game (data/neo_shop.json): no website lists it. The shop writes some
+# names short where the data has them whole ("A.S. Myst" is "Abyssoldier Myst"), or
+# not at all ("C.S. Lunartic" is "Lunartic").
+SHOP_ABBREV = {"A.S.": "Abyssoldier", "C.S.": "Celestial", "F.D.": "Flutterdrake", "G.F.": "Gardenfairy", "G.D.": "Gummydragon"}
+
+
+def _shop_names(name: str) -> list[str]:
+    out = [name]
+    short = re.match(r"^((?:[A-Z]\.){2,})\s+(.+)$", name)
+    if short:
+        if short[1] in SHOP_ABBREV:
+            out.append(f"{SHOP_ABBREV[short[1]]} {short[2]}")
+        out.append(short[2])
+    return out
+
+
+def _shop_index(monsters: list[dict]) -> tuple[dict, dict, dict]:
+    """The monsters by their whole name, by the name without its form or copy marks, and by line."""
+    full, plain, line = {}, {}, {}
+    for m in monsters:
+        if m.get("skin"):
+            continue
+        full.setdefault(squash(m["name"]), []).append(m)
+        plain.setdefault(squash(_plain_name(m["name"])), []).append(m)
+        if m.get("line"):
+            line.setdefault(squash(m["line"]), []).append(m)
+    return full, plain, line
+
+
+def shop_monster(name: str, element: str | None, index: tuple[dict, dict, dict]) -> dict | None:
+    """The monster a shop entry sells: by its name, the whole name first; of the shop's
+    element (another element than the monster's own is its Shiny copy); its final form."""
+    for n in _shop_names(name):
+        key = squash(n)
+        named = list({id(m): m for m in [*index[0].get(key, []), *index[1].get(key, [])]}.values())  # the whole name first
+        for pool in (named, index[2].get(key)):
+            if pool:
+                return min(
+                    pool,
+                    key=lambda m: (
+                        m.get("element") != element,  # the shop's element: the monster or its Shiny copy
+                        not (m.get("final") or m.get("variant") == "shiny"),  # the final form (a Shiny copy is of it)
+                        m.get("variant") is not None,  # the monster itself over a copy
+                    ),
+                )
+    return None
+
+
+def shop_verdict(m: dict, mode: str) -> str:
+    """What one shop monster is worth in one mode. The shop sells a Mythic until it is
+    awakened (4 copies), so it counts as awakened; a Legendary needs one copy.
+    - buy: a Mythic ranked S- or better, a Legendary or a Super Epic ranked S+
+    - consider: a Mythic ranked A or B, a Legendary ranked S or S-, a Super Epic ranked S, an Epic ranked S+
+    - skip: lower; unranked: not on the list"""
+    tier = _best_tier(m, mode)
+    if not tier:
+        return "unranked"
+    rank, rarity = TIERS.index(tier), _rarity(m)
+    if rarity == "Mythic":
+        return "buy" if rank <= TIERS.index("S-") else "consider" if rank <= TIERS.index("B") else "skip"
+    if rarity == "Legendary":
+        return "buy" if rank == 0 else "consider" if rank <= TIERS.index("S-") else "skip"
+    if rarity == "Super Epic":
+        return "buy" if rank == 0 else "consider" if rank <= TIERS.index("S") else "skip"
+    if rarity == "Epic" and rank == 0:
+        return "consider"
+    return "skip"
+
+
+def shop_for_site(monsters: list[dict], path: str | Path) -> dict | None:
+    """The Monster Shop (data/neo_shop.json) with each entry's monster as the site names
+    it and a verdict per mode; None without the file. "other" holds materials: no verdict."""
+    path = Path(path)
+    if not path.exists():
+        return None
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    index = _shop_index(monsters)
+    # A Shiny copy the tier list does not name is ranked as the monster itself (same skills).
+    base = {m["line"]: m for m in monsters if m.get("final") and not m.get("variant") and m.get("line") and m.get("tier")}
+    sections = []
+    for s in raw.get("sections") or []:
+        items = []
+        for it in s.get("items") or []:
+            row = {"label": it["name"], **{k: it[k] for k in ("element", "price", "ticket", "shop_only", "discount", "note") if it.get(k) is not None}}
+            m = shop_monster(it["name"], it.get("element"), index)
+            if m is not None:
+                row["name"] = m["name"]
+                if m.get("variant") == "shiny":
+                    row["shiny"] = True
+                    if not m.get("tier") and base.get(m.get("line")):
+                        m = base[m["line"]]
+                        row["tier"] = m["tier"]  # the monster's own, which the page shows for the copy
+                if s.get("key") != "other":
+                    row["pve"], row["pvp"] = shop_verdict(m, "pve"), shop_verdict(m, "pvp")
+            items.append(row)
+        sections.append({k: v for k, v in (("key", s.get("key")), ("title", s.get("title")), ("items", items), ("extra", s.get("extra"))) if v})
+    return {"captured_at": raw.get("captured_at"), "sections": sections}
+
+
 def _skill_titles(key: str) -> list[str]:
     """Page titles a skill may have: "ultrathunder (all)" -> "Ultrathunder (All)", ..."""
     words = key.split()
@@ -1364,6 +1464,10 @@ def update(config: NeoConfig, path: str | Path, fetch, log=print) -> NeoResult:
     from .neo_teams import for_site
 
     data["teams"] = for_site(data["monsters"], Path(path).parent / "neo_teams.json")
+    # The game's Monster Shop, read from in-game screenshots (data/neo_shop.json).
+    shop = shop_for_site(data["monsters"], Path(path).parent / "neo_shop.json")
+    if shop:
+        data["shop"] = shop
     same = old is not None and {k: v for k, v in old.items() if k != "updated_at"} == data
     data["updated_at"] = old.get("updated_at") if same else result.checked_at
     if not same:

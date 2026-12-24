@@ -84,6 +84,10 @@ cũ vẫn còn khi Riot không liệt kê nữa.
     [`config/neo.yaml`](config/neo.yaml) (đã có 4 Team Bundle và 4 Assorted Egg đang bán). Gói đáng cân nhắc mà có
     từ 3 monster dùng tốt thì thành Nên mua, vì mua là nhận đủ cả gói.
   - **Special Egg (roll):** tự lấy từ WarRoom, kèm giờ kết thúc. Trang không biết tỉ lệ ra Mythic nên không tính đến.
+  - **Monster Shop (đổi bằng vé 6★/7★):** không trang nào có danh sách này, nên chép từ màn hình Monster Shop trong
+    game (giả lập Android trên máy người dùng, chụp qua ADB bằng [`tools/neo-shop-capture.ps1`](tools/neo-shop-capture.ps1))
+    vào [`data/neo_shop.json`](data/neo_shop.json). Mỗi con chấm theo tier list: Mythic theo dạng thức tỉnh (shop bán
+    tới khi đủ 4 bản), bản Shiny khác hệ tính như con gốc. Phần này không tự cập nhật.
   - **Mythic chỉ có 1 bản:** mỗi lần mua/roll chỉ nhận 1 bản (cần 4 bản mới thức tỉnh đủ), nên Mythic được chấm
     theo dạng 2 như mục "second forms" của tier list (dạng 2 mạnh gần bằng thức tỉnh, dùng được, hoặc yếu).
 - **Đội người chơi dùng:** đội thật người chơi đăng trên diễn đàn ZigZaGame (chủ đề "Team building help" và PvP

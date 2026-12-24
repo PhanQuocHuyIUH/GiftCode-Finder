@@ -489,3 +489,60 @@ def test_special_eggs_typed_in_until_warroom_lists_them():
     assert [(o["kind"], o["title"], o["monsters"], o["until"], o["note"], o["pvp"]["verdict"]) for o in out] == [
         ("egg", "Festival Egg Noelith", ["Noelith", "Doomhoof"], "2999-12-25T03:00:00Z", "x", "unranked")  # its Mythic is new
     ]
+
+
+def test_monster_shop_entries_find_their_monster_and_verdict(tmp_path):
+    from giftcode_finder.neo import shop_for_site
+
+    monsters = [
+        {"name": "Banedragon", "element": "Shadow", "rarity": "Legendary", "final": True, "line": "Bane", "tier": {"pvp": "S+"}},
+        {"name": "Banedragon (Shiny)", "element": "Water", "rarity": "Legendary", "variant": "shiny", "line": "Bane", "tier": {"pvp": "S+"}},
+        {"name": "Kamiwyrm", "element": "Water", "rarity": "Legendary", "final": True, "line": "Kami", "tier": {"pvp": "S"}},
+        {"name": "Kamiwyrm/Shiny", "element": "Fire", "rarity": "Legendary", "variant": "shiny", "line": "Kami"},  # the list names only the monster
+        {"name": "Abyssoldier Myst", "element": "Water", "rarity": "Super Epic", "final": True, "line": "Fish", "tier": {"pvp": "S+"}},
+        {"name": "Lunartic", "element": "Storm", "rarity": "Legendary", "final": True, "line": "Moon", "tier": {"pvp": "C"}},
+        {"name": "Melusine (6 Star)", "element": "Holy", "rarity": "Mythic", "line": "Mel", "tier": {"pvp": "S+"}},
+        {"name": "Melusine (7 Star)", "element": "Holy", "rarity": "Mythic", "final": True, "line": "Mel", "tier": {"pvp": "S+"}},
+        {"name": "Dreamoth (7 star)", "element": "Water", "rarity": "Mythic", "tier_group": "Legendary", "final": True, "line": "Moth", "tier": {"pvp": "F"}},
+        {"name": "Dreamoth", "element": "Water", "rarity": "Legendary", "final": True, "line": "Moth", "tier": {"pvp": "F"}},
+        {"name": "Diamondoid", "element": "Earth", "rarity": "Common", "final": True, "line": "Diamonoid"},
+        {"name": "Grailing", "element": "Holy", "rarity": "Legendary", "line": "Grail"},
+    ]
+    shop = {"captured_at": "2026-12-24", "sections": [
+        {"key": "limited", "title": "Limited Mythic", "items": [{"name": "Melusine", "element": "Holy", "price": 3, "ticket": "7★"}]},
+        {"key": "legendary", "title": "Legendary", "items": [
+            {"name": "Banedragon", "element": "Water", "price": 6, "ticket": "6★", "shop_only": True, "discount": "50%"},
+            {"name": "Banedragon", "element": "Shadow", "price": 3, "ticket": "6★"},
+            {"name": "Kamiwyrm", "element": "Fire", "price": 6, "ticket": "6★"},
+            {"name": "C.S. Lunartic", "element": "Storm", "price": 3, "ticket": "6★"},
+            {"name": "Dreamoth", "element": "Water", "price": 3, "ticket": "6★"},
+        ]},
+        {"key": "lower", "title": "Super Epic & Below", "items": [
+            {"name": "A.S. Myst", "element": "Water", "price": 10, "ticket": "6★"},
+            {"name": "Diamonoid", "element": "Earth", "price": 10, "ticket": "6★"},
+            {"name": "Nobody", "element": "Fire", "price": 1, "ticket": "6★"},
+        ]},
+        {"key": "other", "title": "Other", "items": [{"name": "Grailing", "element": "Holy", "price": 10, "ticket": "6★"}], "extra": ["Ore of Vitality"]},
+    ]}
+    path = tmp_path / "neo_shop.json"
+    path.write_text(json.dumps(shop), encoding="utf-8")
+    out = shop_for_site(monsters, path)
+    rows = {(s["key"], r["label"], r.get("element")): r for s in out["sections"] for r in s["items"]}
+    # The Mythic's final form; a shop Mythic counts as awakened.
+    assert rows["limited", "Melusine", "Holy"]["name"] == "Melusine (7 Star)" and rows["limited", "Melusine", "Holy"]["pvp"] == "buy"
+    # Another element than the monster's own is its Shiny copy; the shop's own is the monster.
+    assert (rows["legendary", "Banedragon", "Water"]["name"], rows["legendary", "Banedragon", "Water"]["shiny"]) == ("Banedragon (Shiny)", True)
+    assert rows["legendary", "Banedragon", "Shadow"]["name"] == "Banedragon" and "shiny" not in rows["legendary", "Banedragon", "Shadow"]
+    assert rows["legendary", "Banedragon", "Water"]["pvp"] == "buy" and rows["legendary", "Banedragon", "Water"]["discount"] == "50%"
+    # A Shiny copy the list does not name is ranked as the monster.
+    assert rows["legendary", "Kamiwyrm", "Fire"]["tier"] == {"pvp": "S"} and rows["legendary", "Kamiwyrm", "Fire"]["pvp"] == "consider"
+    # The shop's short names: whole, or without the prefix; the whole name first ("Dreamoth", not its 7-star form).
+    assert rows["legendary", "C.S. Lunartic", "Storm"]["name"] == "Lunartic" and rows["legendary", "C.S. Lunartic", "Storm"]["pvp"] == "skip"
+    assert rows["legendary", "Dreamoth", "Water"]["name"] == "Dreamoth"
+    assert rows["lower", "A.S. Myst", "Water"]["name"] == "Abyssoldier Myst" and rows["lower", "A.S. Myst", "Water"]["pvp"] == "buy"
+    assert rows["lower", "Diamonoid", "Earth"]["name"] == "Diamondoid" and rows["lower", "Diamonoid", "Earth"]["pvp"] == "unranked"  # by its line
+    assert "name" not in rows["lower", "Nobody", "Fire"] and "pvp" not in rows["lower", "Nobody", "Fire"]
+    # Materials get no verdict; the section keeps its extra lines.
+    assert "pvp" not in rows["other", "Grailing", "Holy"] and out["sections"][-1]["extra"] == ["Ore of Vitality"]
+    assert out["captured_at"] == "2026-12-24"
+    assert shop_for_site(monsters, tmp_path / "missing.json") is None

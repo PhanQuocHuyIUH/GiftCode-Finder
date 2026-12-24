@@ -898,6 +898,10 @@ dialog.sheet::backdrop { background: var(--veil); -webkit-backdrop-filter: blur(
 .neo-offer[data-verdict="consider"] .neo-verdict { background: rgba(219, 167, 63, .14); color: var(--warn); }
 .neo-offer-why { margin: 0; color: var(--muted); font-size: .85rem; }
 .neo-offer-mons { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.neo-shop { display: flex; flex-direction: column; gap: 10px; }
+.neo-shop-end { display: flex; flex-direction: row !important; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.neo-shop-row[data-verdict="buy"] .neo-verdict { background: var(--buff-soft); color: var(--buff); }
+.neo-shop-row[data-verdict="consider"] .neo-verdict { background: rgba(219, 167, 63, .14); color: var(--warn); }
 .neo-offer-mon { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; padding: 4px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .neo-offer-mon:hover { background: var(--surface-2); }
 .neo-offer-mon .av { width: 36px; height: 36px; }

@@ -1,0 +1,1496 @@
+{
+ "note": "The game's Monster Shop, read from in-game screenshots (MuMu emulator via ADB, 24/12/2026). No website lists it. name/element as the game shows them; a name with another element than the monster's own is its Shiny copy. price in star tickets.",
+ "captured_at": "2026-12-24",
+ "sections": [
+  {
+   "key": "limited",
+   "title": "Limited Mythic",
+   "items": [
+    {
+     "name": "Prismegasus",
+     "element": "Holy",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Freyja",
+     "element": "Holy",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Momo",
+     "element": "Holy",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Love",
+     "element": "Holy",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Rhinedragon",
+     "element": "Holy",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Melusine",
+     "element": "Holy",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Gabrielle",
+     "element": "Holy",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Lilybybdia",
+     "element": "Holy",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Bridalith",
+     "element": "Holy",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Zephyramus",
+     "element": "Holy",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Eirlys",
+     "element": "Holy",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Jeanne d'Arc",
+     "element": "Holy",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Woolala",
+     "element": "Holy",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Albion",
+     "element": "Holy",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Nephthys",
+     "element": "Holy",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Lacrimea",
+     "element": "Shadow",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Van Sith",
+     "element": "Shadow",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Pandora",
+     "element": "Shadow",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Atlanachia",
+     "element": "Shadow",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Carmilla",
+     "element": "Shadow",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Akane",
+     "element": "Shadow",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Hadeshoof",
+     "element": "Shadow",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Nyx",
+     "element": "Shadow",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Luna",
+     "element": "Shadow",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "C.S. Stellaurum",
+     "element": "Shadow",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Candy",
+     "element": "Shadow",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Lumimalus",
+     "element": "Shadow",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Evie",
+     "element": "Shadow",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Hotaru",
+     "element": "Shadow",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Vixenblade",
+     "element": "Water",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Charybdia",
+     "element": "Water",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Isoldelle",
+     "element": "Water",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Selene",
+     "element": "Water",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Carmillette",
+     "element": "Water",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Astrajlyth",
+     "element": "Water",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Kumachi",
+     "element": "Water",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Viviénne",
+     "element": "Water",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Leira",
+     "element": "Water",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Aoi",
+     "element": "Water",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Unicera",
+     "element": "Water",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Hazuki",
+     "element": "Water",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Thalazaar",
+     "element": "Water",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Azulyn",
+     "element": "Water",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Jingwei",
+     "element": "Fire",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Sanguithor",
+     "element": "Fire",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Orochi",
+     "element": "Fire",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Honghua",
+     "element": "Fire",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Fyrielle",
+     "element": "Fire",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Obsybdia",
+     "element": "Fire",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Cinder",
+     "element": "Fire",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "F.D. Morgan",
+     "element": "Fire",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Botan-Douji",
+     "element": "Fire",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Rinmu",
+     "element": "Fire",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Daji",
+     "element": "Fire",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Emberelle",
+     "element": "Fire",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Noelith",
+     "element": "Fire",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Trixie",
+     "element": "Earth",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Lapireia",
+     "element": "Earth",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Vespia",
+     "element": "Earth",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Shi Na",
+     "element": "Earth",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Risu",
+     "element": "Earth",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Medusa",
+     "element": "Earth",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Selkette",
+     "element": "Earth",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Rozaliz",
+     "element": "Earth",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Kleopatra",
+     "element": "Earth",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Xuanwa",
+     "element": "Earth",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Rodeknight",
+     "element": "Storm",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Ruyi",
+     "element": "Storm",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Majorie",
+     "element": "Storm",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Prixis",
+     "element": "Storm",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Ayna",
+     "element": "Storm",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Tenguko",
+     "element": "Storm",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Aello",
+     "element": "Storm",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Kasumi",
+     "element": "Storm",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "A.L.Y.C.E.",
+     "element": "Storm",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Agent M",
+     "element": "Storm",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Petrora",
+     "element": "Storm",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Whitara",
+     "element": "Storm",
+     "price": 3,
+     "ticket": "7★"
+    },
+    {
+     "name": "Veylora",
+     "element": "Storm",
+     "price": 3,
+     "ticket": "7★"
+    }
+   ]
+  },
+  {
+   "key": "mythic",
+   "title": "Mythic",
+   "items": [
+    {
+     "name": "Abyzalon",
+     "element": "Fire",
+     "price": 20,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Ankara",
+     "element": "Water",
+     "price": 20,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Nophiam",
+     "element": "Holy",
+     "price": 20,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Soral, God Bird",
+     "element": "Shadow",
+     "price": 20,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Giehretus",
+     "element": "Shadow",
+     "price": 20,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Iridescezarc",
+     "element": "Holy",
+     "price": 20,
+     "ticket": "6★",
+     "shop_only": true
+    }
+   ]
+  },
+  {
+   "key": "legendary",
+   "title": "Legendary",
+   "items": [
+    {
+     "name": "A.S. Poseidon",
+     "element": "Water",
+     "price": 6,
+     "ticket": "6★",
+     "shop_only": true,
+     "discount": "50%"
+    },
+    {
+     "name": "Hanzowolf",
+     "element": "Earth",
+     "price": 6,
+     "ticket": "6★",
+     "shop_only": true,
+     "discount": "50%"
+    },
+    {
+     "name": "Flocculasaurus",
+     "element": "Earth",
+     "price": 6,
+     "ticket": "6★",
+     "shop_only": true,
+     "discount": "50%"
+    },
+    {
+     "name": "Atrahasis",
+     "element": "Shadow",
+     "price": 6,
+     "ticket": "6★",
+     "shop_only": true,
+     "discount": "50%"
+    },
+    {
+     "name": "Dusicyon",
+     "element": "Holy",
+     "price": 6,
+     "ticket": "6★",
+     "shop_only": true,
+     "discount": "50%"
+    },
+    {
+     "name": "Goldtail",
+     "element": "Storm",
+     "price": 6,
+     "ticket": "6★",
+     "shop_only": true,
+     "discount": "50%"
+    },
+    {
+     "name": "Icefang",
+     "element": "Water",
+     "price": 6,
+     "ticket": "6★",
+     "shop_only": true,
+     "discount": "50%"
+    },
+    {
+     "name": "Bahamuzar",
+     "element": "Earth",
+     "price": 6,
+     "ticket": "6★",
+     "shop_only": true,
+     "discount": "50%"
+    },
+    {
+     "name": "Lavaronix",
+     "element": "Shadow",
+     "price": 6,
+     "ticket": "6★",
+     "shop_only": true,
+     "discount": "50%"
+    },
+    {
+     "name": "Bunkerbeast",
+     "element": "Shadow",
+     "price": 6,
+     "ticket": "6★",
+     "shop_only": true,
+     "discount": "50%"
+    },
+    {
+     "name": "Banedragon",
+     "element": "Water",
+     "price": 6,
+     "ticket": "6★",
+     "shop_only": true,
+     "discount": "50%"
+    },
+    {
+     "name": "Kamiwyrm",
+     "element": "Fire",
+     "price": 6,
+     "ticket": "6★",
+     "shop_only": true,
+     "discount": "50%"
+    },
+    {
+     "name": "Tiamazus",
+     "element": "Holy",
+     "price": 6,
+     "ticket": "6★",
+     "shop_only": true,
+     "discount": "50%"
+    },
+    {
+     "name": "Heavenswyrm",
+     "element": "Shadow",
+     "price": 6,
+     "ticket": "6★",
+     "shop_only": true,
+     "discount": "50%"
+    },
+    {
+     "name": "Cyclozar",
+     "element": "Earth",
+     "price": 6,
+     "ticket": "6★",
+     "shop_only": true,
+     "discount": "50%"
+    },
+    {
+     "name": "Tridrakhan",
+     "element": "Earth",
+     "price": 6,
+     "ticket": "6★",
+     "shop_only": true,
+     "discount": "50%"
+    },
+    {
+     "name": "Galliodragon",
+     "element": "Fire",
+     "price": 6,
+     "ticket": "6★",
+     "shop_only": true,
+     "discount": "50%"
+    },
+    {
+     "name": "Stormloch",
+     "element": "Shadow",
+     "price": 6,
+     "ticket": "6★",
+     "shop_only": true,
+     "discount": "50%"
+    },
+    {
+     "name": "Oakthulhu",
+     "element": "Shadow",
+     "price": 6,
+     "ticket": "6★",
+     "shop_only": true,
+     "discount": "50%"
+    },
+    {
+     "name": "Taloknight",
+     "element": "Shadow",
+     "price": 3,
+     "ticket": "6★",
+     "discount": "50%"
+    },
+    {
+     "name": "Banedragon",
+     "element": "Shadow",
+     "price": 3,
+     "ticket": "6★",
+     "discount": "50%"
+    },
+    {
+     "name": "Burnsalot",
+     "element": "Fire",
+     "price": 3,
+     "ticket": "6★",
+     "discount": "50%"
+    },
+    {
+     "name": "Chronotitan",
+     "element": "Holy",
+     "price": 3,
+     "ticket": "6★",
+     "discount": "50%"
+    },
+    {
+     "name": "Dragaia",
+     "element": "Earth",
+     "price": 3,
+     "ticket": "6★",
+     "discount": "50%"
+    },
+    {
+     "name": "Doomengine",
+     "element": "Fire",
+     "price": 3,
+     "ticket": "6★",
+     "discount": "50%"
+    },
+    {
+     "name": "Valzareign",
+     "element": "Holy",
+     "price": 3,
+     "ticket": "6★",
+     "discount": "50%"
+    },
+    {
+     "name": "Sanctallion",
+     "element": "Holy",
+     "price": 3,
+     "ticket": "6★",
+     "discount": "50%"
+    },
+    {
+     "name": "Geartyrant",
+     "element": "Shadow",
+     "price": 3,
+     "ticket": "6★",
+     "discount": "50%"
+    },
+    {
+     "name": "Timberlord",
+     "element": "Earth",
+     "price": 3,
+     "ticket": "6★",
+     "discount": "50%"
+    },
+    {
+     "name": "Azrazel",
+     "element": "Shadow",
+     "price": 3,
+     "ticket": "6★",
+     "discount": "50%"
+    },
+    {
+     "name": "Dolphoenix",
+     "element": "Fire",
+     "price": 3,
+     "ticket": "6★",
+     "discount": "50%"
+    },
+    {
+     "name": "C.S. Lunartic",
+     "element": "Storm",
+     "price": 3,
+     "ticket": "6★",
+     "discount": "50%"
+    },
+    {
+     "name": "C.S. Solblaze",
+     "element": "Fire",
+     "price": 3,
+     "ticket": "6★",
+     "discount": "50%"
+    },
+    {
+     "name": "Ultimadragon",
+     "element": "Holy",
+     "price": 3,
+     "ticket": "6★",
+     "discount": "50%"
+    },
+    {
+     "name": "Oakthulhu",
+     "element": "Earth",
+     "price": 3,
+     "ticket": "6★",
+     "discount": "50%"
+    },
+    {
+     "name": "Tridrakhan",
+     "element": "Fire",
+     "price": 3,
+     "ticket": "6★",
+     "discount": "50%"
+    },
+    {
+     "name": "Tiamazus",
+     "element": "Earth",
+     "price": 3,
+     "ticket": "6★",
+     "discount": "50%"
+    },
+    {
+     "name": "Kamiwyrm",
+     "element": "Water",
+     "price": 3,
+     "ticket": "6★",
+     "discount": "50%"
+    },
+    {
+     "name": "Serapheon",
+     "element": "Holy",
+     "price": 3,
+     "ticket": "6★",
+     "discount": "50%"
+    },
+    {
+     "name": "Galliodragon",
+     "element": "Shadow",
+     "price": 3,
+     "ticket": "6★",
+     "discount": "50%"
+    },
+    {
+     "name": "Rexotyrant",
+     "element": "Shadow",
+     "price": 3,
+     "ticket": "6★",
+     "discount": "50%"
+    },
+    {
+     "name": "Mechaviathan",
+     "element": "Water",
+     "price": 3,
+     "ticket": "6★",
+     "discount": "50%"
+    },
+    {
+     "name": "Midasdragon",
+     "element": "Holy",
+     "price": 3,
+     "ticket": "6★",
+     "discount": "50%"
+    },
+    {
+     "name": "Terrordragon",
+     "element": "Shadow",
+     "price": 3,
+     "ticket": "6★",
+     "discount": "50%"
+    },
+    {
+     "name": "Apollorexus",
+     "element": "Fire",
+     "price": 3,
+     "ticket": "6★",
+     "discount": "50%"
+    },
+    {
+     "name": "Shadowhunter",
+     "element": "Holy",
+     "price": 3,
+     "ticket": "6★",
+     "discount": "50%"
+    },
+    {
+     "name": "Warca",
+     "element": "Water",
+     "price": 3,
+     "ticket": "6★",
+     "discount": "50%"
+    },
+    {
+     "name": "Drakozord Z",
+     "element": "Storm",
+     "price": 3,
+     "ticket": "6★",
+     "discount": "50%"
+    },
+    {
+     "name": "Nebelronix",
+     "element": "Water",
+     "price": 3,
+     "ticket": "6★",
+     "discount": "50%"
+    },
+    {
+     "name": "Nightrider",
+     "element": "Shadow",
+     "price": 3,
+     "ticket": "6★",
+     "discount": "50%"
+    },
+    {
+     "name": "Celestrion",
+     "element": "Holy",
+     "price": 3,
+     "ticket": "6★",
+     "discount": "50%"
+    },
+    {
+     "name": "Dreamoth",
+     "element": "Water",
+     "price": 3,
+     "ticket": "6★",
+     "shop_only": true,
+     "discount": "50%",
+     "note": "Không xếp thẳng vào đội được: chỉ gọi ra bằng kỹ năng của Pupupa."
+    },
+    {
+     "name": "Mistmoth",
+     "element": "Holy",
+     "price": 3,
+     "ticket": "6★",
+     "shop_only": true,
+     "discount": "50%",
+     "note": "Không xếp thẳng vào đội được: chỉ gọi ra bằng kỹ năng của Pupupa."
+    },
+    {
+     "name": "Marksmoth",
+     "element": "Earth",
+     "price": 3,
+     "ticket": "6★",
+     "shop_only": true,
+     "discount": "50%",
+     "note": "Không xếp thẳng vào đội được: chỉ gọi ra bằng kỹ năng của Pupupa."
+    },
+    {
+     "name": "Doomoth",
+     "element": "Shadow",
+     "price": 3,
+     "ticket": "6★",
+     "shop_only": true,
+     "discount": "50%",
+     "note": "Không xếp thẳng vào đội được: chỉ gọi ra bằng kỹ năng của Pupupa."
+    },
+    {
+     "name": "Poisomoth",
+     "element": "Fire",
+     "price": 3,
+     "ticket": "6★",
+     "shop_only": true,
+     "discount": "50%",
+     "note": "Không xếp thẳng vào đội được: chỉ gọi ra bằng kỹ năng của Pupupa."
+    },
+    {
+     "name": "Stormoth",
+     "element": "Storm",
+     "price": 3,
+     "ticket": "6★",
+     "shop_only": true,
+     "discount": "50%",
+     "note": "Không xếp thẳng vào đội được: chỉ gọi ra bằng kỹ năng của Pupupa."
+    }
+   ]
+  },
+  {
+   "key": "lower",
+   "title": "Super Epic & Below",
+   "items": [
+    {
+     "name": "Snorkoid",
+     "element": "Water",
+     "price": 5,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Wooloid",
+     "element": "Storm",
+     "price": 5,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Triploid",
+     "element": "Earth",
+     "price": 5,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Zomboid",
+     "element": "Shadow",
+     "price": 5,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Ladyroid",
+     "element": "Storm",
+     "price": 5,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Angeloid",
+     "element": "Holy",
+     "price": 5,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Demonoid",
+     "element": "Shadow",
+     "price": 5,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Mojigun",
+     "element": "Holy",
+     "price": 3,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Redybug",
+     "element": "Earth",
+     "price": 3,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Bonetalon",
+     "element": "Shadow",
+     "price": 3,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Ushi-Oni",
+     "element": "Water",
+     "price": 3,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Rabbeat",
+     "element": "Shadow",
+     "price": 3,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Viridwyvern",
+     "element": "Earth",
+     "price": 3,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Marrowdrake",
+     "element": "Shadow",
+     "price": 3,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Turbotusk",
+     "element": "Water",
+     "price": 3,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Serazael",
+     "element": "Earth",
+     "price": 3,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Archeopteron",
+     "element": "Storm",
+     "price": 3,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Jocodragon",
+     "element": "Earth",
+     "price": 3,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Saberdragon",
+     "element": "Fire",
+     "price": 3,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Halodrei",
+     "element": "Shadow",
+     "price": 3,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Aviaeronix",
+     "element": "Storm",
+     "price": 3,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Dualdragoon",
+     "element": "Storm",
+     "price": 3,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Phantomaiden",
+     "element": "Shadow",
+     "price": 3,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Lavamane",
+     "element": "Fire",
+     "price": 3,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Serazael",
+     "element": "Holy",
+     "price": 3,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Chimeraxus",
+     "element": "Fire",
+     "price": 3,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Frostrider",
+     "element": "Water",
+     "price": 3,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Atlanteon",
+     "element": "Water",
+     "price": 3,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Arborgias",
+     "element": "Earth",
+     "price": 3,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Steamhawk",
+     "element": "Storm",
+     "price": 3,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Willowyrm",
+     "element": "Earth",
+     "price": 3,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Ventokaizer",
+     "element": "Storm",
+     "price": 3,
+     "ticket": "6★"
+    },
+    {
+     "name": "LeBroid",
+     "element": "Holy",
+     "price": 5,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Mojincess",
+     "element": "Holy",
+     "price": 5,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Ebizush",
+     "element": "Holy",
+     "price": 3,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Romanoid",
+     "element": "Fire",
+     "price": 5,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Bulbieboom",
+     "element": "Storm",
+     "price": 5,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Houdinoid",
+     "element": "Storm",
+     "price": 5,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Sherloid",
+     "element": "Holy",
+     "price": 5,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Niloxov",
+     "element": "Shadow",
+     "price": 5,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Spookoid",
+     "element": "Shadow",
+     "price": 5,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Musashoid",
+     "element": "Earth",
+     "price": 5,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Meatoid",
+     "element": "Fire",
+     "price": 5,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Bomboid",
+     "element": "Fire",
+     "price": 5,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Diamonoid",
+     "element": "Earth",
+     "price": 10,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Goldoid",
+     "element": "Earth",
+     "price": 5,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Bronzoid",
+     "element": "Earth",
+     "price": 2,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Aluminoid",
+     "element": "Earth",
+     "price": 1,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Supershell",
+     "element": "Fire",
+     "price": 5,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Gandalfrog",
+     "element": "Holy",
+     "price": 5,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Dreadgar",
+     "element": "Fire",
+     "price": 1,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Pandochamp",
+     "element": "Holy",
+     "price": 5,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Seaviper",
+     "element": "Shadow",
+     "price": 5,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Jadeboa",
+     "element": "Earth",
+     "price": 5,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Strawbobo",
+     "element": "Earth",
+     "price": 1,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Slimetank",
+     "element": "Holy",
+     "price": 3,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Buffbuffalo",
+     "element": "Earth",
+     "price": 10,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Virabbit",
+     "element": "Storm",
+     "price": 10,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "A.S. Poward",
+     "element": "Fire",
+     "price": 10,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "A.S. Myst",
+     "element": "Water",
+     "price": 10,
+     "ticket": "6★",
+     "shop_only": true
+    },
+    {
+     "name": "Searguard",
+     "element": "Shadow",
+     "price": 10,
+     "ticket": "6★",
+     "shop_only": true
+    }
+   ]
+  },
+  {
+   "key": "other",
+   "title": "Other",
+   "items": [
+    {
+     "name": "Omegamid",
+     "element": "Holy",
+     "price": 10,
+     "ticket": "6★"
+    },
+    {
+     "name": "Cryptamid",
+     "element": "Holy",
+     "price": 10,
+     "ticket": "6★"
+    },
+    {
+     "name": "Vorabook",
+     "element": "Earth",
+     "price": 10,
+     "ticket": "6★"
+    },
+    {
+     "name": "Crownwalker",
+     "element": "Shadow",
+     "price": 10,
+     "ticket": "6★"
+    },
+    {
+     "name": "Grailing",
+     "element": "Holy",
+     "price": 10,
+     "ticket": "6★"
+    },
+    {
+     "name": "Moalith",
+     "element": "Earth",
+     "price": 10,
+     "ticket": "6★"
+    },
+    {
+     "name": "Alteramid",
+     "element": "Shadow",
+     "price": 15,
+     "ticket": "6★"
+    },
+    {
+     "name": "Ocarino",
+     "element": "Storm",
+     "price": 12,
+     "ticket": "6★"
+    },
+    {
+     "name": "Topazmouth",
+     "element": "Storm",
+     "price": 10,
+     "ticket": "6★"
+    },
+    {
+     "name": "Emeraldmouth",
+     "element": "Earth",
+     "price": 10,
+     "ticket": "6★"
+    },
+    {
+     "name": "Rubymouth",
+     "element": "Fire",
+     "price": 10,
+     "ticket": "6★"
+    },
+    {
+     "name": "Crystalmouth",
+     "element": "Water",
+     "price": 10,
+     "ticket": "6★"
+    },
+    {
+     "name": "Amethystmouth",
+     "element": "Shadow",
+     "price": 10,
+     "ticket": "6★"
+    },
+    {
+     "name": "Diamondmouth",
+     "element": "Holy",
+     "price": 10,
+     "ticket": "6★"
+    }
+   ],
+   "extra": [
+    "Tăng giới hạn Training Point thêm 10 (tối đa 180): 5 vé 6★.",
+    "Ore of Vitality (tăng HP tối đa): 1/10/100 viên giá 1/10/100 gem hoặc 1/8/80 vé 6★; mua tối đa 700 viên, cần Hero Rank 120."
+   ]
+  }
+ ]
+}

@@ -73,7 +73,7 @@ const NEO = (() => {
   let groupOf = new Map(); // monster -> its line
   let statCap = {}; // the bar's full length per stat
   let cameFromList = false; // the monster page's back link goes back when the lookup opened it
-  const state = { q: "", element: "all", type: "all", role: "all", rarity: "all", sort: "new", allForms: false, limit: PAGE, mode: "pve", group: "Mythic" };
+  const state = { q: "", element: "all", type: "all", role: "all", rarity: "all", sort: "new", allForms: false, limit: PAGE, mode: "pve", group: "Mythic", shopSec: "limited", shopAll: false };
 
   const fold = (text) =>
     String(text || "")
@@ -930,6 +930,68 @@ const NEO = (() => {
     );
   }
 
+  // The game's Monster Shop (star tickets), read from in-game screenshots: one tab per
+  // section of the shop, the monsters worth their tickets first.
+  const SHOP_VERDICTS = { buy: "Nên đổi", consider: "Cân nhắc", skip: "Bỏ qua", unranked: "Chưa có hạng" };
+  const SHOP_NOTES = {
+    limited: "Mỗi bản 3 vé 7★, đủ 4 bản (12 vé) mới thức tỉnh đủ. Shop bán tới khi đủ bản nên Mythic được chấm theo dạng thức tỉnh.",
+    mythic: "Chỉ có trong shop. Mỗi bản 20 vé 6★ (80 vé cho đủ 4 bản).",
+    legendary: "Đang giảm 50%. Legendary chỉ cần 1 bản.",
+    lower: "Phần lớn chỉ có trong shop; nhiều con tier list không xếp hạng.",
+    other: "Monster nguyên liệu và vật phẩm, không chấm theo tier list.",
+  };
+
+  function shopBlock(set) {
+    const sections = (data.shop && data.shop.sections) || [];
+    const sec = sections.find((s) => s.key === state.shopSec) || sections[0];
+    if (!sec) return null;
+    const rows = sec.items.map((it) => {
+      const m = it.name ? findMonster(it.name) : null;
+      const tier = it.tier || (m && m.tier);
+      const verdict = it[state.mode];
+      const rank = bestTier({ tier }, state.mode);
+      return { it, m, tier, verdict, rank: rank ? TIERS.indexOf(rank) : 99 };
+    });
+    if (sec.key !== "other")
+      rows.sort((a, b) => VERDICT_ORDER.indexOf(a.verdict || "unranked") - VERDICT_ORDER.indexOf(b.verdict || "unranked") || a.rank - b.rank || a.it.price - b.it.price);
+    const worth = rows.filter((r) => r.verdict === "buy" || r.verdict === "consider");
+    const shown = sec.key === "other" || state.shopAll ? rows : worth;
+    const row = ({ it, m, tier, verdict }) =>
+      el(
+        "li",
+        { class: "neo-shop-row", "data-verdict": verdict || "none" },
+        el(
+          "button",
+          { type: "button", class: "neo-offer-mon", onclick: () => (m ? open(m) : toast(`Chưa có thông tin về ${it.label}`)) },
+          avatar(it.label, m && m.img),
+          el(
+            "span",
+            {},
+            el("b", {}, it.label, it.shiny ? " (Shiny)" : ""),
+            el("small", {}, [it.element, `${it.price} vé ${it.ticket}`, it.shop_only && "Shop Only", it.discount && `giảm ${it.discount}`].filter(Boolean).join(" · ")),
+            it.note && el("small", {}, it.note),
+          ),
+          el("span", { class: "neo-shop-end" }, tierBadges(tier), verdict && el("span", { class: "neo-verdict" }, SHOP_VERDICTS[verdict])),
+        ),
+      );
+    return el(
+      "section",
+      { class: "panel neo-shop" },
+      filterRow("Mục", sections.map((s) => chip(s.title, s === sec, () => set({ shopSec: s.key })))),
+      el("p", { class: "neo-offer-why" }, SHOP_NOTES[sec.key] || ""),
+      shown.length ? el("ul", { class: "neo-offer-mons" }, shown.map(row)) : el("p", { class: "empty" }, "Không có con nào đáng đổi ở chế độ này."),
+      sec.key !== "other" &&
+        rows.length > worth.length &&
+        el(
+          "button",
+          { type: "button", class: "chipbtn", onclick: () => set({ shopAll: !state.shopAll }) },
+          state.shopAll ? "Chỉ hiện con đáng đổi" : `Hiện cả ${rows.length - worth.length} con còn lại`,
+        ),
+      (sec.extra || []).length > 0 && el("ul", { class: "neo-from" }, sec.extra.map((x) => el("li", {}, x))),
+      el("p", { class: "fineprint" }, `Chép từ màn hình Monster Shop trong game ngày ${String(data.shop.captured_at || "").split("-").reverse().join("/")}; phần này không tự cập nhật.`),
+    );
+  }
+
   function renderBuy(view, summary) {
     document.title = "Neo Monsters – nên mua gói nào – GiftCode Finder";
     const body = el("div", { class: "neo-body" });
@@ -970,6 +1032,7 @@ const NEO = (() => {
             ),
         el("h2", { class: "neo-offer-sec" }, "Special Egg đang chạy (roll)"),
         eggs.length ? el("div", { class: "neo-offers" }, eggs.map((o) => offerCard(o))) : el("p", { class: "empty" }, "Hiện không có Special Egg nào."),
+        data.shop ? [el("h2", { class: "neo-offer-sec" }, "Monster Shop (đổi bằng vé 6★ / 7★)"), shopBlock(set)] : null,
       );
     };
     const set = (change) => {
@@ -980,16 +1043,16 @@ const NEO = (() => {
       view,
       viewSwitch("buy"),
       head(
-        "Neo Monsters · Gói & Special Egg đang bán",
+        "Neo Monsters · Gói, Special Egg & Monster Shop",
         "Nên mua gói nào?",
-        "Các gói mua thẳng bằng gem trong shop và các Special Egg đang chạy (mỗi trứng có 1 Mythic và vài monster kèm theo), xếp theo tier list cộng đồng cho chế độ bạn chơi. Bấm vào monster để xem chi tiết.",
+        "Các gói mua thẳng bằng gem trong shop, các Special Egg đang chạy (mỗi trứng có 1 Mythic và vài monster kèm theo) và Monster Shop đổi bằng vé, xếp theo tier list cộng đồng cho chế độ bạn chơi. Bấm vào monster để xem chi tiết.",
       ),
       el("div", { class: "tft-tools" }, controls),
       body,
       el(
         "p",
         { class: "fineprint" },
-        "Cách chấm: theo monster tốt nhất trong gói. Mỗi lần mua chỉ có 1 bản Mythic (cần 4 bản mới thức tỉnh đủ), nên Mythic được chấm theo dạng 2 như tier list đánh giá. Nên mua = Mythic hạng S- trở lên với 1 bản; Cân nhắc = Mythic hạng A–B với 1 bản, Mythic chỉ mạnh khi thức tỉnh, hoặc Legendary hạng S trở lên; còn lại là Bỏ qua. Gói mua thẳng có từ 3 monster dùng tốt thì thành Nên mua. Tier list xếp mỗi độ hiếm riêng (A mythic ≈ S+ legendary). Special Egg là roll: trang không tính tỉ lệ ra. Danh sách Special Egg từ ",
+        "Cách chấm: theo monster tốt nhất trong gói. Mỗi lần mua chỉ có 1 bản Mythic (cần 4 bản mới thức tỉnh đủ), nên Mythic được chấm theo dạng 2 như tier list đánh giá. Nên mua = Mythic hạng S- trở lên với 1 bản; Cân nhắc = Mythic hạng A–B với 1 bản, Mythic chỉ mạnh khi thức tỉnh, hoặc Legendary hạng S trở lên; còn lại là Bỏ qua. Gói mua thẳng có từ 3 monster dùng tốt thì thành Nên mua. Tier list xếp mỗi độ hiếm riêng (A mythic ≈ S+ legendary). Special Egg là roll: trang không tính tỉ lệ ra. Monster Shop: Nên đổi = Mythic hạng S- trở lên, Legendary hoặc Super Epic S+; Cân nhắc = Mythic A–B, Legendary S và S-, Super Epic S, Epic S+. Danh sách Special Egg từ ",
         el("a", { href: "https://neo-monsters-warroom.pages.dev/database/", target: "_blank", rel: "noopener" }, "Neo Monsters WarRoom"),
         ".",
       ),

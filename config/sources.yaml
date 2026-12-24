@@ -64,12 +64,13 @@ games:
         name: Threads chính thức (@wutheringwaves)
         type: threads
         url: https://www.threads.com/@wutheringwaves
-      # (Tuỳ chọn) Kênh thông báo trên Discord chính thức, đọc bằng bot của bạn - xem
-      # README mục "Đọc kênh Discord chính thức", rồi bỏ dấu # ở 4 dòng dưới:
-      # - id: discord
-      #   name: Discord chính thức
-      #   type: discord
-      #   url: https://discord.com/channels/<id server của bạn>/<id kênh>
+      # Kênh thông báo trên Discord chính thức, được "Theo dõi" sang một kênh trong server
+      # riêng rồi đọc bằng bot (secret DISCORD_BOT_TOKEN) - xem README mục "Đọc kênh
+      # Discord chính thức". url là link kênh trong server riêng đó.
+      - id: discord
+        name: Discord chính thức
+        type: discord
+        url: https://discord.com/channels/1559172573277978645/1562734086508777492
       # Code nhập tay khi các trang chưa kịp đăng (tự ẩn sau giờ hết hạn, giờ UTC).
       - id: manual
         name: Nhập tay (livestream phiên bản)

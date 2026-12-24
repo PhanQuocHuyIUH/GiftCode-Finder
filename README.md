@@ -242,7 +242,7 @@ của bạn đọc kênh đó.
    secret*, đặt tên `DISCORD_BOT_TOKEN`, dán token.
 6. **Khai báo kênh:** trong Discord, chuột phải kênh `#wuwa-code` → *Sao chép liên kết kênh*
    (dạng `https://discord.com/channels/<số>/<số>`). Trong [`config/sources.yaml`](config/sources.yaml),
-   bỏ dấu `#` ở 4 dòng nguồn `discord` của Wuthering Waves và thay `url` bằng link vừa chép.
+   thay `url` ở nguồn `discord` của Wuthering Waves bằng link vừa chép.
 
 Bot chỉ đọc kênh trong server của bạn, không gửi gì. Nếu có lỗi (sai token, thiếu quyền, chưa bật
 Message Content Intent), trang web hiện cảnh báo kèm cách sửa ở dòng nguồn Discord.

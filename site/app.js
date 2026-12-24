@@ -367,7 +367,7 @@ function hero(data, latest) {
     el(
       "div",
       { class: "hero-text" },
-      el("p", { class: "live-chip" }, el("i", { class: "live-dot" }), "Tự cập nhật 12 giờ một lần · kiểm tra ", ago(data.generated_at)),
+      el("p", { class: "live-chip" }, el("i", { class: "live-dot" }), "Tự cập nhật nhiều lần mỗi ngày · kiểm tra ", ago(data.generated_at)),
       el("h1", {}, "Code game, bản cập nhật TFT ", el("span", { class: "grad" }, "và tra cứu Neo Monsters"), " ở một chỗ"),
       el("p", { class: "hero-sub" }, "Chạm là chép code đang dùng được, xem tướng nào vừa được tăng hay bị giảm trong bản TFT mới nhất, tra chỉ số và kỹ năng của hơn 3.000 monster."),
       el(
@@ -695,7 +695,7 @@ function chrome(data) {
   );
   document.getElementById("foot").replaceChildren(
     el("p", {}, `Kiểm tra lúc ${stamp(data.generated_at)} · code đổi lần cuối ${stamp(data.updated_at)}.`),
-    el("p", {}, "Trang tự cập nhật 12 giờ một lần bằng GitHub Actions."),
+    el("p", {}, "Trang tự cập nhật nhiều lần mỗi ngày bằng GitHub Actions."),
     el(
       "p",
       {},

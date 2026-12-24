@@ -2,9 +2,12 @@ name: Lấy giftcode
 
 on:
   schedule:
-    # 12 giờ một lần, phút 17 lúc 0h và 12h UTC (7h17 và 19h17 giờ Việt Nam);
-    # GitHub có thể chạy trễ, có khi cả tiếng.
-    - cron: "17 */12 * * *"
+    # Cần có lượt quét khoảng 23h-0h giờ Việt Nam, lúc livestream phiên bản mới của
+    # Wuthering Waves vừa xong. GitHub chạy lịch rất trễ (đo 12-24/12/2026: 3,5 đến
+    # 9,5 tiếng) và có khi bỏ lượt, nên hẹn sớm nhiều lượt: 15h-19h17 giờ Việt Nam thì
+    # thực tế chạy quanh nửa đêm; 23h17 và 0h17 cho hôm GitHub chạy đúng giờ (trễ thì
+    # thành lượt sáng sớm); 7h17 là lượt ban ngày. Giờ dưới đây là UTC.
+    - cron: "17 0,8-12,16,17 * * *"
   workflow_dispatch:
     inputs:
       debug:

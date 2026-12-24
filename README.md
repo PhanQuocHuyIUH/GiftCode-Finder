@@ -170,9 +170,8 @@ hiện cảnh báo, chứ không xoá sạch danh sách.
 
 | Nguồn | Lấy được gì |
 |---|---|
-| [Threads chính thức @wutheringwaves](https://www.threads.com/@wutheringwaves) | Bài đăng code của Kuro Games (cùng nội dung bài trên X và Discord), gồm **3 code livestream** của buổi *Preview Special Broadcast* cuối mỗi phiên bản, kèm **giờ hết hạn chính xác** để trang web đếm ngược — code livestream thường chỉ dùng được khoảng 2 ngày. Khi chưa đăng nhập, Threads chỉ cho xem vài bài mới nhất, nên hệ thống quét đều đặn (nhiều lần mỗi ngày) và giữ code đã thấy đến đúng lúc hết hạn |
-| [PCGamesN](https://www.pcgamesn.com/wuthering-waves/codes), [Pocket Tactics](https://www.pockettactics.com/wuthering-waves/codes) | Bảng code còn hạn (cả code dùng lâu dài như `WUTHERINGGIFT`) kèm phần thưởng; hai nguồn dự phòng cho nhau |
-| Discord chính thức (tuỳ chọn) | Đọc kênh thông báo bằng bot của bạn — xem [mục Discord](#tuỳ-chọn-đọc-kênh-discord-chính-thức) |
+| Discord chính thức | Nguồn duy nhất cho code mới, gồm **3 code livestream** cuối mỗi phiên bản: bot của bạn đọc kênh thông báo — xem [mục Discord](#tuỳ-chọn-đọc-kênh-discord-chính-thức). Bài có ghi hạn dùng thì trang web đếm ngược đến lúc hết hạn |
+| Ghim trong [`config/sources.yaml`](config/sources.yaml) | `WUTHERINGGIFT`: code dùng lâu dài, không nơi nào ghi ngày hết hạn. Hết dùng được thì xoá dòng của nó |
 
 Bài của thegioididong.com không dùng được vì trang này chặn máy chủ GitHub; X (Twitter) bắt đăng
 nhập nên cũng không đọc được.

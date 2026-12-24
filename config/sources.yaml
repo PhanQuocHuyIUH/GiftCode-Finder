@@ -54,16 +54,8 @@ games:
     name: Wuthering Waves
     colors: ["#14c8b4", "#3a5bff", "#f5c76b"]
     redeem_note: "Trong game (cần Union Level 2): Terminal (Esc) → Cài đặt → Other Settings → Redemption/Redeem → nhập code → Confirm. Quà gửi vào hộp thư."
-    # Code Wuthering Waves dùng chung mọi server. thegioididong.com chặn máy chủ
-    # GitHub (kết nối bị treo) nên không dùng được làm nguồn ở đây.
+    # Code Wuthering Waves dùng chung mọi server. Code mới chỉ lấy từ Discord chính thức.
     sources:
-      # Bài đăng chính thức của Kuro Games (cùng nội dung với X và Discord): 3 code mỗi
-      # buổi livestream cuối phiên bản, kèm giờ hết hạn chính xác. Chưa đăng nhập thì
-      # Threads chỉ cho xem vài bài mới nhất; code đã thấy được giữ đến lúc hết hạn.
-      - id: threads
-        name: Threads chính thức (@wutheringwaves)
-        type: threads
-        url: https://www.threads.com/@wutheringwaves
       # Kênh thông báo trên Discord chính thức, được "Theo dõi" sang một kênh trong server
       # riêng rồi đọc bằng bot (secret DISCORD_BOT_TOKEN) - xem README mục "Đọc kênh
       # Discord chính thức". url là link kênh trong server riêng đó.
@@ -71,30 +63,11 @@ games:
         name: Discord chính thức
         type: discord
         url: https://discord.com/channels/1559172573277978645/1562734086508777492
-      # Code nhập tay khi các trang chưa kịp đăng (tự ẩn sau giờ hết hạn, giờ UTC).
+      # Code dùng lâu dài, không nơi nào ghi ngày hết hạn: ghim ở đây để luôn hiện.
+      # Khi code hết dùng được thì xoá dòng của nó (url: trang để kiểm tra lại).
       - id: manual
-        name: Nhập tay (livestream phiên bản)
+        name: Code dùng lâu dài
         type: manual
-        url: https://www.threads.com/@wutheringwaves
-        codes:
-          # Livestream phiên bản 4.0 (11/12/2026); hết hạn 13/12 lúc 08:00 giờ Thái Bình Dương.
-          - {code: NEWFEDERATION, reward: "100 Astrite + vật phẩm", expires: "23:00 13/12/2026", expires_at: "2026-12-13T16:00:00Z"}
-          - {code: CHAPTEROFTHEYEAR, reward: "100 Astrite + vật phẩm", expires: "23:00 13/12/2026", expires_at: "2026-12-13T16:00:00Z"}
-          - {code: MECHREADY, reward: "100 Astrite + vật phẩm", expires: "23:00 13/12/2026", expires_at: "2026-12-13T16:00:00Z"}
-      - id: pcgamesn
-        name: PCGamesN
-        type: html
         url: https://www.pcgamesn.com/wuthering-waves/codes
-        # Bảng code còn hạn: mỗi dòng có nút copy mang sẵn mã.
-        item: "tr:has(.copy-code-button)"
-        code: ".copy-code-button"
-        attr: data-copy-code
-        reward: "td:nth-of-type(2)"
-      - id: pockettactics
-        name: Pocket Tactics
-        type: html
-        url: https://www.pockettactics.com/wuthering-waves/codes
-        # Danh sách code còn hạn (code in đậm); code hết hạn nằm trong đoạn văn riêng.
-        item: ".entry-content ul > li:has(> strong)"
-        code: "strong"
-        code_pattern: "[A-Z0-9]{4,30}"
+        codes:
+          - {code: WUTHERINGGIFT, reward: "50 Astrite, two Premium Resonance Potions, two Medium Revival Inhalers, a Medium Energy Bag, and 10k Shell Credits"}

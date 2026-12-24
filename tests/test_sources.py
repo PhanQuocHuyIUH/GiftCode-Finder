@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from giftcode_finder.config import load_config
+from giftcode_finder.config import Source, load_config
 from giftcode_finder.extractors import ExtractError, extract
 from giftcode_finder.fetch import Page
 
@@ -127,13 +127,27 @@ PCGAMESN = (FIXTURES / "pcgamesn_wuthering_waves.html").read_text(encoding="utf-
 POCKETTACTICS = (FIXTURES / "pockettactics_wuthering_waves.html").read_text(encoding="utf-8")
 
 
-def wuwa(source_id):
+def test_wuthering_waves_reads_discord_and_keeps_the_lasting_code():
     game = next(g for g in load_config("config/sources.yaml") if g.id == "wuthering-waves")
-    return next(s for s in game.sources if s.id == source_id)
+    discord, kept = game.sources
+    assert discord.type == "discord"
+    assert [(c.code, c.expires_at) for c in extract(kept, None)] == [("WUTHERINGGIFT", None)]
 
 
+# Two code pages that are no longer sources: real markup for the html extractor.
 def test_pcgamesn_reads_only_the_active_code_table():
-    src = wuwa("pcgamesn")
+    src = Source(
+        id="pcgamesn",
+        name="PCGamesN",
+        type="html",
+        url="https://www.pcgamesn.com/wuthering-waves/codes",
+        options={
+            "item": "tr:has(.copy-code-button)",
+            "code": ".copy-code-button",
+            "attr": "data-copy-code",
+            "reward": "td:nth-of-type(2)",
+        },
+    )
     items = extract(src, RouteFetcher({("GET", src.url): lambda _: (200, PCGAMESN)}))
     assert [(c.code, c.reward) for c in items] == [
         (
@@ -145,6 +159,16 @@ def test_pcgamesn_reads_only_the_active_code_table():
 
 
 def test_pockettactics_reads_only_the_active_code_list():
-    src = wuwa("pockettactics")
+    src = Source(
+        id="pockettactics",
+        name="Pocket Tactics",
+        type="html",
+        url="https://www.pockettactics.com/wuthering-waves/codes",
+        options={
+            "item": ".entry-content ul > li:has(> strong)",
+            "code": "strong",
+            "code_pattern": "[A-Z0-9]{4,30}",
+        },
+    )
     items = extract(src, RouteFetcher({("GET", src.url): lambda _: (200, POCKETTACTICS)}))
     assert [c.code for c in items] == ["WUTHERINGGIFT"]

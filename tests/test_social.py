@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from giftcode_finder.config import Source, load_config
+from giftcode_finder.config import Source
 from giftcode_finder.extractors import FEEDS, ExtractError, extract, social
 from giftcode_finder.fetch import Page
 
@@ -46,8 +46,7 @@ class FakeFetcher:
 
 
 def wuwa_threads():
-    game = next(g for g in load_config("config/sources.yaml") if g.id == "wuthering-waves")
-    return next(s for s in game.sources if s.type == "threads")
+    return Source(id="threads", name="Threads", type="threads", url="https://www.threads.com/@wutheringwaves")
 
 
 def test_livestream_post_gives_its_codes_and_deadline():

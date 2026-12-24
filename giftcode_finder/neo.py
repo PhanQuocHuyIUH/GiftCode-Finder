@@ -1286,7 +1286,7 @@ def manual_packs(packs: list[dict], monsters: list[dict]) -> list[dict]:
 # Read from the game (data/neo_shop.json): no website lists it. The shop writes some
 # names short where the data has them whole ("A.S. Myst" is "Abyssoldier Myst"), or
 # not at all ("C.S. Lunartic" is "Lunartic").
-SHOP_ABBREV = {"A.S.": "Abyssoldier", "C.S.": "Celestial", "F.D.": "Flutterdrake", "G.F.": "Gardenfairy", "G.D.": "Gummydragon"}
+SHOP_ABBREV = {"A.S.": "Abyssoldier", "C.S.": "Celestial", "F.D.": "Flutterdrake", "G.F.": "Gardenfairy", "G.D.": "Gummydragon", "V.D.": "Virusdragon"}
 
 
 def _shop_names(name: str) -> list[str]:

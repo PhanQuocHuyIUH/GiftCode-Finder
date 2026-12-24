@@ -889,7 +889,8 @@ const NEO = (() => {
     const j = o[state.mode] || { verdict: "unranked" };
     const [label, why] = VERDICTS[j.verdict] || VERDICTS.unranked;
     const price = typeof o.price === "number" ? `${o.price.toLocaleString("vi-VN")} gem` : o.price;
-    const kind = { egg: "Special Egg (roll)", pack: "Gói mua thẳng", mine: "Gói bạn tự chấm" }[o.kind];
+    const egg = /^\S+ Egg\b/.exec(o.title || ""); // "Special Egg", "Festival Egg"
+    const kind = { egg: `${egg ? egg[0] : "Special Egg"} (roll)`, pack: "Gói mua thẳng", mine: "Gói bạn tự chấm" }[o.kind];
     const meta = [kind, price, o.until && timeLeft(o.until)].filter(Boolean).join(" · ");
     return el(
       "article",
@@ -992,6 +993,25 @@ const NEO = (() => {
     );
   }
 
+  // The odds of a roll, from the egg screens of the game (LIST, and "!" for the pity rule),
+  // read on 24/12/2026: every Special Egg had the same table; a Festival Egg raises Legendary and Super Epic.
+  function eggOdds() {
+    return el(
+      "div",
+      { class: "panel neo-odds" },
+      el("p", {}, el("b", {}, "Special Egg: "), "Mythic 1% (Mythic nổi bật 0,75%) · Legendary 4% (mỗi Legendary nổi bật 0,708%) · Super Epic 25% (Super Epic nổi bật 2,895%) · Epic 70%."),
+      el("p", {}, el("b", {}, "Festival Egg: "), "Mythic 1% (Mythic nổi bật 0,75%) · Legendary 6,1% (mỗi Legendary nổi bật 0,907%) · Super Epic 37,9% (Super Epic nổi bật 3,668%) · Epic 55%."),
+      el(
+        "p",
+        {},
+        el("b", {}, "Pity: "),
+        "chưa ra Mythic nổi bật thì lần Hatch 10 thứ 30 chắc chắn ra (1.200 gem nếu mỗi lần 40 gem). Hatch 1 không tính; ra Mythic khác không làm mất đếm; đếm riêng từng banner và mất khi banner hết.",
+      ),
+      el("p", {}, "Mỗi Hatch 10 có khoảng 7% ra ít nhất 1 Mythic nổi bật; trung bình khoảng 12 lần Hatch 10 (khoảng 500 gem) mới ra bản đầu tiên, khoảng 11% số người phải chờ tới Pity."),
+      el("p", { class: "fineprint" }, "Theo bảng tỉ lệ (LIST) và luật Pity trong game, xem ngày 24/12/2026."),
+    );
+  }
+
   function renderBuy(view, summary) {
     document.title = "Neo Monsters – nên mua gói nào – GiftCode Finder";
     const body = el("div", { class: "neo-body" });
@@ -1030,7 +1050,8 @@ const NEO = (() => {
               { class: "note" },
               "Chưa có gói chung nào. Gói trong shop chỉ hiện trong game (không trang nào đăng danh sách): dùng ô Tự chấm gói ở trên, hoặc nhập vào mục packs của config/neo.yaml để mọi người cùng thấy.",
             ),
-        el("h2", { class: "neo-offer-sec" }, "Special Egg đang chạy (roll)"),
+        el("h2", { class: "neo-offer-sec" }, "Special Egg & Festival Egg đang chạy (roll)"),
+        eggOdds(),
         eggs.length ? el("div", { class: "neo-offers" }, eggs.map((o) => offerCard(o))) : el("p", { class: "empty" }, "Hiện không có Special Egg nào."),
         data.shop ? [el("h2", { class: "neo-offer-sec" }, "Monster Shop (đổi bằng vé 6★ / 7★)"), shopBlock(set)] : null,
       );
@@ -1052,7 +1073,7 @@ const NEO = (() => {
       el(
         "p",
         { class: "fineprint" },
-        "Cách chấm: theo monster tốt nhất trong gói. Mỗi lần mua chỉ có 1 bản Mythic (cần 4 bản mới thức tỉnh đủ), nên Mythic được chấm theo dạng 2 như tier list đánh giá. Nên mua = Mythic hạng S- trở lên với 1 bản; Cân nhắc = Mythic hạng A–B với 1 bản, Mythic chỉ mạnh khi thức tỉnh, hoặc Legendary hạng S trở lên; còn lại là Bỏ qua. Gói mua thẳng có từ 3 monster dùng tốt thì thành Nên mua. Tier list xếp mỗi độ hiếm riêng (A mythic ≈ S+ legendary). Special Egg là roll: trang không tính tỉ lệ ra. Monster Shop: Nên đổi = Mythic hạng S- trở lên, Legendary hoặc Super Epic S+; Cân nhắc = Mythic A–B, Legendary S và S-, Super Epic S, Epic S+. Danh sách Special Egg từ ",
+        "Cách chấm: theo monster tốt nhất trong gói. Mỗi lần mua chỉ có 1 bản Mythic (cần 4 bản mới thức tỉnh đủ), nên Mythic được chấm theo dạng 2 như tier list đánh giá. Nên mua = Mythic hạng S- trở lên với 1 bản; Cân nhắc = Mythic hạng A–B với 1 bản, Mythic chỉ mạnh khi thức tỉnh, hoặc Legendary hạng S trở lên; còn lại là Bỏ qua. Gói mua thẳng có từ 3 monster dùng tốt thì thành Nên mua. Tier list xếp mỗi độ hiếm riêng (A mythic ≈ S+ legendary). Trứng là roll: nhãn chấm theo monster tốt nhất, không tính tỉ lệ ra (tỉ lệ ghi ở mục trứng). Monster Shop: Nên đổi = Mythic hạng S- trở lên, Legendary hoặc Super Epic S+; Cân nhắc = Mythic A–B, Legendary S và S-, Super Epic S, Epic S+. Danh sách Special Egg từ ",
         el("a", { href: "https://neo-monsters-warroom.pages.dev/database/", target: "_blank", rel: "noopener" }, "Neo Monsters WarRoom"),
         ".",
       ),

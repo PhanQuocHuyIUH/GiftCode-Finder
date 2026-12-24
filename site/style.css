@@ -899,6 +899,8 @@ dialog.sheet::backdrop { background: var(--veil); -webkit-backdrop-filter: blur(
 .neo-offer-why { margin: 0; color: var(--muted); font-size: .85rem; }
 .neo-offer-mons { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .neo-shop { display: flex; flex-direction: column; gap: 10px; }
+.neo-odds { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; font-size: .9rem; line-height: 1.45; }
+.neo-odds p { margin: 0; }
 .neo-shop-end { display: flex; flex-direction: row !important; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 .neo-shop-row[data-verdict="buy"] .neo-verdict { background: var(--buff-soft); color: var(--buff); }
 .neo-shop-row[data-verdict="consider"] .neo-verdict { background: rgba(219, 167, 63, .14); color: var(--warn); }

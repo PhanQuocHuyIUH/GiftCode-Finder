@@ -27,9 +27,9 @@ neo:
   # trong game) nên nhập tay; trang "Nên mua gì" chấm từng gói theo tier list.
   # price: số gem; until: giờ UTC gói hết bán (bỏ trống nếu không rõ), gói tự ẩn
   # sau giờ đó; monsters: tên như trên trang tra cứu (mythic không cần số sao).
-  # Banner trứng (roll) tự lấy từ WarRoom. Không nhập tay banner mới nữa (quyết định
-  # 19/12/2026: WarRoom thêm monster và Special Egg mới trong vòng 1 ngày); mục eggs ở
-  # cuối file để trống.
+  # Banner trứng (roll) tự lấy từ WarRoom. Banner WarRoom chưa có (2 Special Egg mở 23/12
+  # mà sau 37 giờ WarRoom vẫn chưa có) hoặc không liệt kê (Festival Egg) thì chép từ màn
+  # hình INFO trong game (giả lập trên máy người dùng, qua ADB) vào mục eggs ở cuối file.
   packs:
     # Team Bundle: bán cố định trong shop (ảnh shop ngày 17/12/2026; tên monster đối chiếu
     # ảnh với dữ liệu game và các bài trên diễn đàn ZigZaGame). Theo bảng hướng dẫn trong
@@ -74,5 +74,20 @@ neo:
   # Thêm gói: name, price (số gem), until (giờ UTC hết bán, bỏ trống nếu bán cố định),
   # monsters (tên như trên trang tra cứu; mythic không cần số sao), note.
 
-  # Special Egg nhập tay: không dùng nữa (xem ghi chú ở trên).
-  eggs: []
+  # Banner chép từ màn hình INFO trong game ngày 24/12/2026 (giờ mở/hết lấy từ "Hatch period",
+  # monster là các con "Featured monsters": Mythic đứng đầu). name: tên banner; start chỉ dùng
+  # để đo WarRoom trễ bao lâu; khi WarRoom có banner cùng Mythic thì mục ở đây tự bị bỏ qua.
+  eggs:
+    - name: Festival Egg Noelith
+      start: 2026-12-18 03:00
+      until: 2026-12-28 03:00
+      monsters: [Noelith, Cryoseraph, Gardenfairy Lotus, Padrinorca, Hippotron, Abyssclaw]
+      note: Festival Egg, tỉ lệ cao hơn Special Egg; mỗi trứng ra Noelith 0,75%, mỗi Legendary nổi bật 0,907%, Abyssclaw 3,668%.
+    - name: Special Egg Pandora
+      start: 2026-12-23 03:00
+      until: 2026-12-30 03:00
+      monsters: [Pandora, Vigziarid, Gardenfairy Dandelion, Virusdragon Zeta]
+    - name: Special Egg Lumimalus
+      start: 2026-12-23 03:00
+      until: 2026-12-30 03:00
+      monsters: [Lumimalus, Mobysseus, Gardenfairy Jasmine, Purpie]

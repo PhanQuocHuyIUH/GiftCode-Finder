@@ -9,6 +9,9 @@
 # Section buttons on the shop's first screen (x 1012): Limited Mythic 280, Mythic 402,
 # Legendary 527, Super Epic & Below 653, Other 777; close a section with (1850, 80).
 # Tapping a monster's picture (not BUY) opens its info screen, to read a hidden name.
+# Egg screen (banners): right arrow (1845, 740) to the next banner, INFO (183, 866) for its
+# hatch period and featured monsters, LIST (183, 963) for the odds (tabs at y 115). Never
+# tap a Hatch button.
 param(
     [Parameter(Mandatory)] [string] $Prefix,
     [int[]] $TabY = @(),

@@ -1,6 +1,6 @@
 ---
 name: neo-new-monster
-description: RETIRED by the user's choice (WarRoom catches up within a day) - how new Neo Monsters monsters and banners were typed in by hand from forum screenshots until the sources had them (data/neo_manual.json, config eggs), and how to remove such entries. Use only when the user explicitly asks to type in a new monster or banner again, or runs /neo-new-monster.
+description: Mostly RETIRED by the user's choice (WarRoom catches up with new monsters within a day) - how new Neo Monsters monsters were typed in by hand until the sources had them (data/neo_manual.json), and how to remove such entries; still used for banners WarRoom lacks (config eggs), read from the game on the user's emulator. Use when the user asks to add a new monster or banner the page lacks, or runs /neo-new-monster.
 ---
 
 # Hand-typed new monsters (temporary)
@@ -12,6 +12,16 @@ page by themselves. `data/neo_manual.json` and `eggs` in `config/neo.yaml` stay 
 Use what follows only if the user asks to type something in again; to remove leftovers,
 step 2 still applies. (Shop packs in `packs` are another thing: no source lists them, so
 they are still typed in from the user's screenshots.)
+
+**Banners are the exception (24/12/2026).** Two Special Eggs that opened on 23/12 were
+still missing from WarRoom 37 hours later, and WarRoom never lists Festival Eggs. Banners
+WarRoom lacks go into `eggs` in `config/neo.yaml`, read straight from the game when the
+user's computer is linked (MuMu emulator through ADB; see `tools/neo-shop-capture.ps1`):
+on the egg screen, the right arrow (1845, 740) moves between banners; INFO (183, 866) shows
+"Hatch period" (UTC) and "Featured monsters" (the Mythic, the Legendaries, the Super Epic);
+LIST (183, 963) shows the odds by rarity. Never tap a Hatch button. Use the site's names
+("V.D. Zeta" is "Virusdragon Zeta", "G.F." is "Gardenfairy"). An entry gives way once
+WarRoom lists a banner with the same Mythic; remove it when the banner has ended.
 
 The lookup comes from three sources: **Neo Monsters WarRoom** (the game's own data:
 element, cost, type, faction, skills, stats, icon), the **wiki** and the forum's

@@ -72,9 +72,10 @@ cũ vẫn còn khi Riot không liệt kê nữa.
   chọn qua lại các dạng tiến hoá và bản Shiny/Skin/Revived, mỗi dạng có thanh chỉ số (kèm mức cấp 1), Skills,
   Passive Skills, Secret Skill, cách lấy. Thuật ngữ game giữ nguyên tiếng Anh như trong game.
 - **Monster vừa ra mắt:** lấy từ nguồn như mọi monster khác. Đo lần Noelith ra mắt (18/12/2026, kết quả trong
-  [`data/neo_seen.json`](data/neo_seen.json)): WarRoom có monster mới sau 7–15 giờ, Special Egg mới trong vòng
-  1 ngày, nên không nhập tay nữa. Công cụ nhập tạm (`data/neo_manual.json`, `python -m giftcode_finder.neo_manual`,
-  skill `/neo-new-monster`) vẫn còn nhưng không dùng.
+  [`data/neo_seen.json`](data/neo_seen.json)): WarRoom có monster mới sau 7–15 giờ, nên monster không nhập tay nữa.
+  Banner thì khác: 2 Special Egg mở 23/12 mà sau 37 giờ WarRoom vẫn chưa có, nên banner thiếu được chép thẳng từ
+  game (xem Special Egg ở dưới). Công cụ nhập tạm monster (`data/neo_manual.json`,
+  `python -m giftcode_finder.neo_manual`, skill `/neo-new-monster`) vẫn còn nhưng không dùng.
 - **Nên mua gì** ([`…/#/neo/nen-mua`](https://phanquochuyiuh.github.io/GiftCode-Finder/#/neo/nen-mua)): chấm
   theo tier list cho PvE hoặc PvP: **Nên mua** (Mythic hạng S- trở lên), **Cân nhắc** (Mythic A–B hoặc Legendary
   S trở lên), **Bỏ qua**.
@@ -83,7 +84,10 @@ cũ vẫn còn khi Riot không liệt kê nữa.
   - **Gói mua thẳng bằng gem:** chỉ hiện trong game (không trang nào đăng); nhập ở mục `packs` của
     [`config/neo.yaml`](config/neo.yaml) (đã có 4 Team Bundle và 4 Assorted Egg đang bán). Gói đáng cân nhắc mà có
     từ 3 monster dùng tốt thì thành Nên mua, vì mua là nhận đủ cả gói.
-  - **Special Egg (roll):** tự lấy từ WarRoom, kèm giờ kết thúc. Trang không biết tỉ lệ ra Mythic nên không tính đến.
+  - **Special Egg, Festival Egg (roll):** tự lấy từ WarRoom, kèm giờ kết thúc. Banner WarRoom chưa có hoặc không
+    liệt kê (Festival Egg) thì chép từ màn hình INFO trong game (giả lập trên máy người dùng, qua ADB) vào mục
+    `eggs` của [`config/neo.yaml`](config/neo.yaml); khi WarRoom có banner cùng Mythic thì mục đó tự bị bỏ qua.
+    Trang ghi tỉ lệ ra (bảng LIST trong game) và luật Pity (Hatch 10 lần thứ 30 chắc chắn ra Mythic nổi bật).
   - **Monster Shop (đổi bằng vé 6★/7★):** không trang nào có danh sách này, nên chép từ màn hình Monster Shop trong
     game (giả lập Android trên máy người dùng, chụp qua ADB bằng [`tools/neo-shop-capture.ps1`](tools/neo-shop-capture.ps1))
     vào [`data/neo_shop.json`](data/neo_shop.json). Mỗi con chấm theo tier list: Mythic theo dạng thức tỉnh (shop bán

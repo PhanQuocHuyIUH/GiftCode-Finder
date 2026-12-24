@@ -140,7 +140,7 @@ Sao chép tất cả:
 WUTHERINGGIFT
 ```
 
-Nguồn: [Threads chính thức (@wutheringwaves)](https://www.threads.com/@wutheringwaves), [Nhập tay (livestream phiên bản)](https://www.threads.com/@wutheringwaves), [PCGamesN](https://www.pcgamesn.com/wuthering-waves/codes), [Pocket Tactics](https://www.pockettactics.com/wuthering-waves/codes)
+Nguồn: [Threads chính thức (@wutheringwaves)](https://www.threads.com/@wutheringwaves), [Discord chính thức](https://discord.com/channels/1559172573277978645/1562734086508777492), [Nhập tay (livestream phiên bản)](https://www.threads.com/@wutheringwaves), [PCGamesN](https://www.pcgamesn.com/wuthering-waves/codes), [Pocket Tactics](https://www.pockettactics.com/wuthering-waves/codes)
 Cách nhập: Trong game (cần Union Level 2): Terminal (Esc) → Cài đặt → Other Settings → Redemption/Redeem → nhập code → Confirm. Quà gửi vào hộp thư.
 
 _Code thay đổi lần cuối: 14/12/2026 10:46 (giờ Việt Nam)._

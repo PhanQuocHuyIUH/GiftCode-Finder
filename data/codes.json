@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T03:46:23Z",
+  "updated_at": "2026-12-24T17:22:30Z",
   "games": {
     "strinova": [
       {
@@ -101,10 +101,9 @@
         "expires": null,
         "expires_at": null,
         "since": null,
-        "link": null,
+        "link": "https://www.pcgamesn.com/wuthering-waves/codes",
         "sources": [
-          "pcgamesn",
-          "pockettactics"
+          "manual"
         ],
         "first_seen": "2026-10-23T13:23:08Z",
         "removed_at": null

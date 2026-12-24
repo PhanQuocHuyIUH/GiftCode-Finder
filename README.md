@@ -132,7 +132,7 @@ này không có trong bảng code.
 
 | Code | Sự kiện | Hết hạn | Thấy lần đầu |
 |---|---|---|---|
-| `WUTHERINGGIFT` | 50 Astrite, two Premium Resonance Potions, two Medium Revival Inhalers, a Medium Energy Bag, and 10k Shell Credits | — | 23/10/2026 |
+| `WUTHERINGGIFT` | [50 Astrite, two Premium Resonance Potions, two Medium Revival Inhalers, a Medium Energy Bag, and 10k Shell Credits](https://www.pcgamesn.com/wuthering-waves/codes) | — | 23/10/2026 |
 
 Sao chép tất cả:
 
@@ -140,10 +140,10 @@ Sao chép tất cả:
 WUTHERINGGIFT
 ```
 
-Nguồn: [Threads chính thức (@wutheringwaves)](https://www.threads.com/@wutheringwaves), [Discord chính thức](https://discord.com/channels/1559172573277978645/1562734086508777492), [Nhập tay (livestream phiên bản)](https://www.threads.com/@wutheringwaves), [PCGamesN](https://www.pcgamesn.com/wuthering-waves/codes), [Pocket Tactics](https://www.pockettactics.com/wuthering-waves/codes)
+Nguồn: [Discord chính thức](https://discord.com/channels/1559172573277978645/1562734086508777492), [Code dùng lâu dài](https://www.pcgamesn.com/wuthering-waves/codes)
 Cách nhập: Trong game (cần Union Level 2): Terminal (Esc) → Cài đặt → Other Settings → Redemption/Redeem → nhập code → Confirm. Quà gửi vào hộp thư.
 
-_Code thay đổi lần cuối: 14/12/2026 10:46 (giờ Việt Nam)._
+_Code thay đổi lần cuối: 25/12/2026 00:22 (giờ Việt Nam)._
 <!-- GIFTCODES:END -->
 
 ## Cách hoạt động
